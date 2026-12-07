@@ -35,11 +35,13 @@ select throws_ok(
 );
 select is((select seq from public.playthrough where id = (select id from t)), 1, 'numret har räknats upp');
 
-select public.append_event(
-  (select id from t), '00000000-0000-0000-0000-00000000000a', 1, '{"kind":"choose","seq":1,"choice":"x"}',
-  'nyckel-3333', true, '{"F1":"pagar"}',
-  '{"scene_id":"S1.start","scene_title":"Rapporten","case_id":"S1","clock":"torsdag 14.35","knew":["a"],"action":"gjorde","reflection":"","criteria":[{"key":"F1.K1","label":"Mandat","lookFor":"x"}],"engine_levels":{"F1.K1":"visat"}}'
-);
+do $$ begin
+  perform public.append_event(
+    (select id from t), '00000000-0000-0000-0000-00000000000a', 1, '{"kind":"choose","seq":1,"choice":"x"}',
+    'nyckel-3333', true, '{"F1":"pagar"}',
+    '{"scene_id":"S1.start","scene_title":"Rapporten","case_id":"S1","clock":"torsdag 14.35","knew":["a"],"action":"gjorde","reflection":"","criteria":[{"key":"F1.K1","label":"Mandat","lookFor":"x"}],"engine_levels":{"F1.K1":"visat"}}'
+  );
+end $$;
 select is((select status from public.playthrough where id = (select id from t)), 'finished', 'sista händelsen avslutar omgången');
 select is((select summary ->> 'F1' from public.playthrough where id = (select id from t)), 'pagar', 'profilen sparas');
 select is((select count(*)::int from game_private.rating_item), 1, 'ett bedömarunderlag skapas');

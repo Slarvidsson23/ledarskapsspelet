@@ -44,7 +44,16 @@ async function player(): Promise<SupabaseClient> {
   return c;
 }
 
-const health = await fetch(`${URL}/functions/v1/health`).then((r) => r.json());
+// Den första förfrågan efter start kan komma medan funktionen laddas om. Försök några gånger.
+let health: { content?: string } = {};
+for (let i = 0; i < 5; i++) {
+  const r = await fetch(`${URL}/functions/v1/health`);
+  if (r.ok) {
+    health = await r.json();
+    break;
+  }
+  await new Promise((res) => setTimeout(res, 2000));
+}
 check(health.content === CONTENT_VERSION, "hälsokontrollen svarar med samma innehållsversion", health);
 
 const a = await player();

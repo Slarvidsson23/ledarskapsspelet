@@ -6,12 +6,18 @@ insert into auth.users (id) values
   ('00000000-0000-0000-0000-00000000000a'),
   ('00000000-0000-0000-0000-00000000000b');
 
-select public.start_playthrough('00000000-0000-0000-0000-00000000000a', 'kurs', 'v1');
-select public.start_playthrough('00000000-0000-0000-0000-00000000000b', 'kurs', 'v1');
-select public.append_event(
-  (select id from public.playthrough where user_id = '00000000-0000-0000-0000-00000000000b'),
-  '00000000-0000-0000-0000-00000000000b', 0, '{"kind":"hint","seq":0}', 'nyckel-b-0000'
-);
+do $$ begin
+  perform public.start_playthrough('00000000-0000-0000-0000-00000000000a', 'kurs', 'v1');
+end $$;
+do $$ begin
+  perform public.start_playthrough('00000000-0000-0000-0000-00000000000b', 'kurs', 'v1');
+end $$;
+do $$ begin
+  perform public.append_event(
+    (select id from public.playthrough where user_id = '00000000-0000-0000-0000-00000000000b'),
+    '00000000-0000-0000-0000-00000000000b', 0, '{"kind":"hint","seq":0}', 'nyckel-b-0000'
+  );
+end $$;
 
 -- Spelare A
 set local role authenticated;
