@@ -1,0 +1,21 @@
+{
+  "name": "@ledarskapsspelet/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kapitel, scener, karaktärer, kriterier och evidenskort. Versioneras: en pågående omgång hör till den version den startades med.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ledarskapsspelet/engine": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

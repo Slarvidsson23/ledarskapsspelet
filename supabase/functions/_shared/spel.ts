@@ -1,0 +1,143 @@
+// Spelserverns logik utan databas: granska en händelse, spela om loggen och ta fram bedömarunderlaget.
+// Samma motor och samma innehåll som i webbläsaren. Testas med deno test.
+import {
+  EngineError,
+  replay,
+  sceneOf,
+  step,
+  summarize,
+  type Course,
+  type Game,
+  type GameEvent,
+} from "@ledarskapsspelet/engine";
+
+const ID = /^[a-z0-9_.\-]{1,64}$/i;
+
+/** Tar bara med fält som motorn känner till, med rimliga längder. Returnerar null om händelsen är ogiltig. */
+export function sanitize(raw: unknown): GameEvent | null {
+  if (!raw || typeof raw !== "object") return null;
+  const e = raw as Record<string, unknown>;
+  if (typeof e.seq !== "number" || !Number.isInteger(e.seq) || e.seq < 0 || e.seq > 10_000) return null;
+  if (e.kind === "hint" || e.kind === "undo") return { kind: e.kind, seq: e.seq };
+  if (e.kind !== "choose" || typeof e.choice !== "string" || !ID.test(e.choice)) return null;
+  const out: GameEvent = { kind: "choose", seq: e.seq, choice: e.choice };
+  if (e.picks !== undefined) {
+    if (!e.picks || typeof e.picks !== "object" || Array.isArray(e.picks)) return null;
+    const entries = Object.entries(e.picks as Record<string, unknown>);
+    if (entries.length > 10) return null;
+    const picks: Record<string, string> = {};
+    for (const [k, v] of entries) {
+      if (!ID.test(k) || typeof v !== "string" || !ID.test(v)) return null;
+      picks[k] = v;
+    }
+    out.picks = picks;
+  }
+  if (e.reflection !== undefined) {
+    if (typeof e.reflection !== "string") return null;
+    const r = e.reflection.trim().slice(0, 2000);
+    if (r) out.reflection = r;
+  }
+  return out;
+}
+
+export type StepResult =
+  | {
+      ok: true;
+      next: Game;
+      finished: boolean;
+      summary: Record<string, unknown> | null;
+      item: RatingItem | null;
+    }
+  | { ok: false; code: "CONFLICT" | "DENIED" | "VERSION"; detail: string };
+
+export interface RatingItem {
+  scene_id: string;
+  scene_title: string;
+  case_id: string;
+  clock: string;
+  knew: string[];
+  action: string;
+  reflection: string;
+  criteria: { key: string; label: string; lookFor: string }[];
+  engine_levels: Record<string, string>;
+}
+
+/** Spelar om loggen och prövar den nya händelsen. Ändrar ingenting; anroparen sparar. */
+export function tryStep(course: Course, events: GameEvent[], ev: GameEvent): StepResult {
+  let game: Game;
+  try {
+    game = replay(course, events);
+  } catch (e) {
+    if (e instanceof EngineError && e.code === "VERSION")
+      return { ok: false, code: "VERSION", detail: "Omgången hör till en annan innehållsversion." };
+    throw e;
+  }
+  let next: Game;
+  try {
+    next = step(course, game, ev);
+  } catch (e) {
+    if (e instanceof EngineError) {
+      if (e.code === "STALE")
+        return { ok: false, code: "CONFLICT", detail: "Omgången har ändrats. Ladda om." };
+      return { ok: false, code: "DENIED", detail: e.message.replace(/^[A-Z_]+: /, "") };
+    }
+    throw e;
+  }
+  const finished = next.state.finished;
+  return {
+    ok: true,
+    next,
+    finished,
+    summary: finished ? profileSummary(course, next) : null,
+    item: ev.kind === "choose" ? ratingItem(course, game, next, ev) : null,
+  };
+}
+
+/** Läge per kriterium när omgången avslutas. Inga fritextsvar. */
+export function profileSummary(course: Course, game: Game): Record<string, unknown> {
+  const out: Record<string, unknown> = { rules: game.state.observations[0]?.rules ?? null };
+  for (const s of summarize(course, game.state)) {
+    out[s.skill.id] = {
+      status: s.status,
+      crits: Object.fromEntries(s.crits.map((c) => [c.crit.id, { status: c.status, cases: c.cases }])),
+    };
+  }
+  return out;
+}
+
+/** Underlag för två mänskliga bedömare, för de val som gav observationer. */
+export function ratingItem(
+  course: Course,
+  before: Game,
+  after: Game,
+  ev: GameEvent & { kind: "choose" },
+): RatingItem | null {
+  const obs = after.state.observations.filter((o) => o.seq === ev.seq);
+  if (obs.length === 0) return null;
+  const scene = sceneOf(course, before.state.scene);
+  const entry = after.state.log.find((l) => l.seq === ev.seq && l.kind === "val");
+  const keys = [...new Set(obs.map((o) => `${o.skill}.${o.crit}`))];
+  const crit = (key: string) => {
+    const [skill, id] = key.split(".");
+    return course.skills[skill!]?.criteria.find((c) => c.id === id);
+  };
+  // Motorns läge per kriterium i valet: det svagaste, som i profilen.
+  const rank = { ej: 0, delvis: 1, visat: 2 } as const;
+  const engine: Record<string, string> = {};
+  for (const o of obs) {
+    const k = `${o.skill}.${o.crit}`;
+    const prev = engine[k] as keyof typeof rank | undefined;
+    if (!prev || rank[o.level] < rank[prev]) engine[k] = o.level;
+  }
+  return {
+    scene_id: scene.id,
+    scene_title: scene.title,
+    case_id: scene.case,
+    clock: course.clockLabel(before.state.clock),
+    knew: (obs[0]?.basis ?? []).map((f) => course.facts[f]).filter((x): x is string => Boolean(x)),
+    action: entry?.text ?? ev.choice,
+    reflection: ev.reflection ?? "",
+    criteria: keys.map((key) => ({ key, label: crit(key)?.label ?? key, lookFor: crit(key)?.lookFor ?? "" })),
+    engine_levels: engine,
+  };
+}

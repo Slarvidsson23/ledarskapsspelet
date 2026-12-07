@@ -1,0 +1,61 @@
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { App } from "./App.tsx";
+import { localBackend } from "./lib/backend.ts";
+
+beforeEach(() => localStorage.clear());
+afterEach(cleanup);
+
+describe("en genomspelning i webbläsaren", () => {
+  it("startar, sätter ihop ett meddelande och minns valet efter omladdning", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App backend={localBackend()} />);
+    await user.click(await screen.findByRole("button", { name: "Börja" }));
+    expect(await screen.findByRole("heading", { name: "Rapporten till Hallbergs" })).toHaveFocus();
+
+    await user.click(screen.getByRole("button", { name: /Fråga Samira hur hon vill/ }));
+    expect(await screen.findByText(/Om jag har fel vill jag vara fel i lugn och ro/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /Skriv till Lin/ }));
+    const send = screen.getByRole("button", { name: /Välj i alla 4 delar/ });
+    expect(send).toBeDisabled();
+    await user.click(screen.getByLabelText(/Vi har två avvikelser i oktober/));
+    await user.click(screen.getByLabelText(/Vi i leveransgruppen har sett det/));
+    await user.click(screen.getByLabelText(/pausa godkännandet till 15.30/));
+    await user.click(screen.getByLabelText(/Jag återkommer senast 15.20/));
+    expect(screen.getByText(/Vi i leveransgruppen har sett det\. Kan du pausa/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Skicka" }));
+
+    expect(await screen.findByRole("heading", { name: "Lins svar" })).toBeInTheDocument();
+    const side = screen.getByRole("complementary", { name: "Läget" });
+    expect(within(side).getByText("ge Lin besked om kontrollen")).toBeInTheDocument();
+
+    unmount();
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: "Lins svar" })).toBeInTheDocument();
+  });
+
+  it("återblicken visar bedömningen vid valet, och profilen säger när underlag saknas", async () => {
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    await user.click(await screen.findByRole("button", { name: "Börja" }));
+    await user.click(await screen.findByRole("button", { name: /Be Erik ta upp Samiras fynd/ }));
+    await user.click(screen.getByRole("button", { name: "Återblick" }));
+    expect(await screen.findByText(/Du bad Erik ta upp Samiras fynd/)).toBeInTheDocument();
+    expect(screen.getAllByText("Ännu ej visat").length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: "Profil" }));
+    expect(screen.getAllByText("Otillräckligt underlag").length).toBeGreaterThan(0);
+  });
+
+  it("ledtråd och omval finns i övningen och registreras som stöd", async () => {
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    await user.click(await screen.findByRole("button", { name: "Börja" }));
+    await user.click(await screen.findByRole("button", { name: "Visa ledtråd" }));
+    expect(await screen.findByRole("complementary", { name: "Ledtråd" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Sätt dig med Samira/ }));
+    await user.click(await screen.findByRole("button", { name: "Gör om förra valet" }));
+    expect(await screen.findByRole("heading", { name: "Rapporten till Hallbergs" })).toBeInTheDocument();
+  });
+});

@@ -1,0 +1,119 @@
+# Ledarskapsspelet
+
+Ett adaptivt berättelsespel för utbildningsspåret **Vardagsledarskap: att leda utan att vara chef**. Första kapitlet,
+*Leveransen på fredag*, är piloten som ska bevisa hela kedjan: berättelse med minne och fördröjda följder,
+bedömning mot kriterier, anpassning till nästa steg och ett internt intyg.
+
+Underlaget finns i projektets designdokument: Projektplan-ledarskapsspelet, Arbetsbok-ledarskapsspelet,
+Berättelsemotor-vardagsledarskap, Forskningsregister-vardagsledarskap och Ledarskap i olika lägen. Där koden och
+dokumenten skiljer sig är dokumenten källan, och skillnaden ska rapporteras.
+
+## Vad piloten prövar
+
+| Färdighet | Kriterier | Var |
+| --- | --- | --- |
+| F1 Föra en invändning vidare (nivå 3 och 8) | K1 Mandat · K2 Tid och osäkerhet · K3 Exponering | Torsdagen i kapitlet, P1 (prov), P2 (riktad övning) |
+| F2 Följa upp och reparera förtroende (nivå 11) | R1 Ansvar · R2 Lyssna · R3 Hålla | Fredag och måndag i kapitlet, P3 (likvärdig uppgift och prov) |
+
+- **Konstruerade svar.** Viktiga val är meddelanden som spelaren sätter ihop av delar: läge, källa, begäran och löfte.
+  Kombinationen avgör följden och bedömningen. Alternativens ordning bestäms av en hash, inte av författaren, så att
+  det bästa svaret inte avslöjar sig genom att stå först.
+- **Bedömningen gäller valet, inte utfallet.** Varje observation sparar vad spelaren visste när valet gjordes. Samma
+  handling kan bedömas olika: att nämna Samira är fel innan fyndet är kontrollerat och rätt efteråt.
+- **Tre lägen per kriterium** (visat, delvis visat, ännu ej visat) och **otillräckligt underlag** när vägen inte gav
+  tillfälle. Då erbjuds en likvärdig uppgift.
+- **Pilotregel att kalibrera:** ett kriterium räknas som visat när det visats självständigt i två fall, varav ett prov.
+  Inom ett fall räknas det svagaste valet.
+- **Karaktärsminne och löften.** Vem som hört vad, löften med tidsgränser som förfaller av sig själva och en fördröjd
+  följd: Samiras andra signal kommer tidigt eller sent beroende på hur den första hanterades.
+- **Övning och prov.** I övningen finns ledtrådar och omval, och båda registreras som stöd. I proven ligger valen fast.
+- **Två bedömare.** Varje bedömt val blir underlag för två mänskliga bedömare som inte ser vem som spelade, hur motorn
+  bedömde eller vad den andra tyckte. Överensstämmelsen visas när båda har bedömt (`#bedom` i appen).
+
+## Struktur
+
+```
+apps/web                 Webbklienten (React, Vite). Fungerar helt lokalt utan Supabase.
+packages/engine          Spelmotorn: rena funktioner utan databas, nätverk eller klocka
+packages/content         Kapitlet, provfallen, personerna, kriterierna och evidenskorten
+supabase/migrations      Databasschemat med RLS
+supabase/functions       Spelservern (Edge Functions, Deno): play, rate, health
+supabase/tests/database  pgTAP-tester för synlighet, händelseloggen och den blinda bedömningen
+scripts/smoke            Röktest mot en riktig Supabase
+scripts/db-local         Migrationer och pgTAP mot en vanlig Postgres utan Docker
+```
+
+## Kom igång
+
+Kräver Node 22 och pnpm 10.
+
+```sh
+pnpm install
+pnpm dev            # http://localhost:5173, lokalt läge
+```
+
+Mot Supabase: `cp apps/web/.env.example apps/web/.env.local` och fyll i URL och den publika nyckeln. Med Supabase CLI
+och Docker kan hela backenden köras lokalt:
+
+```sh
+supabase start
+supabase test db
+supabase functions serve
+pnpm smoke          # med miljön från supabase status -o env
+```
+
+## Kontroller
+
+```sh
+pnpm check          # format, lint, typer, tester och bygge
+```
+
+Innehållstesterna går igenom **alla** vägar och alla meddelandekombinationer på torsdagen, fredag och måndag
+strukturellt från varje typ av torsdag, och tusentals slumpade hela omgångar med fast frö. De kontrollerar att det
+inte finns återvändsgränder, att varje scen nås, att F1 har underlag på varje väg, att F2 alltid har underlag eller en
+likvärdig uppgift och att ingen blir godkänd av kapitlet ensamt. Provfallen från berättelsemotorns dokument finns som
+tester.
+
+Utan Docker: `PGHOST=… PGPORT=… PGUSER=postgres PGTAP_SQL=/väg/pgtap.sql scripts/db-local/test.sh`.
+
+## Driftsättning
+
+Webbklienten läggs ut på https://slarvidsson23.github.io/ledarskapsspelet/ av arbetsflödet *Webbappen på GitHub
+Pages*. Supabase driftsätts av *Driftsätt till Supabase* när CI har gått igenom för `main`.
+
+1. **Pages:** Settings → Pages → Source: GitHub Actions.
+2. **Supabase-projekt** i Frankfurt (eu-central-1). Slå på *Authentication → Sign In / Providers → Anonymous sign-ins*.
+3. **Hemligheter** i miljön `production` (Settings → Environments):
+
+   | Hemlighet | Var den finns |
+   | --- | --- |
+   | `SUPABASE_ACCESS_TOKEN` | Supabase → Account → Access Tokens |
+   | `SUPABASE_DB_PASSWORD` | Databaslösenordet som valdes när projektet skapades |
+   | `SUPABASE_PROJECT_ID` | Projektets ref, delen före `.supabase.co` |
+
+4. **Variabler** för webbklienten (Settings → Secrets and variables → Actions → Variables): `SUPABASE_URL` och
+   `SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_…`). Utan dem byggs appen i lokalt läge.
+
+Publicera aldrig den hemliga nyckeln (`sb_secret_…`) eller service-nyckeln i klienten, i repot eller i en chatt.
+
+### Bedömare
+
+Bedömaren öppnar `…/ledarskapsspelet/#bedom`, ser sitt id och ger det till den som administrerar piloten, som kör i
+SQL-editorn:
+
+```sql
+insert into public.rater (user_id, note) values ('<id>', 'Namn');
+```
+
+## Integritet
+
+Deltagarna spelar med anonym inloggning. Val och frivilliga fritextsvar sparas i EU. Bedömarna ser aldrig vem som
+spelade. *Radera mina uppgifter* i profilen tar bort omgångar, händelser och bedömarunderlag om spelarens val. Piloten
+är gjord för utbildning och utveckling. Användning för urval eller personalbeslut kräver en egen prövning av
+bedömningens lämplighet.
+
+## Innehållsversion
+
+`CONTENT_VERSION` i `packages/content/src/index.ts` höjs när en scen, ett villkor eller en bedömning ändras. En pågående
+omgång hör till versionen den startades med, så att en provbedömning går att återge. Servern spelar inte en omgång
+mot en annan version.

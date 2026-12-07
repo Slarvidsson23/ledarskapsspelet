@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+dist
+coverage
+supabase/.temp
+*.md
+*.sql
+
+playwright-report
+test-results
+apps/web/src/lib/database.types.ts

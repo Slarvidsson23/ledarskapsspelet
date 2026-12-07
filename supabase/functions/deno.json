@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true
+  },
+  "imports": {
+    "@ledarskapsspelet/engine": "../../packages/engine/src/index.ts",
+    "@ledarskapsspelet/content": "../../packages/content/src/index.ts"
+  },
+  "lint": {
+    "rules": {
+      "exclude": ["no-explicit-any"]
+    }
+  }
+}

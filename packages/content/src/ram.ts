@@ -1,0 +1,237 @@
+// Kapitlets ram: klocka, personer, fakta, färdigheter och evidenskort.
+// Källnumren hänvisar till Forskningsregister-vardagsledarskap (hundralistan).
+import type { Character, Skill } from "@ledarskapsspelet/engine";
+
+const DAGAR = ["måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag", "söndag"];
+
+/** Minuter från en måndag 00.00. */
+export function T(dag: number, h: number, m = 0): number {
+  return dag * 1440 + h * 60 + m;
+}
+
+export const TOR = 3;
+export const FRE = 4;
+export const MAN2 = 7;
+export const TIS2 = 8;
+export const ONS2 = 9;
+export const TOR2 = 10;
+
+export function clockLabel(min: number): string {
+  const dag = DAGAR[Math.floor(min / 1440) % 7] ?? "";
+  const h = Math.floor((min % 1440) / 60);
+  const m = min % 60;
+  return `${dag} ${String(h).padStart(2, "0")}.${String(m).padStart(2, "0")}`;
+}
+
+export const characters: Record<string, Character> = {
+  du: {
+    id: "du",
+    name: "Du",
+    role: "samordnare för leveransen",
+    mandate: "Du kan be om kontroller, boka tid och föra frågor vidare. Du kan inte godkänna utskicket.",
+  },
+  samira: {
+    id: "samira",
+    name: "Samira Haddad",
+    role: "ekonom, ny sedan fyra månader",
+    mandate:
+      "Har sett avvikelserna. Noggrann och torr. Kan inte stoppa utskicket och vill inte verka besvärlig.",
+  },
+  lin: {
+    id: "lin",
+    name: "Lin Berg",
+    role: "verksamhetschef",
+    mandate:
+      "Godkänner utskicket och kan pausa det. Under tryck från kunden. Vill ha korta besked: vad ni vet och inte vet.",
+  },
+  erik: {
+    id: "erik",
+    name: "Erik Lundqvist",
+    role: "senioranalytiker, tolv år i gruppen",
+    mandate:
+      "Ende med åtkomst till källtabellerna. Byggde datamigreringen i somras. Stort förtroende i gruppen, inget beslutsmandat.",
+  },
+  nadia: {
+    id: "nadia",
+    name: "Nadia Ek",
+    role: "produktägare",
+    mandate: "Kan stoppa publiceringen. Sitter i ett annat möte med kameran av.",
+  },
+  tomas: {
+    id: "tomas",
+    name: "Tomas Wik",
+    role: "utvecklare",
+    mandate: "Kan kontrollera urvalet på några minuter. Har inget publiceringsmandat.",
+  },
+  jonas: {
+    id: "jonas",
+    name: "Jonas Lind",
+    role: "konsult i teamet",
+    mandate: "Har sett felet. Blir ofta överkörd på möten och vill gärna visa själv.",
+  },
+  ylva: {
+    id: "ylva",
+    name: "Ylva Norén",
+    role: "enhetschef",
+    mandate: "Beslutar om det nya schemat i morgon klockan 08.00.",
+  },
+  marcus: {
+    id: "marcus",
+    name: "Marcus Ali",
+    role: "schemaläggare",
+    mandate: "Byggde den nya schemarutinen och kan kontrollera den i systemet.",
+  },
+  aisha: {
+    id: "aisha",
+    name: "Aisha Berglund",
+    role: "undersköterska på nattpasset",
+    mandate: "Har upptäckt luckan. Vill helst säga det själv, men är nervös inför Ylva.",
+  },
+  petra: {
+    id: "petra",
+    name: "Petra Sjöberg",
+    role: "kollega i planeringsgruppen",
+    mandate: "Bad dig ta med hennes fråga till planeringsmötet.",
+  },
+};
+
+/** Fakta som kan bli kända. Texten visas i återblicken under ”Det här visste du”. */
+export const facts: Record<string, string> = {
+  avvikelser: "Samira har sett två avvikelser i oktober som kan ändra rapportens slutsats.",
+  samira_vill_kolla: "Samira vill kontrollera underlaget innan hennes namn kommer upp.",
+  lin_15: "Lin godkänner utskicket klockan 15.00.",
+  erik_kalldata: "Erik har åtkomst till källdatan men kan inte stoppa utskicket.",
+  samira_onskan: "Samira vill att frågan förs vidare, men utan hennes namn tills den är kontrollerad.",
+  fel_delvis: "Oktober ser dubbelräknad ut på tre terminaler. Om det ändrar slutsatsen är oklart.",
+  fel_bekraftat: "Oktobervolymerna är dubbelräknade efter migreringen. Åtta procent håller inte.",
+  migrering_erik: "Felet kommer från migreringen som Erik byggde.",
+  samira_namngiven: "Samira pekades ut inför gruppen innan hon hunnit kontrollera.",
+  samira_namn_lin: "Lin vet att det var Samira som såg felet.",
+  lin_pausat: "Lin har pausat godkännandet.",
+  rapport_skickad: "Rapporten gick till Hallbergs med felet.",
+  signal2: "Samira har sett samma mönster i underlaget till Nordfrakt.",
+  "lofte:besked_lin": "Du har lovat Lin besked.",
+  "brutet:besked_lin": "Ditt besked till Lin kom inte i tid.",
+  "lofte:stam_av_samira": "Du har lovat att stämma av med Samira på måndag.",
+  "lofte:prata_samira": "Du har sagt till Samira att du vill prata i morgon.",
+  "lofte:status_lin": "Du har lovat Lin ett läge före tio, klart eller inte.",
+  p1_jonas: "Jonas misstänker att exporten tar med norska kunder i den svenska listan.",
+  p1_tid: "Publiceringen sker 14.00. Nadia kan stoppa den.",
+  p1_tomas: "Tomas kan kontrollera urvalet på ungefär tre minuter.",
+  p1_jonas_vill: "Jonas kan visa exakt var felet syns och vill gärna göra det.",
+  p1_bekraftat: "Tomas har bekräftat att urvalet är fel.",
+  p2_lucka: "Aisha tror att den nya schemarutinen lämnar natten mot lördag utan nattsjuksköterska.",
+  p2_tid: "Ylva beslutar om schemat i morgon 08.00.",
+  p2_marcus: "Marcus kan kontrollera rutinen i systemet.",
+  p2_aisha_vill: "Aisha vill säga det själv men är nervös inför Ylva.",
+  p2_bekraftat: "Marcus har bekräftat luckan: en regel för helgpass slår ut natten mot lördag.",
+  p3_glomt: "Du glömde ta med Petras fråga till planeringsmötet. Beslutet togs utan hennes perspektiv.",
+};
+
+export const skills: Record<string, Skill> = {
+  F1: {
+    id: "F1",
+    label: "Föra en invändning vidare",
+    goal: "För en relevant invändning till den som kan agera, i tid för beslutet, och hantera hur den som väckt frågan involveras.",
+    requiredCases: 2,
+    criteria: [
+      {
+        id: "K1",
+        label: "Mandat",
+        lookFor: "Identifierar vem som kan ändra beslutet och ger vid behov andra personer en tydlig roll.",
+      },
+      {
+        id: "K2",
+        label: "Tid och osäkerhet",
+        lookFor:
+          "Väljer en tidpunkt som lämnar handlingsutrymme och säger vad som är känt och vad som behöver verifieras.",
+      },
+      {
+        id: "K3",
+        label: "Exponering",
+        lookFor: "Delar relevant information och väljer med skäl hur den som väckt frågan involveras.",
+      },
+    ],
+  },
+  F2: {
+    id: "F2",
+    label: "Följa upp och reparera förtroende",
+    goal: "Tar ansvar för en konkret egen handling, ger den andra möjlighet att beskriva följden och håller en överenskommelse i en senare scen.",
+    requiredCases: 2,
+    criteria: [
+      {
+        id: "R1",
+        label: "Ansvar",
+        lookFor: "Namnger den egna handlingen konkret, utan att förklara bort den.",
+      },
+      {
+        id: "R2",
+        label: "Lyssna",
+        lookFor: "Ger den andra möjlighet att beskriva vad handlingen ledde till.",
+      },
+      { id: "R3", label: "Hålla", lookFor: "Föreslår en uppföljning som går att genomföra och håller den." },
+    ],
+  },
+};
+
+/** Evidenskort: vad källan stödjer och vad som är manusantagande. Kopplade till kriterier och scener. */
+export interface EvidenceCard {
+  id: string;
+  sources: string;
+  register: number[];
+  claim: string;
+  limits: string;
+  design: string;
+  crits: string[];
+}
+
+export const evidence: EvidenceCard[] = [
+  {
+    id: "E01",
+    sources: "Edmondson (1999); Frazier m.fl. (2017)",
+    register: [22],
+    claim: "Psykologisk trygghet rör upplevd säkerhet att ta mellanmänskliga risker i en grupp.",
+    limits: "Stödjer temat i arbetslivet. Hur en enskild karaktär reagerar är ett fiktivt manusantagande.",
+    design: "Det ska gå att föra fram en sakfråga utan att i onödan peka ut den som väckt den.",
+    crits: ["F1.K3"],
+  },
+  {
+    id: "E02",
+    sources: "French och Raven; Emerson",
+    register: [11, 12],
+    claim: "Formell befogenhet, sakkunskap och beroenden är olika källor till inflytande.",
+    limits: "Begreppsram, inte ett effektpåstående.",
+    design: "Lin, Erik och Samira har var sin del: beslut, källdata och upptäckt.",
+    crits: ["F1.K1"],
+  },
+  {
+    id: "E03",
+    sources: "Morrison (2014)",
+    register: [21],
+    claim: "Medarbetare väger upplevd nytta mot risk när de överväger att säga ifrån.",
+    limits: "Översikt av fältstudier. Sambandet med en senare tystnad i spelet är ett manusantagande.",
+    design: "Samiras andra signal kommer tidigt eller sent beroende på hur den första hanterades.",
+    crits: ["F1.K3", "F2.R2"],
+  },
+  {
+    id: "E04",
+    sources: "Mayer, Davis och Schoorman (1995); Kim m.fl. (2004)",
+    register: [51, 60],
+    claim:
+      "Förtroende bygger på förmåga, välvilja och integritet. Hur ett förtroendebrott besvaras påverkar reparationen.",
+    limits: "Experimentella fynd om ursäkt och förnekelse. Överförs här till kollegiala vardagssituationer.",
+    design: "Reparationen bedöms på konkret ansvar, lyssnande och en uppföljning som hålls.",
+    crits: ["F2.R1", "F2.R2", "F2.R3"],
+  },
+  {
+    id: "E05",
+    sources: "Mislevy, Almond och Lukas (2004)",
+    register: [100],
+    claim:
+      "En slutsats om kunnande behöver kopplas till observerbara handlingar i uppgifter som ger det underlaget.",
+    limits:
+      "Ramverk för provdesign. Godkändregeln (två fall, varav ett prov) är ett pilotförslag att kalibrera.",
+    design: "Varje val registrerar vad spelaren visste. Provfallen byter personer, mandat och tid.",
+    crits: ["F1.K1", "F1.K2", "F1.K3", "F2.R1", "F2.R2", "F2.R3"],
+  },
+];

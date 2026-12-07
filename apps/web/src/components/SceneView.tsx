@@ -1,0 +1,186 @@
+import { useEffect, useRef, useState } from "react";
+import { preview, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
+import { course } from "@ledarskapsspelet/content";
+import { Composer } from "./Composer.tsx";
+
+interface Props {
+  game: Game;
+  busy: boolean;
+  dispatch: (ev: EventInput) => Promise<string | null>;
+  onRetro: () => void;
+  onProfile: () => void;
+}
+
+function minutes(m?: number): string | null {
+  if (!m) return null;
+  return m >= 60 ? `${Math.round(m / 60)} tim` : `${m} min`;
+}
+
+export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
+  const v = view(course, game);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [open, setOpen] = useState<string | null>(null);
+  const [reflection, setReflection] = useState("");
+  const [error, setError] = useState<string | null>(null);
+
+  // Ny scen: flytta fokus till rubriken så att skärmläsare och tangentbord börjar i rätt ände.
+  useEffect(() => {
+    setOpen(null);
+    setReflection("");
+    setError(null);
+    heading.current?.focus();
+  }, [v.sceneId, v.seq]);
+
+  const send = async (ev: EventInput) => {
+    const withReflection =
+      ev.kind === "choose" && v.reflect && reflection.trim() ? { ...ev, reflection: reflection.trim() } : ev;
+    const e = await dispatch(withReflection as EventInput);
+    setError(e);
+  };
+
+  return (
+    <article className="scene" aria-labelledby="scene-title">
+      <header className="scene-head">
+        <div className="scene-meta">
+          <span className="clock">{v.clock}</span>
+          <span className={`badge mode-${v.mode}`}>{v.mode === "prov" ? "Prov" : "Övning"}</span>
+        </div>
+        <h2 id="scene-title" ref={heading} tabIndex={-1}>
+          {v.title}
+        </h2>
+      </header>
+
+      <div className="story" aria-live="polite">
+        {v.paragraphs.map((p, i) =>
+          p.who ? (
+            <p key={i} className="line">
+              <span className="who">{p.name}</span>
+              <span className="said">{p.text}</span>
+            </p>
+          ) : p.kind === "notis" ? (
+            <p key={i} className="notis">
+              {p.text}
+            </p>
+          ) : p.kind === "tanke" ? (
+            <p key={i} className="tanke">
+              {p.text}
+            </p>
+          ) : (
+            <p key={i} className="narr">
+              {p.text}
+            </p>
+          ),
+        )}
+      </div>
+
+      {v.hint && (
+        <aside className="hint" aria-label="Ledtråd">
+          <strong>Ledtråd.</strong> {v.hint}
+          <span className="small"> Att du tog ledtråden registreras som stöd i bedömningen.</span>
+        </aside>
+      )}
+
+      {v.knot && (
+        <div className="knot-links">
+          <button className="btn ghost" onClick={onRetro}>
+            Öppna återblicken
+          </button>
+          <button className="btn ghost" onClick={onProfile}>
+            Se din profil
+          </button>
+        </div>
+      )}
+
+      {!v.finished && (
+        <section className="actions" aria-label={v.knot ? "Nästa steg" : "Vad gör du?"}>
+          <h3 className="actions-title">{v.knot ? "Förslag på nästa steg" : "Vad gör du?"}</h3>
+
+          {v.reflect && (
+            <label className="reflect">
+              <span>
+                {v.reflect}{" "}
+                <span className="small">
+                  Frivilligt. Svaret sparas för bedömare. Skriv inga verkliga namn.
+                </span>
+              </span>
+              <textarea
+                value={reflection}
+                maxLength={2000}
+                rows={2}
+                onChange={(e) => setReflection(e.target.value)}
+              />
+            </label>
+          )}
+
+          <ul className={v.knot ? "choices knot" : "choices"}>
+            {v.choices.map((c) => (
+              <li key={c.id}>
+                <button
+                  className="choice"
+                  disabled={busy}
+                  onClick={() => send({ kind: "choose", choice: c.id })}
+                >
+                  <span className="choice-label">{c.label}</span>
+                  {c.detail && <span className="choice-detail">{c.detail}</span>}
+                  {minutes(c.minutes) && <span className="choice-time">{minutes(c.minutes)}</span>}
+                </button>
+              </li>
+            ))}
+            {v.compose.map((c) => (
+              <li key={c.id}>
+                {open === c.id ? (
+                  <Composer
+                    compose={c}
+                    busy={busy}
+                    preview={(picks) => preview(course, game, c.id, picks)}
+                    onCancel={() => setOpen(null)}
+                    onSend={(picks) => send({ kind: "choose", choice: c.id, picks })}
+                  />
+                ) : (
+                  <button className="choice compose" disabled={busy} onClick={() => setOpen(c.id)}>
+                    <span className="choice-label">{c.label} …</span>
+                    {c.detail && <span className="choice-detail">{c.detail}</span>}
+                    {minutes(c.minutes) && <span className="choice-time">{minutes(c.minutes)}</span>}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+
+          {(v.hintAvailable || v.canUndo) && (
+            <div className="support">
+              {v.hintAvailable && !v.hint && (
+                <button className="btn link" disabled={busy} onClick={() => send({ kind: "hint" })}>
+                  Visa ledtråd
+                </button>
+              )}
+              {v.canUndo && (
+                <button className="btn link" disabled={busy} onClick={() => send({ kind: "undo" })}>
+                  Gör om förra valet
+                </button>
+              )}
+              <span className="small">Övningsläge: ledtrådar och omval registreras som stöd.</span>
+            </div>
+          )}
+        </section>
+      )}
+
+      {v.finished && (
+        <div className="knot-links">
+          <button className="btn primary" onClick={onProfile}>
+            Se din profil
+          </button>
+          <button className="btn ghost" onClick={onRetro}>
+            Öppna återblicken
+          </button>
+        </div>
+      )}
+    </article>
+  );
+}

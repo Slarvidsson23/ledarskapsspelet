@@ -1,0 +1,52 @@
+name: Driftsätt till Supabase
+
+# Körs av sig själv när CI har gått igenom för main. Går något inte igenom driftsätts ingenting.
+# Kan också köras för hand (Actions → Driftsätt till Supabase → Run workflow).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      what:
+        description: "Vad ska driftsättas?"
+        type: choice
+        options: [allt, migrationer, funktioner]
+        default: allt
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    environment: production
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+    steps:
+      - name: Kontrollera att hemligheterna finns
+        run: |
+          for v in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_ID; do
+            if [ -z "${!v}" ]; then echo "::error::$v saknas i miljön production"; exit 1; fi
+          done
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.5.0
+      - run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
+      - if: inputs.what != 'funktioner'
+        run: supabase db push --yes
+      - if: inputs.what != 'migrationer'
+        run: supabase functions deploy --use-api --yes

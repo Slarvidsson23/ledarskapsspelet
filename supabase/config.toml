@@ -1,0 +1,48 @@
+# Supabase CLI-konfiguration för lokal utveckling (supabase start) och CI.
+# Molnprojektet ligger i Frankfurt (eu-central-1). Hemligheter läggs aldrig här.
+project_id = "ledarskapsspelet"
+
+[api]
+enabled = true
+port = 54321
+# game_private exponeras inte.
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[realtime]
+enabled = false
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+enable_signup = true
+# Deltagarna spelar utan konto. I molnprojektet slås samma sak på under Authentication → Sign In / Providers.
+enable_anonymous_sign_ins = true
+
+[auth.email]
+enabled = false
+
+[functions.health]
+verify_jwt = false
+
+# play och rate kontrollerar själva token med requireUser, som frågar Auth.
+[functions.play]
+verify_jwt = true
+
+[functions.rate]
+verify_jwt = true
