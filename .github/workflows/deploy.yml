@@ -47,6 +47,6 @@ jobs:
           version: 3.5.0
       - run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
       - if: inputs.what != 'funktioner'
-        run: supabase db push --yes
+        run: supabase db push --remote --yes
       - if: inputs.what != 'migrationer'
         run: supabase functions deploy --use-api --yes
