@@ -99,23 +99,17 @@ export function App({ backend: injected }: { backend?: Backend }) {
                 <div className="panel quiet">
                   <h3>Omgången</h3>
                   <div className="row">
-                    <button
-                      className="btn ghost"
-                      onClick={() => {
-                        if (confirmSafe("Börja om från början? Den här omgången avslutas.")) void abandon();
-                      }}
-                    >
-                      Börja om
-                    </button>
-                    <button
-                      className="btn ghost danger"
-                      onClick={() => {
-                        if (confirmSafe("Radera alla dina omgångar och fritextsvar? Det går inte att ångra."))
-                          void deleteAll();
-                      }}
-                    >
-                      Radera mina uppgifter
-                    </button>
+                    <Confirm
+                      label="Börja om"
+                      ask="Klicka igen för att börja om"
+                      onConfirm={() => void abandon()}
+                    />
+                    <Confirm
+                      label="Radera mina uppgifter"
+                      ask="Klicka igen: allt raderas och går inte att ångra"
+                      danger
+                      onConfirm={() => void deleteAll()}
+                    />
                   </div>
                 </div>
               </>
@@ -135,12 +129,29 @@ export function App({ backend: injected }: { backend?: Backend }) {
   );
 }
 
-function confirmSafe(text: string): boolean {
-  try {
-    return window.confirm(text);
-  } catch {
-    return true;
-  }
+/** Bekräftelse i sidan. window.confirm fungerar inte i alla inramningar. */
+function Confirm({
+  label,
+  ask,
+  danger,
+  onConfirm,
+}: {
+  label: string;
+  ask: string;
+  danger?: boolean;
+  onConfirm: () => void;
+}) {
+  const [armed, setArmed] = useState(false);
+  return (
+    <button
+      className={danger ? "btn ghost danger" : "btn ghost"}
+      onClick={() => (armed ? onConfirm() : setArmed(true))}
+      onBlur={() => setArmed(false)}
+      aria-live="polite"
+    >
+      {armed ? ask : label}
+    </button>
+  );
 }
 
 function Start({ onStart, busy, mode }: { onStart: () => void; busy: boolean; mode: "lokal" | "moln" }) {
