@@ -54,6 +54,34 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
     setError(e);
   };
 
+  const huvud = v.choices.filter((c) => !/^(sq|om|hoppa|ateruppta)-/.test(c.id));
+  const uppskjutna = v.choices.filter((c) => c.id.startsWith("ateruppta-"));
+  const renderVal = (c: (typeof v.choices)[number], rek: boolean) => (
+    <li key={c.id} className={v.knot ? (rek ? "med-hoppa rekommenderad" : "med-hoppa") : undefined}>
+      {rek && <p className="rek-etikett">Rekommenderat nästa steg</p>}
+      <button
+        className={rek ? "choice primar" : "choice"}
+        disabled={busy}
+        onClick={() => send({ kind: "choose", choice: c.id })}
+      >
+        <span className="choice-label">{c.label}</span>
+        {c.detail && <span className="choice-detail">{c.detail}</span>}
+        {v.knot && <Smakprov offerId={c.id} game={game} />}
+        {minutes(c.minutes) && <span className="choice-time">{minutes(c.minutes)}</span>}
+      </button>
+      {v.choices.some((x) => x.id === `hoppa-${c.id}`) && (
+        <button
+          aria-label={`Hoppa över: ${c.label}`}
+          className="btn link small hoppa"
+          disabled={busy}
+          onClick={() => send({ kind: "choose", choice: `hoppa-${c.id}` })}
+        >
+          Hoppa över
+        </button>
+      )}
+    </li>
+  );
+
   return (
     <article className="scene" aria-labelledby="scene-title">
       <header className="scene-head">
@@ -75,6 +103,20 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
           {v.attempt > 1 && <span className="badge attempt">Försök {v.attempt}</span>}
         </div>
         {course.cases?.[v.caseId]?.uppdrag && <p className="uppdrag">{course.cases[v.caseId]!.uppdrag}</p>}
+        {!v.knot && !v.finished && (
+          <a
+            className="ga-till-valen"
+            href="#valen"
+            onClick={(e) => {
+              e.preventDefault();
+              const h = document.getElementById("valen");
+              h?.scrollIntoView({ block: "start" });
+              h?.focus();
+            }}
+          >
+            Gå till valen ↓
+          </a>
+        )}
         {v.perspective && (
           <p className="perspektiv">
             Ur {v.perspective}s perspektiv. Den här scenen visar en följd av dina val och bedöms inte.
@@ -138,7 +180,9 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
 
       {!v.finished && (
         <section className="actions" aria-label={v.knot ? "Nästa steg" : "Vad gör du?"}>
-          <h3 className="actions-title">{v.knot ? "Förslag på nästa steg" : "Vad gör du?"}</h3>
+          <h3 className="actions-title" id="valen" tabIndex={-1}>
+            {v.knot ? "Förslag på nästa steg" : "Vad gör du?"}
+          </h3>
 
           {v.reflect && (
             <label className="reflect">
@@ -157,38 +201,36 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
             </label>
           )}
 
-          <ul className={v.knot ? "choices knot" : "choices"}>
-            {v.choices
-              .filter((c) => !/^(sq|om|hoppa)-/.test(c.id))
-              .map((c, i) => (
-                <li
-                  key={c.id}
-                  className={v.knot ? (i === 0 ? "med-hoppa rekommenderad" : "med-hoppa") : undefined}
-                >
-                  {v.knot && i === 0 && <p className="rek-etikett">Rekommenderat nästa steg</p>}
-                  {v.knot && i === 1 && <p className="rek-etikett andra">Andra vägar</p>}
-                  <button
-                    className="choice"
-                    disabled={busy}
-                    onClick={() => send({ kind: "choose", choice: c.id })}
-                  >
-                    <span className="choice-label">{c.label}</span>
-                    {c.detail && <span className="choice-detail">{c.detail}</span>}
-                    {v.knot && <Smakprov offerId={c.id} game={game} />}
-                    {minutes(c.minutes) && <span className="choice-time">{minutes(c.minutes)}</span>}
-                  </button>
-                  {v.choices.some((x) => x.id === `hoppa-${c.id}`) && (
+          {v.knot && <HoppNotis game={game} busy={busy} send={send} choices={v.choices} />}
+          {v.knot && huvud.length > 0 && <ul className="choices knot">{renderVal(huvud[0]!, true)}</ul>}
+          {v.knot && huvud.length > 1 && (
+            <details className="andra-vagar">
+              <summary>Andra vägar ({huvud.length - 1})</summary>
+              <ul className="choices knot">{huvud.slice(1).map((c) => renderVal(c, false))}</ul>
+            </details>
+          )}
+          {v.knot && uppskjutna.length > 0 && (
+            <details className="andra-vagar">
+              <summary>Uppskjutna uppgifter ({uppskjutna.length})</summary>
+              <ul className="uppskjutna">
+                {uppskjutna.map((c) => (
+                  <li key={c.id}>
+                    {c.label.replace(/^Ta tillbaka: /, "")}{" "}
                     <button
-                      aria-label={`Hoppa över: ${c.label}`}
-                      className="btn link small hoppa"
+                      className="btn link small"
                       disabled={busy}
-                      onClick={() => send({ kind: "choose", choice: `hoppa-${c.id}` })}
+                      aria-label={c.label}
+                      onClick={() => send({ kind: "choose", choice: c.id })}
                     >
-                      Hoppa över
+                      Ta tillbaka
                     </button>
-                  )}
-                </li>
-              ))}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <ul className={v.knot ? "choices knot" : "choices"}>
+            {!v.knot && huvud.map((c) => renderVal(c, false))}
             {v.compose.map((c) => (
               <li key={c.id}>
                 {open === c.id ? (
@@ -454,5 +496,37 @@ function Efterarbete({
         </button>
       </form>
     </details>
+  );
+}
+
+/** Direkt efter ett överhopp: säg vad som hoppades över och erbjud Ångra. */
+function HoppNotis({
+  game,
+  busy,
+  send,
+  choices,
+}: {
+  game: Game;
+  busy: boolean;
+  send: (ev: EventInput) => void;
+  choices: { id: string; label: string }[];
+}) {
+  const sista = game.state.log[game.state.log.length - 1];
+  if (!sista || !sista.text.startsWith("Du hoppade över ")) return null;
+  const titel = sista.text.replace(/^Du hoppade över /, "").replace(/\.$/, "");
+  const angra = choices.find((c) => c.id.startsWith("ateruppta-") && c.label === `Ta tillbaka: ${titel}`);
+  return (
+    <p className="hopp-notis" role="status">
+      Du hoppade över {titel}.{" "}
+      {angra && (
+        <button
+          className="btn link small"
+          disabled={busy}
+          onClick={() => send({ kind: "choose", choice: angra.id })}
+        >
+          Ångra
+        </button>
+      )}
+    </p>
   );
 }

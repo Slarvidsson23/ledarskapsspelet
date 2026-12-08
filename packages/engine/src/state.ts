@@ -295,13 +295,25 @@ function knotChoices(course: Course, s: WorldState): Choice[] {
       log: `Du hoppade över ${r.offer.label}.`,
     }),
   }));
+  // Uppskjutna uppgifter går att ta tillbaka, så att ett överhopp aldrig blir slutgiltigt.
+  const tillbaka: Choice[] = course.offers
+    .filter((o) => s.flags[`hoppad:${o.id}`] && !s.visited.includes(o.scene))
+    .map((o) => ({
+      id: `ateruppta-${o.id}`,
+      label: `Ta tillbaka: ${o.label}`,
+      resolve: () => ({
+        effects: [{ t: "set", k: `hoppad:${o.id}`, v: false }],
+        next: "knut",
+        log: `Du tog tillbaka ${o.label}.`,
+      }),
+    }));
   const side: Choice[] = openQuests(course, s).map((q) => ({
     id: `sq-${q.id}`,
     label: `Sidouppdrag: ${q.label}`,
     detail: q.why,
     resolve: () => ({ next: q.scene, log: `Du tog sidouppdraget: ${q.label}.` }),
   }));
-  return [...main, ...hoppa, ...side, ...retakeChoices(course, s)];
+  return [...main, ...hoppa, ...tillbaka, ...side, ...retakeChoices(course, s)];
 }
 
 /** Fall som spelats klart och går att göra om, med startscen. Ett fall per id, i den ordning de spelades. */

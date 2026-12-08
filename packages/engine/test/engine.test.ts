@@ -725,3 +725,15 @@ describe("efterarbete och repetition", () => {
     expect(bidrag(m, s2, r!.offer)).toContain("Repetition");
   });
 });
+
+describe("uppskjutna uppgifter", () => {
+  it("en överhoppad uppgift går att ta tillbaka, och kommer då tillbaka bland förslagen", () => {
+    const g = replay(meta, [choose(0, "lova"), choose(1, "hall")]);
+    const forst = recommend(meta, g.state)[0]!.offer.id;
+    const hoppad = step(meta, g, choose(2, `hoppa-${forst}`));
+    expect(view(meta, hoppad).choices.map((c) => c.id)).toContain(`ateruppta-${forst}`);
+    const ater = step(meta, hoppad, choose(3, `ateruppta-${forst}`));
+    expect(recommend(meta, ater.state)[0]?.offer.id).toBe(forst);
+    expect(view(meta, ater).choices.map((c) => c.id)).not.toContain(`ateruppta-${forst}`);
+  });
+});

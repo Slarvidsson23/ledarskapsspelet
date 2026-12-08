@@ -366,6 +366,14 @@ describe("bedömningen går att slutföra", () => {
     "L1.orsak": { choice: "fraga" },
     "L1.agarskap": { choice: "lamna" },
     "L1.slut": { choice: "tillbaka" },
+    "G3.start": { choice: "kolla" },
+    "G3.val": { choice: "introduktion" },
+    "G3.agare": { choice: "agare" },
+    "G3.slut": { choice: "tillbaka" },
+    "G4.start": { choice: "kolla" },
+    "G4.val": { choice: "behall" },
+    "G4.agare": { choice: "agare" },
+    "G4.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {

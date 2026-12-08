@@ -1428,3 +1428,55 @@ h1[tabindex="-1"]:focus {
   padding: 0;
   margin: 0.6rem 0;
 }
+
+/* Knutpunkten, Gå till valen och kartans val */
+.andra-vagar {
+  margin-top: 1rem;
+}
+.andra-vagar summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #444;
+  padding: 0.4rem 0;
+}
+.uppskjutna {
+  padding-left: 1.1rem;
+}
+.hopp-notis {
+  background: #f3ead8;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+.choice.primar {
+  border-width: 2px;
+}
+.ga-till-valen {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+}
+button.segment {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+button.segment.vald {
+  outline: 3px solid #191919;
+  outline-offset: 1px;
+}
+.vald-niva {
+  font-size: 0.9rem;
+  margin-top: 0.6rem;
+  min-height: 1.4em;
+}
+@media (max-width: 560px) {
+  .choice .choice-time {
+    display: block;
+    margin-top: 0.3rem;
+  }
+  .choice .choice-detail {
+    display: block;
+    margin-top: 0.3rem;
+  }
+}

@@ -21,6 +21,8 @@ import { fall_samira_tyst } from "./fall_samira_tyst.ts";
 import { fall_skyddsronden_variant_md } from "./fall_skyddsronden_variant_md.ts";
 import { fall_sommaren_igen_variant_md } from "./fall_sommaren_igen_variant_md.ts";
 import { fall_startprovet } from "./fall_startprovet.ts";
+import { fall_tom_lista_avdelningen } from "./fall_tom_lista_avdelningen.ts";
+import { fall_tom_lista_kvarnbacka } from "./fall_tom_lista_kvarnbacka.ts";
 import { fall_traningsplanen_variant_md } from "./fall_traningsplanen_variant_md.ts";
 import { fall_truckarna_igen_variant_md } from "./fall_truckarna_igen_variant_md.ts";
 import { fall_yrkandet_variant_md } from "./fall_yrkandet_variant_md.ts";
@@ -47,6 +49,8 @@ export const filer: FallFil[] = [
   fall_skyddsronden_variant_md,
   fall_sommaren_igen_variant_md,
   fall_startprovet,
+  fall_tom_lista_avdelningen,
+  fall_tom_lista_kvarnbacka,
   fall_traningsplanen_variant_md,
   fall_truckarna_igen_variant_md,
   fall_yrkandet_variant_md,

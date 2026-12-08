@@ -571,3 +571,29 @@ describe("att ändra en rutin", () => {
     expect(f3?.offer.id).toBe("o-G1");
   });
 });
+
+describe("prov som inte går att lösa med svarsmönster", () => {
+  const spela = (fall: string, val: string[]): Game => {
+    let g: Game = { state: { ...newGame(course).state, scene: `${fall}.start` }, stack: [] };
+    for (const v of val) g = valj(g, v);
+    return g;
+  };
+  const h2 = (g: Game, fall: string) =>
+    g.state.observations.find((o) => o.case === fall && o.crit === "H2")?.level;
+
+  it("samma val bedöms olika i systerproven, eftersom klagomålen gått åt olika håll", () => {
+    for (const val of ["introduktion", "behall", "byt"]) {
+      const a = h2(spela("G3", ["kolla", val]), "G3");
+      const b = h2(spela("G4", ["kolla", val]), "G4");
+      expect(a, val).not.toBe(b);
+    }
+    expect(h2(spela("G3", ["kolla", "introduktion"]), "G3")).toBe("visat");
+    expect(h2(spela("G4", ["kolla", "behall"]), "G4")).toBe("visat");
+  });
+
+  it("utan att ta reda på klagomålen går inget av valen att visa", () => {
+    for (const fall of ["G3", "G4"])
+      for (const val of ["introduktion_ovetande", "behall_ovetande", "byt_ovetande"])
+        expect(h2(spela(fall, ["bara_kv", val]), fall), `${fall} ${val}`).not.toBe("visat");
+  });
+});

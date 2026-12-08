@@ -9,7 +9,8 @@ import { Term } from "./Term.tsx";
 const SERIE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17"];
 // Statusfärger är reserverade för läge och visas alltid med text.
 const STATUS = {
-  godkand: { fill: "#0aac23", ink: "#ffffff", label: "Godkänd" },
+  // Mörkare grönt än paletten, så att den vita symbolen når minst 4,5:1 i kontrast.
+  godkand: { fill: "#0b6e1d", ink: "#ffffff", label: "Godkänd" },
   pagar: { fill: "#fbb315", ink: "#0b0b0b", label: "Pågår" },
   otillrackligt: { fill: "#d9d6cf", ink: "#191919", label: "Inget underlag än" },
   saknas: { fill: "#f2f0ec", ink: "#666666", label: "Inget innehåll än" },
@@ -32,6 +33,8 @@ export function UtvecklingVy({ game, goto }: { game: Game; goto: (hash: string) 
 
 function KategoriStaplar({ game }: { game: Game }) {
   const sums = summarize(course, game.state);
+  // Nivån som valts med klick, tangentbord eller beröring. Namnet visas under kartan, inte bara vid muspekaren.
+  const [vald, setVald] = useState<string | null>(null);
   const status = (nivaId: string): keyof typeof STATUS => {
     const s = sums.find((x) => x.skill.niva === nivaId);
     return s ? s.status : "saknas";
@@ -60,7 +63,7 @@ function KategoriStaplar({ game }: { game: Game }) {
       <h3>Kategorier och nivåer</h3>
       <p className="small">
         Hela kompetensmodellen, en ruta per nivå i stegordning. ✓ godkänd, ◐ pågår, ○ inget underlag än, –
-        spelet saknar ännu uppgifter. Håll muspekaren över en ruta för nivåns namn.
+        spelet saknar ännu uppgifter. Välj en ruta för att se nivåns namn.
       </p>
       <ul className="legend" aria-label="Förklaring">
         {Object.values(STATUS).map((s) => (
@@ -81,16 +84,18 @@ function KategoriStaplar({ game }: { game: Game }) {
                   const st = STATUS[status(n.id)];
                   const text = `Nivå ${n.nr}, ${n.namn} (steg ${n.steg}, ${diplomniva[n.steg].namn.toLowerCase()}): ${st.label.toLowerCase()}`;
                   return (
-                    <span
+                    <button
+                      type="button"
                       key={n.id}
-                      className="segment"
+                      className={vald === n.id ? "segment vald" : "segment"}
                       style={{ background: st.fill, color: st.ink }}
                       title={text}
                       aria-label={text}
-                      role="img"
+                      aria-pressed={vald === n.id}
+                      onClick={() => setVald(vald === n.id ? null : n.id)}
                     >
                       <span aria-hidden="true">{ikon[status(n.id)]}</span>
-                    </span>
+                    </button>
                   );
                 })}
               </span>
@@ -101,6 +106,13 @@ function KategoriStaplar({ game }: { game: Game }) {
           );
         })}
       </div>
+      <p className="vald-niva" aria-live="polite">
+        {(() => {
+          const n = nivaer.find((x) => x.id === vald);
+          if (!n) return "Välj en ruta för att se nivåns namn.";
+          return `Nivå ${n.nr}, ${n.namn}. Steg ${n.steg}, ${diplomniva[n.steg].namn.toLowerCase()}. ${STATUS[status(n.id)].label}.`;
+        })()}
+      </p>
     </div>
   );
 }
