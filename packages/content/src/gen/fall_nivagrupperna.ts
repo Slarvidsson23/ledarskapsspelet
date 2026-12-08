@@ -45,6 +45,7 @@ export const fall_nivagrupperna: FallFil = {
       mandate: "Miras dotter. Brukar vara först på plan.",
     },
   },
+  start: false,
   offer: {
     id: "o-I1",
     scene: "I1.morgon",

@@ -2,7 +2,7 @@
 import type { FallFil } from "../fallfil.ts";
 
 export const fall_pappas_kok: FallFil = {
-  info: { id: "H1", title: "Pappas kök", arena: "familj", ansvar: "privat", typ: "delat" },
+  info: { id: "H1", title: "Pappas kök", arena: "familj", ansvar: "privat", typ: "delat", anpassad: true },
   quest: undefined,
   facts: {
     h1_spisen: "Pappa har glömt spisen på två gånger den senaste månaden.",
@@ -41,6 +41,7 @@ export const fall_pappas_kok: FallFil = {
       mandate: "Beslutar vilken hjälp pappa kan få hemma, efter mötet på torsdag.",
     },
   },
+  start: false,
   offer: {
     id: "o-H1",
     scene: "H1.start",

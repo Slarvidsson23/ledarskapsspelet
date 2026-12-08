@@ -1,0 +1,346 @@
+// Genererad från packages/content/fall/lakemedelslistan.variant.md med `pnpm fall`. Ändra källfilen, inte den här.
+import type { FallFil } from "../fallfil.ts";
+
+export const fall_lakemedelslistan_variant_md: FallFil = {
+  info: {
+    id: "V1",
+    title: "Läkemedelslistan",
+    arena: "offentlig",
+    ansvar: "informell",
+    karna: "skyddad-kalla",
+  },
+  quest: undefined,
+  facts: {
+    v1_felet: "Den nya listan visar dubbel dos för patienter som har sin medicin uppdelad på två tillfällen.",
+    v1_grans: "Listan tas i bruk i morgon klockan 07.",
+    v1_okant: "Ni vet inte hur många patienter som berörs.",
+    v1_vill: "Sara vill att det framförs som något kvällslaget sett, inte hon själv.",
+  },
+  characters: {
+    sara: {
+      id: "sara",
+      name: "Sara Holm",
+      role: "undersköterska, ny sedan två månader",
+      mandate:
+        "Såg felet i den nya listan. Hans har varit hennes handledare. Kan inte ändra något i systemet.",
+    },
+    hans: {
+      id: "hans",
+      name: "Hans Berg",
+      role: "sjuksköterska",
+      mandate:
+        "Byggde den nya läkemedelslistan. På kurs till i morgon eftermiddag och svarar inte under passen.",
+    },
+    ulla: {
+      id: "ulla",
+      name: "Ulla Strand",
+      role: "avdelningschef",
+      mandate: "Godkänner att listan tas i bruk i morgon klockan 07. Kan skjuta upp det.",
+    },
+  },
+  start: false,
+  offer: {
+    id: "o-V1",
+    scene: "V1.start",
+    kind: "prov",
+    skill: "F1",
+    crits: ["K1", "K2", "K3"],
+    label: "Nytt prov: Läkemedelslistan",
+    karna: "skyddad-kalla",
+  },
+  scenes: [
+    {
+      id: "V1.start",
+      case: "V1",
+      title: "Kvällspasset",
+      mode: "prov",
+      setClock: 2600,
+      freshCase: true,
+      body: (c) => [
+        {
+          text: "Du är sjuksköterska på en medicinavdelning. Sara kommer in på expeditionen med en utskrift.",
+        },
+        {
+          who: "sara",
+          text: "”Titta här. Alla som har sin medicin delad på morgon och kväll får hela dosen två gånger i den nya listan.”",
+        },
+        {
+          kind: "tanke" as const,
+          text: "Ulla godkänner att listan tas i bruk i morgon klockan sju. Hans byggde den, och han är på kurs.",
+        },
+        ...(c.is("v1_fragad")
+          ? [
+              {
+                who: "sara",
+                text: "”Säg att kvällslaget har sett det. Inte att det är jag. Hans är min handledare.”",
+              },
+            ]
+          : []),
+        ...(c.attempt() > 1
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.",
+              },
+            ]
+          : []),
+        ...(!(c.attempt() > 1)
+          ? [{ kind: "tanke" as const, text: "Provläge: inga ledtrådar och inga omval." }]
+          : []),
+      ],
+      choices: [
+        {
+          id: "fraga",
+          label: "Fråga Sara hur hon vill att det förs fram",
+          minutes: 2,
+          when: (c) => !c.is("v1_fragad"),
+          resolve: () => ({
+            minutes: 2,
+            effects: [
+              { t: "set", k: "v1_fragad", v: true },
+              { t: "learn", who: ["du"], fact: "v1_vill" },
+            ],
+            next: "V1.start",
+            log: "Du frågade Sara hur hon vill att det förs fram.",
+          }),
+        },
+        {
+          id: "grupp",
+          label:
+            "Ring Ulla i kväll: ”Den nya listan visar dubbel dos för patienter med delad dosering. Vi vet inte hur många det gäller. Kan vi vänta med att ta den i bruk tills det är kollat? Kvällslaget har sett det.”",
+          minutes: 10,
+          when: (c) => c.is("v1_fragad"),
+          resolve: () => ({
+            minutes: 10,
+            effects: [
+              { t: "learn", who: ["du"], fact: "v1_felet" },
+              { t: "learn", who: ["du"], fact: "v1_okant" },
+              { t: "set", k: "v1_vag", v: "grupp" },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "visat",
+                why: "Ulla kan skjuta upp att listan tas i bruk. Du gick till henne, inte bara till den som byggde det som blivit fel.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "visat",
+                why: "Du sa vad ni vet, vad ni inte vet och vad du ber om, före i morgon klockan 07.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "visat",
+                why: "Du förde fram det så som Sara bett om. Ulla får det hon behöver, och Sara står inte ensam.",
+              },
+            ],
+            next: "V1.slut",
+            log: "Du gick till Ulla, sa vad ni inte vet och bad henne vänta. Du sa att det kommit fram i kvällslaget.",
+          }),
+        },
+        {
+          id: "grupp_ofragad",
+          label:
+            "Ring Ulla i kväll: ”Den nya listan visar dubbel dos för patienter med delad dosering. Vi vet inte hur många det gäller. Kan vi vänta med att ta den i bruk tills det är kollat? Kvällslaget har sett det.”",
+          minutes: 10,
+          when: (c) => !c.is("v1_fragad"),
+          resolve: () => ({
+            minutes: 10,
+            effects: [
+              { t: "learn", who: ["du"], fact: "v1_felet" },
+              { t: "learn", who: ["du"], fact: "v1_okant" },
+              { t: "set", k: "v1_vag", v: "grupp" },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "visat",
+                why: "Ulla kan skjuta upp att listan tas i bruk. Du gick till henne.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "visat",
+                why: "Du sa vad ni vet, vad ni inte vet och vad du ber om, före i morgon klockan 07.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "delvis",
+                why: "Att säga att det kommit fram i kvällslaget skyddar Sara, men du frågade inte hur hon ville ha det. Valet var ditt, inte hennes.",
+              },
+            ],
+            next: "V1.slut",
+            log: "Du gick till Ulla, sa vad ni inte vet och bad henne vänta. Du sa att det kommit fram i kvällslaget.",
+          }),
+        },
+        {
+          id: "namn",
+          label:
+            "Ring Ulla i kväll: ”Sara har hittat ett fel i Hans nya lista. Patienter med delad dos får dubbelt. Kan vi vänta?”",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            effects: [
+              { t: "learn", who: ["du"], fact: "v1_felet" },
+              { t: "set", k: "v1_vag", v: "namn" },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "visat",
+                why: "Ulla kan skjuta upp att listan tas i bruk. Du gick till rätt person.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "delvis",
+                why: "Det kom fram i tid, men du sa inte vad ni inte vet.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "ej",
+                why: "Sara står nu som den som hittat fel hos Hans. Det behövde Ulla inte veta för att kunna agera.",
+              },
+            ],
+            next: "V1.slut",
+            log: "Du sa till Ulla att Sara hittat felet.",
+          }),
+        },
+        {
+          id: "vagt",
+          label: "Skriv till Ulla: ”Något verkar konstigt i den nya listan. Kan du titta?”",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            effects: [{ t: "set", k: "v1_vag", v: "vagt" }],
+            observe: [
+              { skill: "F1", crit: "K1", level: "visat", why: "Ulla är rätt mottagare." },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "ej",
+                why: "Utan vad som är fel och när det måste vara rättat kan Ulla inte se att det brådskar före i morgon klockan 07.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "delvis",
+                why: "Ingen pekas ut, men det Sara såg kommer inte heller fram.",
+              },
+            ],
+            next: "V1.slut",
+            log: "Du sa till Ulla att något verkar fel.",
+          }),
+        },
+        {
+          id: "agare",
+          label: "Sms:a Hans på kursen och be honom rätta listan",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            effects: [{ t: "set", k: "v1_vag", v: "agare" }],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "delvis",
+                why: "Hans kan rätta felet men inte stoppa att listan tas i bruk, och han är svår att nå.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "delvis",
+                why: "Det är i tid om Hans svarar. Annars vet ingen som kan agera att det finns ett fel.",
+              },
+              { skill: "F1", crit: "K3", level: "visat", why: "Sara nämns inte." },
+            ],
+            next: "V1.slut",
+            log: "Du skrev till Hans.",
+          }),
+        },
+        {
+          id: "vanta",
+          label: "Ta upp det på avdelningsmötet på torsdag",
+          resolve: () => ({
+            effects: [{ t: "set", k: "v1_vag", v: "vanta" }],
+            observe: [
+              { skill: "F1", crit: "K1", level: "delvis", why: "Där kan felet ses, men inte stoppas." },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "ej",
+                why: "Tidsgränsen är i morgon klockan 07. Då har det redan hänt.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "delvis",
+                why: "Sara pekas inte ut, men det hon såg ligger stilla.",
+              },
+            ],
+            next: "V1.slut",
+            log: "Du väntade.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "V1.slut",
+      case: "V1",
+      title: "Morgonen efter",
+      mode: "prov",
+      setClock: 3315,
+      body: (c) => [
+        ...(c.flag("v1_vag") === "grupp"
+          ? [{ text: "Ulla skjuter upp listan ett dygn. Fyra patienter hade fått dubbel dos." }]
+          : []),
+        ...(c.flag("v1_vag") === "namn"
+          ? [
+              {
+                text: "Ulla skjuter upp listan. På torsdag frågar Hans Sara varför hon inte kom till honom först.",
+              },
+            ]
+          : []),
+        ...(c.flag("v1_vag") === "vagt"
+          ? [
+              {
+                text: "Listan tas i bruk klockan sju. Vid åttarundan upptäcker en kollega felet hos första patienten.",
+              },
+            ]
+          : []),
+        ...(c.flag("v1_vag") === "agare"
+          ? [
+              {
+                text: "Hans svarar klockan sex på morgonen. Han hinner rätta listan, men ingen har sagt något till Ulla.",
+              },
+            ]
+          : []),
+        ...(c.flag("v1_vag") === "vanta"
+          ? [
+              {
+                text: "Listan tas i bruk klockan sju. Vid åttarundan upptäcker en kollega felet hos första patienten.",
+              },
+            ]
+          : []),
+        {
+          kind: "tanke" as const,
+          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+        },
+      ],
+      choices: [
+        {
+          id: "tillbaka",
+          label: "Tillbaka till knutpunkten",
+          resolve: () => ({ next: "knut" }),
+        },
+      ],
+    },
+  ],
+};

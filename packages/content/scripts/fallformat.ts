@@ -313,6 +313,11 @@ export function parse(text: string, fil: string): Fall {
         v.effekter.push(`{ t: "set", k: ${JSON.stringify(s[1])}, v: ${värde} }`);
         break;
       }
+      case "öka": {
+        const s = /^([a-z0-9_:]+)\s+(-?\d+)$/.exec(val) ?? fel("Skriv ”öka: räknare 1”.");
+        v.effekter.push(`{ t: "add", k: ${JSON.stringify(s[1])}, d: ${Number(s[2])} }`);
+        break;
+      }
       case "förtroende": {
         const s =
           /^([a-z0-9_]+)\s+([+-]\d+)(?:\s*\|\s*([^|]+?))?(?:\s*\|\s*([A-Za-z0-9 ,]+))?$/.exec(val) ??
@@ -454,20 +459,22 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
       `${S(id)}: { id: ${S(id)}, name: ${S(p.name)}, role: ${S(p.role)}, mandate: ${S(p.mandate)} }`,
   );
 
+  const anpassad = scener.some((x) => x.includes("c.svarighet()"));
   const objekt = `{
-  info: { id: ${S(fallId)}, title: ${S(m.titel!)}, arena: ${S(m.arena!)}${m.ansvar ? `, ansvar: ${S(m.ansvar)}` : ""}${m.typ === "delat problem" ? `, typ: "delat"` : ""} },
+  info: { id: ${S(fallId)}, title: ${S(m.titel!)}, arena: ${S(m.arena!)}${m.ansvar ? `, ansvar: ${S(m.ansvar)}` : ""}${m.typ === "delat problem" ? `, typ: "delat"` : ""}${m["kärna"] ? `, karna: ${S(m["kärna"])}` : ""}${anpassad ? ", anpassad: true" : ""} },
   quest: ${quest},
   facts: { ${Object.entries(fall.fakta)
     .map(([k, v]) => `${S(k)}: ${S(v)}`)
     .join(", ")} },
   characters: { ${personer.join(", ")} },
+  start: ${m.start === "ja" ? "true" : "false"},
   offer: ${
     m.erbjudande === "kapitel"
       ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: "kapitel", skill: "", crits: [], label: ${S(m.etikett!)}, why: ${S(m["varför"]!)} }`
       : m.erbjudande === "prov"
         ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: "prov", skill: ${S(m["färdighet"]!)}, crits: ${JSON.stringify(
             m.kriterier!.split(",").map((x) => x.trim()),
-          )}, label: ${S(m.etikett!)} }`
+          )}, label: ${S(m.etikett!)}${m["kärna"] ? `, karna: ${S(m["kärna"])}` : ""} }`
         : "undefined"
   },
   scenes: [${scener.join(", ")}],
@@ -478,4 +485,59 @@ import type { FallFil } from "../fallfil.ts";
 
 export const ${namn}: FallFil = ${objekt};
 `;
+}
+
+/**
+ * Variantbanken: en variant fyller i en kärna (mall) med egna värden. Kärnan har samma bedömningsvillkor för
+ * alla varianter; varianten byter miljö, personer och detaljer. Resultatet är en vanlig fallfil.
+ *
+ * Variantfilen har fallets uppgifter överst (de ersätter kärnans), med "kärna: namn", och sedan en del
+ * "## värden" med en rad "nyckel: värde" per platshållare {{nyckel}} i kärnan.
+ */
+export function fyllMall(variant: string, fil: string, lasKarna: (namn: string) => string): string {
+  const rader = variant.replace(/\r\n/g, "\n").split("\n");
+  const fel = (m: string, rad = 1): never => {
+    throw new FormatFel(fil, rad, m);
+  };
+  if (rader[0]?.trim() !== "---") fel("Variantfilen ska börja med ---.");
+  const slut = rader.indexOf("---", 1);
+  if (slut < 0) fel("Variantens uppgifter avslutas inte med ---.");
+  const meta = new Map<string, string>();
+  for (const r of rader.slice(1, slut)) {
+    const m = /^([a-zåäö ]+):\s*(.*)$/.exec(r.trim());
+    if (m) meta.set(m[1]!.trim(), m[2]!.trim());
+  }
+  const karna = meta.get("kärna") ?? fel("Varianten saknar ”kärna:”.");
+  const varden = new Map<string, string>();
+  let i = rader.indexOf("## värden");
+  if (i < 0) fel("Varianten saknar ”## värden”.");
+  for (i = i + 1; i < rader.length; i++) {
+    const r = rader[i]!.trim();
+    if (!r || r.startsWith("//")) continue;
+    const m = /^([a-z0-9_]+):\s*(.*)$/.exec(r) ?? fel(`Ett värde skrivs ”nyckel: text”, fick ”${r}”.`, i + 1);
+    varden.set(m[1]!, m[2]!);
+  }
+  let mall: string;
+  try {
+    mall = lasKarna(karna);
+  } catch {
+    return fel(`Kärnan ${karna}.karna.md finns inte.`);
+  }
+  const anvanda = new Set<string>();
+  let ut = mall.replace(/\{\{([a-z0-9_]+)\}\}/g, (_, k: string) => {
+    anvanda.add(k);
+    return varden.get(k) ?? fel(`Värdet ”${k}” saknas i varianten men används i kärnan ${karna}.`);
+  });
+  for (const k of varden.keys()) if (!anvanda.has(k)) fel(`Värdet ”${k}” används inte i kärnan ${karna}.`);
+  // Variantens uppgifter ersätter kärnans.
+  const ur = ut.split("\n");
+  const kslut = ur.indexOf("---", 1);
+  const kmeta = new Map<string, string>();
+  for (const r of ur.slice(1, kslut)) {
+    const m = /^([a-zåäö ]+):\s*(.*)$/.exec(r.trim());
+    if (m) kmeta.set(m[1]!.trim(), m[2]!.trim());
+  }
+  for (const [k, v] of meta) kmeta.set(k, v);
+  ut = ["---", ...[...kmeta].map(([k, v]) => `${k}: ${v}`), "---", ...ur.slice(kslut + 1)].join("\n");
+  return ut;
 }

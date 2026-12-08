@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as prettier from "prettier";
-import { emit, parse, FormatFel } from "./fallformat.ts";
+import { emit, fyllMall, parse, FormatFel } from "./fallformat.ts";
 
 const rot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const kalldir = join(rot, "fall");
@@ -21,7 +21,7 @@ const namnFor = (fil: string) =>
 
 async function main() {
   const filer = readdirSync(kalldir)
-    .filter((f) => f.endsWith(".fall.md"))
+    .filter((f) => f.endsWith(".fall.md") || f.endsWith(".variant.md"))
     .sort();
   const config = (await prettier.resolveConfig(join(gendir, "index.ts"))) ?? {};
   const format = (kod: string, fil: string) => prettier.format(kod, { ...config, filepath: fil });
@@ -31,7 +31,13 @@ async function main() {
     const kalla = `packages/content/fall/${f}`;
     let fall;
     try {
-      fall = parse(readFileSync(join(kalldir, f), "utf8"), kalla);
+      const text = readFileSync(join(kalldir, f), "utf8");
+      fall = f.endsWith(".variant.md")
+        ? parse(
+            fyllMall(text, kalla, (k) => readFileSync(join(kalldir, `${k}.karna.md`), "utf8")),
+            kalla,
+          )
+        : parse(text, kalla);
     } catch (e) {
       if (e instanceof FormatFel) {
         console.error(e.message);

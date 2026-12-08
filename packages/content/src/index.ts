@@ -16,7 +16,7 @@ export { arenas, diplomas, medals } from "./struktur.ts";
  * Innehållets version. Höj den när en scen, ett villkor eller en bedömning ändras: pågående omgångar hör till
  * versionen de startades med, och servern vägrar spela en omgång mot en annan version.
  */
-export const CONTENT_VERSION = "2026-12-08.5";
+export const CONTENT_VERSION = "2026-12-08.6";
 
 const scenes: Record<string, Scene> = {};
 for (const s of [...kapitel1, ...fall, ...filer.flatMap((f) => f.scenes)]) {
@@ -43,6 +43,7 @@ export const course: Course = {
   version: CONTENT_VERSION,
   title: "Leveransen på fredag",
   startScene: "S1.start",
+  starts: filer.filter((f) => f.start).map((f) => f.scenes[0]!.id),
   startClock: T(TOR, 14, 35),
   characters: allCharacters,
   facts: allFacts,

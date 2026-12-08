@@ -53,17 +53,25 @@ export function useGame(backend: Backend) {
           ? { kind: "outdated", session }
           : { kind: "playing", session, game };
 
-  const start = useCallback(async () => {
-    setError(null);
-    setBusy(true);
-    try {
-      setSession(await backend.start());
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setBusy(false);
-    }
-  }, [backend]);
+  /** Startar en ny omgång. Med en startscen (t.ex. startprovet) blir valet av den den första händelsen. */
+  const start = useCallback(
+    async (scene?: string) => {
+      setError(null);
+      setBusy(true);
+      try {
+        const s = await backend.start();
+        if (scene) {
+          const events = await backend.send(s, { kind: "start", seq: 0, scene });
+          setSession({ ...s, events });
+        } else setSession(s);
+      } catch (e) {
+        setError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setBusy(false);
+      }
+    },
+    [backend],
+  );
 
   /** Prövar händelsen lokalt först, så att ett ogiltigt val aldrig skickas. Servern har sista ordet. */
   const dispatch = useCallback(

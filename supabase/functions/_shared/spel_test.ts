@@ -68,3 +68,16 @@ Deno.test("att läsa ett kort sparas på servern utan bedömarunderlag och ändr
   const fel = tryStep(course, [], { kind: "read", seq: 0, card: "finns_inte" });
   assertEquals(fel.ok, false);
 });
+
+Deno.test("startprovet kan väljas som första händelse, men inte senare", () => {
+  assertEquals(sanitize({ kind: "start", seq: 0, scene: "D0.start" }), {
+    kind: "start",
+    seq: 0,
+    scene: "D0.start",
+  });
+  assertEquals(sanitize({ kind: "start", seq: 3, scene: "D0.start" }), null);
+  const r = tryStep(course, [], { kind: "start", seq: 0, scene: "D0.start" });
+  assert(r.ok);
+  assertEquals(r.next.state.scene, "D0.start");
+  assertEquals(tryStep(course, [], { kind: "start", seq: 0, scene: "P1.start" }).ok, false);
+});

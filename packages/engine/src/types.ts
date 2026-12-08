@@ -54,6 +54,10 @@ export interface CaseInfo {
   arena: string;
   /** "delat": ett problem utan ensam ägare, där processen bedöms snarare än lösningen. */
   typ?: "delat";
+  /** Kärnan i variantbanken. */
+  karna?: string;
+  /** Fallet har text som ändras med svårigheten. Annars visas ingen svårighet för fallet. */
+  anpassad?: boolean;
   /** Spelarens ansvarsnivå i fallet, t.ex. "samordnare". */
   ansvar?: string;
 }
@@ -253,6 +257,8 @@ export interface Offer {
   label: string;
   /** Motivering för ett kapitel. */
   why?: string;
+  /** Kärnan i variantbanken: fall med samma kärna prövar samma sak i olika miljöer. */
+  karna?: string;
 }
 
 export interface Course {
@@ -261,6 +267,8 @@ export interface Course {
   title: string;
   startScene: string;
   startClock: number;
+  /** Andra tillåtna startscener, som spelaren kan välja med händelsen start. */
+  starts?: string[];
   characters: Record<string, Character>;
   /** Fakta som kan bli kända. Texten används i återblicken: "Det här visste du". */
   facts: Record<string, string>;
@@ -388,6 +396,8 @@ export type GameEvent =
       reflection?: string;
     }
   | { kind: "hint"; seq: number }
+  /** Första händelsen kan välja en annan startscen, t.ex. det diagnostiska startprovet. */
+  | { kind: "start"; seq: number; scene: string }
   /** Spelaren öppnade ett fördjupningskort. Påverkar varken berättelsen eller bedömningen. */
   | { kind: "read"; seq: number; card: string }
   | { kind: "undo"; seq: number };

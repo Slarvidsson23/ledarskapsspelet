@@ -348,7 +348,12 @@ export function svarighetFor(course: Course, s: WorldState): Svarighet {
       if (v.ok) visat++;
     }
   }
-  if (totalt < 4) return "normal";
+  // Med lite underlag kalibrerar startprovet, om spelaren gjort det: antal rimliga val av fyra.
+  if (totalt < 4) {
+    const d = s.flags["diagnos"];
+    if (typeof d !== "number") return "normal";
+    return d >= 3 ? "utmaning" : d <= 1 ? "stod" : "normal";
+  }
   const andel = visat / totalt;
   if (andel < 0.35) return "stod";
   if (andel >= 0.75 && totalt >= 6) return "utmaning";

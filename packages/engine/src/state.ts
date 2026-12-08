@@ -230,11 +230,11 @@ function enter(course: Course, s: WorldState, id: string): void {
   if (scene.end) s.finished = true;
 }
 
-export function newGame(course: Course): Game {
+export function newGame(course: Course, start: string = course.startScene): Game {
   const s: WorldState = {
     course: course.id,
     version: course.version,
-    scene: course.startScene,
+    scene: start,
     clock: course.startClock,
     flags: {},
     known: {},
@@ -256,7 +256,7 @@ export function newGame(course: Course): Game {
     seq: 0,
     finished: false,
   };
-  enter(course, s, course.startScene);
+  enter(course, s, start);
   return { state: s, stack: [] };
 }
 
@@ -318,7 +318,20 @@ export function retakeable(course: Course, s: WorldState): { case: string; scene
 
 /** Omtag: varje fall som spelats går att göra om hur många gånger som helst. Valen börjar med "om-". */
 function retakeChoices(course: Course, s: WorldState): Choice[] {
-  return retakeable(course, s).map((r) => {
+  return retakeable(course, s).map((r): Choice => {
+    // Finns en ospelad variant av samma kärna erbjuds den i stället: samma sak prövas, men i en ny miljö
+    // med nya personer. Den är ett nytt fall och räknas som ett sådant.
+    const karna = course.cases?.[r.case]?.karna;
+    const variant = karna
+      ? course.offers.find((o) => o.karna === karna && !s.visited.includes(o.scene))
+      : undefined;
+    if (variant)
+      return {
+        id: `om-${r.case}`,
+        label: `Ny variant: ${variant.label.replace(/^[^:]+: /, "")}`,
+        detail: `Samma kärna som ${r.title}, men en ny miljö och nya personer. Ett nytt fall: det räknas som ${variant.kind === "prov" ? "prov" : "övning"}.`,
+        resolve: () => ({ next: variant.scene, log: `Du valde en ny variant av ${r.title}.` }),
+      };
     const prov = course.scenes[r.scene]?.mode === "prov";
     const n = (s.attempts[r.case] ?? 1) + 1;
     return {
@@ -419,6 +432,14 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
       text: "Du gjorde om valet i övningsläget.",
     });
     return { state: s, stack: game.stack.slice(0, -1) };
+  }
+
+  if (ev.kind === "start") {
+    if (ev.seq !== 0 || !(course.starts ?? []).includes(ev.scene))
+      throw new EngineError("INVALID", "Den startscenen går inte att välja.");
+    const fresh = newGame(course, ev.scene).state;
+    fresh.seq = 1;
+    return { state: fresh, stack: [] };
   }
 
   const s = clone(game.state);

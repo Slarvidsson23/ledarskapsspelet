@@ -18,6 +18,7 @@ export const fall_budgeten: FallFil = {
         "Gjorde budgetförslaget. Har inget emot att synas, men har aldrig fått presentera något på ett årsmöte.",
     },
   },
+  start: false,
   offer: {
     id: "o-X2",
     scene: "X2.start",

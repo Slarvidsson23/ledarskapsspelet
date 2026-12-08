@@ -68,6 +68,7 @@ Rader som börjar med `//` är kommentarer och syns inte i spelet.
 | `förtroende: samira +1` | Ändrar förtroendet. Under noll räknas relationen som ansträngd. |
 | `förtroende: samira +1 \| Skälet. \| 60, T27` | Samma sak, med skälet till reaktionen och posterna i forskningsregistret som stöder det. Visas i Utveckling. |
 | `lär: du, samira: fakta_id` | De uppräknade får veta något. `du` är spelaren. |
+| `öka: diagnos 1` | Räknar upp en räknare. |
 | `följd: …` | En följd som visas i återblicken. |
 | `bedöm: F2.R1 visat: Återkoppling.` | Bedömning: färdighet.kriterium, `visat`, `delvis` eller `ej`, och återkopplingen. |
 | `logg: …` | Vad spelaren gjorde, med spelarens ord. Visas i återblicken. |
@@ -125,3 +126,33 @@ det gick.
 Kör `pnpm fall` och sedan `pnpm check`. Testerna kontrollerar att varje scen nås, att inget val leder fram till
 en återvändsgränd, att repliker har rätt citattecken och att kort och fakta finns. Höj `CONTENT_VERSION` i
 `src/index.ts`.
+
+## Variantbanken
+
+En **kärna** (`namn.karna.md`) är ett fall med platshållare, till exempel `{{k_namn}}` eller `{{intro}}`. Den
+innehåller allt som ska vara lika i varje variant: valen, villkoren och bedömningen. En **variant**
+(`namn.variant.md`) fyller i platshållarna med en egen miljö, egna personer och egna detaljer:
+
+```
+---
+kärna: skyddad-kalla
+fall: V1
+titel: Läkemedelslistan
+arena: offentlig
+etikett: Nytt prov: Läkemedelslistan
+---
+
+## värden
+id: V1
+k_namn: Sara Holm
+intro: Du är sjuksköterska på en medicinavdelning. …
+```
+
+Ett värde som saknas, eller som inte används i kärnan, stoppar `pnpm fall` med ett felmeddelande. Testerna
+kontrollerar att alla varianter av en kärna ger samma bedömning för samma val. När spelaren gör om ett fall
+som hör till en kärna erbjuds en ospelad variant i stället för samma fall igen.
+
+## Startprov
+
+Ett fall med `start: ja` överst kan väljas som start i stället för kapitlet. Startprovet räknar rimliga val med
+`öka: diagnos 1` och ger inget bedömningsunderlag.

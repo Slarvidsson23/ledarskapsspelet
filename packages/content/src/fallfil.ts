@@ -7,5 +7,7 @@ export interface FallFil {
   facts: Record<string, string>;
   characters: Record<string, Character>;
   offer: Offer | undefined;
+  /** Fallet kan väljas som start, t.ex. det diagnostiska startprovet. */
+  start: boolean;
   scenes: Scene[];
 }

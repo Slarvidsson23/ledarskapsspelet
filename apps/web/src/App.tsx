@@ -98,7 +98,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
             {status.kind === "error" && (
               <div className="panel">
                 <p role="alert">{status.message}</p>
-                <button className="btn primary" onClick={start}>
+                <button className="btn primary" onClick={() => void start()}>
                   Försök igen
                 </button>
               </div>
@@ -110,12 +110,14 @@ export function App({ backend: injected }: { backend?: Backend }) {
                   Din omgång startades med en tidigare version av innehållet. För att bedömningen ska gå att
                   återge fortsätter den inte i den nya versionen.
                 </p>
-                <button className="btn primary" onClick={() => abandon().then(start)}>
+                <button className="btn primary" onClick={() => abandon().then(() => start())}>
                   Börja om
                 </button>
               </div>
             )}
-            {status.kind === "none" && <Start onStart={start} busy={busy} mode={backend.kind} />}
+            {status.kind === "none" && (
+              <Start onStart={(scene) => void start(scene)} busy={busy} mode={backend.kind} />
+            )}
             {status.kind === "playing" && tab === "spela" && (
               <>
                 <SceneView
@@ -204,7 +206,15 @@ function Confirm({
   );
 }
 
-function Start({ onStart, busy, mode }: { onStart: () => void; busy: boolean; mode: "lokal" | "moln" }) {
+function Start({
+  onStart,
+  busy,
+  mode,
+}: {
+  onStart: (scene?: string) => void;
+  busy: boolean;
+  mode: "lokal" | "moln";
+}) {
   return (
     <section className="start" aria-labelledby="start-title">
       <p className="kicker">Kapitel 1</p>
@@ -234,9 +244,20 @@ function Start({ onStart, busy, mode }: { onStart: () => void; busy: boolean; mo
           Skriv inga verkliga namn i fritextsvaren.
         </li>
       </ul>
-      <button className="btn primary big" onClick={onStart} disabled={busy}>
-        Börja
-      </button>
+      <div className="row">
+        <button className="btn primary big" onClick={() => onStart()} disabled={busy}>
+          Börja
+        </button>
+        {course.starts?.includes("D0.start") && (
+          <button className="btn ghost big" onClick={() => onStart("D0.start")} disabled={busy}>
+            Gör ett kort startprov först
+          </button>
+        )}
+      </div>
+      <p className="small">
+        Startprovet tar ett par minuter och ger inga betyg. Det väljer hur tydliga signalerna ska vara i de
+        första fallen.
+      </p>
     </section>
   );
 }

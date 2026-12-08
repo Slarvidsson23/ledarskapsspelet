@@ -17,7 +17,7 @@ import {
 } from "@ledarskapsspelet/engine";
 import { arenor, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
 import { course, tips } from "../src/index.ts";
-import { parse, FormatFel } from "../scripts/fallformat.ts";
+import { fyllMall, parse, FormatFel } from "../scripts/fallformat.ts";
 
 // Omgångar fram till första knutpunkten, längs slumpade men återskapbara vägar genom kapitlet.
 const rand = seeded(20261208);
@@ -427,5 +427,87 @@ describe("reservprov", () => {
     for (const g of ratta(false)) expect(r3(g)).toBe("visat");
     expect(ratta(true).length).toBeGreaterThan(0);
     expect(ratta(false).length).toBeGreaterThan(0);
+  });
+});
+
+describe("variantbanken", () => {
+  const varianter = Object.values(course.cases ?? {}).filter((c) => c.karna === "skyddad-kalla");
+
+  it("kärnan har flera varianter i olika arenor", () => {
+    expect(varianter.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(varianter.map((v) => v.arena)).size).toBeGreaterThanOrEqual(3);
+  });
+
+  it("varje variant prövar samma sak: samma val ger samma bedömning, oavsett miljö", () => {
+    const signatur = (caseId: string) => {
+      const start = Object.values(course.scenes).find((s) => s.case === caseId && s.id.endsWith(".start"))!;
+      const g0: Game = { state: { ...newGame(course).state, scene: start.id }, stack: [] };
+      const ut = new Set<string>();
+      explore(
+        course,
+        {
+          stopAt: (x) => x === "knut",
+          onLeaf: (g) => {
+            const obs = g.state.observations.filter((o) => o.case === caseId);
+            ut.add(obs.map((o) => `${o.skill}.${o.crit}=${o.level}`).join(","));
+          },
+        },
+        g0,
+      );
+      return [...ut].sort();
+    };
+    // Betygslistan är skriven för hand innan kärnan fanns, så varianterna jämförs med varandra.
+    const generade = varianter.filter((v) => v.id.startsWith("V"));
+    const forsta = signatur(generade[0]!.id);
+    expect(forsta.length).toBeGreaterThan(3);
+    for (const v of generade.slice(1)) expect(signatur(v.id), v.id).toEqual(forsta);
+  });
+
+  it("omspel av ett fall i kärnan erbjuder en ny variant i stället för samma fall", () => {
+    const s0 = vidKnuten[0]!.state;
+    const g0: Game = { state: { ...s0, scene: "X1.start", visited: [...s0.visited, "X1.start"] }, stack: [] };
+    let g = valj(g0, "mandag");
+    g = valj(g, "tillbaka");
+    const om = view(course, g).choices.find((c) => c.id === "om-X1")!;
+    expect(om.label).toMatch(/^Ny variant/);
+    const ny = valj(g, "om-X1");
+    expect(course.scenes[ny.state.scene]?.case).not.toBe("X1");
+    expect(ny.state.attempts.X1 ?? 1).toBe(1);
+  });
+
+  it("en variant som saknar ett värde, eller har ett värde som inte används, stoppas med ett begripligt fel", () => {
+    const karna = "---\nfall: {{id}}\n---\n## {{id}}.a: A\n\n{{text}}\n";
+    const variant = (v: string) => `---\nkärna: k\n---\n## värden\n${v}\n`;
+    expect(() => fyllMall(variant("id: Z1"), "z.variant.md", () => karna)).toThrow(/text/);
+    expect(() => fyllMall(variant("id: Z1\ntext: Hej.\nextra: x"), "z.variant.md", () => karna)).toThrow(
+      /extra/,
+    );
+    expect(fyllMall(variant("id: Z1\ntext: Hej."), "z.variant.md", () => karna)).toContain("## Z1.a: A");
+  });
+});
+
+describe("startprovet", () => {
+  const spela = (val: string[]): Game => {
+    let g = step(course, newGame(course), { kind: "start", seq: 0, scene: "D0.start" });
+    for (const v of val) g = valj(g, v);
+    return g;
+  };
+
+  it("går bara att välja som första händelse", () => {
+    expect(course.starts).toContain("D0.start");
+    const g = valj(newGame(course), "fraga");
+    expect(() => step(course, g, { kind: "start", seq: g.state.seq, scene: "D0.start" })).toThrow();
+  });
+
+  it("kalibrerar svårigheten i det första fallet, utan betyg och utan rader i återblicken", () => {
+    const bra = spela(["borja", "fraga", "chefen", "namnge", "samla", "kapitlet"]);
+    expect(bra.state.scene).toBe("S1.start");
+    expect(bra.state.caseLevel.S1).toBe("utmaning");
+    expect(bra.state.observations).toEqual([]);
+    expect(bra.state.log).toEqual([]);
+    const svag = spela(["borja", "inget", "efter", "stress", "snabbast", "kapitlet"]);
+    expect(svag.state.caseLevel.S1).toBe("stod");
+    const hoppad = spela(["hoppa"]);
+    expect(hoppad.state.caseLevel.S1).toBe("normal");
   });
 });

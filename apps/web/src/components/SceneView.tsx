@@ -62,7 +62,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
           <span className={`badge mode-${v.mode === "prov" && v.attempt > 1 ? "ovning" : v.mode}`}>
             {v.mode === "prov" ? (v.attempt > 1 ? "Omspel · övning" : "Prov") : "Övning"}
           </span>
-          {v.svarighet !== "normal" && (
+          {v.svarighet !== "normal" && course.cases?.[v.caseId]?.anpassad && (
             <span className={`badge svar-${v.svarighet}`} title={v.svarighetText}>
               <Term>{v.svarighet === "stod" ? "Stöd" : "Utmaning"}</Term>
             </span>

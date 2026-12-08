@@ -19,6 +19,10 @@ export function sanitize(raw: unknown): GameEvent | null {
   const e = raw as Record<string, unknown>;
   if (typeof e.seq !== "number" || !Number.isInteger(e.seq) || e.seq < 0 || e.seq > 10_000) return null;
   if (e.kind === "hint" || e.kind === "undo") return { kind: e.kind, seq: e.seq };
+  if (e.kind === "start")
+    return e.seq === 0 && typeof e.scene === "string" && ID.test(e.scene)
+      ? { kind: "start", seq: 0, scene: e.scene }
+      : null;
   if (e.kind === "read")
     return typeof e.card === "string" && ID.test(e.card) ? { kind: "read", seq: e.seq, card: e.card } : null;
   if (e.kind !== "choose" || typeof e.choice !== "string" || !ID.test(e.choice)) return null;

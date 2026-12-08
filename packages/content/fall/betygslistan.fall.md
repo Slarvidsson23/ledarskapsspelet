@@ -4,6 +4,7 @@ titel: Betygslistan
 arena: offentlig
 ansvar: informell
 erbjudande: prov
+kärna: skyddad-kalla
 etikett: Nytt prov: Betygslistan
 färdighet: F1
 kriterier: K1, K2, K3

@@ -13,7 +13,8 @@ redan finns i spelet står under ”Gjort”.
 | 3 | Minnen, personernas utveckling och påverkan, begrepp vid muspekaren, taggar, navigering fram och tillbaka, diagram över kategorier och relationer | Gjort |
 | 3b | Anpassning av svårighet efter försökshistoriken, tips på läsning och praktiska övningar per svagt kriterium, kapitel i familjearenan, falltypen delat problem, varför personer reagerar, tillbakaknapp, smakprov på kapitel | Gjort |
 | 3c | Reservprov (ett osett prov när det första är förbrukat), hoppa över förslag, vad varje förslag bidrar med (prov, övning, ny arena, övningsarena), omspel märkt som övning | Gjort |
-| 3d | Variantbank: flera fall per kriterium med samma kärna men olika miljö, personer och detaljer. Diagnostiskt startprov. Flera fall samtidigt. | Planerad |
+| 3d | Variantbank (kärnor och varianter i skrivformatet, omspel ger en ny variant), diagnostiskt startprov | Gjort |
+| 3e | Flera fall samtidigt, fler kärnor (en per kriterium och färdighet), varianter i de roller som listas nedan | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |
 
@@ -70,16 +71,16 @@ begrepp och personer, ”relaterat” (andra fall och kort om samma sak), och na
 
 ## Spelets upplägg
 
-**Variantbank (3d).** Varje kriterium ska ha många fall med samma kärna (samma teori, evidens och
+**Variantbank (3d, gjord för en kärna).** Varje kriterium ska ha många fall med samma kärna (samma teori, evidens och
 bedömningsvillkor) men olika miljö, personer, tider och detaljer. Då kan spelaren göra om och öva utan att
 känna att hen spelar samma sak igen, och anpassningen har alltid ett nytt fall att erbjuda. Skrivformatet gör
 varianter billiga: en mall per kärna, varianter som fyller i miljö och personer, och tester som kontrollerar att
 varje variant ger underlag för samma kriterier. Reservproven Betygslistan och Budgeten på årsmötet är de första.
 
-**Diagnostiskt startprov (3d).** Ett kort första fall med frågor över flera kategorier, som kalibrerar svårighet
+**Diagnostiskt startprov (3d, gjort).** Ett kort första fall med frågor över flera kategorier, som kalibrerar svårighet
 och föreslår var spelaren ska börja. Samma bedömningsregler: startprovet ger underlag, inte betyg.
 
-**Flera fall samtidigt (3d).** Två eller tre pågående fall med egna klockor, där spelaren väljer vad som får
+**Flera fall samtidigt (3e).** Två eller tre pågående fall med egna klockor, där spelaren väljer vad som får
 tid. Tid och uppmärksamhet blir en del av omdömet. Kräver att motorn kan ha flera aktiva fall i samma tillstånd.
 
 **Hoppa över fall (3c, gjort i enkel form).** Varje fall visas först som ett smakprov: titel, arena, kategori, taggar och några

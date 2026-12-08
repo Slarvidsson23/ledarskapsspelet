@@ -2,7 +2,7 @@
 import type { FallFil } from "../fallfil.ts";
 
 export const fall_betygslistan: FallFil = {
-  info: { id: "X1", title: "Betygslistan", arena: "offentlig", ansvar: "informell" },
+  info: { id: "X1", title: "Betygslistan", arena: "offentlig", ansvar: "informell", karna: "skyddad-kalla" },
   quest: undefined,
   facts: {
     x1_felet: "Betygsunderlaget i matte ger F till elever som hade rätt att göra om ett prov de missat.",
@@ -30,6 +30,7 @@ export const fall_betygslistan: FallFil = {
       mandate: "Fastställer betygen i systemet fredag klockan 12. Kan skjuta upp det.",
     },
   },
+  start: false,
   offer: {
     id: "o-X1",
     scene: "X1.start",
@@ -37,6 +38,7 @@ export const fall_betygslistan: FallFil = {
     skill: "F1",
     crits: ["K1", "K2", "K3"],
     label: "Nytt prov: Betygslistan",
+    karna: "skyddad-kalla",
   },
   scenes: [
     {
