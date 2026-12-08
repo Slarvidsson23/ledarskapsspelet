@@ -1,25 +1,52 @@
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { course } from "@ledarskapsspelet/content";
 import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
 import { supabase } from "./lib/supabase.ts";
 import { useGame } from "./lib/useGame.ts";
 import { SceneView } from "./components/SceneView.tsx";
 import { About, Profile, Retro, Sidebar } from "./components/Panels.tsx";
+import { MinneVy } from "./components/Minne.tsx";
+import { UtvecklingVy } from "./components/Utveckling.tsx";
 import { Rating } from "./components/Rating.tsx";
 
-type Tab = "spela" | "aterblick" | "profil" | "om" | "bedom";
+type Tab = "spela" | "aterblick" | "utveckling" | "profil" | "om" | "bedom" | "minne";
+
+const TABS: Tab[] = ["spela", "aterblick", "utveckling", "profil", "om", "bedom"];
+
+/** Vyn står i adressens #, så att webbläsarens fram och tillbaka fungerar och ett minne går att länka till. */
+function lasRoute(): { tab: Tab; seq?: number } {
+  const h = typeof location === "undefined" ? "" : location.hash.slice(1);
+  const m = /^minne-(\d+)$/.exec(h);
+  if (m) return { tab: "minne", seq: Number(m[1]) };
+  return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela" };
+}
 
 export function App({ backend: injected }: { backend?: Backend }) {
   const backend = useMemo(() => injected ?? (supabase ? cloudBackend(supabase) : localBackend()), [injected]);
   const { status, busy, start, dispatch, abandon, deleteAll } = useGame(backend);
-  const [tab, setTab] = useState<Tab>(() =>
-    typeof location !== "undefined" && location.hash === "#bedom" ? "bedom" : "spela",
-  );
+  const [route, setRoute] = useState(lasRoute);
+  const tab = route.tab;
+  useEffect(() => {
+    const on = () => {
+      // Hopplänken (#main) ändrar inte vyn.
+      if (location.hash === "#main") return;
+      setRoute(lasRoute());
+      if (!navigator.userAgent.includes("jsdom")) window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+  const goto = useCallback((hash: string) => {
+    if (location.hash === `#${hash}`) setRoute(lasRoute());
+    else location.hash = hash;
+  }, []);
+  const setTab = (t: Tab) => goto(t);
   const playing = status.kind === "playing";
 
   const tabs: [Tab, string][] = [
     ["spela", "Spela"],
     ["aterblick", "Återblick"],
+    ["utveckling", "Utveckling"],
     ["profil", "Profil"],
     ["om", "Om spelet"],
   ];
@@ -41,7 +68,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
               .map(([t, l]) => (
                 <button
                   key={t}
-                  className={tab === t ? "tab on" : "tab"}
+                  className={tab === t || (t === "aterblick" && tab === "minne") ? "tab on" : "tab"}
                   aria-current={tab === t}
                   onClick={() => setTab(t)}
                 >
@@ -93,7 +120,19 @@ export function App({ backend: injected }: { backend?: Backend }) {
               </>
             )}
             {status.kind === "playing" && tab === "aterblick" && (
-              <Retro game={status.game} dispatch={dispatch} />
+              <Retro game={status.game} dispatch={dispatch} goto={goto} />
+            )}
+            {status.kind === "playing" && tab === "minne" && route.seq !== undefined && (
+              <MinneVy
+                game={status.game}
+                events={status.session.events}
+                seq={route.seq}
+                goto={goto}
+                dispatch={dispatch}
+              />
+            )}
+            {status.kind === "playing" && tab === "utveckling" && (
+              <UtvecklingVy game={status.game} goto={goto} />
             )}
             {status.kind === "playing" && tab === "profil" && (
               <>

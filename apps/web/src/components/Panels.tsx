@@ -14,7 +14,9 @@ import {
   type Game,
   type Level,
 } from "@ledarskapsspelet/engine";
+import { useState } from "react";
 import { KortLista } from "./Kort.tsx";
+import { Term } from "./Term.tsx";
 import { castOrder, course, evidence } from "@ledarskapsspelet/content";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
@@ -90,11 +92,21 @@ export function Sidebar({ game }: { game: Game }) {
 export function Retro({
   game,
   dispatch,
+  goto,
 }: {
   game: Game;
   dispatch: (ev: EventInput) => Promise<string | null>;
+  goto: (hash: string) => void;
 }) {
-  const entries = retrospect(course, game);
+  const [tagg, setTagg] = useState<string | null>(null);
+  const alla = retrospect(course, game);
+  const critLabel = (k: string) => {
+    const [s, c] = k.split(".");
+    return course.skills[s ?? ""]?.criteria.find((x) => x.id === c)?.label ?? k;
+  };
+  const taggar = [...new Set(alla.flatMap((e) => e.feedback.map((o) => `${o.skill}.${o.crit}`)))];
+  // Med en tagg vald visas bara de val som bedömts på det kriteriet.
+  const entries = tagg ? alla.filter((e) => e.feedback.some((o) => `${o.skill}.${o.crit}` === tagg)) : alla;
   const cases = [...new Set(entries.map((e) => course.scenes[e.scene]?.case ?? ""))].filter(
     (c) => c !== "knut",
   );
@@ -105,6 +117,26 @@ export function Retro({
         Vad du visste vid varje beslut, vad du gjorde och vad som följde. Bedömningen gäller valet utifrån
         läget då, inte hur det gick sedan.
       </p>
+      {taggar.length > 0 && (
+        <div className="taggar" role="group" aria-label="Visa val per kriterium">
+          <span className="small">Visa bara:</span>
+          {taggar.map((k) => (
+            <button
+              key={k}
+              className={tagg === k ? "tagg on" : "tagg"}
+              aria-pressed={tagg === k}
+              onClick={() => setTagg(tagg === k ? null : k)}
+            >
+              {critLabel(k)}
+            </button>
+          ))}
+          {tagg && (
+            <button className="btn link" onClick={() => setTagg(null)}>
+              Visa alla
+            </button>
+          )}
+        </div>
+      )}
       {cases.length === 0 && <p>Inget har hänt än.</p>}
       {cases.map((c) => (
         <div key={c} className="retro-case">
@@ -119,7 +151,14 @@ export function Retro({
                 <li key={i} className={`t-${e.kind}`}>
                   <span className="t-time">{e.clock}</span>
                   <div className="t-body">
-                    <p>{e.text}</p>
+                    <p>
+                      {e.text}{" "}
+                      {e.kind === "val" && (
+                        <button className="btn link small" onClick={() => goto(`minne-${e.seq}`)}>
+                          Öppna minnet
+                        </button>
+                      )}
+                    </p>
                     {e.knew.length > 0 && (
                       <details>
                         <summary>Det här visste du</summary>
@@ -135,8 +174,16 @@ export function Retro({
                       return (
                         <div key={j} className={`fb lv-${o.level}`}>
                           <span className={`level lv-${o.level}`}>{LEVEL[o.level]}</span>
-                          <strong>{crit?.label}</strong> {o.why}
-                          {o.supported && <span className="small"> Med stöd.</span>}
+                          <strong>
+                            <Term>{crit?.label ?? o.crit}</Term>
+                          </strong>{" "}
+                          {o.why}
+                          {o.supported && (
+                            <span className="small">
+                              {" "}
+                              <Term>Med stöd</Term>.
+                            </span>
+                          )}
                         </div>
                       );
                     })}
@@ -275,7 +322,9 @@ function Matris({ game, skill }: { game: Game; skill: string }) {
           <tbody>
             {crits.map((c) => (
               <tr key={c.id}>
-                <th scope="row">{c.label}</th>
+                <th scope="row">
+                  <Term>{c.label}</Term>
+                </th>
                 {kolumner.map((k, i) => {
                   const p = punkter.find(
                     (x) => x.crit === c.id && x.case === k.case && x.attempt === k.attempt,

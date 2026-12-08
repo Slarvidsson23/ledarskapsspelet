@@ -14,6 +14,9 @@ import {
   diplomas,
   utveckling,
   medalFacts,
+  minne,
+  paverkan,
+  personHistorik,
   medals,
   questDone,
   relations,
@@ -515,5 +518,41 @@ describe("omtag och utveckling", () => {
     expect(g.state.trust.lin).toBe(1);
     // Faktan lärdes redan i S1. Att den nämns igen i Q1 gör inte att den glöms när Q1 görs om.
     expect(g.state.known.du ?? []).toContain("fel");
+  });
+});
+
+describe("historik och minnen", () => {
+  const evs = [choose(0, "lova"), choose(1, "ignorera"), choose(2, "sq-lin"), choose(3, "be")];
+
+  it("personens historik visar varje förändring, vad som ledde dit och var den vände", () => {
+    const g = replay(meta, evs);
+    const h = personHistorik(meta, g.state, "lin");
+    expect(h.punkter.map((p) => [p.d, p.total, p.vandning])).toEqual([
+      [-1, -1, true],
+      [2, 1, true],
+    ]);
+    expect(h.punkter[0]?.scene).toBe("b");
+    expect(h.lardes.map((x) => x.fact)).toContain("lofte:aterkom");
+  });
+
+  it("påverkan skiljer spelarens egna val från samband med andra personer", () => {
+    const g = replay(meta, evs);
+    const p = paverkan(g.state);
+    expect(p.find((x) => x.from === "du" && x.to === "lin")).toMatchObject({
+      d: 1,
+      antal: 2,
+      slag: "direkt",
+    });
+    expect(p.every((x) => x.slag === "direkt" || x.from !== x.to)).toBe(true);
+  });
+
+  it("ett minne återskapar scenen före valet, valet, vad spelaren visste och bedömningen", () => {
+    const m = minne(meta, godkandVag, 0)!;
+    expect(m.fore.sceneId).toBe("a");
+    expect(m.fore.paragraphs[0]?.text).toBe("Allt verkar lugnt.");
+    expect(m.val).toBe("Du lovade besked.");
+    expect(m.bedomning.map((o) => o.crit)).toEqual(["K1", "K2"]);
+    expect(m.efter.sceneId).toBe("b");
+    expect(minne(meta, godkandVag, 99)).toBeNull();
   });
 });

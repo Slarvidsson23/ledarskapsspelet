@@ -5,3 +5,4 @@ export * from "./assess.ts";
 export * from "./view.ts";
 export * from "./explore.ts";
 export * from "./meta.ts";
+export * from "./historik.ts";

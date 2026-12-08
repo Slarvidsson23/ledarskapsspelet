@@ -329,6 +329,10 @@ export interface WorldState {
   retries: number;
   /** Försök per fall. Saknas: första försöket. */
   attempts: Record<string, number>;
+  /** Varje förändring av förtroendet, med vilka som talade i scenen. Underlag för personernas historik. */
+  trustLog: { seq: number; clock: number; scene: string; who: string; d: number; present: string[] }[];
+  /** När varje person fick veta något. */
+  knownLog: { seq: number; scene: string; who: string; fact: string }[];
   /** Vad varje fall har ändrat, så att fallet kan göras om från början. */
   caseState: Record<string, { flags: string[]; facts: string[]; promises: string[]; scheduled: string[] }>;
   /** Scenen där spelaren fick veta varje fakta. Används för att visa det aktuella fallets kunskap. */

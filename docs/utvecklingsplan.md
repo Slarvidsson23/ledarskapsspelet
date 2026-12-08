@@ -9,8 +9,9 @@ redan finns i spelet står under ”Gjort”.
 | --- | --- | --- |
 | 0 | Pilotkapitlet *Leveransen på fredag*, fyra provfall, blind bedömning, Supabase och Pages | Gjort |
 | 1 | Tre axlar (förmåga, arena, mognad), diplom, medaljer, sidouppdrag, fördjupningskort, skrivformat | Gjort |
-| 2 | Omtag utan gräns och utvecklingshistorik, uppfångning vid tillbakagång, perspektivscener, utvecklingsmatris, ett kapitel i idrottsarenan | Pågår |
-| 3 | Utvecklingsprofil och minnen, personernas utveckling, rikare navigering, fler visualiseringar | Planerad |
+| 2 | Omtag utan gräns och utvecklingshistorik, uppfångning vid tillbakagång, perspektivscener, utvecklingsmatris, ett kapitel i idrottsarenan | Gjort |
+| 3 | Minnen, personernas utveckling och påverkan, begrepp vid muspekaren, taggar, navigering fram och tillbaka, diagram över kategorier och relationer | Gjort |
+| 3b | Anpassning av svårighet efter försökshistoriken, tips på läsning och praktiska övningar per svagt kriterium, kapitel i familjearenan, falltypen delat problem | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |
 

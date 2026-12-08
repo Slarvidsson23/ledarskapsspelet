@@ -4,7 +4,10 @@ import userEvent from "@testing-library/user-event";
 import { App } from "./App.tsx";
 import { localBackend } from "./lib/backend.ts";
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  history.replaceState(null, "", "/");
+});
 afterEach(cleanup);
 
 describe("en genomspelning i webbläsaren", () => {
@@ -57,5 +60,19 @@ describe("en genomspelning i webbläsaren", () => {
     await user.click(screen.getByRole("button", { name: /Sätt dig med Samira/ }));
     await user.click(await screen.findByRole("button", { name: "Gör om förra valet" }));
     expect(await screen.findByRole("heading", { name: "Rapporten till Hallbergs" })).toBeInTheDocument();
+  });
+
+  it("ett minne öppnas från återblicken och visar scenen före valet; tillbaka i webbläsaren fungerar", async () => {
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    await user.click(await screen.findByRole("button", { name: "Börja" }));
+    await user.click(await screen.findByRole("button", { name: /Be Erik ta upp Samiras fynd/ }));
+    await user.click(screen.getByRole("button", { name: "Återblick" }));
+    await user.click(await screen.findByRole("button", { name: "Öppna minnet" }));
+    expect(await screen.findByRole("heading", { name: "Rapporten till Hallbergs" })).toBeInTheDocument();
+    expect(screen.getByText("Det här gjorde du")).toBeInTheDocument();
+    expect(location.hash).toMatch(/^#minne-\d+$/);
+    history.back();
+    expect(await screen.findByRole("heading", { name: "Återblick" })).toBeInTheDocument();
   });
 });

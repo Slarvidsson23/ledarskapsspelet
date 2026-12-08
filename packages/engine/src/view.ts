@@ -118,6 +118,8 @@ export function preview(
 }
 
 export interface RetroEntry {
+  /** Händelsens nummer. För ett val: nyckeln till minnet. */
+  seq: number;
   clock: string;
   scene: string;
   sceneTitle: string;
@@ -136,6 +138,7 @@ export function retrospect(course: Course, game: Game, caseId?: string): RetroEn
   return s.log
     .filter((e) => !caseId || course.scenes[e.scene]?.case === caseId)
     .map((e) => ({
+      seq: e.seq,
       clock: course.clockLabel(e.clock),
       scene: e.scene,
       sceneTitle: course.scenes[e.scene]?.title ?? e.scene,
@@ -143,7 +146,11 @@ export function retrospect(course: Course, game: Game, caseId?: string): RetroEn
       text: e.text,
       knew:
         e.kind === "val"
-          ? (e.basis ?? []).map((f) => course.facts[f]).filter((x): x is string => Boolean(x))
+          ? (e.basis ?? [])
+              // Bara det spelaren fick veta i samma fall: tidigare fall har sina egna rader i återblicken.
+              .filter((f) => course.scenes[s.factScene[f] ?? ""]?.case === course.scenes[e.scene]?.case)
+              .map((f) => course.facts[f])
+              .filter((x): x is string => Boolean(x))
           : [],
       feedback: e.kind === "val" ? s.observations.filter((o) => o.seq === e.seq) : [],
     }));

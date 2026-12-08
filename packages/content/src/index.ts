@@ -8,6 +8,7 @@ import { characters, clockLabel, facts, skills, T, TOR } from "./ram.ts";
 
 export { characters, evidence, facts, skills, clockLabel, type EvidenceCard } from "./ram.ts";
 export { cards } from "./kort.ts";
+export { ordlista } from "./ordlista.ts";
 export { arenas, diplomas, medals } from "./struktur.ts";
 
 /**

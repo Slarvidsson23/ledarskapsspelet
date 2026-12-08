@@ -72,6 +72,7 @@ function learn(s: WorldState, who: string[], fact: string): string[] {
     if (!list.includes(fact)) {
       list.push(fact);
       nya.push(w);
+      s.knownLog.push({ seq: s.seq, scene: s.scene, who: w, fact });
       if (w === PLAYER) s.factScene[fact] = s.scene;
     }
   }
@@ -157,9 +158,17 @@ function applyEffect(course: Course, s: WorldState, e: Effect): void {
       }
       return;
     }
-    case "trust":
+    case "trust": {
       s.trust[e.who] = (s.trust[e.who] ?? 0) + e.d;
+      if (e.d === 0) return;
+      // Vilka som talade i scenen när förtroendet ändrades. Ett samband, inte nödvändigtvis en orsak.
+      const scene = course.scenes[s.scene];
+      const present = scene
+        ? [...new Set(scene.body(ctx(course, s)).flatMap((p) => (p.who && p.who !== e.who ? [p.who] : [])))]
+        : [];
+      s.trustLog.push({ seq: s.seq, clock: s.clock, scene: s.scene, who: e.who, d: e.d, present });
       return;
+    }
     case "schedule":
       if (!s.scheduled.some((x) => x.id === e.id))
         s.scheduled.push({ id: e.id, at: e.at, set: e.set, done: false });
@@ -226,6 +235,8 @@ export function newGame(course: Course): Game {
     retries: 0,
     attempts: {},
     caseState: {},
+    trustLog: [],
+    knownLog: [],
     seq: 0,
     finished: false,
   };
