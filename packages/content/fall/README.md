@@ -1,0 +1,109 @@
+# Skrivformatet för fall
+
+Här skriver du ett fall som vanlig text. Ingen programmering behövs. Varje fil `namn.fall.md` blir ett fall i
+spelet efter att någon kört `pnpm fall`, som skriver om filen till kod i `src/gen`. Ändra aldrig filerna i
+`src/gen` för hand. `pnpm check` stoppar om de inte stämmer med texten här.
+
+Titta på `samira-tyst.fall.md` (ett reparationsuppdrag med bedömning) och `erik-kaffe.fall.md` (ett
+förebyggande uppdrag utan bedömning) som exempel.
+
+## Filens delar
+
+```
+---
+fall: SQ1                       fallets id: versaler och siffror
+titel: Samira har blivit tyst
+arena: naringsliv               naringsliv, offentlig, forening, idrott, familj, relationer, sjalv
+ansvar: samordnare              spelarens roll i fallet (valfritt)
+---
+
+## fakta
+id_for_fakta: Det spelaren eller en person kan få veta. Visas i ”Det här vet du”.
+
+## person ella
+namn: Ella Strand
+roll: tränare för P12
+mandat: Vad personen kan och inte kan göra.
+
+## SQ1.start: Scenens titel
+(uppgifter om scenen, en per rad)
+
+(text, repliker och tankar, med en tom rad mellan varje stycke)
+
+### val prata: Det spelaren gör, som det står på knappen
+(vad valet leder till, en per rad)
+```
+
+Rader som börjar med `//` är kommentarer och syns inte i spelet.
+
+## Uppgifter om en scen
+
+| Rad | Betyder |
+| --- | --- |
+| `läge: övning` eller `läge: prov` | Övning har ledtrådar och omval. Prov har inga. Sidouppdrag är alltid övning. |
+| `klocka: måndag vecka 2 09.30` | Klockan när spelaren kommer in i scenen. ”vecka 1” kan utelämnas. |
+| `nytt fall: ja` | Första scenen i ett fall i en annan vecka. Klockan får gå bakåt. |
+| `kort: kalla_trygghet, myt_7_38_55` | Fördjupningskort (se `src/kort.ts`) som visas i återblicken. |
+| `ledtråd: …` | Ledtråden spelaren kan be om i övning. |
+| `reflektion: …` | En fråga efter valet. Svaret sparas för bedömarna men poängsätts inte. |
+| `slut: ja` | Scenen saknar val. |
+
+## Text i en scen
+
+- Vanligt stycke: berättartext.
+- `samira: ”Repliken.”` är en replik. Använd citattecknen ” ” och personens id.
+- `tanke: …` är spelarens egen iakttagelse. `notis: …` är ett meddelande eller en skärm.
+- `[om villkor] …` gör att stycket bara syns när villkoret gäller.
+
+## Vad ett val gör
+
+| Rad | Betyder |
+| --- | --- |
+| `tid: 10` | Minuter valet tar. Visas för spelaren. |
+| `detalj: …` | Förklarande text under knappen. |
+| `om: villkor` | Valet finns bara när villkoret gäller. |
+| `sätt: pratat` / `sätt: forslag = sjalv` | Sätter en flagga, med eller utan värde. |
+| `förtroende: samira +1` | Ändrar förtroendet. Under noll räknas relationen som ansträngd. |
+| `lär: du, samira: fakta_id` | De uppräknade får veta något. `du` är spelaren. |
+| `följd: …` | En följd som visas i återblicken. |
+| `bedöm: F2.R1 visat: Återkoppling.` | Bedömning: färdighet.kriterium, `visat`, `delvis` eller `ej`, och återkopplingen. |
+| `logg: …` | Vad spelaren gjorde, med spelarens ord. Visas i återblicken. |
+| `nästa: SQ1.samtal` | Scenen valet leder till. Krävs. Sidouppdrag slutar med `nästa: knut`. |
+
+Återkopplingen i `bedöm:` ska peka på villkoren i just den här scenen: vad spelaren visste, vem som var där och
+hur ont om tid det var. Bedömningen gäller valet, aldrig hur det gick sedan.
+
+## Villkor
+
+| Skriv | Betyder |
+| --- | --- |
+| `pratat` / `inte pratat` | Flaggan är satt / inte satt. |
+| `forslag = sjalv` | Flaggan har värdet `sjalv`. |
+| `antal >= 2` | En räknare jämförs med ett tal. |
+| `förtroende samira < 0` | Förtroendet jämförs med ett tal. |
+| `vet samira sq1_foljd` | Personen känner till en fakta. |
+| `besökt SQ1.veckan` | Spelaren har varit i scenen. |
+
+Flera villkor binds ihop med `och`.
+
+## Sidouppdrag
+
+Ett fall blir ett sidouppdrag när fallets uppgifter överst har med:
+
+```
+sidouppdrag: reparera           reparera (relationen är ansträngd) eller buffra (bygga i förväg)
+gäller: samira
+etikett: Samira har blivit tyst
+varför: Varför uppdraget erbjuds, som spelaren ser det.
+villkor: förtroende samira < 0
+slutscen: SQ1.slut              uppdraget räknas som genomfört när spelaren når den
+```
+
+Uppdraget erbjuds vid knutpunkten när villkoret gäller. Medaljen ges när spelaren når slutscenen, oavsett hur
+det gick.
+
+## Innan du är klar
+
+Kör `pnpm fall` och sedan `pnpm check`. Testerna kontrollerar att varje scen nås, att inget val leder fram till
+en återvändsgränd, att repliker har rätt citattecken och att kort och fakta finns. Höj `CONTENT_VERSION` i
+`src/index.ts`.

@@ -15,6 +15,10 @@ Läs README.md först. Designdokumenten är källan när koden och dokumenten sk
 - **Höj `CONTENT_VERSION`** när en scen, ett villkor eller en bedömning ändras.
 - **Innehållstesterna ska gå igenom.** Ny scen: se till att den nås, att den inte är en återvändsgränd och att varje
   observation har en återkoppling som pekar på villkoren i scenen.
+- **Nya fall skrivs i `packages/content/fall`** när skrivformatet räcker. Kör `pnpm fall` och ändra aldrig
+  `src/gen` för hand.
+- **Medaljer får aldrig bero på utfall** och räknas inte mot diplom. Kort hänvisar till forskningsregistret, och
+  citat visas bara när de är kontrollerade mot primärkällan.
 - **Svenska** i allt spelaren ser. Repliker med citattecken ” ”. Inga verkliga personer i fallen.
 - Inga hemligheter i repot. Bara `.env.example` checkas in.
 

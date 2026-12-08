@@ -91,7 +91,7 @@ describe("kapitlet som helhet", () => {
 
   it("varje scen i kapitlet nås på någon väg", () => {
     const reached = new Set([...report.reached, ...fridayReached]);
-    const kapitel = Object.keys(course.scenes).filter((id) => id.startsWith("S"));
+    const kapitel = Object.keys(course.scenes).filter((id) => id.startsWith("S1."));
     expect(
       kapitel.filter((id) => !reached.has(id)),
       "scener som aldrig nås",

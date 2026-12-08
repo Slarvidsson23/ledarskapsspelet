@@ -35,14 +35,25 @@ dokumenten skiljer sig är dokumenten källan, och skillnaden ska rapporteras.
 ```
 apps/web                 Webbklienten (React, Vite). Fungerar helt lokalt utan Supabase.
 packages/engine          Spelmotorn: rena funktioner utan databas, nätverk eller klocka
-packages/content         Kapitlet, provfallen, personerna, kriterierna och evidenskorten
-packages/ramverk         Grundramverket: kompetensmodellen (16 nivåer), evidensgraderingen och berättelsebibeln
+packages/content         Kapitlet, provfallen, sidouppdragen, fördjupningskorten, medaljerna och diplomen
+packages/content/fall    Fall i skrivformatet för författare (se fall/README.md). pnpm fall översätter dem.
+packages/ramverk         Grundramverket: kompetensmodellen (16 nivåer), evidensgraderingen, berättelsebibeln,
+                         arenor, kategorier och regler för diplom, medaljer och kunskapslagret
 supabase/migrations      Databasschemat med RLS
 supabase/functions       Spelservern (Edge Functions, Deno): play, rate, health
 supabase/tests/database  pgTAP-tester för synlighet, händelseloggen och den blinda bedömningen
 scripts/smoke            Röktest mot en riktig Supabase
 scripts/db-local         Migrationer och pgTAP mot en vanlig Postgres utan Docker
 ```
+
+### Tre axlar
+
+Varje fall har en **förmåga** (färdighet och kriterier), en **arena** (näringsliv, offentlig sektor, förening,
+idrott, familj, nära relationer, självledarskap) och en **mognad** (steg A–D: nyfiken, mogen,
+förtroendeingivande, stringent). Färdigheter blir godkända som förut. Ett **diplom** gäller en kategori på ett
+steg och kräver dessutom flera arenor med intyg. Familj, nära relationer och självledarskap är övningsarenor.
+**Medaljer** belönar vad spelaren gjorde, aldrig utfallet, och räknas inte mot diplom. **Sidouppdrag** erbjuds
+vid knutpunkten när en relation är ansträngd (reparera) eller stabil (buffra).
 
 ## Kom igång
 

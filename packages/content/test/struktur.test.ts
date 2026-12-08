@@ -1,0 +1,221 @@
+// Tester för spelets struktur: sidouppdrag, fördjupningskort, medaljer, arenor, diplom och skrivformatet.
+import { describe, expect, it } from "vitest";
+import {
+  diplomas,
+  explore,
+  medals,
+  newGame,
+  randomWalk,
+  seeded,
+  step,
+  view,
+  type Game,
+} from "@ledarskapsspelet/engine";
+import { arenor, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
+import { course } from "../src/index.ts";
+import { parse, FormatFel } from "../scripts/fallformat.ts";
+
+// Omgångar fram till första knutpunkten, längs slumpade men återskapbara vägar genom kapitlet.
+const rand = seeded(20261208);
+const vidKnuten: Game[] = Array.from({ length: 150 }, () =>
+  randomWalk(course, rand, { stopAt: (id) => id === "knut" }),
+);
+const val = (g: Game) => view(course, g).choices.map((c) => c.id);
+const valj = (g: Game, choice: string) => step(course, g, { kind: "choose", seq: g.state.seq, choice });
+
+describe("sidouppdrag", () => {
+  const quests = course.quests ?? [];
+
+  it("det finns ett reparerande och ett förebyggande uppdrag", () => {
+    expect(quests.map((q) => q.kind).sort()).toEqual(["buffra", "reparera"]);
+  });
+
+  it("reparationsuppdraget erbjuds precis när relationen med Samira är ansträngd", () => {
+    let med = 0;
+    let utan = 0;
+    for (const g of vidKnuten) {
+      const ansträngd = (g.state.trust.samira ?? 0) < 0;
+      expect(val(g).includes("sq-SQ1"), `förtroende ${g.state.trust.samira}`).toBe(ansträngd);
+      if (ansträngd) med++;
+      else utan++;
+    }
+    expect(med).toBeGreaterThan(0);
+    expect(utan).toBeGreaterThan(0);
+  });
+
+  it("varje uppdrag går att spela till slut från knutpunkten, utan återvändsgränder, och alla scener nås", () => {
+    for (const q of quests) {
+      const start = vidKnuten.find((g) => val(g).includes(`sq-${q.id}`));
+      expect(start, q.id).toBeDefined();
+      const rep = explore(
+        course,
+        { stopAt: (id) => id === "knut", structural: true },
+        valj(start!, `sq-${q.id}`),
+      );
+      expect(rep.errors, q.id).toEqual([]);
+      expect(rep.deadEnds, q.id).toEqual([]);
+      const scener = Object.values(course.scenes).filter((s) => s.case === q.id);
+      expect(
+        scener.filter((s) => !rep.reached.includes(s.id)).map((s) => s.id),
+        `${q.id}: scener som aldrig nås`,
+      ).toEqual([]);
+    }
+  });
+
+  it("medaljen för ett uppdrag ges oavsett hur det gick", () => {
+    for (const q of quests) {
+      const start = vidKnuten.find((g) => val(g).includes(`sq-${q.id}`))!;
+      const slut: Game[] = [];
+      explore(
+        course,
+        { stopAt: (id) => id === "knut", onLeaf: (g) => slut.push(g) },
+        valj(start, `sq-${q.id}`),
+      );
+      expect(slut.length).toBeGreaterThan(1);
+      const medalj = q.kind === "reparera" ? "lagade" : "byggde";
+      for (const g of slut)
+        expect(
+          medals(course, g.state).map((m) => m.id),
+          q.id,
+        ).toContain(medalj);
+    }
+  });
+
+  it("ett sidouppdrag är övning: inga prov och inga omval som låser", () => {
+    for (const q of quests)
+      for (const s of Object.values(course.scenes).filter((x) => x.case === q.id))
+        expect(s.mode).toBe("ovning");
+  });
+});
+
+describe("kunskapslagret", () => {
+  const kort = course.cards ?? {};
+
+  it("varje kort som en scen hänvisar till finns, och varje kort används", () => {
+    const anvanda = new Set(Object.values(course.scenes).flatMap((s) => s.cards ?? []));
+    for (const id of anvanda) expect(kort[id], id).toBeDefined();
+    for (const id of Object.keys(kort)) expect(anvanda.has(id), `${id} används inte`).toBe(true);
+  });
+
+  it("hänvisningar finns i forskningsregistret, och ett kort är aldrig starkare än sina källor", () => {
+    for (const k of Object.values(kort)) {
+      for (const r of k.refs) expect(post(r), `${k.id}: ${r}`).toBeDefined();
+      const klasser = k.refs.map((r) => post(r)?.klass);
+      // Varningsposter (V) får bara bära myter.
+      if (klasser.includes("V")) expect(k.kind, k.id).toBe("myt");
+      if (k.kind === "kalla")
+        expect(
+          klasser.some((x) => x === "A" || x === "B"),
+          k.id,
+        ).toBe(true);
+      if (k.kind === "myt") expect(k.refs.length > 0 || k.citat !== undefined, k.id).toBe(true);
+      if (k.kind !== "myt") expect(k.refs.length, k.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("citat visas som citat bara när de är verifierade mot en källa; felaktigt tillskrivna bara som myt", () => {
+    for (const k of Object.values(kort)) {
+      if (!k.citat) continue;
+      expect(k.citat.kalla.length, k.id).toBeGreaterThan(10);
+      if (k.citat.status !== "verifierat") expect(k.kind, k.id).toBe("myt");
+      expect(k.citat.text.split(/\s+/).length, `${k.id}: citat ska vara korta`).toBeLessThan(15);
+    }
+  });
+});
+
+describe("arenor och diplom", () => {
+  it("innehållets arenor stämmer med ramverket, också vilka som kan ge intyg", () => {
+    for (const a of Object.values(course.arenas ?? {})) {
+      const r = arenor.find((x) => x.id === a.id);
+      expect(r, a.id).toBeDefined();
+      expect(a.intyg, a.id).toBe(r!.intyg);
+      expect(a.label, a.id).toBe(r!.namn);
+    }
+  });
+
+  it("varje fall har en arena som finns", () => {
+    const fall = new Set(Object.values(course.scenes).map((s) => s.case));
+    fall.delete("knut");
+    for (const f of fall) {
+      const info = course.cases?.[f];
+      expect(info, f).toBeDefined();
+      expect(course.arenas?.[info!.arena], `${f}: ${info!.arena}`).toBeDefined();
+    }
+  });
+
+  it("diplomen hör ihop med kompetensmodellen, och nivåer utan innehåll står som saknade", () => {
+    for (const d of course.diplomas ?? []) {
+      const kat = kategorier.find((k) => k.id === d.kategori)!;
+      expect(kat, d.id).toBeDefined();
+      const ingar = nivaer.filter((n) => n.steg === d.steg && kat.nivaer.includes(n.nr));
+      const tackta = d.skills.map((s) => course.skills[s]?.niva);
+      for (const n of tackta)
+        expect(
+          ingar.map((x) => x.id),
+          `${d.id}: ${n}`,
+        ).toContain(n);
+      const saknade = ingar.filter((n) => !tackta.includes(n.id));
+      expect(d.pending?.length ?? 0, d.id).toBe(saknade.length);
+      for (const n of saknade) expect(d.pending?.join(" "), d.id).toContain(n.namn);
+    }
+  });
+
+  it("inget diplom är klart efter en ny omgång, och varje diplom säger vad som saknas", () => {
+    for (const d of diplomas(course, newGame(course).state)) {
+      expect(d.status).toBe("pagar");
+      expect(d.saknas.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("text och repliker", () => {
+  it("varje replik står inom citattecknen ” ”", () => {
+    for (const g of vidKnuten.slice(0, 20))
+      for (const p of view(course, g).paragraphs.filter((x) => x.who))
+        expect(p.text, p.text).toMatch(/^”[\s\S]*”$/);
+  });
+
+  it("sidouppdragens repliker står inom ” ”", () => {
+    for (const q of course.quests ?? [])
+      for (const s of Object.values(course.scenes).filter((x) => x.case === q.id)) {
+        const g: Game = { state: { ...newGame(course).state, scene: s.id }, stack: [] };
+        for (const p of view(course, g).paragraphs.filter((x) => x.who))
+          expect(p.text).toMatch(/^”[\s\S]*”$/);
+      }
+  });
+});
+
+describe("skrivformatet", () => {
+  const huvud = "---\nfall: X1\ntitel: Test\narena: naringsliv\n---\n";
+  const fel = (text: string): FormatFel => {
+    try {
+      parse(huvud + text, "test.fall.md");
+    } catch (e) {
+      if (e instanceof FormatFel) return e;
+      throw e;
+    }
+    throw new Error("Inget fel");
+  };
+
+  it("ett giltigt fall går att läsa", () => {
+    const f = parse(
+      huvud +
+        "## X1.a: Start\nläge: prov\nklocka: tisdag vecka 2 08.15\n\nText.\n\nlin: ”Hej.”\n\n### val ok: Gör det\nbedöm: F1.K1 visat: Bra.\nnästa: knut\n",
+      "test.fall.md",
+    );
+    expect(f.scener[0]?.lage).toBe("prov");
+    expect(f.scener[0]?.klocka).toBe(8 * 1440 + 8 * 60 + 15);
+    expect(f.scener[0]?.stycken.map((s) => s.who)).toEqual([undefined, "lin"]);
+  });
+
+  it("felen anger rad och säger hur det ska skrivas", () => {
+    const utanNasta = fel("## X1.a: Start\n\nText.\n\n### val ok: Gör det\ntid: 5\n");
+    expect(utanNasta.rad).toBe(10);
+    expect(utanNasta.fel).toContain("nästa");
+    expect(fel('## X1.a: Start\n\nlin: "Hej."\n\n### val ok: Ok\nnästa: knut\n').fel).toContain("” ”");
+    expect(fel("## X1.a: Start\n\nText.\n\n### val ok: Ok\nom: kanske lite\nnästa: knut\n").fel).toContain(
+      "Villkoret",
+    );
+    expect(fel("## X1.a: Start\nklocka: fredagkväll\n\nText.\n").fel).toContain("måndag 09.30");
+  });
+});

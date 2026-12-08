@@ -582,6 +582,7 @@ const avstamning: Scene = {
   title: "Avstämningen 14.45",
   mode: "ovning",
   setClock: T(TOR, 14, 45),
+  cards: ["kalla_trygghet", "myt_kultur_frukost"],
   hint: "Frågan är redan ute. Vad behöver Lin höra för att kunna välja, och vem ska inte behöva bära det ensam?",
   onEnter: () => [
     { t: "set", k: "samira_namngiven", v: true },

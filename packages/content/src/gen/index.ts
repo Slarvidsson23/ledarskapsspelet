@@ -1,0 +1,6 @@
+// Genererad med `pnpm fall`: alla fall skrivna i skrivformatet.
+import type { FallFil } from "../fallfil.ts";
+import { fall_erik_kaffe } from "./fall_erik_kaffe.ts";
+import { fall_samira_tyst } from "./fall_samira_tyst.ts";
+
+export const filer: FallFil[] = [fall_erik_kaffe, fall_samira_tyst];

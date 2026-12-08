@@ -92,7 +92,9 @@ export function App({ backend: injected }: { backend?: Backend }) {
                 <Sidebar game={status.game} />
               </>
             )}
-            {status.kind === "playing" && tab === "aterblick" && <Retro game={status.game} />}
+            {status.kind === "playing" && tab === "aterblick" && (
+              <Retro game={status.game} dispatch={dispatch} />
+            )}
             {status.kind === "playing" && tab === "profil" && (
               <>
                 <Profile game={status.game} />

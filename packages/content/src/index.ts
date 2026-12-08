@@ -1,20 +1,39 @@
 import type { Course, Scene } from "@ledarskapsspelet/engine";
 import { fall } from "./fall.ts";
+import { filer } from "./gen/index.ts";
+import { cards } from "./kort.ts";
+import { arenas, diplomas, handskrivnaFall, medals } from "./struktur.ts";
 import { kapitel1 } from "./kapitel1.ts";
 import { characters, clockLabel, facts, skills, T, TOR } from "./ram.ts";
 
 export { characters, evidence, facts, skills, clockLabel, type EvidenceCard } from "./ram.ts";
+export { cards } from "./kort.ts";
+export { arenas, diplomas, medals } from "./struktur.ts";
 
 /**
  * Innehållets version. Höj den när en scen, ett villkor eller en bedömning ändras: pågående omgångar hör till
  * versionen de startades med, och servern vägrar spela en omgång mot en annan version.
  */
-export const CONTENT_VERSION = "2026-12-08.1";
+export const CONTENT_VERSION = "2026-12-08.2";
 
 const scenes: Record<string, Scene> = {};
-for (const s of [...kapitel1, ...fall]) {
+for (const s of [...kapitel1, ...fall, ...filer.flatMap((f) => f.scenes)]) {
   if (scenes[s.id]) throw new Error(`Scenen ${s.id} finns två gånger.`);
   scenes[s.id] = s;
+}
+
+// Fall i skrivformatet tar med sig sina fakta och personer. Ett id får inte krocka med kapitlets.
+const allFacts = { ...facts };
+const allCharacters = { ...characters };
+for (const f of filer) {
+  for (const [k, v] of Object.entries(f.facts)) {
+    if (allFacts[k]) throw new Error(`Faktan ${k} i fallet ${f.info.id} finns redan.`);
+    allFacts[k] = v;
+  }
+  for (const [k, v] of Object.entries(f.characters)) {
+    if (allCharacters[k]) throw new Error(`Personen ${k} i fallet ${f.info.id} finns redan.`);
+    allCharacters[k] = v;
+  }
 }
 
 export const course: Course = {
@@ -23,10 +42,16 @@ export const course: Course = {
   title: "Leveransen på fredag",
   startScene: "S1.start",
   startClock: T(TOR, 14, 35),
-  characters,
-  facts,
+  characters: allCharacters,
+  facts: allFacts,
   skills,
   scenes,
+  arenas,
+  cases: { ...handskrivnaFall, ...Object.fromEntries(filer.map((f) => [f.info.id, f.info])) },
+  quests: filer.flatMap((f) => (f.quest ? [f.quest] : [])),
+  cards,
+  medals,
+  diplomas,
   finalScene: "slut",
   clockLabel,
   offers: [

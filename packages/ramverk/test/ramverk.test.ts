@@ -104,3 +104,39 @@ describe("berättelsebibeln", () => {
     );
   });
 });
+
+describe("spelstrukturen", () => {
+  it("varje nivå hör till exakt en kategori", async () => {
+    const { kategorier } = await import("../src/spelstruktur.ts");
+    const alla = kategorier.flatMap((k) => k.nivaer).sort((a, b) => a - b);
+    expect(alla).toEqual(nivaer.map((n) => n.nr));
+  });
+
+  it("arenor har unika id:n, och familj och nära relationer ger aldrig intyg", async () => {
+    const { arenor } = await import("../src/spelstruktur.ts");
+    expect(new Set(arenor.map((a) => a.id)).size).toBe(arenor.length);
+    for (const id of ["familj", "relationer"]) expect(arenor.find((a) => a.id === id)?.intyg).toBe(false);
+    for (const a of arenor) expect(a.motivering.length).toBeGreaterThan(20);
+  });
+
+  it("diplomreglerna kräver mer ju högre steg, och fler arenor än en från steg B", async () => {
+    const { diplomregler, diplomniva } = await import("../src/spelstruktur.ts");
+    const ordning = ["A", "B", "C", "D"] as const;
+    for (const [i, s] of ordning.entries()) {
+      if (i === 0) continue;
+      const a = diplomregler[ordning[i - 1] ?? "A"];
+      const b = diplomregler[s];
+      expect(b.fallPerNiva).toBeGreaterThanOrEqual(a.fallPerNiva);
+      expect(b.arenor).toBeGreaterThanOrEqual(a.arenor);
+      expect(b.prov).toBeGreaterThanOrEqual(a.prov);
+    }
+    expect(diplomregler.B.arenor).toBeGreaterThanOrEqual(2);
+    for (const s of ordning) expect(diplomniva[s].namn.length).toBeGreaterThan(2);
+  });
+
+  it("medaljreglerna vilar på registrerade poster", () => {
+    expect(post("T27")?.klass).toBe("A");
+    expect(post("T05")).toBeDefined();
+    expect(post("T28")?.klass).toBe("V");
+  });
+});

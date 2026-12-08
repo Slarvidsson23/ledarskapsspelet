@@ -18,6 +18,12 @@ Deno.test("sanitize tar bort okända fält och avvisar konstiga värden", () => 
   assertEquals(sanitize({ kind: "choose", seq: -1, choice: "fraga" }), null);
   assertEquals(sanitize({ kind: "choose", seq: 0, choice: "x", picks: { a: 1 } }), null);
   assertEquals(sanitize({ kind: "undo", seq: 3, choice: "x" }), { kind: "undo", seq: 3 });
+  assertEquals(sanitize({ kind: "read", seq: 2, card: "myt_7_38_55", x: 1 }), {
+    kind: "read",
+    seq: 2,
+    card: "myt_7_38_55",
+  });
+  assertEquals(sanitize({ kind: "read", seq: 2, card: "../x" }), null);
   assertEquals(sanitize({ kind: "choose", seq: 0, choice: "x", reflection: "  " }), {
     kind: "choose",
     seq: 0,
@@ -51,4 +57,14 @@ Deno.test("servern avvisar ett val som inte finns och ett gammalt nummer", () =>
     choice: "fraga",
   });
   assert(!stale.ok && stale.code === "CONFLICT");
+});
+
+Deno.test("att läsa ett kort sparas på servern utan bedömarunderlag och ändrar inte scenen", () => {
+  const r = tryStep(course, [], { kind: "read", seq: 0, card: "metod_prova_fore" });
+  assert(r.ok);
+  assertEquals(r.item, null);
+  assertEquals(r.next.state.opened, ["metod_prova_fore"]);
+  assertEquals(r.next.state.scene, "S1.start");
+  const fel = tryStep(course, [], { kind: "read", seq: 0, card: "finns_inte" });
+  assertEquals(fel.ok, false);
 });

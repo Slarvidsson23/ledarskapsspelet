@@ -145,6 +145,7 @@ export const skills: Record<string, Skill> = {
     label: "Föra en invändning vidare",
     goal: "För en relevant invändning till den som kan agera, i tid för beslutet, och hantera hur den som väckt frågan involveras.",
     requiredCases: 2,
+    niva: "N08",
     criteria: [
       {
         id: "K1",
@@ -169,6 +170,7 @@ export const skills: Record<string, Skill> = {
     label: "Följa upp och reparera förtroende",
     goal: "Tar ansvar för en konkret egen handling, ger den andra möjlighet att beskriva följden och håller en överenskommelse i en senare scen.",
     requiredCases: 2,
+    niva: "N11",
     criteria: [
       {
         id: "R1",

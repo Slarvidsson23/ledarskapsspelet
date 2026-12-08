@@ -1,7 +1,8 @@
 // Bedömning och anpassning. Profilen räknas fram ur observationerna, aldrig ur hur berättelsen slutade.
 // Pilotregel (att kalibrera): ett kriterium räknas som självständigt visat i ett fall när alla observationer
 // av det i fallet är "visat" och ingen fick stöd. En färdighet är godkänd när varje kriterium har visats så i
-// minst requiredCases olika fall, varav minst ett prov.
+// minst requiredCases olika fall, varav minst requiredProv (1) prov. Fall i arenor utan intyg (familj, nära
+// relationer, självledarskap) är övning: de syns i profilen men räknas inte mot godkänt.
 import { RULES_VERSION } from "./versions.ts";
 import type { CritStatus, Course, Criterion, Level, Observation, Offer, Skill, WorldState } from "./types.ts";
 
@@ -12,8 +13,12 @@ export interface CritSummary {
   status: CritStatus;
   /** Den senaste observationen fick stöd (ledtråd eller omval). */
   supported: boolean;
-  /** Fall där kriteriet visats självständigt. */
+  /** Fall där kriteriet visats självständigt, i arenor som kan ge intyg. */
   cases: string[];
+  /** Fall där kriteriet visats självständigt i en arena utan intyg. Räknas inte mot godkänt. */
+  practiceCases: string[];
+  /** Antal av fallen i cases som var prov. */
+  provCases: number;
   provShown: boolean;
   latest?: Observation;
   observations: Observation[];
@@ -23,6 +28,17 @@ export interface SkillSummary {
   skill: Skill;
   status: "godkand" | "pagar" | "otillrackligt";
   crits: CritSummary[];
+}
+
+/** Arenan ett fall hör till. Ett fall utan uppgift antas höra till en arena med intyg. */
+export function caseArena(course: Course, caseId: string): string | undefined {
+  return course.cases?.[caseId]?.arena;
+}
+
+export function countsForCertificate(course: Course, caseId: string): boolean {
+  const arena = caseArena(course, caseId);
+  if (!arena) return true;
+  return course.arenas?.[arena]?.intyg ?? true;
 }
 
 export function summarize(course: Course, s: WorldState): SkillSummary[] {
@@ -39,7 +55,8 @@ export function summarize(course: Course, s: WorldState): SkillSummary[] {
           mode: o.mode,
         });
       }
-      const shown = [...byCase.entries()].filter(([, v]) => v.level === "visat" && !v.supported);
+      const all = [...byCase.entries()].filter(([, v]) => v.level === "visat" && !v.supported);
+      const shown = all.filter(([c]) => countsForCertificate(course, c));
       const latest = obs[obs.length - 1];
       const latestCase = latest ? byCase.get(latest.case) : undefined;
       return {
@@ -47,12 +64,15 @@ export function summarize(course: Course, s: WorldState): SkillSummary[] {
         status: latestCase ? latestCase.level : "otillrackligt",
         supported: Boolean(latestCase?.supported),
         cases: shown.map(([c]) => c),
+        practiceCases: all.filter(([c]) => !countsForCertificate(course, c)).map(([c]) => c),
+        provCases: shown.filter(([, v]) => v.mode === "prov").length,
         provShown: shown.some(([, v]) => v.mode === "prov"),
         latest,
         observations: obs,
       };
     });
-    const godkand = crits.every((c) => c.cases.length >= skill.requiredCases && c.provShown);
+    const prov = skill.requiredProv ?? 1;
+    const godkand = crits.every((c) => c.cases.length >= skill.requiredCases && c.provCases >= prov);
     const none = crits.every((c) => c.status === "otillrackligt");
     return { skill, status: godkand ? "godkand" : none ? "otillrackligt" : "pagar", crits };
   });
@@ -170,7 +190,7 @@ export function forklara(course: Course, s: WorldState): Forklaring[] {
         besked: `Godkänd: varje kriterium är visat självständigt i minst ${req} fall, varav minst ett prov.`,
       };
     const saknas = sum.crits
-      .filter((c) => c.cases.length < req || !c.provShown)
+      .filter((c) => c.cases.length < req || c.provCases < (sum.skill.requiredProv ?? 1))
       .map((c) => {
         if (c.status === "otillrackligt") return `${c.crit.label}: inget underlag än.`;
         const delar = [`visat självständigt i ${c.cases.length} av ${req} fall`];

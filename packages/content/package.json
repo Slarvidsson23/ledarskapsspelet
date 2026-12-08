@@ -15,6 +15,7 @@
     "@ledarskapsspelet/engine": "workspace:*"
   },
   "devDependencies": {
+    "@ledarskapsspelet/ramverk": "workspace:*",
     "typescript": "~5.7.2",
     "vitest": "^3.0.5"
   }

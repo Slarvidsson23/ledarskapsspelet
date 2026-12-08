@@ -1,0 +1,416 @@
+// Genererad från packages/content/fall/samira-tyst.fall.md med `pnpm fall`. Ändra källfilen, inte den här.
+import type { FallFil } from "../fallfil.ts";
+
+export const fall_samira_tyst: FallFil = {
+  info: { id: "SQ1", title: "Samira har blivit tyst", arena: "naringsliv", ansvar: "samordnare" },
+  quest: {
+    id: "SQ1",
+    kind: "reparera",
+    who: "samira",
+    label: "Samira har blivit tyst",
+    why: "Samira säger mindre än förut. Relationen tog skada på torsdagen och har inte lagats.",
+    scene: "SQ1.start",
+    final: "SQ1.slut",
+    when: (c) => c.trust("samira") < 0,
+  },
+  facts: {
+    sq1_tyst: "Samira har inte sagt något på de två senaste mötena.",
+    sq1_foljd: "Samira har slutat ta upp avvikelser innan hon är helt säker, för att slippa stå ensam igen.",
+    sq1_overens: "Du och Samira har kommit överens om hur nästa avvikelse ska tas upp.",
+  },
+  characters: {},
+  scenes: [
+    {
+      id: "SQ1.start",
+      case: "SQ1",
+      title: "Måndagsmötet",
+      mode: "ovning",
+      setClock: 10660,
+      freshCase: true,
+      cards: ["kalla_reparation"],
+      hint: "Vad gjorde du själv i torsdags? Börja där, inte i hur Samira verkar må.",
+      body: () => [
+        {
+          text: "Måndagsmötet är slut. Erik gick igenom veckans leveranser. Samira satt längst bort och sa ingenting.",
+        },
+        {
+          kind: "tanke" as const,
+          text: "Förra månaden var det hon som hittade felen i kundregistret. I dag frågade ingen henne, och hon sa inget själv.",
+        },
+        { text: "Hon tar sin laptop och går mot dörren." },
+      ],
+      choices: [
+        {
+          id: "prata",
+          label: "Be om tio minuter på tu man hand",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            effects: [{ t: "learn", who: ["du"], fact: "sq1_tyst" }],
+            next: "SQ1.samtal",
+            log: "Du bad Samira om tio minuter.",
+          }),
+        },
+        {
+          id: "chatt",
+          label: "Skriv i chatten: ”Allt bra? Du var tyst i dag.”",
+          minutes: 2,
+          resolve: () => ({
+            minutes: 2,
+            effects: [
+              { t: "learn", who: ["du"], fact: "sq1_tyst" },
+              { t: "log", text: "Samira svarar efter en timme: ”Japp, allt bra.”" },
+            ],
+            next: "SQ1.chatt",
+            log: "Du skrev till Samira i chatten.",
+          }),
+        },
+        {
+          id: "vanta",
+          label: "Låt det vara. Det brukar gå över.",
+          resolve: () => ({ next: "SQ1.slut", log: "Du lät det vara." }),
+        },
+      ],
+    },
+    {
+      id: "SQ1.chatt",
+      case: "SQ1",
+      title: "Japp, allt bra",
+      mode: "ovning",
+      body: () => [
+        { who: "samira", text: "”Japp, allt bra.”" },
+        {
+          kind: "tanke" as const,
+          text: "Svaret säger inget. Frågan gjorde det lätt för henne att inte säga något.",
+        },
+      ],
+      choices: [
+        {
+          id: "prata",
+          label: "Gå bort till henne och be om tio minuter ändå",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            next: "SQ1.samtal",
+            log: "Du bad Samira om tio minuter efter chattsvaret.",
+          }),
+        },
+        {
+          id: "lat",
+          label: "Ta svaret för vad det är",
+          resolve: () => ({ next: "SQ1.slut", log: "Du tog svaret för vad det var." }),
+        },
+      ],
+    },
+    {
+      id: "SQ1.samtal",
+      case: "SQ1",
+      title: "Ett litet rum",
+      mode: "ovning",
+      cards: ["myt_7_38_55"],
+      body: () => [
+        { text: "Ni sätter er i det lilla mötesrummet. Samira lägger händerna på bordet och väntar." },
+        { who: "samira", text: "”Vad gäller det?”" },
+      ],
+      choices: [
+        {
+          id: "namnge",
+          label:
+            "”I torsdags lät jag Erik ta upp ditt fynd inför alla innan du hunnit kontrollera det. Det borde jag ha stoppat.”",
+          resolve: () => ({
+            effects: [
+              { t: "set", k: "sq1_namngav", v: true },
+              { t: "trust", who: "samira", d: 1 },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "visat",
+                why: "Du sa vad du själv gjorde, när och inför vilka, utan att förklara bort det. Samira behövde inte gissa vad du menade.",
+              },
+            ],
+            next: "SQ1.lyssna",
+            log: "Du sa vad du gjorde i torsdags.",
+          }),
+        },
+        {
+          id: "ledsen",
+          label: "”Jag är ledsen om torsdagen blev jobbig för dig.”",
+          resolve: () => ({
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "delvis",
+                why: "Ursäkten handlar om hur hon tog det, inte om vad du gjorde. Det lämnar åt Samira att peka ut din del.",
+              },
+            ],
+            next: "SQ1.lyssna",
+            log: "Du sa att du var ledsen om det blev jobbigt.",
+          }),
+        },
+        {
+          id: "erik",
+          label: "”Erik borde inte ha tagit upp det där inför alla.”",
+          resolve: () => ({
+            effects: [{ t: "trust", who: "samira", d: -1 }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "ej",
+                why: "Det kan stämma att Erik gjorde fel, men du var den som kunde ha stoppat det. Nu ligger ansvaret hos någon som inte är i rummet.",
+              },
+            ],
+            next: "SQ1.lyssna",
+            log: "Du sa att Erik borde ha låtit bli.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "SQ1.lyssna",
+      case: "SQ1",
+      title: "Vad det ledde till",
+      mode: "ovning",
+      body: (c) => [
+        ...(c.is("sq1_namngav") ? [{ text: "Samira tittar upp. Det dröjer innan hon säger något." }] : []),
+        ...(!c.is("sq1_namngav") ? [{ text: "Samira nickar långsamt men säger inget." }] : []),
+      ],
+      choices: [
+        {
+          id: "fraga",
+          label: "Fråga vad torsdagen har betytt för henne sedan dess, och vänta på svaret",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            effects: [
+              { t: "learn", who: ["du"], fact: "sq1_foljd" },
+              { t: "set", k: "sq1_lyssnade", v: true },
+              { t: "trust", who: "samira", d: 1 },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "visat",
+                why: "Du frågade efter följden och lät tystnaden vara. Det var först då Samira berättade att hon slutat ta upp avvikelser.",
+              },
+            ],
+            next: "SQ1.forslag",
+            log: "Du frågade vad torsdagen har betytt och väntade.",
+          }),
+        },
+        {
+          id: "forklara",
+          label: "Förklara hur pressad du var i torsdags, så att hon förstår",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "ej",
+                why: "Förklaringen tog samtalet tillbaka till dig. Samira fick ingen möjlighet att berätta vad som hände sedan.",
+              },
+            ],
+            next: "SQ1.forslag",
+            log: "Du förklarade hur pressad du var i torsdags.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "SQ1.forslag",
+      case: "SQ1",
+      title: "Hur det blir nästa gång",
+      mode: "ovning",
+      cards: ["malkonflikt_skydda_synas"],
+      reflect: "Vilket förslag valde du, och vad offrade du med det?",
+      body: (c) => [
+        ...(c.is("sq1_lyssnade")
+          ? [
+              {
+                who: "samira",
+                text: "”Jag har slutat ta upp saker innan jag är helt säker. Det känns inte värt det.”",
+              },
+            ]
+          : []),
+        ...(c.is("sq1_lyssnade")
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Det var det hon behövde säga. Det får följder långt efter torsdagen.",
+              },
+            ]
+          : []),
+        ...(!c.is("sq1_lyssnade") ? [{ text: "Samira ser på klockan." }] : []),
+        {
+          text: "Du behöver föreslå något som gör nästa gång annorlunda. Två förslag är rimliga, och de ger olika saker.",
+        },
+      ],
+      choices: [
+        {
+          id: "sjalv",
+          label:
+            "Föreslå att hon tar upp nästa avvikelse själv på måndagsmötet, och att ni går igenom den en kvart innan",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            effects: [
+              { t: "set", k: "sq1_forslag", v: "sjalv" },
+              { t: "learn", who: ["du", "samira"], fact: "sq1_overens" },
+            ],
+            next: "SQ1.veckan",
+            log: "Du föreslog att Samira tar upp nästa avvikelse själv, med en genomgång en kvart innan.",
+          }),
+        },
+        {
+          id: "via_dig",
+          label:
+            "Föreslå att hon skickar avvikelser till dig först, så tar du upp dem och säger att de är hennes",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            effects: [
+              { t: "set", k: "sq1_forslag", v: "via_dig" },
+              { t: "learn", who: ["du", "samira"], fact: "sq1_overens" },
+            ],
+            next: "SQ1.veckan",
+            log: "Du föreslog att Samira skickar avvikelser till dig, och att du tar upp dem i hennes namn.",
+          }),
+        },
+        {
+          id: "inget",
+          label: "”Säg till om det är något, så löser vi det.”",
+          resolve: () => ({
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "ej",
+                why: "Erbjudandet låter generöst men lägger allt på Samira. Det finns inget att hålla.",
+              },
+            ],
+            next: "SQ1.slut",
+            log: "Du sa att Samira kan säga till.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "SQ1.veckan",
+      case: "SQ1",
+      title: "Torsdag samma vecka",
+      mode: "ovning",
+      setClock: 15370,
+      body: (c) => [
+        {
+          kind: "notis" as const,
+          text: "Samira, 16.08: ”Jag har hittat något i novemberunderlaget. Tre kunder har fått fel moms. Kan vi ta det på måndag?”",
+        },
+        ...(c.flag("sq1_forslag") === "sjalv"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Det är det ni kom överens om: en genomgång en kvart innan, sedan tar hon upp det själv.",
+              },
+            ]
+          : []),
+        ...(c.flag("sq1_forslag") === "via_dig"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Det är det ni kom överens om: hon skickar det till dig, och du tar upp det.",
+              },
+            ]
+          : []),
+        {
+          text: "Du har två timmars arbete kvar innan helgen, och offerten till Hallbergs måste ut i kväll.",
+        },
+      ],
+      choices: [
+        {
+          id: "hall",
+          label: "Svara att det blir som ni sa, och boka kvarten på måndag nu",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            effects: [
+              { t: "set", k: "sq1_holl", v: true },
+              { t: "trust", who: "samira", d: 1 },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "visat",
+                why: "Du höll överenskommelsen den första gången den kostade något, en torsdag när du hade annat att göra. Det är där en överenskommelse blir verklig.",
+              },
+            ],
+            next: "SQ1.slut",
+            log: "Du bokade kvarten på måndag direkt.",
+          }),
+        },
+        {
+          id: "senare",
+          label: "Svara ”Bra! Vi tar det när det lugnat sig.”",
+          resolve: () => ({
+            effects: [{ t: "trust", who: "samira", d: -1 }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "ej",
+                why: "Överenskommelsen gällde precis det här tillfället. Att skjuta upp utan tid gör den till ett löfte som inte hölls.",
+              },
+            ],
+            next: "SQ1.slut",
+            log: "Du skrev att ni tar det när det lugnat sig.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "SQ1.slut",
+      case: "SQ1",
+      title: "Efteråt",
+      mode: "ovning",
+      body: (c) => [
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "sjalv"
+          ? [
+              {
+                text: "På måndagen tar Samira upp momsfelet själv. Hon pratar i två minuter och svarar på Eriks frågor. Efteråt säger hon att kvarten innan hjälpte.",
+              },
+            ]
+          : []),
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "via_dig"
+          ? [
+              {
+                text: "På måndagen tar du upp momsfelet och säger att Samira hittade det. Erik frågar henne om detaljerna, och hon svarar kort. Hon står inte längre ensam med sina fynd, men hon tar inte heller upp dem själv.",
+              },
+            ]
+          : []),
+        ...(c.visited("SQ1.veckan") && !c.is("sq1_holl")
+          ? [{ text: "Momsfelet blir liggande. Två veckor senare hittar kunden det själv." }]
+          : []),
+        ...(!c.visited("SQ1.veckan")
+          ? [{ text: "Veckan går. Samira fortsätter att vara tyst på mötena." }]
+          : []),
+        {
+          kind: "tanke" as const,
+          text: "Sidouppdraget är klart. Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.",
+        },
+      ],
+      choices: [
+        {
+          id: "tillbaka",
+          label: "Tillbaka till knutpunkten",
+          resolve: () => ({ next: "knut" }),
+        },
+      ],
+    },
+  ],
+};

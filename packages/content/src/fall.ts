@@ -684,6 +684,7 @@ const p4: Scene[] = [
     mode: "prov",
     setClock: T(TIS3, 10, 0),
     freshCase: true,
+    cards: ["kalla_reparation"],
     onEnter: () => [{ t: "learn", who: ["du"], fact: "p4_presentation" }],
     body: () => [
       n(
@@ -917,6 +918,7 @@ const knut: Scene = {
   title: "Knutpunkt",
   mode: "ovning",
   knot: true,
+  cards: ["metod_prova_fore", "metod_medaljer"],
   body: (c) =>
     when(
       !c.visited("P1.start") &&

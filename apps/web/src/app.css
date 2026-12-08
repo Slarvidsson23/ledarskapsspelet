@@ -823,3 +823,96 @@ textarea {
   outline: 2px solid var(--focus);
   outline-offset: 4px;
 }
+
+/* Fördjupningskort, diplom, medaljer och relationer */
+.kort-lista {
+  margin: 1.25rem 0;
+}
+.kort-lista h4 {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #555);
+  margin: 0 0 0.5rem;
+}
+.kort {
+  border: 1px solid var(--line, #ddd);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.5rem;
+  background: var(--card, #fffdf8);
+}
+.kort summary {
+  cursor: pointer;
+}
+.kort p {
+  margin: 0.6rem 0;
+}
+.kort-sort {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 0.35rem;
+}
+.kort-myt .kort-sort {
+  color: #8a3b12;
+}
+.kort-malkonflikt .kort-sort {
+  color: #5b3e8a;
+}
+.citat {
+  margin: 0.6rem 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--line, #ccc);
+  font-style: italic;
+}
+.citat-felattribuerat p {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.citat footer {
+  font-style: normal;
+  font-size: 0.85rem;
+}
+.refs {
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+}
+.arena {
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--chip, #e6f1ee);
+  vertical-align: middle;
+}
+.diplom,
+.medaljer,
+.relationer {
+  list-style: none;
+  padding: 0;
+}
+.diplom > li,
+.medaljer > li,
+.relationer > li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line, #eee);
+}
+.diplom ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+}
+.rel-anstrangd strong {
+  color: #8a3b12;
+}
+.rel-stark strong {
+  color: #1d6b55;
+}
+.choices.side .choice {
+  border-style: dashed;
+}
+.choices.side { margin-bottom: 1.5rem; }
+.choices.knot + .actions-title { margin-top: 1.75rem; }
+.dipl-klart strong { color: #1d6b55; }

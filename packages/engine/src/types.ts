@@ -32,6 +32,94 @@ export interface Skill {
   criteria: Criterion[];
   /** Antal olika fall med självständigt visat kriterium som krävs. Pilotregel: 2. */
   requiredCases: number;
+  /** Antal av de fallen som måste vara prov. Saknas: 1. */
+  requiredProv?: number;
+  /** Nivån i kompetensmodellen, t.ex. "N08". Kopplar färdigheten till kategori och steg. */
+  niva?: string;
+}
+
+/** Var ett fall utspelar sig. Arenor utan intyg är övningsplatser: fallen där räknas inte mot godkänt. */
+export interface ArenaInfo {
+  id: string;
+  label: string;
+  intyg: boolean;
+}
+
+export interface CaseInfo {
+  id: string;
+  title: string;
+  arena: string;
+  /** Spelarens ansvarsnivå i fallet, t.ex. "samordnare". */
+  ansvar?: string;
+}
+
+/**
+ * Ett frivilligt sidouppdrag om en relation. "reparera" erbjuds när relationen blivit ansträngd, "buffra" när
+ * den är stabil nog att bygga vidare på. Uppdraget är genomfört när spelaren nått slutscenen, oavsett utfall.
+ */
+export interface Quest {
+  id: string;
+  kind: "reparera" | "buffra";
+  /** Personen relationen gäller. */
+  who: string;
+  label: string;
+  /** Varför uppdraget erbjuds, i spelarens ögon. */
+  why: string;
+  scene: string;
+  final: string;
+  when: (c: Ctx) => boolean;
+}
+
+export type CardKind = "kalla" | "citat" | "myt" | "metod" | "malkonflikt";
+
+/** Fördjupning bakom ett val: källa, citat, myt, pedagogiskt grepp eller målkonflikt. */
+export interface Card {
+  id: string;
+  kind: CardKind;
+  title: string;
+  text: string[];
+  /** Poster i forskningsregistret, t.ex. "22" eller "T27". */
+  refs: string[];
+  citat?: { text: string; upphov: string; kalla: string; status: "verifierat" | "felattribuerat" | "okant" };
+  /** Läsning för den som vill veta mer. Fullständiga referenser. */
+  lasMer?: string[];
+}
+
+/**
+ * Det medaljer får bygga på: vad spelaren gjorde. Varken flaggor, förtroende eller bedömningar finns med, så
+ * att ingen medalj kan ges för hur berättelsen slutade eller hur ett val bedömdes.
+ */
+export interface MedalFacts {
+  scenes: number;
+  cases: string[];
+  arenas: string[];
+  cardsRead: string[];
+  cardKindsRead: CardKind[];
+  questsDone: { id: string; kind: Quest["kind"] }[];
+  reflections: number;
+  /** Omval i övning. */
+  retries: number;
+}
+
+export interface Medal {
+  id: string;
+  kind: "utforskande" | "fordjupning" | "relation" | "reflektion" | "uthallighet";
+  label: string;
+  /** Iakttagelse i efterhand, t.ex. "Du läste tre källor bakom dina val." */
+  text: string;
+  earned: (m: MedalFacts) => boolean;
+}
+
+/** Ett diplom i en kategori på ett steg: alla färdigheter godkända, i tillräckligt många arenor med intyg. */
+export interface Diploma {
+  id: string;
+  label: string;
+  kategori: string;
+  steg: "A" | "B" | "C" | "D";
+  skills: string[];
+  arenas: number;
+  /** Nivåer i kategorin som saknar innehåll. Så länge listan inte är tom kan diplomet inte bli klart. */
+  pending?: string[];
 }
 
 export interface Criterion {
@@ -136,6 +224,8 @@ export interface Scene {
   hint?: string;
   /** Fråga efter valet. Svaret sparas för mänskliga bedömare och poängsätts inte av motorn. */
   reflect?: string;
+  /** Fördjupningskort som hör till scenen. Visas i återblicken. */
+  cards?: string[];
   /** Knutpunkt där anpassningen väljer nästa steg. Valen byggs av motorn. */
   knot?: boolean;
   end?: boolean;
@@ -167,6 +257,13 @@ export interface Course {
   /** Scen när inget erbjudande återstår. */
   finalScene: string;
   clockLabel: (minutes: number) => string;
+  arenas?: Record<string, ArenaInfo>;
+  /** Fallen med arena och titel. Ett fall som saknas här antas höra till en arena med intyg. */
+  cases?: Record<string, CaseInfo>;
+  quests?: Quest[];
+  cards?: Record<string, Card>;
+  medals?: Medal[];
+  diplomas?: Diploma[];
 }
 
 export interface PromiseState {
@@ -217,6 +314,10 @@ export interface WorldState {
   /** Scener där spelaren tagit stöd (ledtråd eller omval). */
   supported: string[];
   visited: string[];
+  /** Fördjupningskort spelaren har öppnat. */
+  opened: string[];
+  /** Antal omval i övning. */
+  retries: number;
   /** Scenen där spelaren fick veta varje fakta. Används för att visa det aktuella fallets kunskap. */
   factScene: Record<string, string>;
   /** Antal godtagna händelser. Nästa händelse måste ange samma nummer. */
@@ -249,6 +350,8 @@ export type GameEvent =
       reflection?: string;
     }
   | { kind: "hint"; seq: number }
+  /** Spelaren öppnade ett fördjupningskort. Påverkar varken berättelsen eller bedömningen. */
+  | { kind: "read"; seq: number; card: string }
   | { kind: "undo"; seq: number };
 
 /** En händelse innan den fått sitt nummer. */

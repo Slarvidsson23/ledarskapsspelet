@@ -11,6 +11,11 @@ import {
   step,
   summarize,
   view,
+  diplomas,
+  medalFacts,
+  medals,
+  questDone,
+  relations,
   type Course,
   type GameEvent,
 } from "../src/index.ts";
@@ -266,5 +271,168 @@ describe("återblick och utforskning", () => {
     expect(rep.deadEnds).toEqual([]);
     expect(rep.errors).toEqual([]);
     expect(rep.unreached).toEqual([]);
+  });
+});
+
+// Samma kurs med arenor, ett sidouppdrag, ett kort, en medalj och ett diplom.
+const meta: Course = {
+  ...course,
+  arenas: {
+    naringsliv: { id: "naringsliv", label: "Näringsliv", intyg: true },
+    offentlig: { id: "offentlig", label: "Offentlig sektor", intyg: true },
+    familj: { id: "familj", label: "Familj", intyg: false },
+  },
+  cases: {
+    S1: { id: "S1", title: "Start", arena: "naringsliv" },
+    O1: { id: "O1", title: "Övning", arena: "naringsliv" },
+    P1: { id: "P1", title: "Prov", arena: "naringsliv" },
+    Q1: { id: "Q1", title: "Sidouppdrag", arena: "naringsliv" },
+  },
+  cards: { k1: { id: "k1", kind: "myt", title: "Myt", text: ["..."], refs: ["T28"] } },
+  quests: [
+    {
+      id: "lin",
+      kind: "reparera",
+      who: "lin",
+      label: "Prata med Lin",
+      why: "Lin svarar kortare än förut.",
+      scene: "sq",
+      final: "sqslut",
+      when: (c) => c.trust("lin") < 0,
+    },
+  ],
+  medals: [
+    {
+      id: "relation",
+      kind: "relation",
+      label: "Lagade",
+      text: "Du tog ett sidouppdrag för att reparera en relation.",
+      earned: (m) => m.questsDone.some((q) => q.kind === "reparera"),
+    },
+    {
+      id: "myt",
+      kind: "fordjupning",
+      label: "Mytjägare",
+      text: "Du läste om en myt.",
+      earned: (m) => m.cardKindsRead.includes("myt"),
+    },
+  ],
+  diplomas: [{ id: "d1", label: "Diplom", kategori: "paverkan", steg: "B", skills: ["F1"], arenas: 2 }],
+  scenes: {
+    ...course.scenes,
+    b: {
+      ...course.scenes.b!,
+      choices: [
+        ...(course.scenes.b!.choices ?? []),
+        {
+          id: "ignorera",
+          label: "Strunta i Lin",
+          resolve: () => ({ effects: [{ t: "trust", who: "lin", d: -1 }], next: "knut" }),
+        },
+      ],
+    },
+    sq: {
+      id: "sq",
+      case: "Q1",
+      title: "Lin",
+      mode: "ovning",
+      body: () => [],
+      choices: [
+        {
+          id: "be",
+          label: "Be om ursäkt",
+          resolve: () => ({ effects: [{ t: "trust", who: "lin", d: 2 }], next: "sqslut" }),
+        },
+        { id: "forklara", label: "Förklara dig", resolve: () => ({ next: "sqslut" }) },
+      ],
+    },
+    sqslut: {
+      id: "sqslut",
+      case: "Q1",
+      title: "Efter",
+      mode: "ovning",
+      body: () => [],
+      choices: [{ id: "tillbaka", label: "Tillbaka", resolve: () => ({ next: "knut" }) }],
+    },
+  },
+};
+
+const read = (seq: number, card: string): GameEvent => ({ kind: "read", seq, card });
+const godkandVag = [
+  choose(0, "lova"),
+  choose(1, "hall"),
+  choose(2, "o-ovn"),
+  choose(3, "ok"),
+  choose(4, "o-prov"),
+  choose(5, "ok"),
+];
+
+describe("arenor och diplom", () => {
+  it("fall i en arena utan intyg syns men räknas inte mot godkänt", () => {
+    const fam: Course = {
+      ...meta,
+      cases: { ...meta.cases, O1: { id: "O1", title: "Övning", arena: "familj" } },
+    };
+    const sum = summarize(fam, replay(fam, godkandVag).state)[0]!;
+    const k2 = sum.crits.find((c) => c.crit.id === "K2")!;
+    expect(k2.cases).toEqual(["P1"]);
+    expect(k2.practiceCases).toEqual(["O1"]);
+    expect(sum.status).toBe("pagar");
+  });
+
+  it("ett diplom kräver fler arenor även när färdigheten är godkänd", () => {
+    const g = replay(meta, godkandVag);
+    expect(summarize(meta, g.state)[0]?.status).toBe("godkand");
+    const [d] = diplomas(meta, g.state);
+    expect(d?.status).toBe("pagar");
+    expect(d?.saknas.join(" ")).toContain("1 av 2 arenor");
+    const tva: Course = {
+      ...meta,
+      cases: { ...meta.cases, O1: { id: "O1", title: "Övning", arena: "offentlig" } },
+    };
+    expect(diplomas(tva, replay(tva, godkandVag).state)[0]?.status).toBe("klart");
+  });
+});
+
+describe("sidouppdrag och relationer", () => {
+  it("ett reparationsuppdrag erbjuds bara när relationen blivit ansträngd", () => {
+    const bra = replay(meta, [choose(0, "lova"), choose(1, "hall")]);
+    expect(view(meta, bra).choices.map((c) => c.id)).not.toContain("sq-lin");
+    const dalig = replay(meta, [choose(0, "lova"), choose(1, "ignorera")]);
+    expect(relations(meta, dalig.state)).toEqual([
+      { who: "lin", name: "Lin", value: -1, label: "anstrangd" },
+    ]);
+    expect(view(meta, dalig).choices.map((c) => c.id)).toContain("sq-lin");
+  });
+
+  it("uppdraget och medaljen räknas som genomförda oavsett hur det gick", () => {
+    for (const val of ["be", "forklara"]) {
+      const g = replay(meta, [choose(0, "lova"), choose(1, "ignorera"), choose(2, "sq-lin"), choose(3, val)]);
+      expect(questDone(g.state, meta.quests![0]!)).toBe(true);
+      expect(medals(meta, g.state).map((m) => m.id)).toContain("relation");
+    }
+  });
+});
+
+describe("fördjupningskort och medaljer", () => {
+  it("att läsa ett kort sparas, påverkar inte berättelsen och överlever ett omval", () => {
+    let g = replay(meta, [choose(0, "lova")]);
+    const scene = g.state.scene;
+    g = step(meta, g, read(1, "k1"));
+    expect(g.state.opened).toEqual(["k1"]);
+    expect(g.state.scene).toBe(scene);
+    g = step(meta, g, { kind: "undo", seq: 2 });
+    expect(g.state.opened).toEqual(["k1"]);
+    expect(g.state.retries).toBe(1);
+    expect(medals(meta, g.state).map((m) => m.id)).toContain("myt");
+    expect(() => step(meta, g, read(3, "finns-inte"))).toThrowError(EngineError);
+  });
+
+  it("medaljernas underlag innehåller varken flaggor, förtroende eller bedömningar", () => {
+    const f = medalFacts(meta, replay(meta, godkandVag).state);
+    const keys = Object.keys(f);
+    for (const forbjuden of ["flags", "trust", "observations", "known"])
+      expect(keys).not.toContain(forbjuden);
+    expect(f.arenas).toEqual(["naringsliv"]);
   });
 });

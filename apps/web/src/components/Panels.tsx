@@ -1,13 +1,19 @@
 import {
   certificates,
+  diplomas,
   forklara,
+  medals,
+  openQuests,
+  relations,
   knownBy,
   retrospect,
   summarize,
   view,
+  type EventInput,
   type Game,
   type Level,
 } from "@ledarskapsspelet/engine";
+import { KortLista } from "./Kort.tsx";
 import { castOrder, course, evidence } from "@ledarskapsspelet/content";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
@@ -17,13 +23,11 @@ export const LEVEL: Record<Level | "otillrackligt", string> = {
   otillrackligt: "Otillräckligt underlag",
 };
 
-const CASE_NAME: Record<string, string> = {
-  S1: "Leveransen på fredag",
-  P1: "Exporten klockan 14.00",
-  P2: "Schemat som beslutas i morgon",
-  P3: "Frågan som aldrig kom upp",
-  P4: "Analysen som blev din",
-};
+const CASE_NAME: Record<string, string> = Object.fromEntries(
+  Object.values(course.cases ?? {}).map((c) => [c.id, c.title]),
+);
+const arenaOf = (caseId: string) => course.arenas?.[course.cases?.[caseId]?.arena ?? ""];
+const RELATION = { anstrangd: "Ansträngd", stabil: "Stabil", stark: "Stark" };
 
 export function Sidebar({ game }: { game: Game }) {
   const v = view(course, game);
@@ -82,7 +86,13 @@ export function Sidebar({ game }: { game: Game }) {
   );
 }
 
-export function Retro({ game }: { game: Game }) {
+export function Retro({
+  game,
+  dispatch,
+}: {
+  game: Game;
+  dispatch: (ev: EventInput) => Promise<string | null>;
+}) {
   const entries = retrospect(course, game);
   const cases = [...new Set(entries.map((e) => course.scenes[e.scene]?.case ?? ""))].filter(
     (c) => c !== "knut",
@@ -97,7 +107,10 @@ export function Retro({ game }: { game: Game }) {
       {cases.length === 0 && <p>Inget har hänt än.</p>}
       {cases.map((c) => (
         <div key={c} className="retro-case">
-          <h3>{CASE_NAME[c] ?? c}</h3>
+          <h3>
+            {CASE_NAME[c] ?? c}
+            {arenaOf(c) && <span className="arena">{arenaOf(c)!.label}</span>}
+          </h3>
           <ol className="timeline">
             {entries
               .filter((e) => course.scenes[e.scene]?.case === c)
@@ -130,6 +143,18 @@ export function Retro({ game }: { game: Game }) {
                 </li>
               ))}
           </ol>
+          <KortLista
+            ids={[
+              ...new Set(
+                game.state.visited
+                  .filter((id) => course.scenes[id]?.case === c)
+                  .flatMap((id) => course.scenes[id]?.cards ?? []),
+              ),
+            ]}
+            game={game}
+            dispatch={dispatch}
+            rubrik="Fördjupning till fallet"
+          />
         </div>
       ))}
     </section>
@@ -190,6 +215,9 @@ export function Profile({ game }: { game: Game }) {
           </table>
         </div>
       ))}
+      <Diplom game={game} />
+      <Relationer game={game} />
+      <Medaljer game={game} />
       {certs.map((c) => (
         <div key={c.skill} className="cert">
           <h3>Internt intyg: {c.label}</h3>
@@ -208,6 +236,84 @@ export function Profile({ game }: { game: Game }) {
         </div>
       ))}
     </section>
+  );
+}
+
+function Diplom({ game }: { game: Game }) {
+  const ds = diplomas(course, game.state);
+  if (ds.length === 0) return null;
+  return (
+    <div className="skill">
+      <h3>Diplom</h3>
+      <p className="small">
+        Ett diplom gäller en kategori på ett steg. Det kräver att färdigheterna är godkända och visade i flera
+        arenor, eftersom det intygar att förmågan går att föra över. Familj, nära relationer och
+        självledarskap är övningsarenor och räknas inte.
+      </p>
+      <ul className="diplom">
+        {ds.map((d) => (
+          <li key={d.diploma.id} className={`dipl-${d.status}`}>
+            <strong>{d.diploma.label}</strong>{" "}
+            <span className={`badge st-${d.status === "klart" ? "godkand" : "pagar"}`}>
+              {d.status === "klart" ? "Klart" : "Pågår"}
+            </span>
+            {d.saknas.length > 0 && (
+              <ul className="small">
+                {d.saknas.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Relationer({ game }: { game: Game }) {
+  const rs = relations(course, game.state);
+  const quests = openQuests(course, game.state);
+  if (rs.length === 0) return null;
+  return (
+    <div className="skill">
+      <h3>Relationer</h3>
+      <p className="small">
+        Hur dina handlingar har påverkat förtroendet. Det bedöms inte, men en ansträngd relation kan öppna ett
+        sidouppdrag vid knutpunkten.
+      </p>
+      <ul className="relationer">
+        {rs.map((r) => (
+          <li key={r.who} className={`rel-${r.label}`}>
+            {r.name}: <strong>{RELATION[r.label]}</strong>
+            {quests.some((q) => q.who === r.who) && <span className="small"> · sidouppdrag finns</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Medaljer({ game }: { game: Game }) {
+  const ms = medals(course, game.state);
+  return (
+    <div className="skill">
+      <h3>Medaljer</h3>
+      <p className="small">
+        Medaljer visar vad du har gjort, aldrig hur det gick. De räknas inte mot diplom.
+      </p>
+      {ms.length === 0 ? (
+        <p className="small">Inga än.</p>
+      ) : (
+        <ul className="medaljer">
+          {ms.map((m) => (
+            <li key={m.id}>
+              <strong>{m.label}</strong> <span className="small">{m.text}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 

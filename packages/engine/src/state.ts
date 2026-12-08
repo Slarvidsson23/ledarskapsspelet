@@ -11,6 +11,7 @@ import {
   type Effect,
   type GameEvent,
   type Outcome,
+  type Quest,
   type Scene,
   type WorldState,
 } from "./types.ts";
@@ -164,6 +165,8 @@ export function newGame(course: Course): Game {
     supported: [],
     visited: [],
     factScene: {},
+    opened: [],
+    retries: 0,
     seq: 0,
     finished: false,
   };
@@ -171,23 +174,37 @@ export function newGame(course: Course): Game {
   return { state: s, stack: [] };
 }
 
-/** Valen vid en knutpunkt byggs av anpassningen. */
+/** Sidouppdrag som går att ta nu: villkoret uppfyllt och uppdraget inte påbörjat. */
+export function openQuests(course: Course, s: WorldState): Quest[] {
+  const c = ctx(course, s);
+  return (course.quests ?? []).filter((q) => !s.visited.includes(q.scene) && q.when(c));
+}
+
+/** Valen vid en knutpunkt byggs av anpassningen. Sidouppdrag kommer efter förslagen och är frivilliga. */
 function knotChoices(course: Course, s: WorldState): Choice[] {
   const recs = recommend(course, s);
-  if (recs.length === 0)
-    return [
-      {
-        id: "avsluta",
-        label: "Avsluta och se din profil",
-        resolve: () => ({ next: course.finalScene, log: "Du avslutade omgången." }),
-      },
-    ];
-  return recs.map((r) => ({
-    id: r.offer.id,
-    label: r.offer.label,
-    detail: r.why,
-    resolve: () => ({ next: r.offer.scene, log: `Du valde: ${r.offer.label}.` }),
+  const main: Choice[] =
+    recs.length === 0
+      ? [
+          {
+            id: "avsluta",
+            label: "Avsluta och se din profil",
+            resolve: () => ({ next: course.finalScene, log: "Du avslutade omgången." }),
+          },
+        ]
+      : recs.map((r) => ({
+          id: r.offer.id,
+          label: r.offer.label,
+          detail: r.why,
+          resolve: () => ({ next: r.offer.scene, log: `Du valde: ${r.offer.label}.` }),
+        }));
+  const side: Choice[] = openQuests(course, s).map((q) => ({
+    id: `sq-${q.id}`,
+    label: `Sidouppdrag: ${q.label}`,
+    detail: q.why,
+    resolve: () => ({ next: q.scene, log: `Du tog sidouppdraget: ${q.label}.` }),
   }));
+  return [...main, ...side];
 }
 
 export function availableChoices(course: Course, s: WorldState): Choice[] {
@@ -260,6 +277,9 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
       throw new EngineError("NO_UNDO", "I ett prov ligger valen fast.");
     const s = clone(prev);
     s.seq = game.state.seq + 1;
+    // Det spelaren läst och hur många omval som gjorts följer med: omvalet ändrar valet, inte historiken.
+    s.opened = [...game.state.opened];
+    s.retries = game.state.retries + 1;
     if (!s.supported.includes(s.scene)) s.supported.push(s.scene);
     s.log.push({
       seq: s.seq,
@@ -273,6 +293,14 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
 
   const s = clone(game.state);
   const scene = sceneOf(course, s.scene);
+  // Kort går att läsa också när omgången är slut, t.ex. från återblicken.
+  if (ev.kind === "read") {
+    if (!course.cards?.[ev.card]) throw new EngineError("INVALID", `Kortet ${ev.card} finns inte.`);
+    if (!s.opened.includes(ev.card)) s.opened.push(ev.card);
+    s.seq += 1;
+    return { state: s, stack: game.stack };
+  }
+
   if (s.finished) throw new EngineError("FINISHED", "Omgången är avslutad.");
 
   if (ev.kind === "hint") {

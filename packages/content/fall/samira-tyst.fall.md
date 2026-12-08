@@ -1,0 +1,189 @@
+---
+fall: SQ1
+titel: Samira har blivit tyst
+arena: naringsliv
+ansvar: samordnare
+sidouppdrag: reparera
+gäller: samira
+etikett: Samira har blivit tyst
+varför: Samira säger mindre än förut. Relationen tog skada på torsdagen och har inte lagats.
+villkor: förtroende samira < 0
+slutscen: SQ1.slut
+---
+
+// Ett frivilligt reparationsuppdrag. Erbjuds bara när förtroendet mellan spelaren och Samira är ansträngt.
+// Bedömningen gäller färdigheten F2 (ansvar, lyssna, hålla). Medaljen ges när uppdraget är genomfört, oavsett
+// hur samtalet går.
+
+## fakta
+sq1_tyst: Samira har inte sagt något på de två senaste mötena.
+sq1_foljd: Samira har slutat ta upp avvikelser innan hon är helt säker, för att slippa stå ensam igen.
+sq1_overens: Du och Samira har kommit överens om hur nästa avvikelse ska tas upp.
+
+## SQ1.start: Måndagsmötet
+läge: övning
+klocka: måndag vecka 2 09.40
+nytt fall: ja
+kort: kalla_reparation
+ledtråd: Vad gjorde du själv i torsdags? Börja där, inte i hur Samira verkar må.
+
+Måndagsmötet är slut. Erik gick igenom veckans leveranser. Samira satt längst bort och sa ingenting.
+
+tanke: Förra månaden var det hon som hittade felen i kundregistret. I dag frågade ingen henne, och hon sa inget själv.
+
+Hon tar sin laptop och går mot dörren.
+
+### val prata: Be om tio minuter på tu man hand
+tid: 10
+lär: du: sq1_tyst
+logg: Du bad Samira om tio minuter.
+nästa: SQ1.samtal
+
+### val chatt: Skriv i chatten: ”Allt bra? Du var tyst i dag.”
+tid: 2
+lär: du: sq1_tyst
+följd: Samira svarar efter en timme: ”Japp, allt bra.”
+logg: Du skrev till Samira i chatten.
+nästa: SQ1.chatt
+
+### val vanta: Låt det vara. Det brukar gå över.
+logg: Du lät det vara.
+nästa: SQ1.slut
+
+## SQ1.chatt: Japp, allt bra
+läge: övning
+
+samira: ”Japp, allt bra.”
+
+tanke: Svaret säger inget. Frågan gjorde det lätt för henne att inte säga något.
+
+### val prata: Gå bort till henne och be om tio minuter ändå
+tid: 10
+logg: Du bad Samira om tio minuter efter chattsvaret.
+nästa: SQ1.samtal
+
+### val lat: Ta svaret för vad det är
+logg: Du tog svaret för vad det var.
+nästa: SQ1.slut
+
+## SQ1.samtal: Ett litet rum
+läge: övning
+kort: myt_7_38_55
+
+Ni sätter er i det lilla mötesrummet. Samira lägger händerna på bordet och väntar.
+
+samira: ”Vad gäller det?”
+
+### val namnge: ”I torsdags lät jag Erik ta upp ditt fynd inför alla innan du hunnit kontrollera det. Det borde jag ha stoppat.”
+sätt: sq1_namngav
+förtroende: samira +1
+bedöm: F2.R1 visat: Du sa vad du själv gjorde, när och inför vilka, utan att förklara bort det. Samira behövde inte gissa vad du menade.
+logg: Du sa vad du gjorde i torsdags.
+nästa: SQ1.lyssna
+
+### val ledsen: ”Jag är ledsen om torsdagen blev jobbig för dig.”
+bedöm: F2.R1 delvis: Ursäkten handlar om hur hon tog det, inte om vad du gjorde. Det lämnar åt Samira att peka ut din del.
+logg: Du sa att du var ledsen om det blev jobbigt.
+nästa: SQ1.lyssna
+
+### val erik: ”Erik borde inte ha tagit upp det där inför alla.”
+förtroende: samira -1
+bedöm: F2.R1 ej: Det kan stämma att Erik gjorde fel, men du var den som kunde ha stoppat det. Nu ligger ansvaret hos någon som inte är i rummet.
+logg: Du sa att Erik borde ha låtit bli.
+nästa: SQ1.lyssna
+
+## SQ1.lyssna: Vad det ledde till
+läge: övning
+
+[om sq1_namngav] Samira tittar upp. Det dröjer innan hon säger något.
+
+[om inte sq1_namngav] Samira nickar långsamt men säger inget.
+
+### val fraga: Fråga vad torsdagen har betytt för henne sedan dess, och vänta på svaret
+tid: 10
+lär: du: sq1_foljd
+sätt: sq1_lyssnade
+förtroende: samira +1
+bedöm: F2.R2 visat: Du frågade efter följden och lät tystnaden vara. Det var först då Samira berättade att hon slutat ta upp avvikelser.
+logg: Du frågade vad torsdagen har betytt och väntade.
+nästa: SQ1.forslag
+
+### val forklara: Förklara hur pressad du var i torsdags, så att hon förstår
+tid: 5
+bedöm: F2.R2 ej: Förklaringen tog samtalet tillbaka till dig. Samira fick ingen möjlighet att berätta vad som hände sedan.
+logg: Du förklarade hur pressad du var i torsdags.
+nästa: SQ1.forslag
+
+## SQ1.forslag: Hur det blir nästa gång
+läge: övning
+kort: malkonflikt_skydda_synas
+reflektion: Vilket förslag valde du, och vad offrade du med det?
+
+[om sq1_lyssnade] samira: ”Jag har slutat ta upp saker innan jag är helt säker. Det känns inte värt det.”
+
+[om sq1_lyssnade] tanke: Det var det hon behövde säga. Det får följder långt efter torsdagen.
+
+[om inte sq1_lyssnade] Samira ser på klockan.
+
+Du behöver föreslå något som gör nästa gång annorlunda. Två förslag är rimliga, och de ger olika saker.
+
+### val sjalv: Föreslå att hon tar upp nästa avvikelse själv på måndagsmötet, och att ni går igenom den en kvart innan
+tid: 3
+sätt: sq1_forslag = sjalv
+lär: du, samira: sq1_overens
+logg: Du föreslog att Samira tar upp nästa avvikelse själv, med en genomgång en kvart innan.
+nästa: SQ1.veckan
+
+### val via_dig: Föreslå att hon skickar avvikelser till dig först, så tar du upp dem och säger att de är hennes
+tid: 3
+sätt: sq1_forslag = via_dig
+lär: du, samira: sq1_overens
+logg: Du föreslog att Samira skickar avvikelser till dig, och att du tar upp dem i hennes namn.
+nästa: SQ1.veckan
+
+### val inget: ”Säg till om det är något, så löser vi det.”
+bedöm: F2.R3 ej: Erbjudandet låter generöst men lägger allt på Samira. Det finns inget att hålla.
+logg: Du sa att Samira kan säga till.
+nästa: SQ1.slut
+
+## SQ1.veckan: Torsdag samma vecka
+läge: övning
+klocka: torsdag vecka 2 16.10
+
+notis: Samira, 16.08: ”Jag har hittat något i novemberunderlaget. Tre kunder har fått fel moms. Kan vi ta det på måndag?”
+
+[om sq1_forslag = sjalv] tanke: Det är det ni kom överens om: en genomgång en kvart innan, sedan tar hon upp det själv.
+
+[om sq1_forslag = via_dig] tanke: Det är det ni kom överens om: hon skickar det till dig, och du tar upp det.
+
+Du har två timmars arbete kvar innan helgen, och offerten till Hallbergs måste ut i kväll.
+
+### val hall: Svara att det blir som ni sa, och boka kvarten på måndag nu
+tid: 3
+sätt: sq1_holl
+förtroende: samira +1
+bedöm: F2.R3 visat: Du höll överenskommelsen den första gången den kostade något, en torsdag när du hade annat att göra. Det är där en överenskommelse blir verklig.
+logg: Du bokade kvarten på måndag direkt.
+nästa: SQ1.slut
+
+### val senare: Svara ”Bra! Vi tar det när det lugnat sig.”
+förtroende: samira -1
+bedöm: F2.R3 ej: Överenskommelsen gällde precis det här tillfället. Att skjuta upp utan tid gör den till ett löfte som inte hölls.
+logg: Du skrev att ni tar det när det lugnat sig.
+nästa: SQ1.slut
+
+## SQ1.slut: Efteråt
+läge: övning
+
+[om sq1_holl och sq1_forslag = sjalv] På måndagen tar Samira upp momsfelet själv. Hon pratar i två minuter och svarar på Eriks frågor. Efteråt säger hon att kvarten innan hjälpte.
+
+[om sq1_holl och sq1_forslag = via_dig] På måndagen tar du upp momsfelet och säger att Samira hittade det. Erik frågar henne om detaljerna, och hon svarar kort. Hon står inte längre ensam med sina fynd, men hon tar inte heller upp dem själv.
+
+[om besökt SQ1.veckan och inte sq1_holl] Momsfelet blir liggande. Två veckor senare hittar kunden det själv.
+
+[om inte besökt SQ1.veckan] Veckan går. Samira fortsätter att vara tyst på mötena.
+
+tanke: Sidouppdraget är klart. Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.
+
+### val tillbaka: Tillbaka till knutpunkten
+nästa: knut

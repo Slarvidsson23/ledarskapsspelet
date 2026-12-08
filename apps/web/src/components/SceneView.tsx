@@ -3,6 +3,7 @@ import { preview, view, type EventInput, type Game } from "@ledarskapsspelet/eng
 import { course } from "@ledarskapsspelet/content";
 import { Composer } from "./Composer.tsx";
 import { Besked } from "./Panels.tsx";
+import { KortLista } from "./Kort.tsx";
 
 interface Props {
   game: Game;
@@ -99,6 +100,10 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
           <Besked game={game} kort />
         </div>
       )}
+      {/* Teorin kommer efter valen: kort visas i scenen bara där inget bedöms. Övriga finns i återblicken. */}
+      {(v.knot || v.finished) && (
+        <KortLista ids={course.scenes[v.sceneId]?.cards ?? []} game={game} dispatch={dispatch} />
+      )}
       {v.knot && (
         <div className="knot-links">
           <button className="btn ghost" onClick={onRetro}>
@@ -132,19 +137,21 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
           )}
 
           <ul className={v.knot ? "choices knot" : "choices"}>
-            {v.choices.map((c) => (
-              <li key={c.id}>
-                <button
-                  className="choice"
-                  disabled={busy}
-                  onClick={() => send({ kind: "choose", choice: c.id })}
-                >
-                  <span className="choice-label">{c.label}</span>
-                  {c.detail && <span className="choice-detail">{c.detail}</span>}
-                  {minutes(c.minutes) && <span className="choice-time">{minutes(c.minutes)}</span>}
-                </button>
-              </li>
-            ))}
+            {v.choices
+              .filter((c) => !c.id.startsWith("sq-"))
+              .map((c) => (
+                <li key={c.id}>
+                  <button
+                    className="choice"
+                    disabled={busy}
+                    onClick={() => send({ kind: "choose", choice: c.id })}
+                  >
+                    <span className="choice-label">{c.label}</span>
+                    {c.detail && <span className="choice-detail">{c.detail}</span>}
+                    {minutes(c.minutes) && <span className="choice-time">{minutes(c.minutes)}</span>}
+                  </button>
+                </li>
+              ))}
             {v.compose.map((c) => (
               <li key={c.id}>
                 {open === c.id ? (
@@ -165,6 +172,31 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
               </li>
             ))}
           </ul>
+
+          {v.knot && v.choices.some((c) => c.id.startsWith("sq-")) && (
+            <>
+              <h3 className="actions-title">Sidouppdrag</h3>
+              <p className="small">
+                Frivilliga. De handlar om en relation och påverkar inte vilka förslag du får ovanför.
+              </p>
+              <ul className="choices knot side">
+                {v.choices
+                  .filter((c) => c.id.startsWith("sq-"))
+                  .map((c) => (
+                    <li key={c.id}>
+                      <button
+                        className="choice"
+                        disabled={busy}
+                        onClick={() => send({ kind: "choose", choice: c.id })}
+                      >
+                        <span className="choice-label">{c.label.replace(/^Sidouppdrag: /, "")}</span>
+                        {c.detail && <span className="choice-detail">{c.detail}</span>}
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            </>
+          )}
 
           {error && (
             <p className="error" role="alert">
