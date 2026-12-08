@@ -34,6 +34,8 @@ tanke: Förra månaden var det hon som hittade felen i kundregistret. I dag frå
 
 Hon tar sin laptop och går mot dörren.
 
+[om ps1_beslut = tystnaden] Innan hon fäller ihop locket stänger hon ett dokument som du inte hinner se.
+
 ### val prata: Be om tio minuter på tu man hand
 tid: 10
 lär: du: sq1_tyst

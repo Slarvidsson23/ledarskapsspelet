@@ -32,6 +32,10 @@ kort: kalla_rutiner
 
 lin: ”Det där med oktoberfelet. Jag vill inte att det hänger på tur nästa gång. Kan du ta fram ett förslag till fredag?”
 
+[om pl1_beslut = kontroll] lin: ”Och jag vill se förslaget innan det gäller. Allt går via mig just nu.”
+
+[om pl1_beslut = slappa] lin: ”Ni som gör jobbet vet bäst hur det ska se ut. Jag vill bara veta när det är bestämt.”
+
 tanke: Du har en full vecka redan.
 
 ### val monster: Gå igenom det senaste halvårets leveranser och se hur avvikelser kom fram
@@ -65,6 +69,14 @@ ledtråd: Vilka ska använda det här, och vem beslutar?
 [om vet du g1_monster] tanke: Alla tre gångerna fanns det någon som hade sett felet. Ingen av dem var med på måndagsmötet när det var dags.
 
 Du har ett utkast i huvudet. Fredag är om två dagar.
+
+[om ps1_beslut = rosten] samira: ”Jag har skrivit ner vad som hade hjälpt mig i oktober. Tre punkter. Om det är till någon nytta.”
+
+[om ps1_beslut = tystnaden] Samira säger att hon inte har något att tillägga. Hon säger det lite för fort.
+
+[om pe1_beslut = dela] erik: ”Jag har redan en kontroll i koden som varnar om en månad kommer in två gånger. Den kan vara en del av det här.”
+
+[om pe1_beslut = grind] Erik sitter med armarna i kors. Han har inte sagt något om källdatan sedan i oktober.
 
 ### val tillsammans: Bjud in Samira, Erik och Nils från kvällsskiftet till en halvtimme, och visa Lin förslaget innan fredag
 detalj: Kostar två timmars samlad arbetstid, och Erik tycker att det är onödigt.

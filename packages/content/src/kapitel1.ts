@@ -386,13 +386,15 @@ const kontrollSamira: Scene = {
     { t: "trust", who: "samira", d: 1 },
   ],
   body: () => [
-    n("Ni sätter er med Samiras två flikar. Det tar tio minuter."),
+    n(
+      "Ni sätter er med Samiras två flikar. Hon pekar med pennan men rör aldrig skärmen, som om den inte vore hennes.",
+    ),
     say(
       "samira",
       "”Titta här. Tre av fyra terminaler har exakt dubbelt så många rader i oktober. Exakt. Det är inte fler leveranser, det är samma leveranser två gånger.”",
     ),
     n(
-      "Den andra avvikelsen, kostnaden per enhet, kan ni inte förklara utan källtabellerna. Det kan bara Erik.",
+      "Sedan scrollar hon till kostnaden per enhet och stannar. Den går inte att förklara utan källtabellerna. Hon tittar inte mot Erik, men ni vet båda vems tabeller det är.",
     ),
     tanke("Klockan är 14.45. Lin sitter kvar i telefon med rapporten uppe."),
   ],
@@ -439,7 +441,9 @@ const erikTidig: Scene = {
     { t: "set", k: "fel_bekraftat", v: true },
   ],
   body: () => [
-    n("Erik kör en fråga mot källtabellerna. Det går fort."),
+    n(
+      "Erik kör en fråga mot källtabellerna. Han skriver den utan att titta på tangenterna, som någon som har skrivit den hundra gånger.",
+    ),
     say(
       "erik",
       "”Oktober kom in i den andra körningen.” Han lutar sig bakåt. ”Den är dubbel. Hela oktober. Det är min migrering.”",
@@ -1096,7 +1100,9 @@ const hub: Scene = {
   setClock: T(FRE, 13, 0),
   body: (c) =>
     when(
-      n("Lunchen är över. Du har en timme utan möten."),
+      n(
+        "Lunchen är över. Du har en timme utan möten. Samiras stol står inskjuten vid hennes skrivbord, som varje dag.",
+      ),
       c.is("nordfrakt_samira") &&
         n("Nordfrakt hölls kvar. Lin berättar att Samira kom till henne själv, med sex minuter kvar."),
       behovSamira(c) &&

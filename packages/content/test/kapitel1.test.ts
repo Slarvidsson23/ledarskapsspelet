@@ -241,7 +241,14 @@ describe("provfallen efter kapitlet", () => {
   // Att utforska alla ordningar mellan fallen samtidigt växer kombinatoriskt utan att pröva något mer.
   const erbjudanden = course.offers.map((o) => o.id);
   const fallStart = (offer: string): Game | undefined => {
-    const leaf = chapterLeaves.find((g) => recommend(course, g.state).some((r) => r.offer.id === offer));
+    let leaf = chapterLeaves.find((g) => recommend(course, g.state).some((r) => r.offer.id === offer));
+    // Perspektiv som bygger på ett senare fall: låt det fallet vara spelat, med dess startscen besökt.
+    const o = course.offers.find((x) => x.id === offer);
+    if (!leaf && o?.kind === "perspektiv" && o.efter) {
+      const forsta = Object.keys(course.scenes).find((id) => course.scenes[id]?.case === o.efter)!;
+      const g0 = chapterLeaves[0]!;
+      leaf = { ...g0, state: { ...g0.state, visited: [...g0.state.visited, forsta] } };
+    }
     return leaf && step(course, leaf, { kind: "choose", seq: leaf.state.seq, choice: offer });
   };
 
@@ -336,7 +343,7 @@ describe("bedömningen går att slutföra", () => {
     "I1.mira3": { choice: "ikvall" },
     "I1.jonna": { choice: "ring" },
     "I1.samtal": { choice: "utan_namn" },
-    "I1.tobias": { choice: "bakom" },
+    "I1.henrik": { choice: "bakom" },
     "I1.kvall": { choice: "skicka" },
     "I1.jonna_kvall": { choice: "vidare" },
     "I1.mote": { choice: "slut" },
@@ -394,6 +401,13 @@ describe("bedömningen går att slutföra", () => {
     "PE1.efter": { choice: "vidare" },
     "PE1.kvall": { choice: "kod" },
     "PE1.slut": { choice: "tillbaka" },
+    "PV1.start": { choice: "fraga_nagon" },
+    "PV1.fragan": { choice: "vidare" },
+    "PV1.slut": { choice: "tillbaka" },
+    "PB1.start": { choice: "vidare" },
+    "PB1.mitt": { choice: "vidare" },
+    "PB1.motet": { choice: "rad" },
+    "PB1.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {

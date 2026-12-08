@@ -43,11 +43,27 @@ export const fall_halvaret: FallFil = {
       freshCase: true,
       cards: ["kalla_halla"],
       hint: "Hur vet du att den fungerar?",
-      body: () => [
+      body: (c) => [
         {
           who: "lin",
           text: "”Den där listan för avvikelser. Används den fortfarande? Jag har inte hört något klagomål.”",
         },
+        ...(c.flag("ps1_beslut") === "rosten"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Samira skriver nästan aldrig i listan längre. Hon tar upp saker direkt på mötena. Det syns inte i listan, och det är inte ett problem.",
+              },
+            ]
+          : []),
+        ...(c.flag("pe1_beslut") === "dela"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Nils lärde sig källtabellerna av Erik i höstas. När Nils slutade tog han en del av det med sig.",
+              },
+            ]
+          : []),
       ],
       choices: [
         {
@@ -224,6 +240,7 @@ export const fall_halvaret: FallFil = {
                 why: "Hon fick en plan med en ägare och ett datum, inte bara en påminnelse.",
                 refs: ["75"],
               },
+              { t: "set", k: "l1_agarskap_vera", v: true },
             ],
             observe: [
               {

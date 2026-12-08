@@ -22,11 +22,11 @@ export const fall_betygslistan: FallFil = {
       id: "nora",
       name: "Nora Ali",
       role: "lärare, nyexaminerad",
-      mandate: "Såg felet i betygsunderlaget. Göran är hennes handledare. Kan inte ändra något i betygen.",
+      mandate: "Såg felet i betygsunderlaget. Gunnar är hennes handledare. Kan inte ändra något i betygen.",
     },
-    goran: {
-      id: "goran",
-      name: "Göran Sund",
+    gunnar: {
+      id: "gunnar",
+      name: "Gunnar Sund",
       role: "arbetslagsledare",
       mandate: "Byggde betygsunderlaget. På studieresa till torsdag kväll och svarar sällan i telefon.",
     },
@@ -63,13 +63,13 @@ export const fall_betygslistan: FallFil = {
         },
         {
           kind: "tanke" as const,
-          text: "Maria fastställer betygen på fredag klockan tolv. Göran byggde underlaget, och han är på studieresa till torsdag kväll.",
+          text: "Maria fastställer betygen på fredag klockan tolv. Gunnar byggde underlaget, och han är på studieresa till torsdag kväll.",
         },
         ...(c.is("x1_fragad")
           ? [
               {
                 who: "nora",
-                text: "”Säg att det är något arbetslaget sett, inte att det kommer från mig. Göran är min handledare.”",
+                text: "”Säg att det är något arbetslaget sett, inte att det kommer från mig. Gunnar är min handledare.”",
               },
             ]
           : []),
@@ -178,7 +178,7 @@ export const fall_betygslistan: FallFil = {
         {
           id: "nora",
           label:
-            "Mejla Maria i dag: ”Nora har hittat ett fel i Görans betygsunderlag. Elever som skulle göra om provet har fått F. Kan fastställandet vänta?”",
+            "Mejla Maria i dag: ”Nora har hittat ett fel i Gunnars betygsunderlag. Elever som skulle göra om provet har fått F. Kan fastställandet vänta?”",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -207,7 +207,7 @@ export const fall_betygslistan: FallFil = {
               },
             ],
             next: "X1.slut",
-            log: "Du mejlade Maria att Nora hittat ett fel i Görans underlag.",
+            log: "Du mejlade Maria att Nora hittat ett fel i Gunnars underlag.",
           }),
         },
         {
@@ -237,18 +237,18 @@ export const fall_betygslistan: FallFil = {
           }),
         },
         {
-          id: "goran",
-          label: "Sms:a Göran på resan och be honom rätta formeln",
+          id: "gunnar",
+          label: "Sms:a Gunnar på resan och be honom rätta formeln",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
-            effects: [{ t: "set", k: "x1_vag", v: "goran" }],
+            effects: [{ t: "set", k: "x1_vag", v: "gunnar" }],
             observe: [
               {
                 skill: "F1",
                 crit: "K1",
                 level: "delvis",
-                why: "Göran kan rätta formeln, men han kan inte stoppa fastställandet, och han är svår att nå.",
+                why: "Gunnar kan rätta formeln, men han kan inte stoppa fastställandet, och han är svår att nå.",
               },
               {
                 skill: "F1",
@@ -259,7 +259,7 @@ export const fall_betygslistan: FallFil = {
               { skill: "F1", crit: "K3", level: "visat", why: "Nora nämns inte." },
             ],
             next: "X1.slut",
-            log: "Du sms:ade Göran om formeln.",
+            log: "Du sms:ade Gunnar om formeln.",
           }),
         },
         {
@@ -311,7 +311,7 @@ export const fall_betygslistan: FallFil = {
         ...(c.flag("x1_vag") === "nora"
           ? [
               {
-                text: "Maria skjuter upp fastställandet. På måndagen frågar Göran Nora varför hon inte kom till honom först.",
+                text: "Maria skjuter upp fastställandet. På måndagen frågar Gunnar Nora varför hon inte kom till honom först.",
               },
             ]
           : []),
@@ -322,10 +322,10 @@ export const fall_betygslistan: FallFil = {
               },
             ]
           : []),
-        ...(c.flag("x1_vag") === "goran"
+        ...(c.flag("x1_vag") === "gunnar"
           ? [
               {
-                text: "Göran svarar på torsdag kväll. Han rättar formeln, men Maria vet inget och har redan börjat föra in betygen.",
+                text: "Gunnar svarar på torsdag kväll. Han rättar formeln, men Maria vet inget och har redan börjat föra in betygen.",
               },
             ]
           : []),

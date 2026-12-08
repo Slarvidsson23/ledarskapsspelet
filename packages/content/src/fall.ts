@@ -380,7 +380,7 @@ const p2: Scene[] = [
         "marcus",
         "”Hon har rätt. Helgregeln slår ut nattsjuksköterskan när fredagen är röd dag. Det blir fyra helger nästa år.” Han ser på Aisha. ”Snyggt.”",
       ),
-      n("Aisha ser lättad ut och lite rädd på samma gång."),
+      n("Aisha andas ut. Sedan tittar hon mot dörren, som om någon kunde ha hört."),
     ],
     compose: [
       {
@@ -764,7 +764,8 @@ const p4: Scene[] = [
             "”Jag har sökt tjänsten som senioranalytiker. Ett mejl till ledningsgruppen i efterhand hjälper inte mycket. Jag vill presentera uppföljningen själv nästa månad, så att de ser vad jag kan.”",
           ),
         c.flag("p4_lyssna") === "anta" && say("karim", "”Irriterad är fel ord. Men okej. Vad gör vi nu?”"),
-        c.flag("p4_lyssna") === "inget" && n("Karim väntar på vad du ska säga."),
+        c.flag("p4_lyssna") === "inget" &&
+          n("Karim väntar på vad du ska säga. Han har lagt telefonen med skärmen nedåt."),
       ),
     choices: [
       {
@@ -910,7 +911,7 @@ const p4: Scene[] = [
           notis("Ledningsgruppen: Tack för förtydligandet. Hälsa Karim att analysen var bra."),
         c.flag("brutet:p4_mejl") === true || c.flag("brutet:p4_fraga_lena") === true
           ? n("Karim frågar inte igen. Han hälsar, men han berättar inte längre vad han arbetar med.")
-          : n("Karim nickar åt dig vid kaffemaskinen."),
+          : n("Karim nickar åt dig vid kaffemaskinen och håller upp en kopp: ”Vill du ha?”"),
         tanke("Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick."),
       ),
     choices: [{ id: "tillbaka", label: "Tillbaka till knutpunkten", resolve: () => ({ next: "knut" }) }],

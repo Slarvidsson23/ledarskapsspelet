@@ -37,7 +37,7 @@ export const fall_samira_tyst: FallFil = {
       freshCase: true,
       cards: ["kalla_reparation"],
       hint: "Vad gjorde du själv i torsdags? Börja där, inte i hur Samira verkar må.",
-      body: () => [
+      body: (c) => [
         {
           text: "Måndagsmötet är slut. Erik gick igenom veckans leveranser. Samira satt längst bort och sa ingenting.",
         },
@@ -46,6 +46,9 @@ export const fall_samira_tyst: FallFil = {
           text: "Förra månaden var det hon som hittade felen i kundregistret. I dag frågade ingen henne, och hon sa inget själv.",
         },
         { text: "Hon tar sin laptop och går mot dörren." },
+        ...(c.flag("ps1_beslut") === "tystnaden"
+          ? [{ text: "Innan hon fäller ihop locket stänger hon ett dokument som du inte hinner se." }]
+          : []),
       ],
       choices: [
         {

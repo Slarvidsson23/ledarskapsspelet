@@ -31,6 +31,10 @@ kort: kalla_halla
 
 lin: ”Den där listan för avvikelser. Används den fortfarande? Jag har inte hört något klagomål.”
 
+[om ps1_beslut = rosten] tanke: Samira skriver nästan aldrig i listan längre. Hon tar upp saker direkt på mötena. Det syns inte i listan, och det är inte ett problem.
+
+[om pe1_beslut = dela] tanke: Nils lärde sig källtabellerna av Erik i höstas. När Nils slutade tog han en del av det med sig.
+
 ### val kolla: Titta på hur många rader listan fått per månad, och fråga två på kvällsskiftet om de använder den
 detalj: Kostar en timme.
 tid: 60
@@ -97,6 +101,7 @@ Lin har en kvart för listan på fredagens möte.
 detalj: Kostar två timmar nu, och Lin måste lita på att Vera håller i den.
 tid: 120
 förtroende: lin +1 | Hon fick en plan med en ägare och ett datum, inte bara en påminnelse. | 75
+sätt: l1_agarskap_vera
 bedöm: F4.H3 visat: Rutinen justerades med dem som använder den, någon på plats äger den, och det finns ett datum för nästa uppföljning.
 logg: Du lät Vera äga listan, med introduktion för nya och en genomgång med Lin varje månad.
 nästa: L1.slut

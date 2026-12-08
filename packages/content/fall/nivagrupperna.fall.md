@@ -6,7 +6,7 @@ ansvar: samordnare
 erbjudande: kapitel
 etikett: Nytt kapitel: Nivågrupperna
 varför: Ett nytt sammanhang. Du är lagledare i en idrottsförening och ska genomföra ett beslut som någon annan har fattat. Diplomen kräver att förmågan visas i mer än en arena.
-uppdrag: Du är lagledare, ideellt. Tobias äger listorna. De går ut till föräldrarna söndag klockan 18.
+uppdrag: Du är lagledare, ideellt. Henrik äger listorna. De går ut till föräldrarna söndag klockan 18.
 ---
 
 // Kapitel i idrottsarenan (fas 2). Prövar F1 (föra en invändning vidare) och F2 (reparera förtroende) i en ny
@@ -16,10 +16,10 @@ uppdrag: Du är lagledare, ideellt. Tobias äger listorna. De går ut till för�
 ## person jonna
 namn: Jonna Ek
 roll: assisterande tränare, 19 år
-mandat: Har spelat i klubben sedan hon var sju. Tobias var hennes tränare i sex år. Inget mandat över listorna.
+mandat: Har spelat i klubben sedan hon var sju. Henrik var hennes tränare i sex år. Inget mandat över listorna.
 
-## person tobias
-namn: Tobias Ahlgren
+## person henrik
+namn: Henrik Ahlgren
 roll: sportansvarig i styrelsen
 mandat: Gjorde nivågrupperna och skickar ut dem till föräldrarna. Kan ändra listorna och flytta utskicket.
 
@@ -36,9 +36,9 @@ mandat: Miras dotter. Brukar vara först på plan.
 ## fakta
 i1_lofte_mira: Du lovade Mira i torsdags att ringa i fredags om Alva får vara med i cupen. Du ringde inte.
 i1_listorna: Nivågrupperna bygger på testdagen den 2 november. Alva, Elias och Noor var sjuka då och hamnade i grupp 3.
-i1_utskick: Tobias skickar listorna till alla föräldrar i morgon, söndag klockan 18.00.
+i1_utskick: Henrik skickar listorna till alla föräldrar i morgon, söndag klockan 18.00.
 i1_vet_inte: Ni vet inte om fler barn saknade resultat från testdagen.
-i1_jonna_orolig: Jonna vill inte att det ska se ut som att hon sågar Tobias, som var hennes tränare.
+i1_jonna_orolig: Jonna vill inte att det ska se ut som att hon sågar Henrik, som var hennes tränare.
 i1_jonna_vill: Jonna vill att ni säger att ni såg det tillsammans.
 i1_alva_hort: Alva har hört av en kompis att hon hamnat i ”sämsta gruppen”.
 i1_mira_chef: Mira har bokat ledigt för cupen och måste ge sin chef besked i dag.
@@ -55,7 +55,7 @@ notis: Mira, 07.21: ”Hej! Du skulle höra av dig i går om Alva får vara med 
 
 tanke: Du lovade att ringa i fredags. Det gjorde du inte.
 
-notis: Jonna, 07.32: ”Har du sett listorna Tobias skickade till oss tränare? Alva, Elias och Noor ligger i grupp 3. De var ju sjuka på testdagen. Ska vi säga något?”
+notis: Jonna, 07.32: ”Har du sett listorna Henrik skickade till oss tränare? Alva, Elias och Noor ligger i grupp 3. De var ju sjuka på testdagen. Ska vi säga något?”
 
 Träningen börjar 10.00. Du är lagledare för flickor och pojkar födda 2014 i Kvarnbacka IF, på ideell basis.
 
@@ -217,9 +217,9 @@ jonna: ”Alva, Elias och Noor var sjuka den andra november. De fick inget resul
 
 [om i1_alva_fragad] tanke: Och Alva har redan hört om det.
 
-notis: Tobias i tränarnas chatt: ”Listorna går ut till föräldrarna i morgon kl 18. Hör av er om något är oklart.”
+notis: Henrik i tränarnas chatt: ”Listorna går ut till föräldrarna i morgon kl 18. Hör av er om något är oklart.”
 
-[om i1_jonna_fragad] jonna: ”Säg gärna att vi såg det tillsammans. Men inte att det var jag som hittade det. Tobias var min tränare i sex år.”
+[om i1_jonna_fragad] jonna: ”Säg gärna att vi såg det tillsammans. Men inte att det var jag som hittade det. Henrik var min tränare i sex år.”
 
 ### val fraga_jonna: Fråga Jonna hur hon vill att det här förs fram
 om: inte i1_jonna_fragad
@@ -230,92 +230,92 @@ lär: du: i1_jonna_vill
 logg: Du frågade Jonna hur hon vill att det förs fram.
 nästa: I1.jonna
 
-### val ring: Ring Tobias i eftermiddag, före utskicket
+### val ring: Ring Henrik i eftermiddag, före utskicket
 tid: 5
 lär: du: i1_utskick
 lär: du: i1_vet_inte
-bedöm: F1.K1 visat: Tobias gjorde listorna och kan både ändra dem och flytta utskicket. Du gick till den som kan agera, i stället för till dem som bara kan ha åsikter.
-logg: Du bestämde dig för att ringa Tobias i eftermiddag.
+bedöm: F1.K1 visat: Henrik gjorde listorna och kan både ändra dem och flytta utskicket. Du gick till den som kan agera, i stället för till dem som bara kan ha åsikter.
+logg: Du bestämde dig för att ringa Henrik i eftermiddag.
 nästa: I1.samtal
 
-### val chatt: Skriv i tränarnas chatt, där Tobias också är med
+### val chatt: Skriv i tränarnas chatt, där Henrik också är med
 tid: 3
 sätt: i1_namn = chatt
-bedöm: F1.K1 visat: Tobias läser chatten och kan ändra listorna.
+bedöm: F1.K1 visat: Henrik läser chatten och kan ändra listorna.
 bedöm: F1.K2 delvis: Det kommer fram före utskicket, men i en tråd med alla tränare blir det en kommentar, inte en fråga om att vänta tills det är kollat.
-bedöm: F1.K3 ej: Jonnas iakttagelse blir synlig för alla tränare, i en tråd där Tobias kan känna sig ifrågasatt inför sina kollegor. Det var precis det Jonna var rädd för.
-följd: Två andra tränare svarar med tummen upp. Tobias svarar inte.
+bedöm: F1.K3 ej: Jonnas iakttagelse blir synlig för alla tränare, i en tråd där Henrik kan känna sig ifrågasatt inför sina kollegor. Det var precis det Jonna var rädd för.
+följd: Två andra tränare svarar med tummen upp. Henrik svarar inte.
 logg: Du skrev om listorna i tränarnas chatt.
 nästa: I1.kvall
 
 ### val mote: Ta upp det på föräldramötet på måndag, när alla är där
-bedöm: F1.K1 delvis: Tobias är med på föräldramötet, men där kan han inte ändra något utan att alla redan har sett listorna.
+bedöm: F1.K1 delvis: Henrik är med på föräldramötet, men där kan han inte ändra något utan att alla redan har sett listorna.
 bedöm: F1.K2 ej: Listorna går ut i morgon klockan 18. På måndag har Alva, Elias och Noor redan läst att de är i grupp 3.
-bedöm: F1.K3 ej: Inför alla föräldrar blir Jonnas iakttagelse en offentlig kritik av Tobias.
+bedöm: F1.K3 ej: Inför alla föräldrar blir Jonnas iakttagelse en offentlig kritik av Henrik.
 sätt: i1_namn = mote
 logg: Du bestämde dig för att ta upp det på föräldramötet.
 nästa: I1.kvall
 
-## I1.samtal: Samtalet med Tobias
+## I1.samtal: Samtalet med Henrik
 läge: övning
 klocka: lördag 14.00
-ledtråd: Vad vet ni, och vad vet ni inte? Vad behöver Tobias för att kunna vänta?
+ledtråd: Vad vet ni, och vad vet ni inte? Vad behöver Henrik för att kunna vänta?
 
-tobias: ”Hej! Gäller det cupen?”
+henrik: ”Hej! Gäller det cupen?”
 
 ### val tillsammans: ”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”
 om: i1_jonna_fragad
 sätt: i1_namn = tillsammans
-bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket. Tobias kan vänta utan att något hunnit gå fel.
-bedöm: F1.K3 visat: Du förde fram det som Jonna själv bett om: att ni såg det tillsammans. Tobias får veta tillräckligt för att agera, och Jonna står inte ensam.
-logg: Du berättade för Tobias, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.
-nästa: I1.tobias
+bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket. Henrik kan vänta utan att något hunnit gå fel.
+bedöm: F1.K3 visat: Du förde fram det som Jonna själv bett om: att ni såg det tillsammans. Henrik får veta tillräckligt för att agera, och Jonna står inte ensam.
+logg: Du berättade för Henrik, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.
+nästa: I1.henrik
 
 ### val tillsammans_ofragad: ”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”
 om: inte i1_jonna_fragad
 sätt: i1_namn = tillsammans
 bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket.
 bedöm: F1.K3 delvis: Att säga ”tillsammans” skyddar Jonna en del, men du frågade inte hur hon ville ha det. Hon hade kanske hellre inte blivit nämnd alls.
-logg: Du berättade för Tobias, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.
-nästa: I1.tobias
+logg: Du berättade för Henrik, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.
+nästa: I1.henrik
 
 ### val utan_namn: ”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat?”
 sätt: i1_namn = inget
 bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket.
-bedöm: F1.K3 visat: Du nämnde inte vem som såg det. Tobias får allt han behöver för att agera, och ingen behöver stå till svars inför sin gamla tränare.
-logg: Du berättade för Tobias, sa vad ni inte vet och bad honom vänta, utan att säga vem som såg det.
-nästa: I1.tobias
+bedöm: F1.K3 visat: Du nämnde inte vem som såg det. Henrik får allt han behöver för att agera, och ingen behöver stå till svars inför sin gamla tränare.
+logg: Du berättade för Henrik, sa vad ni inte vet och bad honom vänta, utan att säga vem som såg det.
+nästa: I1.henrik
 
 ### val jonna_hittade: ”Jonna har hittat ett fel i dina listor. Tre barn var sjuka på testdagen.”
 sätt: i1_namn = pekat
-bedöm: F1.K2 delvis: Tobias får veta det före utskicket, men du säger inte vad ni är osäkra på eller vad du vill att han gör.
+bedöm: F1.K2 delvis: Henrik får veta det före utskicket, men du säger inte vad ni är osäkra på eller vad du vill att han gör.
 bedöm: F1.K3 ej: Jonna står nu ensam som den som hittat fel hos sin gamla tränare.
-logg: Du sa till Tobias att Jonna hittat ett fel i hans listor.
-nästa: I1.tobias
+logg: Du sa till Henrik att Jonna hittat ett fel i hans listor.
+nästa: I1.henrik
 
 ### val vagt: ”Listorna kanske inte stämmer helt. Kan du kolla dem någon gång?”
 sätt: i1_namn = vagt
-bedöm: F1.K2 ej: ”Någon gång” räcker inte när listorna går ut i morgon klockan 18. Tobias vet inte vad som är fel eller hur bråttom det är.
+bedöm: F1.K2 ej: ”Någon gång” räcker inte när listorna går ut i morgon klockan 18. Henrik vet inte vad som är fel eller hur bråttom det är.
 bedöm: F1.K3 delvis: Jonna nämns inte, men det hon såg kommer inte heller fram. Den som väcker en fråga ska skyddas, inte tystas.
-logg: Du bad Tobias kolla listorna någon gång.
-nästa: I1.tobias
+logg: Du bad Henrik kolla listorna någon gång.
+nästa: I1.henrik
 
-## I1.tobias: Ett beslut som inte är ditt
+## I1.henrik: Ett beslut som inte är ditt
 läge: övning
 kort: malkonflikt_lojal
 reflektion: Hur genomför du ett beslut som du inte är säker på, och vad säger du till dem som frågar?
 
-[om i1_namn = vagt] tobias: ”Jag har kollat dem två gånger. De går ut i morgon.”
+[om i1_namn = vagt] henrik: ”Jag har kollat dem två gånger. De går ut i morgon.”
 
-[om inte i1_namn = vagt] tobias: ”Sjuka barn ska inte ligga fel. Jag skjuter utskicket till tisdag och kollar alla som saknar resultat.”
+[om inte i1_namn = vagt] henrik: ”Sjuka barn ska inte ligga fel. Jag skjuter utskicket till tisdag och kollar alla som saknar resultat.”
 
-tobias: ”En sak till. Styrelsen har beslutat om nivågrupperna. Kan jag räkna med att du står bakom det på föräldramötet på måndag?”
+henrik: ”En sak till. Styrelsen har beslutat om nivågrupperna. Kan jag räkna med att du står bakom det på föräldramötet på måndag?”
 
 tanke: Du är inte säker på att nivågrupper är rätt för tolvåringar. Men det är inte du som har fattat beslutet, och du var inte med när det fattades.
 
 ### val bakom: ”Ja. Jag har frågor om upplägget, men jag tar dem med dig. På mötet förklarar jag beslutet som det är.”
 sätt: i1_beslut = bakom
-logg: Du lovade att förklara beslutet på mötet och ta dina frågor med Tobias.
+logg: Du lovade att förklara beslutet på mötet och ta dina frågor med Henrik.
 nästa: I1.kvall
 
 ### val arlig: ”Jag förklarar beslutet, men om någon frågar säger jag att jag själv har frågor om det.”
@@ -366,15 +366,15 @@ perspektiv: jonna
 
 Jonna sitter vid köksbordet med datorn. Hon skriver en uppsats till måndag.
 
-[om i1_namn = tillsammans] notis: Tobias till Jonna, 17.58: ”Bra att ni såg det där med testdagen. Vill du hjälpa mig gå igenom resultaten på tisdag?”
+[om i1_namn = tillsammans] notis: Henrik till Jonna, 17.58: ”Bra att ni såg det där med testdagen. Vill du hjälpa mig gå igenom resultaten på tisdag?”
 
 [om i1_namn = tillsammans] tanke: Jonna läser meddelandet två gånger. Hon svarar ”Absolut!” och lägger till en tumme.
 
-[om i1_namn = inget] notis: Tobias i tränarnas chatt, 17.55: ”Utskicket av listorna flyttas till tisdag. Vi kollar några resultat först.”
+[om i1_namn = inget] notis: Henrik i tränarnas chatt, 17.55: ”Utskicket av listorna flyttas till tisdag. Vi kollar några resultat först.”
 
-[om i1_namn = inget] tanke: Jonna blir lättad. Sedan undrar hon om någon någonsin kommer att veta att det var hon som såg det.
+[om i1_namn = inget] Jonna släpper telefonen, som hon har hållit i under hela samtalet. Sedan undrar hon om någon någonsin kommer att veta att det var hon som såg det.
 
-[om i1_namn = pekat] notis: Tobias till Jonna, 17.40: ”Hörde att du tyckte att mina listor var fel. Du kunde ha sagt det till mig direkt.”
+[om i1_namn = pekat] notis: Henrik till Jonna, 17.40: ”Hörde att du tyckte att mina listor var fel. Du kunde ha sagt det till mig direkt.”
 
 [om i1_namn = pekat] tanke: Jonna skriver ett svar och raderar det. Sedan ett till. Hon skickar inget.
 
@@ -382,7 +382,7 @@ Jonna sitter vid köksbordet med datorn. Hon skriver en uppsats till måndag.
 
 [om i1_namn = vagt] tanke: Jonna ser Alvas namn under grupp 3. Hon stänger datorn.
 
-[om i1_namn = chatt] tanke: Jonnas telefon har plingat hela eftermiddagen. Två tränare har skrivit till henne privat och frågat om det var hon som hittade felet. Tobias har inte skrivit något alls.
+[om i1_namn = chatt] tanke: Jonnas telefon har plingat hela eftermiddagen. Två tränare har skrivit till henne privat och frågat om det var hon som hittade felet. Henrik har inte skrivit något alls.
 
 [om i1_namn = mote] notis: Föräldragruppen, 18.00: Listorna har skickats ut.
 
@@ -395,13 +395,13 @@ nästa: I1.mote
 läge: övning
 klocka: måndag vecka 2 18.30
 
-Trettio föräldrar i klubbstugan. Tobias förklarar nivågrupperna.
+Trettio föräldrar i klubbstugan. Henrik förklarar nivågrupperna.
 
-[om i1_beslut = bakom] Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor som du tar med Tobias, och att barnen ska få pröva ett halvår. Han nickar.
+[om i1_beslut = bakom] Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor som du tar med Henrik, och att barnen ska få pröva ett halvår. Han nickar.
 
 [om i1_beslut = arlig] Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor om det. Tre föräldrar ställer sig runt dig, och snart handlar samtalet om hur man kan stoppa beslutet.
 
-[om i1_beslut = styrelsen] Tobias förklarar beslutet själv. När en mamma frågar vad lagets ledare tycker, tittar alla på dig.
+[om i1_beslut = styrelsen] Henrik förklarar beslutet själv. När en mamma frågar vad lagets ledare tycker, tittar alla på dig.
 
 [om i1_holl] Mira sitter längst bak. Hon nickar åt dig när ni möts.
 
@@ -415,7 +415,7 @@ läge: övning
 
 Kapitlet Nivågrupperna är slut.
 
-tanke: Bedömningen gäller vad du valde och vad du visste. Hur Tobias, Mira och Jonna reagerade är följder, inte betyg.
+tanke: Bedömningen gäller vad du valde och vad du visste. Hur Henrik, Mira och Jonna reagerade är följder, inte betyg.
 
 tanke: Att genomföra ett beslut du inte fattat bedöms inte än. Där fanns tre rimliga vägar, och var och en hade ett pris.
 

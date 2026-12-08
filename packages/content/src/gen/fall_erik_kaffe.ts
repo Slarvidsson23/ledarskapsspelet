@@ -37,12 +37,22 @@ export const fall_erik_kaffe: FallFil = {
       freshCase: true,
       cards: ["kalla_trygghet"],
       reflect: "Vad hoppas du att det här samtalet gör nästa gång något går snett?",
-      body: () => [
+      body: (c) => [
         { text: "Leveransen är ute. Erik står vid kaffemaskinen och väntar på att den ska bli klar." },
         {
           kind: "tanke" as const,
           text: "Nästa leverans är om fyra veckor. Erik är fortfarande den enda som kan källtabellerna.",
         },
+        ...(c.flag("pe1_beslut") === "dela"
+          ? [{ who: "erik", text: "”Bra att du kom. Det finns en sak med importen jag har tänkt säga.”" }]
+          : []),
+        ...(c.flag("pe1_beslut") === "grind"
+          ? [
+              {
+                text: "Erik nickar kort och tittar på kaffemaskinen, som om den gick fortare om man såg på den.",
+              },
+            ]
+          : []),
       ],
       choices: [
         {

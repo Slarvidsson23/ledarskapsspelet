@@ -1,5 +1,6 @@
 // Genererad med `pnpm fall`: alla fall skrivna i skrivformatet.
 import type { FallFil } from "../fallfil.ts";
+import { fall_bengts_vecka } from "./fall_bengts_vecka.ts";
 import { fall_betygslistan } from "./fall_betygslistan.ts";
 import { fall_budgeten } from "./fall_budgeten.ts";
 import { fall_erik_kaffe } from "./fall_erik_kaffe.ts";
@@ -30,9 +31,11 @@ import { fall_tom_lista_avdelningen } from "./fall_tom_lista_avdelningen.ts";
 import { fall_tom_lista_kvarnbacka } from "./fall_tom_lista_kvarnbacka.ts";
 import { fall_traningsplanen_variant_md } from "./fall_traningsplanen_variant_md.ts";
 import { fall_truckarna_igen_variant_md } from "./fall_truckarna_igen_variant_md.ts";
+import { fall_veras_manad } from "./fall_veras_manad.ts";
 import { fall_yrkandet_variant_md } from "./fall_yrkandet_variant_md.ts";
 
 export const filer: FallFil[] = [
+  fall_bengts_vecka,
   fall_betygslistan,
   fall_budgeten,
   fall_erik_kaffe,
@@ -63,5 +66,6 @@ export const filer: FallFil[] = [
   fall_tom_lista_kvarnbacka,
   fall_traningsplanen_variant_md,
   fall_truckarna_igen_variant_md,
+  fall_veras_manad,
   fall_yrkandet_variant_md,
 ];

@@ -44,11 +44,22 @@ export const fall_rutinen: FallFil = {
       freshCase: true,
       cards: ["kalla_rutiner"],
       hint: "Hände det här bara en gång?",
-      body: () => [
+      body: (c) => [
         {
           who: "lin",
           text: "”Det där med oktoberfelet. Jag vill inte att det hänger på tur nästa gång. Kan du ta fram ett förslag till fredag?”",
         },
+        ...(c.flag("pl1_beslut") === "kontroll"
+          ? [{ who: "lin", text: "”Och jag vill se förslaget innan det gäller. Allt går via mig just nu.”" }]
+          : []),
+        ...(c.flag("pl1_beslut") === "slappa"
+          ? [
+              {
+                who: "lin",
+                text: "”Ni som gör jobbet vet bäst hur det ska se ut. Jag vill bara veta när det är bestämt.”",
+              },
+            ]
+          : []),
         { kind: "tanke" as const, text: "Du har en full vecka redan." },
       ],
       choices: [
@@ -130,6 +141,32 @@ export const fall_rutinen: FallFil = {
             ]
           : []),
         { text: "Du har ett utkast i huvudet. Fredag är om två dagar." },
+        ...(c.flag("ps1_beslut") === "rosten"
+          ? [
+              {
+                who: "samira",
+                text: "”Jag har skrivit ner vad som hade hjälpt mig i oktober. Tre punkter. Om det är till någon nytta.”",
+              },
+            ]
+          : []),
+        ...(c.flag("ps1_beslut") === "tystnaden"
+          ? [{ text: "Samira säger att hon inte har något att tillägga. Hon säger det lite för fort." }]
+          : []),
+        ...(c.flag("pe1_beslut") === "dela"
+          ? [
+              {
+                who: "erik",
+                text: "”Jag har redan en kontroll i koden som varnar om en månad kommer in två gånger. Den kan vara en del av det här.”",
+              },
+            ]
+          : []),
+        ...(c.flag("pe1_beslut") === "grind"
+          ? [
+              {
+                text: "Erik sitter med armarna i kors. Han har inte sagt något om källdatan sedan i oktober.",
+              },
+            ]
+          : []),
       ],
       choices: [
         {

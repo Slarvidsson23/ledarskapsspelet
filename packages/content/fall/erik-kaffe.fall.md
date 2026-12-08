@@ -30,6 +30,10 @@ Leveransen är ute. Erik står vid kaffemaskinen och väntar på att den ska bli
 
 tanke: Nästa leverans är om fyra veckor. Erik är fortfarande den enda som kan källtabellerna.
 
+[om pe1_beslut = dela] erik: ”Bra att du kom. Det finns en sak med importen jag har tänkt säga.”
+
+[om pe1_beslut = grind] Erik nickar kort och tittar på kaffemaskinen, som om den gick fortare om man såg på den.
+
 ### val overens: Säg vad du uppskattade i hans arbete med migreringen, och fråga hur ni ska göra nästa gång någon hittar ett fel i hans underlag
 tid: 15
 förtroende: erik +1

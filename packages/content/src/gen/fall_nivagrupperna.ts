@@ -7,7 +7,7 @@ export const fall_nivagrupperna: FallFil = {
     title: "Nivågrupperna",
     arena: "idrott",
     ansvar: "samordnare",
-    uppdrag: "Du är lagledare, ideellt. Tobias äger listorna. De går ut till föräldrarna söndag klockan 18.",
+    uppdrag: "Du är lagledare, ideellt. Henrik äger listorna. De går ut till föräldrarna söndag klockan 18.",
   },
   quest: undefined,
   facts: {
@@ -15,9 +15,9 @@ export const fall_nivagrupperna: FallFil = {
       "Du lovade Mira i torsdags att ringa i fredags om Alva får vara med i cupen. Du ringde inte.",
     i1_listorna:
       "Nivågrupperna bygger på testdagen den 2 november. Alva, Elias och Noor var sjuka då och hamnade i grupp 3.",
-    i1_utskick: "Tobias skickar listorna till alla föräldrar i morgon, söndag klockan 18.00.",
+    i1_utskick: "Henrik skickar listorna till alla föräldrar i morgon, söndag klockan 18.00.",
     i1_vet_inte: "Ni vet inte om fler barn saknade resultat från testdagen.",
-    i1_jonna_orolig: "Jonna vill inte att det ska se ut som att hon sågar Tobias, som var hennes tränare.",
+    i1_jonna_orolig: "Jonna vill inte att det ska se ut som att hon sågar Henrik, som var hennes tränare.",
     i1_jonna_vill: "Jonna vill att ni säger att ni såg det tillsammans.",
     i1_alva_hort: "Alva har hört av en kompis att hon hamnat i ”sämsta gruppen”.",
     i1_mira_chef: "Mira har bokat ledigt för cupen och måste ge sin chef besked i dag.",
@@ -28,11 +28,11 @@ export const fall_nivagrupperna: FallFil = {
       name: "Jonna Ek",
       role: "assisterande tränare, 19 år",
       mandate:
-        "Har spelat i klubben sedan hon var sju. Tobias var hennes tränare i sex år. Inget mandat över listorna.",
+        "Har spelat i klubben sedan hon var sju. Henrik var hennes tränare i sex år. Inget mandat över listorna.",
     },
-    tobias: {
-      id: "tobias",
-      name: "Tobias Ahlgren",
+    henrik: {
+      id: "henrik",
+      name: "Henrik Ahlgren",
       role: "sportansvarig i styrelsen",
       mandate:
         "Gjorde nivågrupperna och skickar ut dem till föräldrarna. Kan ändra listorna och flytta utskicket.",
@@ -79,7 +79,7 @@ export const fall_nivagrupperna: FallFil = {
         { kind: "tanke" as const, text: "Du lovade att ringa i fredags. Det gjorde du inte." },
         {
           kind: "notis" as const,
-          text: "Jonna, 07.32: ”Har du sett listorna Tobias skickade till oss tränare? Alva, Elias och Noor ligger i grupp 3. De var ju sjuka på testdagen. Ska vi säga något?”",
+          text: "Jonna, 07.32: ”Har du sett listorna Henrik skickade till oss tränare? Alva, Elias och Noor ligger i grupp 3. De var ju sjuka på testdagen. Ska vi säga något?”",
         },
         {
           text: "Träningen börjar 10.00. Du är lagledare för flickor och pojkar födda 2014 i Kvarnbacka IF, på ideell basis.",
@@ -419,13 +419,13 @@ export const fall_nivagrupperna: FallFil = {
           : []),
         {
           kind: "notis" as const,
-          text: "Tobias i tränarnas chatt: ”Listorna går ut till föräldrarna i morgon kl 18. Hör av er om något är oklart.”",
+          text: "Henrik i tränarnas chatt: ”Listorna går ut till föräldrarna i morgon kl 18. Hör av er om något är oklart.”",
         },
         ...(c.is("i1_jonna_fragad")
           ? [
               {
                 who: "jonna",
-                text: "”Säg gärna att vi såg det tillsammans. Men inte att det var jag som hittade det. Tobias var min tränare i sex år.”",
+                text: "”Säg gärna att vi såg det tillsammans. Men inte att det var jag som hittade det. Henrik var min tränare i sex år.”",
               },
             ]
           : []),
@@ -449,7 +449,7 @@ export const fall_nivagrupperna: FallFil = {
         },
         {
           id: "ring",
-          label: "Ring Tobias i eftermiddag, före utskicket",
+          label: "Ring Henrik i eftermiddag, före utskicket",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -462,29 +462,29 @@ export const fall_nivagrupperna: FallFil = {
                 skill: "F1",
                 crit: "K1",
                 level: "visat",
-                why: "Tobias gjorde listorna och kan både ändra dem och flytta utskicket. Du gick till den som kan agera, i stället för till dem som bara kan ha åsikter.",
+                why: "Henrik gjorde listorna och kan både ändra dem och flytta utskicket. Du gick till den som kan agera, i stället för till dem som bara kan ha åsikter.",
               },
             ],
             next: "I1.samtal",
-            log: "Du bestämde dig för att ringa Tobias i eftermiddag.",
+            log: "Du bestämde dig för att ringa Henrik i eftermiddag.",
           }),
         },
         {
           id: "chatt",
-          label: "Skriv i tränarnas chatt, där Tobias också är med",
+          label: "Skriv i tränarnas chatt, där Henrik också är med",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
             effects: [
               { t: "set", k: "i1_namn", v: "chatt" },
-              { t: "log", text: "Två andra tränare svarar med tummen upp. Tobias svarar inte." },
+              { t: "log", text: "Två andra tränare svarar med tummen upp. Henrik svarar inte." },
             ],
             observe: [
               {
                 skill: "F1",
                 crit: "K1",
                 level: "visat",
-                why: "Tobias läser chatten och kan ändra listorna.",
+                why: "Henrik läser chatten och kan ändra listorna.",
               },
               {
                 skill: "F1",
@@ -496,7 +496,7 @@ export const fall_nivagrupperna: FallFil = {
                 skill: "F1",
                 crit: "K3",
                 level: "ej",
-                why: "Jonnas iakttagelse blir synlig för alla tränare, i en tråd där Tobias kan känna sig ifrågasatt inför sina kollegor. Det var precis det Jonna var rädd för.",
+                why: "Jonnas iakttagelse blir synlig för alla tränare, i en tråd där Henrik kan känna sig ifrågasatt inför sina kollegor. Det var precis det Jonna var rädd för.",
               },
             ],
             next: "I1.kvall",
@@ -513,7 +513,7 @@ export const fall_nivagrupperna: FallFil = {
                 skill: "F1",
                 crit: "K1",
                 level: "delvis",
-                why: "Tobias är med på föräldramötet, men där kan han inte ändra något utan att alla redan har sett listorna.",
+                why: "Henrik är med på föräldramötet, men där kan han inte ändra något utan att alla redan har sett listorna.",
               },
               {
                 skill: "F1",
@@ -525,7 +525,7 @@ export const fall_nivagrupperna: FallFil = {
                 skill: "F1",
                 crit: "K3",
                 level: "ej",
-                why: "Inför alla föräldrar blir Jonnas iakttagelse en offentlig kritik av Tobias.",
+                why: "Inför alla föräldrar blir Jonnas iakttagelse en offentlig kritik av Henrik.",
               },
             ],
             next: "I1.kvall",
@@ -537,11 +537,11 @@ export const fall_nivagrupperna: FallFil = {
     {
       id: "I1.samtal",
       case: "I1",
-      title: "Samtalet med Tobias",
+      title: "Samtalet med Henrik",
       mode: "ovning",
       setClock: 8040,
-      hint: "Vad vet ni, och vad vet ni inte? Vad behöver Tobias för att kunna vänta?",
-      body: () => [{ who: "tobias", text: "”Hej! Gäller det cupen?”" }],
+      hint: "Vad vet ni, och vad vet ni inte? Vad behöver Henrik för att kunna vänta?",
+      body: () => [{ who: "henrik", text: "”Hej! Gäller det cupen?”" }],
       choices: [
         {
           id: "tillsammans",
@@ -555,17 +555,17 @@ export const fall_nivagrupperna: FallFil = {
                 skill: "F1",
                 crit: "K2",
                 level: "visat",
-                why: "Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket. Tobias kan vänta utan att något hunnit gå fel.",
+                why: "Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket. Henrik kan vänta utan att något hunnit gå fel.",
               },
               {
                 skill: "F1",
                 crit: "K3",
                 level: "visat",
-                why: "Du förde fram det som Jonna själv bett om: att ni såg det tillsammans. Tobias får veta tillräckligt för att agera, och Jonna står inte ensam.",
+                why: "Du förde fram det som Jonna själv bett om: att ni såg det tillsammans. Henrik får veta tillräckligt för att agera, och Jonna står inte ensam.",
               },
             ],
-            next: "I1.tobias",
-            log: "Du berättade för Tobias, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.",
+            next: "I1.henrik",
+            log: "Du berättade för Henrik, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.",
           }),
         },
         {
@@ -589,8 +589,8 @@ export const fall_nivagrupperna: FallFil = {
                 why: "Att säga ”tillsammans” skyddar Jonna en del, men du frågade inte hur hon ville ha det. Hon hade kanske hellre inte blivit nämnd alls.",
               },
             ],
-            next: "I1.tobias",
-            log: "Du berättade för Tobias, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.",
+            next: "I1.henrik",
+            log: "Du berättade för Henrik, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.",
           }),
         },
         {
@@ -610,11 +610,11 @@ export const fall_nivagrupperna: FallFil = {
                 skill: "F1",
                 crit: "K3",
                 level: "visat",
-                why: "Du nämnde inte vem som såg det. Tobias får allt han behöver för att agera, och ingen behöver stå till svars inför sin gamla tränare.",
+                why: "Du nämnde inte vem som såg det. Henrik får allt han behöver för att agera, och ingen behöver stå till svars inför sin gamla tränare.",
               },
             ],
-            next: "I1.tobias",
-            log: "Du berättade för Tobias, sa vad ni inte vet och bad honom vänta, utan att säga vem som såg det.",
+            next: "I1.henrik",
+            log: "Du berättade för Henrik, sa vad ni inte vet och bad honom vänta, utan att säga vem som såg det.",
           }),
         },
         {
@@ -627,7 +627,7 @@ export const fall_nivagrupperna: FallFil = {
                 skill: "F1",
                 crit: "K2",
                 level: "delvis",
-                why: "Tobias får veta det före utskicket, men du säger inte vad ni är osäkra på eller vad du vill att han gör.",
+                why: "Henrik får veta det före utskicket, men du säger inte vad ni är osäkra på eller vad du vill att han gör.",
               },
               {
                 skill: "F1",
@@ -636,8 +636,8 @@ export const fall_nivagrupperna: FallFil = {
                 why: "Jonna står nu ensam som den som hittat fel hos sin gamla tränare.",
               },
             ],
-            next: "I1.tobias",
-            log: "Du sa till Tobias att Jonna hittat ett fel i hans listor.",
+            next: "I1.henrik",
+            log: "Du sa till Henrik att Jonna hittat ett fel i hans listor.",
           }),
         },
         {
@@ -650,7 +650,7 @@ export const fall_nivagrupperna: FallFil = {
                 skill: "F1",
                 crit: "K2",
                 level: "ej",
-                why: "”Någon gång” räcker inte när listorna går ut i morgon klockan 18. Tobias vet inte vad som är fel eller hur bråttom det är.",
+                why: "”Någon gång” räcker inte när listorna går ut i morgon klockan 18. Henrik vet inte vad som är fel eller hur bråttom det är.",
               },
               {
                 skill: "F1",
@@ -659,14 +659,14 @@ export const fall_nivagrupperna: FallFil = {
                 why: "Jonna nämns inte, men det hon såg kommer inte heller fram. Den som väcker en fråga ska skyddas, inte tystas.",
               },
             ],
-            next: "I1.tobias",
-            log: "Du bad Tobias kolla listorna någon gång.",
+            next: "I1.henrik",
+            log: "Du bad Henrik kolla listorna någon gång.",
           }),
         },
       ],
     },
     {
-      id: "I1.tobias",
+      id: "I1.henrik",
       case: "I1",
       title: "Ett beslut som inte är ditt",
       mode: "ovning",
@@ -674,18 +674,18 @@ export const fall_nivagrupperna: FallFil = {
       reflect: "Hur genomför du ett beslut som du inte är säker på, och vad säger du till dem som frågar?",
       body: (c) => [
         ...(c.flag("i1_namn") === "vagt"
-          ? [{ who: "tobias", text: "”Jag har kollat dem två gånger. De går ut i morgon.”" }]
+          ? [{ who: "henrik", text: "”Jag har kollat dem två gånger. De går ut i morgon.”" }]
           : []),
         ...(!(c.flag("i1_namn") === "vagt")
           ? [
               {
-                who: "tobias",
+                who: "henrik",
                 text: "”Sjuka barn ska inte ligga fel. Jag skjuter utskicket till tisdag och kollar alla som saknar resultat.”",
               },
             ]
           : []),
         {
-          who: "tobias",
+          who: "henrik",
           text: "”En sak till. Styrelsen har beslutat om nivågrupperna. Kan jag räkna med att du står bakom det på föräldramötet på måndag?”",
         },
         {
@@ -701,7 +701,7 @@ export const fall_nivagrupperna: FallFil = {
           resolve: () => ({
             effects: [{ t: "set", k: "i1_beslut", v: "bakom" }],
             next: "I1.kvall",
-            log: "Du lovade att förklara beslutet på mötet och ta dina frågor med Tobias.",
+            log: "Du lovade att förklara beslutet på mötet och ta dina frågor med Henrik.",
           }),
         },
         {
@@ -803,7 +803,7 @@ export const fall_nivagrupperna: FallFil = {
           ? [
               {
                 kind: "notis" as const,
-                text: "Tobias till Jonna, 17.58: ”Bra att ni såg det där med testdagen. Vill du hjälpa mig gå igenom resultaten på tisdag?”",
+                text: "Henrik till Jonna, 17.58: ”Bra att ni såg det där med testdagen. Vill du hjälpa mig gå igenom resultaten på tisdag?”",
               },
             ]
           : []),
@@ -819,15 +819,14 @@ export const fall_nivagrupperna: FallFil = {
           ? [
               {
                 kind: "notis" as const,
-                text: "Tobias i tränarnas chatt, 17.55: ”Utskicket av listorna flyttas till tisdag. Vi kollar några resultat först.”",
+                text: "Henrik i tränarnas chatt, 17.55: ”Utskicket av listorna flyttas till tisdag. Vi kollar några resultat först.”",
               },
             ]
           : []),
         ...(c.flag("i1_namn") === "inget"
           ? [
               {
-                kind: "tanke" as const,
-                text: "Jonna blir lättad. Sedan undrar hon om någon någonsin kommer att veta att det var hon som såg det.",
+                text: "Jonna släpper telefonen, som hon har hållit i under hela samtalet. Sedan undrar hon om någon någonsin kommer att veta att det var hon som såg det.",
               },
             ]
           : []),
@@ -835,7 +834,7 @@ export const fall_nivagrupperna: FallFil = {
           ? [
               {
                 kind: "notis" as const,
-                text: "Tobias till Jonna, 17.40: ”Hörde att du tyckte att mina listor var fel. Du kunde ha sagt det till mig direkt.”",
+                text: "Henrik till Jonna, 17.40: ”Hörde att du tyckte att mina listor var fel. Du kunde ha sagt det till mig direkt.”",
               },
             ]
           : []),
@@ -857,7 +856,7 @@ export const fall_nivagrupperna: FallFil = {
           ? [
               {
                 kind: "tanke" as const,
-                text: "Jonnas telefon har plingat hela eftermiddagen. Två tränare har skrivit till henne privat och frågat om det var hon som hittade felet. Tobias har inte skrivit något alls.",
+                text: "Jonnas telefon har plingat hela eftermiddagen. Två tränare har skrivit till henne privat och frågat om det var hon som hittade felet. Henrik har inte skrivit något alls.",
               },
             ]
           : []),
@@ -888,11 +887,11 @@ export const fall_nivagrupperna: FallFil = {
       mode: "ovning",
       setClock: 11190,
       body: (c) => [
-        { text: "Trettio föräldrar i klubbstugan. Tobias förklarar nivågrupperna." },
+        { text: "Trettio föräldrar i klubbstugan. Henrik förklarar nivågrupperna." },
         ...(c.flag("i1_beslut") === "bakom"
           ? [
               {
-                text: "Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor som du tar med Tobias, och att barnen ska få pröva ett halvår. Han nickar.",
+                text: "Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor som du tar med Henrik, och att barnen ska få pröva ett halvår. Han nickar.",
               },
             ]
           : []),
@@ -906,7 +905,7 @@ export const fall_nivagrupperna: FallFil = {
         ...(c.flag("i1_beslut") === "styrelsen"
           ? [
               {
-                text: "Tobias förklarar beslutet själv. När en mamma frågar vad lagets ledare tycker, tittar alla på dig.",
+                text: "Henrik förklarar beslutet själv. När en mamma frågar vad lagets ledare tycker, tittar alla på dig.",
               },
             ]
           : []),
@@ -932,7 +931,7 @@ export const fall_nivagrupperna: FallFil = {
         { text: "Kapitlet Nivågrupperna är slut." },
         {
           kind: "tanke" as const,
-          text: "Bedömningen gäller vad du valde och vad du visste. Hur Tobias, Mira och Jonna reagerade är följder, inte betyg.",
+          text: "Bedömningen gäller vad du valde och vad du visste. Hur Henrik, Mira och Jonna reagerade är följder, inte betyg.",
         },
         {
           kind: "tanke" as const,

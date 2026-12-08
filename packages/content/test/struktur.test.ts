@@ -632,7 +632,7 @@ describe("perspektiven på torsdagen", () => {
   });
 
   it("varje perspektivscen visas ur en karaktärs ögon och leder tillbaka till knutpunkten", () => {
-    for (const id of ["PS1", "PL1", "PE1"]) {
+    for (const id of ["PS1", "PL1", "PE1", "PV1", "PB1"]) {
       const scener = Object.values(course.scenes).filter((s) => s.case === id);
       for (const s of scener) expect(s.perspective, s.id).toBeDefined();
       const g0: Game = { state: { ...vidKnuten[0]!.state, scene: `${id}.start` }, stack: [] };
@@ -640,5 +640,24 @@ describe("perspektiven på torsdagen", () => {
       expect(rep.deadEnds, id).toEqual([]);
       expect(rep.errors, id).toEqual([]);
     }
+  });
+});
+
+describe("bågar som bär mellan kapitlen", () => {
+  it("Samiras och Eriks beslut i perspektiven syns i Rutinen för avvikelser", () => {
+    const text = (flaggor: Record<string, string>) => {
+      const s0 = vidKnuten[0]!.state;
+      const g: Game = {
+        state: { ...s0, scene: "G1.forankra", flags: { ...s0.flags, ...flaggor } },
+        stack: [],
+      };
+      return view(course, g)
+        .paragraphs.map((p) => p.text)
+        .join(" ");
+    };
+    expect(text({ ps1_beslut: "rosten" })).toContain("Tre punkter");
+    expect(text({ ps1_beslut: "tystnaden" })).toContain("lite för fort");
+    expect(text({ pe1_beslut: "dela" })).toContain("kontroll i koden");
+    expect(text({})).not.toContain("Tre punkter");
   });
 });
