@@ -145,6 +145,18 @@ function applyEffect(course: Course, s: WorldState, e: Effect): void {
     case "restart":
       restart(course, s, e.case);
       return;
+    case "pausa": {
+      const sc = course.scenes[s.scene];
+      if (sc) s.pausade = [...(s.pausade ?? []), { case: sc.case, scene: sc.id, clock: s.clock, seq: s.seq }];
+      return;
+    }
+    case "fortsatt": {
+      const p = (s.pausade ?? []).find((x) => x.case === e.case);
+      if (!p) return;
+      s.pausade = (s.pausade ?? []).filter((x) => x.case !== e.case);
+      s.clock = p.clock;
+      return;
+    }
     case "utforska": {
       const fore = clone(s);
       delete fore.utforskar;
@@ -368,7 +380,29 @@ function knotChoices(course: Course, s: WorldState): Choice[] {
     detail: q.why,
     resolve: () => ({ next: q.scene, log: `Du tog sidouppdraget: ${q.label}.` }),
   }));
-  return [...main, ...hoppa, ...tillbaka, ...side, ...retakeChoices(course, s), ...exploreChoices(course, s)];
+  // Pågående fall: det spelaren lämnat för nu går att fortsätta där det slutade.
+  const fortsatt: Choice[] = (s.pausade ?? []).map((p) => {
+    const titel = course.cases?.[p.case]?.title ?? p.case;
+    return {
+      id: `fortsatt-${p.case}`,
+      label: `Fortsätt: ${titel}`,
+      detail: `Du lämnade fallet vid ${course.scenes[p.scene]?.title ?? p.scene}.`,
+      resolve: () => ({
+        effects: [{ t: "fortsatt", case: p.case }],
+        next: p.scene,
+        log: `Du fortsatte med ${titel}.`,
+      }),
+    };
+  });
+  return [
+    ...fortsatt,
+    ...main,
+    ...hoppa,
+    ...tillbaka,
+    ...side,
+    ...retakeChoices(course, s),
+    ...exploreChoices(course, s),
+  ];
 }
 
 /** Fall som spelats klart och går att göra om, med startscen. Ett fall per id, i den ordning de spelades. */
@@ -379,6 +413,8 @@ export function retakeable(course: Course, s: WorldState): { case: string; scene
     if (!starts.includes(id)) continue;
     const c = course.scenes[id]?.case;
     if (!c || out.some((x) => x.case === c)) continue;
+    // Ett pågående fall fortsätts, det görs inte om.
+    if ((s.pausade ?? []).some((p) => p.case === c)) continue;
     out.push({ case: c, scene: id, title: course.cases?.[c]?.title ?? course.scenes[id]?.title ?? c });
   }
   return out;
@@ -432,11 +468,30 @@ function exploreChoices(course: Course, s: WorldState): Choice[] {
   }));
 }
 
+/** Får fallet lämnas här? Inte under en utforskad väg och inte med ett öppet löfte i fallet. */
+function kanPausa(course: Course, s: WorldState): boolean {
+  const scene = sceneOf(course, s.scene);
+  if (!scene.pausable || s.utforskar) return false;
+  const egna = s.caseState[scene.case]?.promises ?? [];
+  return !s.promises.some((p) => p.status === "open" && egna.includes(p.id));
+}
+
 export function availableChoices(course: Course, s: WorldState): Choice[] {
   const scene = sceneOf(course, s.scene);
   if (scene.knot) return knotChoices(course, s);
   const c = ctx(course, s);
-  return (scene.choices ?? []).filter((ch) => !ch.when || ch.when(c));
+  const val = (scene.choices ?? []).filter((ch) => !ch.when || ch.when(c));
+  if (!kanPausa(course, s)) return val;
+  const titel = course.cases?.[scene.case]?.title ?? scene.case;
+  return [
+    ...val,
+    {
+      id: "pausa",
+      label: "Lämna fallet för nu och gör något annat",
+      detail: `${titel} väntar på dig vid knutpunkten, här i scenen. Inget du valt hittills ändras.`,
+      resolve: () => ({ effects: [{ t: "pausa" }], next: "knut", log: `Du lämnade ${titel} för nu.` }),
+    },
+  ];
 }
 
 export function availableCompose(course: Course, s: WorldState): Compose[] {

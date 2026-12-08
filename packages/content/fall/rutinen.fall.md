@@ -63,6 +63,7 @@ nästa: G1.forankra
 
 ## G1.forankra: Onsdag
 läge: övning
+paus: ja
 klocka: onsdag vecka 3 13.00
 ledtråd: Vilka ska använda det här, och vem beslutar?
 
@@ -105,6 +106,7 @@ nästa: G1.form
 
 ## G1.form: Fredag
 läge: övning
+paus: ja
 klocka: fredag vecka 3 10.00
 ledtråd: Vad behöver den som är osäker, klockan åtta en kväll?
 

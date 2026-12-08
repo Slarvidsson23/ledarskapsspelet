@@ -602,6 +602,7 @@ export const fall_pappas_kok: FallFil = {
       title: "Onsdag eftermiddag, hemma hos pappa",
       mode: "ovning",
       setClock: 3720,
+      pausable: true,
       perspective: "bengt",
       body: (c) => [
         { text: "Bengt sitter i köket med tidningen. Klockan på väggen visar två." },
@@ -662,6 +663,7 @@ export const fall_pappas_kok: FallFil = {
       setClock: 4920,
       cards: ["malkonflikt_sjalvbestammande"],
       reflect: "Ingen av er ägde det här problemet ensam. Vad var ditt att göra, och vad var inte ditt?",
+      pausable: true,
       body: () => [
         {
           text: "Lena Öberg har en mapp och en kopp te. Pappa, Anna och du sitter runt köksbordet. Viktor är med i telefonen.",

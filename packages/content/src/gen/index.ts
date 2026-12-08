@@ -2,36 +2,47 @@
 import type { FallFil } from "../fallfil.ts";
 import { fall_aterbudet_variant_md } from "./fall_aterbudet_variant_md.ts";
 import { fall_aterringningen_variant_md } from "./fall_aterringningen_variant_md.ts";
+import { fall_avvikelserna_boendet_variant_md } from "./fall_avvikelserna_boendet_variant_md.ts";
 import { fall_bengts_vecka } from "./fall_bengts_vecka.ts";
 import { fall_betygslistan } from "./fall_betygslistan.ts";
 import { fall_budgeten } from "./fall_budgeten.ts";
+import { fall_dubbelkollen_variant_md } from "./fall_dubbelkollen_variant_md.ts";
 import { fall_erik_kaffe } from "./fall_erik_kaffe.ts";
 import { fall_eriks_torsdag } from "./fall_eriks_torsdag.ts";
 import { fall_felanmalan_variant_md } from "./fall_felanmalan_variant_md.ts";
 import { fall_halvaret } from "./fall_halvaret.ts";
 import { fall_hjalpartikeln_variant_md } from "./fall_hjalpartikeln_variant_md.ts";
+import { fall_inventeringen_variant_md } from "./fall_inventeringen_variant_md.ts";
 import { fall_jonnas_tisdag } from "./fall_jonnas_tisdag.ts";
+import { fall_julen } from "./fall_julen.ts";
 import { fall_kylrummet_restaurang } from "./fall_kylrummet_restaurang.ts";
 import { fall_kylrummet_skolkoket } from "./fall_kylrummet_skolkoket.ts";
 import { fall_lagerlistan_variant_md } from "./fall_lagerlistan_variant_md.ts";
 import { fall_lakemedelslistan_variant_md } from "./fall_lakemedelslistan_variant_md.ts";
+import { fall_laxhjalpen_variant_md } from "./fall_laxhjalpen_variant_md.ts";
 import { fall_lektionsupplagget_variant_md } from "./fall_lektionsupplagget_variant_md.ts";
+import { fall_leveransfonstret_variant_md } from "./fall_leveransfonstret_variant_md.ts";
 import { fall_lins_torsdag } from "./fall_lins_torsdag.ts";
 import { fall_matchdagen_variant_md } from "./fall_matchdagen_variant_md.ts";
+import { fall_matchschemat_variant_md } from "./fall_matchschemat_variant_md.ts";
 import { fall_nattdoserna_igen_variant_md } from "./fall_nattdoserna_igen_variant_md.ts";
 import { fall_natten } from "./fall_natten.ts";
 import { fall_nils_kvall } from "./fall_nils_kvall.ts";
 import { fall_nivagrupperna } from "./fall_nivagrupperna.ts";
 import { fall_pappas_kok } from "./fall_pappas_kok.ts";
 import { fall_protokollet_variant_md } from "./fall_protokollet_variant_md.ts";
+import { fall_remissvaret_variant_md } from "./fall_remissvaret_variant_md.ts";
 import { fall_rep_analysen } from "./fall_rep_analysen.ts";
 import { fall_rep_exporten } from "./fall_rep_exporten.ts";
 import { fall_rutinen } from "./fall_rutinen.ts";
 import { fall_samira_tyst } from "./fall_samira_tyst.ts";
 import { fall_samiras_torsdag } from "./fall_samiras_torsdag.ts";
+import { fall_skadorna_variant_md } from "./fall_skadorna_variant_md.ts";
 import { fall_skyddsronden_variant_md } from "./fall_skyddsronden_variant_md.ts";
 import { fall_sommaren_igen_variant_md } from "./fall_sommaren_igen_variant_md.ts";
 import { fall_startprovet } from "./fall_startprovet.ts";
+import { fall_testdagen } from "./fall_testdagen.ts";
+import { fall_tillbuden_variant_md } from "./fall_tillbuden_variant_md.ts";
 import { fall_tom_lista_avdelningen } from "./fall_tom_lista_avdelningen.ts";
 import { fall_tom_lista_kvarnbacka } from "./fall_tom_lista_kvarnbacka.ts";
 import { fall_traningsplanen_variant_md } from "./fall_traningsplanen_variant_md.ts";
@@ -43,36 +54,47 @@ import { fall_yrkandet_variant_md } from "./fall_yrkandet_variant_md.ts";
 export const filer: FallFil[] = [
   fall_aterbudet_variant_md,
   fall_aterringningen_variant_md,
+  fall_avvikelserna_boendet_variant_md,
   fall_bengts_vecka,
   fall_betygslistan,
   fall_budgeten,
+  fall_dubbelkollen_variant_md,
   fall_erik_kaffe,
   fall_eriks_torsdag,
   fall_felanmalan_variant_md,
   fall_halvaret,
   fall_hjalpartikeln_variant_md,
+  fall_inventeringen_variant_md,
   fall_jonnas_tisdag,
+  fall_julen,
   fall_kylrummet_restaurang,
   fall_kylrummet_skolkoket,
   fall_lagerlistan_variant_md,
   fall_lakemedelslistan_variant_md,
+  fall_laxhjalpen_variant_md,
   fall_lektionsupplagget_variant_md,
+  fall_leveransfonstret_variant_md,
   fall_lins_torsdag,
   fall_matchdagen_variant_md,
+  fall_matchschemat_variant_md,
   fall_nattdoserna_igen_variant_md,
   fall_natten,
   fall_nils_kvall,
   fall_nivagrupperna,
   fall_pappas_kok,
   fall_protokollet_variant_md,
+  fall_remissvaret_variant_md,
   fall_rep_analysen,
   fall_rep_exporten,
   fall_rutinen,
   fall_samira_tyst,
   fall_samiras_torsdag,
+  fall_skadorna_variant_md,
   fall_skyddsronden_variant_md,
   fall_sommaren_igen_variant_md,
   fall_startprovet,
+  fall_testdagen,
+  fall_tillbuden_variant_md,
   fall_tom_lista_avdelningen,
   fall_tom_lista_kvarnbacka,
   fall_traningsplanen_variant_md,

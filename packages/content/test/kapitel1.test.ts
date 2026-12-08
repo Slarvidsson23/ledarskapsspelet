@@ -419,6 +419,13 @@ describe("bedömningen går att slutföra", () => {
     "M1.ulrika": { choice: "saklig" },
     "M1.oskar": { choice: "vidare" },
     "M1.slut": { choice: "tillbaka" },
+    "H2.start": { choice: "namnge" },
+    "H2.lyssna": { choice: "fraga_pappa" },
+    "H2.forslag": { choice: "du_ater" },
+    "H2.julafton": { choice: "tillbaka" },
+    "I2.mandat": { choice: "vidare" },
+    "I2.noor": { choice: "vidare" },
+    "I2.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
@@ -437,13 +444,27 @@ describe("bedömningen går att slutföra", () => {
           senare: "hall_direkt",
           slut: "tillbaka",
         },
+        "egen-rost": { slut: "tillbaka" },
+        "fler-rapporter": { start: "matt", fraga: "fraga", forslag: "behall", slut: "tillbaka" },
+        avveckla: { start: "kolla", orsak: "fraga", slut: "tillbaka" },
+      };
+      // Scener i kärnor där valet beror på läget: första föredragna val som finns.
+      const variantNav: Record<string, Record<string, string[]>> = {
+        "egen-rost": { start: ["fraga", "tillsammans"] },
+        avveckla: { beslut: ["agare", "avveckla"] },
       };
       const [fallId = "", kortNamn = ""] = s.scene.split(".");
       const karna = course.cases?.[fallId]?.karna ?? "";
       const val = /^V\d+$/.test(fallId) ? variant[karna]?.[kortNamn] : undefined;
       // Scener som spelaren återvänder till inom ett fall: första föredragna val som finns kvar.
-      const nav: Record<string, string[]> = { "M1.nav": ["besked", "chef", "oskar", "klar"] };
-      const navVal = nav[s.scene]?.find((c) => v.choices.some((x) => x.id === c));
+      const nav: Record<string, string[]> = {
+        "M1.nav": ["besked", "chef", "oskar", "klar"],
+        "I2.start": ["fraga", "kolla_mandat"],
+        "I2.val": ["ratt"],
+        "I2.vem": ["utan_namn"],
+      };
+      const navLista = nav[s.scene] ?? (/^V\d+$/.test(fallId) ? variantNav[karna]?.[kortNamn] : undefined);
+      const navVal = navLista?.find((c) => v.choices.some((x) => x.id === c));
       const drag =
         s.scene === "knut"
           ? { choice: v.choices[0]!.id }

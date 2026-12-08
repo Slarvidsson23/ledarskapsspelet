@@ -62,6 +62,7 @@ nästa: L1.orsak
 
 ## L1.orsak: Varför den glider
 läge: övning
+paus: ja
 klocka: onsdag vecka 28 20.00
 ledtråd: Vad har ändrats sedan rutinen infördes?
 kort: jamforelse_skarpa_justera
@@ -94,6 +95,7 @@ nästa: L1.agarskap
 
 ## L1.agarskap: Vem som håller i den
 läge: övning
+paus: ja
 klocka: fredag vecka 28 10.00
 ledtråd: Vem finns där listan används, och när tittar ni nästa gång?
 

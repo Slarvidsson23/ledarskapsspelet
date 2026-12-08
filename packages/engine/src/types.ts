@@ -167,7 +167,11 @@ export type Effect =
    * Ett utforskande omspel börjar: tillståndet sparas, fallet börjar om, och när spelaren är tillbaka vid
    * knutpunkten återställs allt. Det som hände sparas bara som en jämförelse.
    */
-  | { t: "utforska"; case: string };
+  | { t: "utforska"; case: string }
+  /** Fallet lämnas för nu och läggs bland pågående fall, med scen och klocka. */
+  | { t: "pausa" }
+  /** Ett pågående fall fortsätter där det lämnades, med fallets egen klocka. */
+  | { t: "fortsatt"; case: string };
 
 export interface ObsSpec {
   skill: string;
@@ -249,6 +253,11 @@ export interface Scene {
   cards?: string[];
   /** Knutpunkt där anpassningen väljer nästa steg. Valen byggs av motorn. */
   knot?: boolean;
+  /**
+   * Spelaren kan lämna fallet här och fortsätta senare, efter ett annat fall. Så kan flera fall pågå samtidigt.
+   * Inte när ett löfte i fallet är öppet, eftersom klockan i andra fall inte är fallets klocka.
+   */
+  pausable?: boolean;
   end?: boolean;
 }
 
@@ -261,7 +270,10 @@ export interface Offer {
    * har spelat minst två andra fall sedan dess (spridd övning).
    */
   kind: "prov" | "ovning" | "likvardig" | "kapitel" | "repetition" | "perspektiv";
-  /** För en repetition eller ett perspektiv: fallet den följer upp. Ett perspektiv erbjuds när fallet spelats. */
+  /**
+   * För en repetition, ett perspektiv eller ett fortsättningskapitel: fallet det följer upp. Erbjuds när det
+   * fallet spelats.
+   */
   efter?: string;
   skill: string;
   /** Kriterier uppgiften gör synliga. */
@@ -390,6 +402,8 @@ export interface WorldState {
   }[];
   /** Pågående utforskande omspel, med tillståndet som ska återställas. */
   utforskar?: { case: string; fore: WorldState };
+  /** Fall som spelaren lämnat för nu, med scenen och klockan att fortsätta på. */
+  pausade?: { case: string; scene: string; clock: number; seq: number }[];
   /** Ledarfrågorna, varje version spelaren sparat. Saknas i omgångar från före fas 3h. */
   ledarsyfte?: (LedarsyfteSvar & { seq: number })[];
   /** Avslutade utforskande omspel. Saknas i omgångar från före fas 3g. */

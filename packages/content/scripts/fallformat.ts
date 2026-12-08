@@ -52,6 +52,8 @@ interface Scen {
   reflektion?: string;
   slut: boolean;
   perspektiv?: string;
+  /** Spelaren kan lämna fallet här och fortsätta senare, efter ett annat fall. */
+  paus: boolean;
   stycken: Stycke[];
   val: Val[];
 }
@@ -188,6 +190,7 @@ export function parse(text: string, fil: string): Fall {
           nyttFall: false,
           kort: [],
           slut: false,
+          paus: false,
           stycken: [],
           val: [],
         };
@@ -240,7 +243,17 @@ export function parse(text: string, fil: string): Fall {
       const scen = del.scen;
       if (del.huvud) {
         const kv = r ? nyckel(r) : null;
-        const kanda = ["läge", "klocka", "nytt fall", "kort", "ledtråd", "reflektion", "slut", "perspektiv"];
+        const kanda = [
+          "läge",
+          "klocka",
+          "nytt fall",
+          "kort",
+          "ledtråd",
+          "reflektion",
+          "slut",
+          "perspektiv",
+          "paus",
+        ];
         if (kv && kanda.includes(kv[0])) {
           const [k, v] = kv;
           if (k === "läge") {
@@ -256,6 +269,7 @@ export function parse(text: string, fil: string): Fall {
           else if (k === "ledtråd") scen.ledtrad = v;
           else if (k === "reflektion") scen.reflektion = v;
           else if (k === "slut") scen.slut = v === "ja";
+          else if (k === "paus") scen.paus = v === "ja";
           else if (k === "perspektiv") {
             if (!ID.test(v)) fel(`Perspektivet anges med personens id, t.ex. ”perspektiv: jonna”.`);
             scen.perspektiv = v;
@@ -449,6 +463,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
       ${s.ledtrad ? `hint: ${S(s.ledtrad)},` : ""}
       ${s.reflektion ? `reflect: ${S(s.reflektion)},` : ""}
       ${s.slut ? "end: true," : ""}
+      ${s.paus ? "pausable: true," : ""}
       ${s.perspektiv ? `perspective: ${S(s.perspektiv)},` : ""}
       body: (${behoverC ? "c" : ""}) => [${stycken.join(", ")}],
       ${val.length ? `choices: [${val.join(", ")}],` : ""}
@@ -486,7 +501,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
   start: ${m.start === "ja" ? "true" : "false"},
   offer: ${
     m.erbjudande === "kapitel"
-      ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: "kapitel", skill: "", crits: [], label: ${S(m.etikett!)}, why: ${S(m["varför"]!)} }`
+      ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: "kapitel", skill: "", crits: [], label: ${S(m.etikett!)}, why: ${S(m["varför"]!)}${m.efter ? `, efter: ${S(m.efter)}` : ""} }`
       : m.erbjudande === "prov" || m.erbjudande === "ovning"
         ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: ${S(m.erbjudande)}, skill: ${S(m["färdighet"]!)}, crits: ${JSON.stringify(
             m.kriterier!.split(",").map((x) => x.trim()),

@@ -465,10 +465,37 @@ describe("variantbanken", () => {
       // Fall skrivna för hand innan kärnan fanns (X1, X2) jämförs inte: varianterna jämförs med varandra.
       const generade = Object.values(course.cases ?? {}).filter((c) => c.karna === k && c.id.startsWith("V"));
       expect(generade.length, k).toBeGreaterThanOrEqual(3);
-      const forsta = signatur(generade[0]!.id);
-      expect(forsta.length, k).toBeGreaterThan(3);
-      for (const v of generade.slice(1)) expect(signatur(v.id), `${k}: ${v.id}`).toEqual(forsta);
+      // En villkorad kärna har ett faktum som skiljer varianterna åt (t.ex. om orsaken finns kvar). Där får det
+      // finnas två grupper, och varianterna i varje grupp ska bedömas likadant.
+      const villkorade = new Set(["avveckla"]);
+      const grupper = new Map<string, string[]>();
+      for (const v of generade) {
+        const sig = signatur(v.id);
+        expect(sig.length, `${k}: ${v.id}`).toBeGreaterThan(3);
+        const key = JSON.stringify(sig);
+        grupper.set(key, [...(grupper.get(key) ?? []), v.id]);
+      }
+      expect(grupper.size, k).toBeLessThanOrEqual(villkorade.has(k) ? 2 : 1);
     }
+  });
+
+  it("i kärnan avveckla avgör ett faktum om rätt väg är att återinföra eller att avveckla", () => {
+    const fall = Object.values(course.cases ?? {}).filter((c) => c.karna === "avveckla");
+    const h3 = (id: string, vag: string) => {
+      let g: Game = { state: { ...newGame(course).state, scene: `${id}.start` }, stack: [] };
+      for (const c of ["kolla", "fraga"]) g = valj(g, c);
+      // Vid beslutet finns bara den version av valet som passar läget, t.ex. agare eller agare_borta.
+      g = valj(
+        g,
+        val(g).find((x) => x === vag || x.startsWith(`${vag}_`))!,
+      );
+      return g.state.observations.find((o) => o.crit === "H3")?.level;
+    };
+    const kvar = fall.filter((f) => h3(f.id, "agare") === "visat").map((f) => f.id);
+    const borta = fall.filter((f) => h3(f.id, "avveckla") === "visat").map((f) => f.id);
+    expect(kvar.length).toBeGreaterThan(0);
+    expect(borta.length).toBeGreaterThan(0);
+    expect(kvar.filter((x) => borta.includes(x))).toEqual([]);
   });
 
   it("omspel av ett fall i kärnan erbjuder en ny variant i stället för samma fall", () => {
@@ -804,5 +831,111 @@ describe("avgörande val", () => {
           fa.push(`${f} ${s.id}`);
     }
     expect(fa).toEqual([]);
+  });
+});
+
+describe("flera fall samtidigt", () => {
+  it("ett fall kan lämnas vid en paus och fortsättas efter ett annat fall, med sin egen klocka", () => {
+    const knut = vidKnuten.find((g) => val(g).includes("o-G1"))!;
+    let g = valj(knut, "o-G1");
+    g = valj(g, "monster");
+    expect(g.state.scene).toBe("G1.forankra");
+    const klocka = g.state.clock;
+    const flaggor = { ...g.state.flags };
+    expect(val(g)).toContain("pausa");
+    g = valj(g, "pausa");
+    expect(g.state.scene).toBe("knut");
+    expect(val(g)).toContain("fortsatt-G1");
+    expect(val(g)).not.toContain("om-G1");
+    // Ett annat fall under tiden.
+    const annat = val(g).find((x) => /^o-/.test(x) && x !== "o-G1")!;
+    g = valj(g, annat);
+    for (let i = 0; i < 40 && g.state.scene !== "knut"; i++) {
+      const v = view(course, g);
+      const c = v.choices.find((x) => x.id !== "pausa");
+      if (c) g = valj(g, c.id);
+      else {
+        const comp = v.compose[0]!;
+        g = step(course, g, {
+          kind: "choose",
+          seq: g.state.seq,
+          choice: comp.id,
+          picks: Object.fromEntries(comp.slots.map((s) => [s.id, s.options[0]!.id])),
+        });
+      }
+    }
+    expect(g.state.scene).toBe("knut");
+    expect(val(g)).toContain("fortsatt-G1");
+    g = valj(g, "fortsatt-G1");
+    expect(g.state.scene).toBe("G1.forankra");
+    expect(g.state.clock).toBe(klocka);
+    for (const [k, v] of Object.entries(flaggor))
+      if (k.startsWith("g1_")) expect(g.state.flags[k]).toEqual(v);
+    expect(g.state.pausade ?? []).toEqual([]);
+  });
+
+  it("ett fall med ett öppet löfte går inte att lämna, eftersom löftets klocka är fallets", () => {
+    for (const sc of Object.values(course.scenes).filter((s) => s.pausable)) {
+      const s0 = vidKnuten[0]!.state;
+      const g: Game = {
+        state: {
+          ...s0,
+          scene: sc.id,
+          promises: [
+            { id: "x", to: ["du"], what: "test", due: s0.clock + 60, made: s0.clock, status: "open" },
+          ],
+          caseState: { ...s0.caseState, [sc.case]: { flags: [], facts: [], promises: ["x"], scheduled: [] } },
+        },
+        stack: [],
+      };
+      expect(val(g), sc.id).not.toContain("pausa");
+    }
+  });
+});
+
+describe("fortsättningskapitel", () => {
+  it("Julen och Testdagen i vår erbjuds först när Pappas kök och Nivågrupperna har spelats", () => {
+    const s0 = vidKnuten[0]!.state;
+    const fore: Game = {
+      state: { ...s0, visited: s0.visited.filter((id) => !/^(H1|I1)\./.test(id)) },
+      stack: [],
+    };
+    expect(val(fore)).not.toContain("o-H2");
+    expect(val(fore)).not.toContain("o-I2");
+    const efter: Game = {
+      state: { ...fore.state, visited: [...fore.state.visited, "H1.start", "I1.morgon"] },
+      stack: [],
+    };
+    const alla = recommend(course, efter.state).map((r) => r.offer.id);
+    expect(alla).toEqual(expect.arrayContaining(["o-H2", "o-I2"]));
+  });
+
+  it("Jonnas beslut i hennes perspektiv avgör vem som har mandatet i Testdagen i vår", () => {
+    const k1 = (pj1: string | undefined, drag: string) => {
+      const s0 = vidKnuten[0]!.state;
+      const flags = { ...s0.flags };
+      if (pj1) flags.pj1_beslut = pj1;
+      let g: Game = { state: { ...s0, scene: "I2.start", flags }, stack: [] };
+      g = valj(g, "vidare");
+      g = valj(
+        g,
+        val(g).find((x) => x === drag || x.startsWith(`${drag}_`))!,
+      );
+      return g.state.observations.find((o) => o.case === "I2" && o.crit === "K1")?.level;
+    };
+    expect(k1("vuxen", "jonna")).toBe("visat");
+    expect(k1("tacksam", "jonna")).toBe("delvis");
+    expect(k1("tacksam", "henrik")).toBe("visat");
+    expect(k1("vuxen", "henrik")).toBe("delvis");
+  });
+
+  it("Bengts beslut syns i Julen", () => {
+    const s0 = vidKnuten[0]!.state;
+    const text = (v: string) =>
+      view(course, { state: { ...s0, scene: "H2.start", flags: { ...s0.flags, pb1_beslut: v } }, stack: [] })
+        .paragraphs.map((p) => p.text)
+        .join(" ");
+    expect(text("vardighet")).toContain("egen lista");
+    expect(text("punkt")).toContain("ingen fara");
   });
 });

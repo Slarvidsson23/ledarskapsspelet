@@ -149,6 +149,7 @@ export const fall_halvaret: FallFil = {
       setClock: 276240,
       cards: ["jamforelse_skarpa_justera"],
       hint: "Vad har ändrats sedan rutinen infördes?",
+      pausable: true,
       body: (c) => [
         ...(c.knows("du", "l1_glider")
           ? [
@@ -230,6 +231,7 @@ export const fall_halvaret: FallFil = {
       mode: "ovning",
       setClock: 278520,
       hint: "Vem finns där listan används, och när tittar ni nästa gång?",
+      pausable: true,
       body: (c) => [
         { text: "Lin har en kvart för listan på fredagens möte." },
         ...(c.knows("du", "l1_orsak")

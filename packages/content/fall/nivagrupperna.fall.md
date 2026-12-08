@@ -400,6 +400,7 @@ nästa: I1.mote
 
 ## I1.mote: Föräldramötet
 läge: övning
+paus: ja
 klocka: måndag vecka 2 18.30
 
 Trettio föräldrar i klubbstugan. Det luktar kaffe och blöta jackor. Henrik förklarar nivågrupperna.

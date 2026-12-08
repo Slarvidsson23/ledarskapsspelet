@@ -907,6 +907,7 @@ export const fall_nivagrupperna: FallFil = {
       title: "Föräldramötet",
       mode: "ovning",
       setClock: 11190,
+      pausable: true,
       body: (c) => [
         {
           text: "Trettio föräldrar i klubbstugan. Det luktar kaffe och blöta jackor. Henrik förklarar nivågrupperna.",

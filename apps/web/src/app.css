@@ -1918,3 +1918,11 @@ button.segment.vald {
     grid-template-columns: 7rem 1fr 3.5rem;
   }
 }
+
+/* 3e: pågående fall */
+.pagaende {
+  margin: 0.5rem 0 1rem;
+}
+.pausa {
+  margin-top: 1rem;
+}

@@ -134,6 +134,7 @@ export const fall_rutinen: FallFil = {
       mode: "ovning",
       setClock: 23820,
       hint: "Vilka ska använda det här, och vem beslutar?",
+      pausable: true,
       body: (c) => [
         ...(c.knows("du", "g1_monster")
           ? [
@@ -245,6 +246,7 @@ export const fall_rutinen: FallFil = {
       mode: "ovning",
       setClock: 26520,
       hint: "Vad behöver den som är osäker, klockan åtta en kväll?",
+      pausable: true,
       body: (c) => [
         ...(c.is("g1_tillsammans")
           ? [

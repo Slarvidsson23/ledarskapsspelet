@@ -64,7 +64,9 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
     setError(e);
   };
 
-  const huvud = v.choices.filter((c) => !/^(sq|om|utforska|hoppa|ateruppta)-/.test(c.id));
+  const huvud = v.choices.filter((c) => !/^(sq|om|utforska|hoppa|ateruppta|fortsatt)-|^pausa$/.test(c.id));
+  const pagaende = v.choices.filter((c) => c.id.startsWith("fortsatt-"));
+  const pausa = v.choices.find((c) => c.id === "pausa");
   const uppskjutna = v.choices.filter((c) => c.id.startsWith("ateruppta-"));
   const renderVal = (c: (typeof v.choices)[number], rek: boolean) => (
     <li key={c.id} className={v.knot ? (rek ? "med-hoppa rekommenderad" : "med-hoppa") : undefined}>
@@ -179,6 +181,27 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
       )}
 
       {v.knot && <Resultat game={game} />}
+      {v.knot && !v.finished && pagaende.length > 0 && (
+        <section className="pagaende" aria-labelledby="pagaende-titel">
+          <h3 id="pagaende-titel" className="actions-title">
+            Pågående fall
+          </h3>
+          <ul className="choices knot">
+            {pagaende.map((c) => (
+              <li key={c.id}>
+                <button
+                  className="choice"
+                  disabled={busy}
+                  onClick={() => send({ kind: "choose", choice: c.id })}
+                >
+                  <span className="choice-label">{c.label}</span>
+                  {c.detail && <span className="choice-detail">{c.detail}</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {v.knot && !v.finished && huvud.length > 0 && (
         <section className="nasta-steg" aria-labelledby="nasta-titel">
           <h3 id="nasta-titel" className="actions-title">
@@ -368,6 +391,19 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
             </p>
           )}
 
+          {pausa && (
+            <p className="pausa">
+              <button
+                className="btn ghost small"
+                disabled={busy}
+                onClick={() => send({ kind: "choose", choice: "pausa" })}
+              >
+                {pausa.label}
+              </button>{" "}
+              <span className="small">{pausa.detail}</span>
+            </p>
+          )}
+
           {(v.hintAvailable || v.canUndo) && (
             <div className="support">
               {v.hintAvailable && !v.hint && (
@@ -471,6 +507,16 @@ function Resultat({ game }: { game: Game }) {
     .reverse()
     .find((l) => l.kind === "val" && course.scenes[l.scene]?.case !== "knut");
   const sistaFall = sistaVal ? course.scenes[sistaVal.scene]?.case : undefined;
+  if (sistaVal?.text.startsWith("Du lämnade ") && game.state.pausade?.some((p) => p.case === sistaFall))
+    return (
+      <section className="senaste" aria-label="Det senaste fallet">
+        <h3>{course.cases?.[sistaFall ?? ""]?.title ?? sistaFall} · pågår</h3>
+        <p className="small">
+          Du lämnade fallet för nu. Det väntar under Pågående fall, där du var. Det du valt hittills ligger
+          kvar, också bedömningen.
+        </p>
+      </section>
+    );
   if (sistaFall && (!s || (sistaFall !== s.caseId && sistaVal!.seq > s.sista.seq)))
     return (
       <section className="senaste" aria-label="Det senaste fallet">

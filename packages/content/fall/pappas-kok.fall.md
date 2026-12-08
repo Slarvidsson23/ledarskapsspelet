@@ -238,6 +238,7 @@ nästa: H1.bengt
 
 ## H1.bengt: Onsdag eftermiddag, hemma hos pappa
 läge: övning
+paus: ja
 klocka: onsdag 14.00
 perspektiv: bengt
 
@@ -258,6 +259,7 @@ nästa: H1.motet
 
 ## H1.motet: Mötet på torsdag
 läge: övning
+paus: ja
 klocka: torsdag 10.00
 kort: malkonflikt_sjalvbestammande
 reflektion: Ingen av er ägde det här problemet ensam. Vad var ditt att göra, och vad var inte ditt?

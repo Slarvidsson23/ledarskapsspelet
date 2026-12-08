@@ -277,7 +277,9 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
       });
   }
   // Nya kapitel erbjuds tills de spelats: de ger nya arenor och nya personer, oavsett bedömningen.
-  for (const o of open.filter((x) => x.kind === "kapitel" && !s.flags[`hoppad:${x.id}`]))
+  // Ett kapitel med "efter" fortsätter en berättelse och erbjuds först när det fallet spelats.
+  const spelat = (c?: string) => !c || s.visited.some((id) => course.scenes[id]?.case === c);
+  for (const o of open.filter((x) => x.kind === "kapitel" && !s.flags[`hoppad:${x.id}`] && spelat(x.efter)))
     out.push({ offer: o, why: o.why ?? "Ett nytt kapitel med andra personer och en annan arena." });
   // Samma uppgift kan rekommenderas för två färdigheter. Visa den en gång.
   return out.filter((r, i) => out.findIndex((x) => x.offer.id === r.offer.id) === i);
