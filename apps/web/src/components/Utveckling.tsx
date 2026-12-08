@@ -3,6 +3,8 @@ import { paverkan, personHistorik, relations, summarize, type Game } from "@leda
 import { course } from "@ledarskapsspelet/content";
 import { diplomniva, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
 import { Statistik } from "./Statistik.tsx";
+import { Spegel } from "./Spegel.tsx";
+import { Portratt } from "./Bild.tsx";
 import { Term } from "./Term.tsx";
 
 // Kategorisk palett i fast ordning (validerad mot ljus yta: CVD och normalseende godkända; kontrasten kräver
@@ -25,6 +27,7 @@ export function UtvecklingVy({ game, goto }: { game: Game; goto: (hash: string) 
         Var du står i varje kategori, hur relationerna har förändrats och var personerna tog tydliga
         vändningar. Klicka på ett val för att öppna minnet.
       </p>
+      <Spegel game={game} />
       <KategoriStaplar game={game} />
       <Statistik game={game} goto={goto} />
       <Relationskurva game={game} />
@@ -262,12 +265,18 @@ function Personer({ game, goto }: { game: Game; goto: (hash: string) => void }) 
         return (
           <details key={r.who} className="person" open={h.punkter.some((x) => x.vandning)}>
             <summary>
-              <strong>{r.name}</strong> · {RELATION[r.label]} ({r.value > 0 ? `+${r.value}` : r.value}) ·{" "}
+              <Portratt id={r.who} namn={r.name} storlek={28} /> <strong>{r.name}</strong> ·{" "}
+              {RELATION[r.label]} ({r.value > 0 ? `+${r.value}` : r.value}) ·{" "}
               {(() => {
                 const n = h.punkter.filter((x) => x.vandning).length;
                 return n === 1 ? "1 vändning" : `${n} vändningar`;
               })()}
             </summary>
+            <p>
+              <button className="btn link small" onClick={() => goto(`person-${r.who}`)}>
+                {r.name.split(" ")[0]}s sida
+              </button>
+            </p>
             <ol className="person-tid">
               {h.punkter.map((x) => (
                 <li key={x.seq + x.scene} className={x.vandning ? "vandning" : undefined}>

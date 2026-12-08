@@ -5,6 +5,7 @@ import { summarize, view, type EventInput, type Game, type Offer } from "@ledars
 import { course, vardagsfraga } from "@ledarskapsspelet/content";
 import { nivaer } from "@ledarskapsspelet/ramverk";
 import { EvidensLiten, posterFor } from "./Evidens.tsx";
+import { ArenaEmblem } from "./Bild.tsx";
 
 const TYP: Record<Offer["kind"] | "sidouppdrag", string> = {
   ovning: "Övning",
@@ -368,7 +369,10 @@ export function KursSida({
         </a>{" "}
         · {s?.label ?? "Utan bedömning"}
       </p>
-      <h2 id="kurs-titel">{rad.title}</h2>
+      <div className="person-huvud">
+        {rad.arena && <ArenaEmblem arena={rad.arena} storlek={56} />}
+        <h2 id="kurs-titel">{rad.title}</h2>
+      </div>
       <div className="kurs-rad">
         <span className={`tagg typ-${rad.typ}`}>{TYP[rad.typ]}</span>
         {rad.arena && <span className="tagg">{course.arenas?.[rad.arena]?.label ?? rad.arena}</span>}

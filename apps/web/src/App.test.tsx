@@ -199,3 +199,19 @@ describe("startsida och hemvy", () => {
     expect(await screen.findByRole("heading", { level: 2 })).toBeInTheDocument();
   });
 });
+
+describe("känsla och lärande", () => {
+  it("en persons sida visar bara det spelaren kunnat se", async () => {
+    history.replaceState(null, "", "/#person-samira");
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: course.characters.samira!.name })).toBeInTheDocument();
+    expect(screen.getByText(/vet du inte mer om än en ledare skulle göra/)).toBeInTheDocument();
+  });
+
+  it("laboratoriet förklarar när jämförelserna öppnas", async () => {
+    history.replaceState(null, "", "/#labb");
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: "Vad hade ändrat ditt beslut?" })).toBeInTheDocument();
+    expect(screen.getByText(/öppnas när du spelat ett av fallen/)).toBeInTheDocument();
+  });
+});

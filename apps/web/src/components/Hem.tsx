@@ -6,6 +6,7 @@ import { senasteLedarsyfte } from "./Ledarsyfte.tsx";
 import { posterFor, EvidensLiten } from "./Evidens.tsx";
 import { ExperimentKort } from "./Experiment.tsx";
 import { oppnaLabb } from "./Labb.tsx";
+import { ArenaEmblem } from "./Bild.tsx";
 
 export function Hem({
   game,
@@ -62,7 +63,12 @@ export function Hem({
 
       <div className="hem-kort fortsatt">
         <p className="kicker">{v.knot ? "Nästa steg" : "Fortsätt berättelsen"}</p>
-        <h3>{v.knot ? (forslag?.label.replace(/^[^:]+: /, "") ?? "Se din profil") : fallTitel}</h3>
+        <h3>
+          {scen && !v.knot && course.cases?.[scen.case]?.arena && (
+            <ArenaEmblem arena={course.cases[scen.case]!.arena} storlek={36} />
+          )}
+          {v.knot ? (forslag?.label.replace(/^[^:]+: /, "") ?? "Se din profil") : fallTitel}
+        </h3>
         <p className="small">{v.knot ? (forslag?.detail ?? "") : `${scen?.title ?? ""} · ${v.clock}`}</p>
         <button className="btn primary" onClick={() => goto("spela")}>
           {v.knot ? "Till knutpunkten" : "Fortsätt"}

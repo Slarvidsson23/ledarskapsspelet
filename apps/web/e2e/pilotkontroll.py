@@ -47,8 +47,11 @@ async def main():
         # 2. Kapitlet till knutpunkten, vyer
         for n in KAPITEL: await click(pg, n)
         await axe(pg, "Knutpunkten")
-        for vy in ["Återblick","Utveckling","Profil","Kurser","Evidens","Om spelet"]:
+        for vy in ["Hem","Återblick","Utveckling","Profil","Kurser","Evidens","Om spelet"]:
             await click(pg, vy); await axe(pg, vy)
+        for adr in ["labb", "person-samira", "kurs-G1", "evidens-22"]:
+            await pg.goto(URL + "#" + adr); await pg.wait_for_timeout(400); await axe(pg, adr)
+        await click(pg, "Om spelet")
         await pg.go_back(); await pg.wait_for_timeout(300)
         akt = await pg.evaluate("document.activeElement.tagName + ' ' + document.activeElement.textContent.slice(0,40)")
         if not akt.startswith("H"): f("fokus", f"Efter bakåt hamnar fokus på {akt}")

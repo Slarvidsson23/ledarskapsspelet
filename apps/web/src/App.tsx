@@ -12,10 +12,12 @@ import { EvidensBank, EvidensSida } from "./components/Evidens.tsx";
 import { KursSida, Kurser } from "./components/Kurser.tsx";
 import { Hem } from "./components/Hem.tsx";
 import { Labb } from "./components/Labb.tsx";
+import { PersonSida } from "./components/PersonSida.tsx";
 
 type Tab =
   | "hem"
   | "labb"
+  | "person"
   | "spela"
   | "aterblick"
   | "utveckling"
@@ -48,6 +50,8 @@ function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean } {
   if (e) return { tab: "evidens", post: e[1] };
   const k = /^kurs-([A-Za-z0-9]+)$/.exec(h);
   if (k) return { tab: "kurser", post: k[1] };
+  const p = /^person-([a-z0-9_]+)$/.exec(h);
+  if (p) return { tab: "person", post: p[1] };
   return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela", tom: h === "" };
 }
 
@@ -173,6 +177,13 @@ export function App({ backend: injected }: { backend?: Backend }) {
       <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main with-side" : "main"}>
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         {tab === "om" && <About mode={backend.kind} />}
+        {tab === "person" && route.post && (
+          <PersonSida
+            id={route.post}
+            game={status.kind === "playing" ? status.game : undefined}
+            goto={goto}
+          />
+        )}
         {tab === "labb" && <Labb game={status.kind === "playing" ? status.game : undefined} goto={goto} />}
         {tab === "hem" && status.kind === "playing" && (
           <Hem game={status.game} goto={goto} dispatch={dispatch} />
@@ -200,7 +211,8 @@ export function App({ backend: injected }: { backend?: Backend }) {
           tab !== "evidens" &&
           tab !== "kurser" &&
           tab !== "hem" &&
-          tab !== "labb" && (
+          tab !== "labb" &&
+          tab !== "person" && (
             <>
               {status.kind === "loading" && <p className="center">Laddar …</p>}
               {status.kind === "error" && (

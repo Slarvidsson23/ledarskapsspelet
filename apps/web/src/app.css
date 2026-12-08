@@ -1744,7 +1744,8 @@ button.segment.vald {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  opacity: 0.6;
+  color: var(--text, inherit);
+  border-style: dashed;
 }
 .klass-steg.on {
   opacity: 1;
@@ -2093,4 +2094,91 @@ button.segment.vald {
 }
 .kalibrering {
   margin: 1rem 0;
+}
+
+/* Fas 4d: bildvärld, spegel, personer och medaljskåp */
+.arena-emblem {
+  flex: none;
+  vertical-align: middle;
+}
+.portratt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex: none;
+  vertical-align: middle;
+}
+.person-huvud {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.person-huvud h2 {
+  margin: 0;
+}
+.person-fall h4 {
+  margin: 0.75rem 0 0.25rem;
+}
+.spegel-lista {
+  list-style: none;
+  padding: 0;
+}
+.spegel-lista li {
+  display: grid;
+  grid-template-columns: 14rem 1fr 9rem;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.3rem 0;
+}
+@media (max-width: 640px) {
+  .spegel-lista li {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}
+.spegel-stapel {
+  display: flex;
+  height: 0.7rem;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.spegel-stapel .visat {
+  background: var(--accent);
+}
+.spegel-stapel .delvis {
+  background: var(--accent);
+  opacity: 0.35;
+}
+.medaljskap {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.5rem;
+}
+.medaljskap li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+}
+.medaljskap li > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.medaljskap li.ej-tagen strong {
+  color: var(--muted);
+  font-weight: 600;
+}
+.kurs-grupp h3 .arena-emblem,
+.hem-kort .arena-emblem {
+  margin-right: 0.4rem;
 }
