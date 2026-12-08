@@ -143,3 +143,50 @@ export function certificates(course: Course, s: WorldState): Certificate[] {
       rules: RULES_VERSION,
     }));
 }
+
+export interface Forklaring {
+  skill: string;
+  label: string;
+  status: SkillSummary["status"];
+  /** Vad som saknas för godkänt, ett kriterium per rad. Tomt när färdigheten är godkänd. */
+  saknas: string[];
+  /** Nästa uppgift, om det finns en. */
+  nasta?: string;
+  /** Hela beskedet i en mening. Ingen färdighet får lämnas utan ett begripligt besked. */
+  besked: string;
+}
+
+/** Ett begripligt besked per färdighet: godkänd, nästa steg, eller varför underlaget inte räcker. */
+export function forklara(course: Course, s: WorldState): Forklaring[] {
+  const recs = recommend(course, s);
+  return summarize(course, s).map((sum) => {
+    const req = sum.skill.requiredCases;
+    if (sum.status === "godkand")
+      return {
+        skill: sum.skill.id,
+        label: sum.skill.label,
+        status: sum.status,
+        saknas: [],
+        besked: `Godkänd: varje kriterium är visat självständigt i minst ${req} fall, varav minst ett prov.`,
+      };
+    const saknas = sum.crits
+      .filter((c) => c.cases.length < req || !c.provShown)
+      .map((c) => {
+        if (c.status === "otillrackligt") return `${c.crit.label}: inget underlag än.`;
+        const delar = [`visat självständigt i ${c.cases.length} av ${req} fall`];
+        if (!c.provShown) delar.push("inte i ett prov än");
+        return `${c.crit.label}: ${delar.join(", ")}.`;
+      });
+    const rec = recs.find((r) => r.offer.skill === sum.skill.id);
+    return {
+      skill: sum.skill.id,
+      label: sum.skill.label,
+      status: sum.status,
+      saknas,
+      nasta: rec?.offer.label,
+      besked: rec
+        ? `Nästa steg: ${rec.offer.label}.`
+        : "Det finns inga fler uppgifter för den här färdigheten i piloten. Underlaget räcker inte för ett intyg än, men det betyder inte att förmågan saknas.",
+    };
+  });
+}

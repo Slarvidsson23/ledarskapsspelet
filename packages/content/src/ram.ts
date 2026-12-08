@@ -15,6 +15,8 @@ export const MAN2 = 7;
 export const TIS2 = 8;
 export const ONS2 = 9;
 export const TOR2 = 10;
+export const TIS3 = 15;
+export const FRE3 = 18;
 
 export function clockLabel(min: number): string {
   const dag = DAGAR[Math.floor(min / 1440) % 7] ?? "";
@@ -87,6 +89,12 @@ export const characters: Record<string, Character> = {
     role: "undersköterska på nattpasset",
     mandate: "Har upptäckt luckan. Vill helst säga det själv, men är nervös inför Ylva.",
   },
+  karim: {
+    id: "karim",
+    name: "Karim Nasser",
+    role: "analytiker",
+    mandate: "Gjorde det mesta av analysen du presenterade. Har sökt en tjänst som senioranalytiker.",
+  },
   petra: {
     id: "petra",
     name: "Petra Sjöberg",
@@ -125,6 +133,9 @@ export const facts: Record<string, string> = {
   p2_marcus: "Marcus kan kontrollera rutinen i systemet.",
   p2_aisha_vill: "Aisha vill säga det själv men är nervös inför Ylva.",
   p2_bekraftat: "Marcus har bekräftat luckan: en regel för helgpass slår ut natten mot lördag.",
+  p4_presentation: "Du presenterade Karims analys för ledningsgruppen utan att säga att den var hans.",
+  p4_vill_presentera:
+    "Karim vill själv presentera uppföljningen nästa månad, så att ledningsgruppen ser vad han kan.",
   p3_glomt: "Du glömde ta med Petras fråga till planeringsmötet. Beslutet togs utan hennes perspektiv.",
 };
 

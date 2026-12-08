@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { preview, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
 import { Composer } from "./Composer.tsx";
+import { Besked } from "./Panels.tsx";
 
 interface Props {
   game: Game;
@@ -23,13 +24,26 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
   const [reflection, setReflection] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  // Ny scen: flytta fokus till rubriken så att skärmläsare och tangentbord börjar i rätt ände.
+  const story = useRef<HTMLDivElement>(null);
+  const seen = useRef<{ scene: string; count: number }>({ scene: "", count: 0 });
+
+  // Ny scen: fokus till rubriken. Samma scen med nya stycken (svaret på en följdfråga): fokus till det första nya
+  // stycket, så att läsaren fortsätter där hen var i stället för att hamna överst.
   useEffect(() => {
     setOpen(null);
     setReflection("");
     setError(null);
-    heading.current?.focus();
-  }, [v.sceneId, v.seq]);
+    const prev = seen.current;
+    const count = v.paragraphs.length;
+    if (prev.scene === v.sceneId && count > prev.count) {
+      const el = story.current?.children.item(prev.count) as HTMLElement | null;
+      el?.focus();
+      el?.scrollIntoView?.({ block: "center" });
+    } else {
+      heading.current?.focus();
+    }
+    seen.current = { scene: v.sceneId, count };
+  }, [v.sceneId, v.seq, v.paragraphs.length]);
 
   const send = async (ev: EventInput) => {
     const withReflection =
@@ -50,23 +64,23 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
         </h2>
       </header>
 
-      <div className="story" aria-live="polite">
+      <div className="story" aria-live="polite" ref={story}>
         {v.paragraphs.map((p, i) =>
           p.who ? (
-            <p key={i} className="line">
+            <p key={i} className="line" tabIndex={-1}>
               <span className="who">{p.name}</span>
               <span className="said">{p.text}</span>
             </p>
           ) : p.kind === "notis" ? (
-            <p key={i} className="notis">
+            <p key={i} className="notis" tabIndex={-1}>
               {p.text}
             </p>
           ) : p.kind === "tanke" ? (
-            <p key={i} className="tanke">
+            <p key={i} className="tanke" tabIndex={-1}>
               {p.text}
             </p>
           ) : (
-            <p key={i} className="narr">
+            <p key={i} className="narr" tabIndex={-1}>
               {p.text}
             </p>
           ),
@@ -80,6 +94,11 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
         </aside>
       )}
 
+      {v.knot && (
+        <div className="knot-status">
+          <Besked game={game} kort />
+        </div>
+      )}
       {v.knot && (
         <div className="knot-links">
           <button className="btn ghost" onClick={onRetro}>

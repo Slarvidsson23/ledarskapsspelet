@@ -84,7 +84,9 @@ export function view(course: Course, game: Game): SceneView {
     hintAvailable: scene.mode === "ovning" && Boolean(scene.hint),
     hint: s.supported.includes(scene.id) ? scene.hint : undefined,
     reflect: scene.reflect,
-    canUndo: Boolean(prev && sceneOf(course, prev.scene).mode === "ovning" && !s.finished),
+    canUndo: Boolean(
+      prev && sceneOf(course, prev.scene).mode === "ovning" && scene.mode === "ovning" && !s.finished,
+    ),
     knot: Boolean(scene.knot),
     promises: s.promises
       .filter((p) => p.status === "open")
@@ -141,7 +143,13 @@ export function retrospect(course: Course, game: Game, caseId?: string): RetroEn
     }));
 }
 
-/** Vad en karaktär vet, i läsbar form. För författarverktyget och testerna. */
-export function knownBy(course: Course, game: Game, who: string = PLAYER): string[] {
-  return (game.state.known[who] ?? []).map((f) => course.facts[f] ?? f);
+/**
+ * Vad en karaktär vet, i läsbar form. Med caseId bara det spelaren fick veta i det fallet, så att ett nytt fall
+ * inte visar kunskap från en annan berättelse. Tidigare kunskap finns kvar i återblicken.
+ */
+export function knownBy(course: Course, game: Game, who: string = PLAYER, caseId?: string): string[] {
+  const s = game.state;
+  return (s.known[who] ?? [])
+    .filter((f) => !caseId || who !== PLAYER || course.scenes[s.factScene[f] ?? ""]?.case === caseId)
+    .map((f) => course.facts[f] ?? f);
 }

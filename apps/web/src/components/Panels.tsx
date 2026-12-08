@@ -1,5 +1,6 @@
 import {
   certificates,
+  forklara,
   knownBy,
   retrospect,
   summarize,
@@ -21,6 +22,7 @@ const CASE_NAME: Record<string, string> = {
   P1: "Exporten klockan 14.00",
   P2: "Schemat som beslutas i morgon",
   P3: "Frågan som aldrig kom upp",
+  P4: "Analysen som blev din",
 };
 
 export function Sidebar({ game }: { game: Game }) {
@@ -28,7 +30,8 @@ export function Sidebar({ game }: { game: Game }) {
   const inChapter = v.caseId === "S1";
   const present = new Set(v.paragraphs.map((p) => p.who).filter((x): x is string => Boolean(x)));
   const cast = inChapter ? castOrder : ["du", ...present];
-  const known = knownBy(course, game);
+  // Bara det aktuella fallets kunskap. Tidigare fall finns i återblicken.
+  const known = knownBy(course, game, "du", v.caseId);
   return (
     <aside className="side" aria-label="Läget">
       {v.promises.length > 0 && (
@@ -152,6 +155,7 @@ export function Profile({ game }: { game: Game }) {
             </span>
           </div>
           <p className="small">{s.skill.goal}</p>
+          <Besked game={game} skill={s.skill.id} />
           <table className="crits">
             <thead>
               <tr>
@@ -172,11 +176,13 @@ export function Profile({ game }: { game: Game }) {
                     {c.supported && <span className="small"> med stöd</span>}
                   </td>
                   <td>
-                    {c.cases.length} av {s.skill.requiredCases}
+                    {c.cases.length >= s.skill.requiredCases
+                      ? `Krav uppfyllt · visat i ${c.cases.length} fall`
+                      : `${c.cases.length} av ${s.skill.requiredCases} fall`}
                     {c.cases.length > 0 && (
-                      <span className="small"> ({c.cases.map((x) => CASE_NAME[x] ?? x).join(", ")})</span>
+                      <span className="small">{c.cases.map((x) => CASE_NAME[x] ?? x).join(", ")}</span>
                     )}
-                    {c.provShown && <span className="small"> · prov</span>}
+                    <span className="small">{c.provShown ? "Visat i prov" : "Inte i prov än"}</span>
                   </td>
                 </tr>
               ))}
@@ -245,5 +251,28 @@ export function About({ mode }: { mode: "lokal" | "moln" }) {
         ))}
       </div>
     </section>
+  );
+}
+
+/** Ett begripligt besked per färdighet: godkänd, nästa steg eller varför underlaget inte räcker. */
+export function Besked({ game, skill, kort }: { game: Game; skill?: string; kort?: boolean }) {
+  const lista = forklara(course, game.state).filter((f) => !skill || f.skill === skill);
+  return (
+    <>
+      {lista.map((f) => (
+        <div key={f.skill} className={`besked st-${f.status}`}>
+          {!skill && <strong>{f.label}. </strong>}
+          {/* Vid knutpunkten står nästa steg redan i förslagen nedanför. */}
+          {kort && f.nasta ? "Det här saknas för ett intyg:" : f.besked}
+          {f.saknas.length > 0 && (
+            <ul>
+              {f.saknas.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </>
   );
 }

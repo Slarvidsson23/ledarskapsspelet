@@ -66,7 +66,10 @@ export function ctx(course: Course, s: WorldState): Ctx {
 function learn(s: WorldState, who: string[], fact: string): void {
   for (const w of who) {
     const list = (s.known[w] ??= []);
-    if (!list.includes(fact)) list.push(fact);
+    if (!list.includes(fact)) {
+      list.push(fact);
+      if (w === PLAYER) s.factScene[fact] = s.scene;
+    }
   }
 }
 
@@ -160,6 +163,7 @@ export function newGame(course: Course): Game {
     log: [],
     supported: [],
     visited: [],
+    factScene: {},
     seq: 0,
     finished: false,
   };
@@ -251,7 +255,8 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
   if (ev.kind === "undo") {
     const prev = game.stack[game.stack.length - 1];
     if (!prev) throw new EngineError("NO_UNDO", "Det finns inget val att göra om.");
-    if (sceneOf(course, prev.scene).mode !== "ovning")
+    // I ett prov ligger valen fast, också det första: ett prov går inte att lämna genom ett omval.
+    if (sceneOf(course, prev.scene).mode !== "ovning" || sceneOf(course, game.state.scene).mode !== "ovning")
       throw new EngineError("NO_UNDO", "I ett prov ligger valen fast.");
     const s = clone(prev);
     s.seq = game.state.seq + 1;

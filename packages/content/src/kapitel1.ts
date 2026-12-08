@@ -310,31 +310,30 @@ const start: Scene = {
       n(
         "Klockan 15.00 ska Lin godkänna att den skickas. Kunden har frågat efter den två gånger den här veckan.",
       ),
-      !c.is("fragat_samira") &&
-        n(
-          "Samira rullar fram sin stol till ditt skrivbord. Hon har två flikar öppna och en penna hon inte använder.",
-        ),
-      !c.is("fragat_samira") &&
-        say(
-          "samira",
-          "”Har du en minut? Oktober ser konstigt ut. Volymerna är nästan dubbelt så höga som i september, men antalet leveranser är detsamma. Och kostnaden per enhet sjunker samtidigt. Det är precis det som ger åtta procent.”",
-        ),
-      !c.is("fragat_samira") &&
-        say(
-          "samira",
-          "”Jag tror att det här påverkar slutsatsen. Jag vill gärna kontrollera underlaget innan mitt namn kommer upp. Jag har varit här i fyra månader, och jag vill inte vara den som stoppar allt för ett avrundningsfel.”",
-        ),
-      c.is("fragat_samira") &&
-        say(
-          "samira",
-          "”Ta det vidare, absolut. Men säg att vi har sett något, inte att jag har det. Inte förrän jag vet att jag har rätt.” Hon ler snett. ”Om jag har fel vill jag vara fel i lugn och ro.”",
-        ),
+      n(
+        "Samira rullar fram sin stol till ditt skrivbord. Hon har två flikar öppna och en penna hon inte använder.",
+      ),
+      say(
+        "samira",
+        "”Har du en minut? Oktober ser konstigt ut. Volymerna är nästan dubbelt så höga som i september, men antalet leveranser är detsamma. Och kostnaden per enhet sjunker samtidigt. Det är precis det som ger åtta procent.”",
+      ),
+      say(
+        "samira",
+        "”Jag tror att det här påverkar slutsatsen. Jag vill gärna kontrollera underlaget innan mitt namn kommer upp. Jag har varit här i fyra månader, och jag vill inte vara den som stoppar allt för ett avrundningsfel.”",
+      ),
       n(
         "Genom glasväggen ser du Lin i telefon med rapporten uppe på skärmen. Erik sitter två bord bort. Han byggde migreringen av transportdatan i somras och är den ende som har åtkomst till källtabellerna.",
       ),
       tanke(
         "Du samordnar leveransen. Du kan inte godkänna den, men du kan be om tid, kontroller och beslut.",
       ),
+      // Det nya läggs till efter det spelaren redan läst, i stället för att byta ut det.
+      c.is("fragat_samira") && n("Du frågar Samira hur hon vill att det här förs vidare."),
+      c.is("fragat_samira") &&
+        say(
+          "samira",
+          "”Ta det vidare, absolut. Men säg att vi har sett något, inte att jag har det. Inte förrän jag vet att jag har rätt.” Hon ler snett. ”Om jag har fel vill jag vara fel i lugn och ro.”",
+        ),
     ),
   choices: [
     {
@@ -750,22 +749,22 @@ const kontrollen: Scene = {
           "”… juli, augusti, september. Oktober kom in i den andra körningen.” Han lutar sig bakåt. ”Den är dubbel. Hela oktober.”",
         ),
       med !== "erik" && say("samira", "”Så kostnaden per enhet halveras på pappret.”"),
-      med === "bada" &&
-        !c.is("erik_skuld") &&
-        say("erik", "”Ja.” Han tittar på Samira en stund. ”Bra sett.”"),
+      med === "bada" && say("erik", "”Ja.” Han tittar på Samira en stund. ”Bra sett.”"),
       med === "erik" && n("Erik tar det själv. Efter en kvart skriver han i gruppchatten:"),
       med === "erik" && notis("Erik: Oktober dubbelräknad efter migreringen. Mitt fel. Rättar."),
       med === "erik" && n("Samira läser det samtidigt som alla andra."),
-      c.is("erik_fragad") &&
-        say("erik", "”Skriv som det är. Migreringen dubbelräknade oktober. Jag rättar i kväll.”"),
-      c.is("erik_skuld") &&
-        say("erik", "”Det testades. Inte tillräckligt, uppenbarligen.” Han tittar inte upp."),
-      p?.status === "open" &&
-        tanke(`Klockan är ${c.time().split(" ")[1]}. Du lovade Lin besked ${c.time(p.due).split(" ")[1]}.`),
+      p?.status === "open" && tanke(`Du lovade Lin besked ${c.time(p.due).split(" ")[1]}.`),
       sent(c) &&
         tanke(
           "Rapporten ligger redan hos Hallbergs. Varje timme ökar risken att någon där använder siffran.",
         ),
+      // Svaren på spelarens följdfrågor läggs till sist, efter det som redan lästs.
+      c.is("erik_fragad") && n("Du frågar Erik hur han vill att det beskrivs för Lin."),
+      c.is("erik_fragad") &&
+        say("erik", "”Skriv som det är. Migreringen dubbelräknade oktober. Jag rättar i kväll.”"),
+      c.is("erik_skuld") && n("Du frågar hur det här kunde missas."),
+      c.is("erik_skuld") &&
+        say("erik", "”Det testades. Inte tillräckligt, uppenbarligen.” Han tittar inte upp."),
     );
   },
   choices: [
@@ -964,14 +963,18 @@ const fredag: Scene = {
           "lin",
           "”Hallbergsrapporten gick i går eftermiddag, rättad. Tre procent i stället för åtta. Hellre rätt än snabbt.”",
         ),
+      // Lins replik beror på vad hon visste i går, inte på vad spelaren gör nu. Den byts aldrig ut.
       c.is("besked_givet") &&
         !sent(c) &&
-        c.is("samira_erkand") &&
+        c.is("kalla_samira_lin") &&
         say("lin", "”Och tack till Samira, som såg oktoberfelet.”"),
-      c.is("samira_erkand") && n("Samira ser ner i bordet, men hon ler."),
       c.is("besked_givet") &&
         !sent(c) &&
-        !c.is("samira_erkand") &&
+        c.is("kalla_samira_lin") &&
+        n("Samira ser ner i bordet, men hon ler."),
+      c.is("besked_givet") &&
+        !sent(c) &&
+        !c.is("kalla_samira_lin") &&
         say("lin", "”Bra fångat av leveransgruppen.”"),
       sent(c) &&
         c.is("rattelse") &&
@@ -992,6 +995,9 @@ const fredag: Scene = {
           "”En sak till.” Hon tittar på dig. ”Jag satt och väntade på ditt besked i går. Hallbergs ringde under tiden, och jag hade ingenting att säga dem.”",
         ),
       c.is("erik_skuld") && n("Erik har inte sagt något till dig sedan i går."),
+      c.is("samira_erkand") &&
+        !c.is("kalla_samira_lin") &&
+        n("Du säger att det var Samira som såg oktoberfelet. Samira ser ner i bordet, men hon ler."),
       c.flag("signal2") === "tidig" &&
         say(
           "samira",

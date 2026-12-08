@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   EngineError,
   explore,
+  forklara,
+  knownBy,
   newGame,
   recommend,
   replay,
@@ -203,6 +205,34 @@ describe("bedömning", () => {
       choose(5, "ok"),
     ]);
     expect(() => step(course, g, { kind: "undo", seq: 6 })).toThrow(/NO_UNDO/);
+  });
+});
+
+describe("prov och kunskap per fall", () => {
+  it("ett prov går inte att lämna med ett omval, inte ens före första svaret", () => {
+    const g = replay(course, [
+      choose(0, "lova"),
+      choose(1, "hall"),
+      choose(2, "o-ovn"),
+      choose(3, "ok"),
+      choose(4, "o-prov"),
+    ]);
+    expect(g.state.scene).toBe("prov");
+    expect(view(course, g).canUndo).toBe(false);
+    expect(() => step(course, g, { kind: "undo", seq: 5 })).toThrow(/NO_UNDO/);
+  });
+
+  it("spelvyn visar bara det spelaren fått veta i det aktuella fallet", () => {
+    const g = replay(course, [choose(0, "lova")]);
+    expect(knownBy(course, g, "du", "S1")).toContain("Det finns ett fel.");
+    expect(knownBy(course, g, "du", "O1")).toEqual([]);
+  });
+
+  it("varje färdighet får ett begripligt besked, också när inga uppgifter återstår", () => {
+    const g = replay(course, [choose(0, "lova"), choose(1, "hall"), choose(2, "o-ovn"), choose(3, "ok")]);
+    const f = forklara(course, g.state)[0]!;
+    expect(f.nasta).toBe("Prov");
+    expect(f.saknas.length).toBeGreaterThan(0);
   });
 });
 

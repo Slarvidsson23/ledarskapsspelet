@@ -4,7 +4,7 @@
 // P3: likvärdig uppgift och prov för reparation, för den vars väg inte gav tillfälle.
 import type { Compose, Effect, Outcome, Scene } from "@ledarskapsspelet/engine";
 import { label, message, n, notis, obs, say, tanke, when } from "./hjalp.ts";
-import { ONS2, T, TIS2, TOR2 } from "./ram.ts";
+import { FRE3, ONS2, T, TIS2, TIS3, TOR2 } from "./ram.ts";
 
 // ———————————————————————————————————————————— P1 Exporten klockan 14.00
 
@@ -24,7 +24,7 @@ function nadiaCompose(bekraftat: boolean): Compose {
         : [
             {
               id: "osaker",
-              label: "”Jonas ser norska kunder i den svenska exporten. Vi vet inte säkert än.”",
+              label: "”Det kan finnas norska kunder i den svenska exporten. Vi vet inte säkert än.”",
             },
             { id: "fel", label: "”Exporten är fel och måste stoppas.”" },
             { id: "liten", label: "”Kanske ett problem med exporten, troligen inget.”" },
@@ -648,6 +648,267 @@ const p3: Scene[] = [
   },
 ];
 
+// ———————————————————————————————————————————— P4 Analysen som blev din
+// Ett andra, oberoende prov för F2. Två rimliga uppföljningar bedöms olika beroende på vad spelaren tog reda på:
+// den som frågade vet att Karim vill presentera själv, inte att han vill ha ett mejl.
+
+const karimSlots = [
+  {
+    id: "ansvar",
+    label: "Vad du tar ansvar för",
+    options: [
+      {
+        id: "konkret",
+        label: "”Jag presenterade din analys utan att säga att den var din. Det var fel av mig.”",
+      },
+      { id: "allmant", label: "”Förlåt om det blev konstigt i torsdags.”" },
+      { id: "forklara", label: "”Det var en kort dragning. Det fanns inte tid att nämna alla.”" },
+    ],
+  },
+  {
+    id: "lyssna",
+    label: "Hur du öppnar för hans bild",
+    options: [
+      { id: "fraga", label: "”Vad har det ställt till för dig?”" },
+      { id: "anta", label: "”Jag förstår att du blev irriterad.”" },
+      { id: "inget", label: "Gå direkt till vad du kan göra." },
+    ],
+  },
+];
+
+const p4: Scene[] = [
+  {
+    id: "P4.start",
+    case: "P4",
+    title: "Analysen som blev din",
+    mode: "prov",
+    setClock: T(TIS3, 10, 0),
+    freshCase: true,
+    onEnter: () => [{ t: "learn", who: ["du"], fact: "p4_presentation" }],
+    body: () => [
+      n(
+        "Ett annat team. I torsdags presenterade du kvartalsanalysen för ledningsgruppen. Det mesta av analysen var Karims.",
+      ),
+      n(
+        "Du sa ”vi” hela dragningen. Karim nämndes inte. I morse sa en av cheferna till honom i korridoren: ”Din kollega gjorde en stark presentation.”",
+      ),
+      say("karim", "”Har du tio minuter? Jag vill prata om torsdagen.”"),
+      tanke("Provläge: inga ledtrådar och inga omval."),
+    ],
+    compose: [
+      {
+        id: "till_karim",
+        label: "Säg det du vill säga",
+        minutes: 10,
+        slots: karimSlots,
+        preview: (_c, p) =>
+          message([label(karimSlots, "ansvar", p.ansvar), label(karimSlots, "lyssna", p.lyssna)]),
+        resolve: (_c, p) => {
+          const observe = [
+            p.ansvar === "konkret"
+              ? obs(
+                  "F2",
+                  "R1",
+                  "visat",
+                  "Du sa vad du gjorde: presenterade hans arbete utan att nämna honom.",
+                )
+              : p.ansvar === "allmant"
+                ? obs("F2", "R1", "delvis", "”Det blev konstigt” säger inte vad du gjorde.")
+                : obs(
+                    "F2",
+                    "R1",
+                    "ej",
+                    "Tidsbristen förklarar, men den tar över ansvaret. Det var du som valde orden.",
+                  ),
+            p.lyssna === "fraga"
+              ? obs("F2", "R2", "visat", "Du frågade och fick veta vad Karim faktiskt behöver.")
+              : p.lyssna === "anta"
+                ? obs(
+                    "F2",
+                    "R2",
+                    "delvis",
+                    "Du antog hur han kände i stället för att fråga vad det ställde till.",
+                  )
+                : obs("F2", "R2", "ej", "Karim fick inte beskriva följden innan du gick vidare."),
+          ];
+          const effects: Effect[] = [{ t: "set", k: "p4_lyssna", v: p.lyssna ?? "" }];
+          if (p.lyssna === "fraga") effects.push({ t: "learn", who: ["du"], fact: "p4_vill_presentera" });
+          return {
+            observe,
+            effects,
+            next: "P4.svar",
+            log: `Till Karim: ”${message([label(karimSlots, "ansvar", p.ansvar), label(karimSlots, "lyssna", p.lyssna)])}”`,
+          };
+        },
+      },
+    ],
+  },
+  {
+    id: "P4.svar",
+    case: "P4",
+    title: "Vad ni kommer överens om",
+    mode: "prov",
+    body: (c) =>
+      when(
+        c.flag("p4_lyssna") === "fraga" &&
+          say(
+            "karim",
+            "”Jag har sökt tjänsten som senioranalytiker. Ett mejl till ledningsgruppen i efterhand hjälper inte mycket. Jag vill presentera uppföljningen själv nästa månad, så att de ser vad jag kan.”",
+          ),
+        c.flag("p4_lyssna") === "anta" && say("karim", "”Irriterad är fel ord. Men okej. Vad gör vi nu?”"),
+        c.flag("p4_lyssna") === "inget" && n("Karim väntar på vad du ska säga."),
+      ),
+    choices: [
+      {
+        id: "mejla",
+        label: "”Jag mejlar ledningsgruppen senast på fredag och skriver att analysen är din.”",
+        resolve: (c) => ({
+          observe: c.knows("du", "p4_vill_presentera")
+            ? [
+                obs(
+                  "F2",
+                  "R3",
+                  "delvis",
+                  "Genomförbart, men inte det Karim sa att han behövde. Han bad om att få presentera själv.",
+                ),
+              ]
+            : [],
+          effects: [
+            {
+              t: "promise",
+              id: "p4_mejl",
+              to: ["karim"],
+              what: "mejla ledningsgruppen att analysen är Karims",
+              due: T(FRE3, 12, 0),
+            },
+          ],
+          next: "P4.fredag",
+          log: "Du lovade att mejla ledningsgruppen senast fredag.",
+        }),
+      },
+      {
+        id: "presentera",
+        label:
+          "”Jag frågar Lena om du kan presentera uppföljningen nästa månad, och säger till dig senast fredag.”",
+        resolve: () => ({
+          effects: [
+            {
+              t: "promise",
+              id: "p4_fraga_lena",
+              to: ["karim"],
+              what: "fråga Lena om Karim kan presentera, och ge honom besked",
+              due: T(FRE3, 12, 0),
+            },
+          ],
+          next: "P4.fredag",
+          log: "Du lovade att fråga om Karim kan presentera själv, med besked senast fredag.",
+        }),
+      },
+      {
+        id: "overlova",
+        label: "”Jag ska se till att du får tjänsten.”",
+        resolve: () => ({
+          observe: [
+            obs(
+              "F2",
+              "R3",
+              "delvis",
+              "Det låter generöst, men tjänsten är inte din att ge. Ett löfte behöver gå att hålla.",
+            ),
+          ],
+          next: "P4.fredag",
+          log: "Du lovade att se till att Karim får tjänsten.",
+        }),
+      },
+      {
+        id: "vag",
+        label: "”Jag ska tänka på det nästa gång.”",
+        resolve: () => ({
+          observe: [
+            obs(
+              "F2",
+              "R3",
+              "ej",
+              "”Nästa gång” går inte att följa upp. Ingen av er vet när det är uppfyllt.",
+            ),
+          ],
+          next: "P4.fredag",
+          log: "Du sa att du skulle tänka på det nästa gång.",
+        }),
+      },
+    ],
+  },
+  {
+    id: "P4.fredag",
+    case: "P4",
+    title: "Fredag förmiddag",
+    mode: "prov",
+    setClock: T(FRE3, 9, 30),
+    body: (c) =>
+      when(
+        n("Fredag. Kvartalsbokslutet, två möten och en inkorg som inte tar slut."),
+        c.promise("p4_mejl")?.status === "open" &&
+          tanke("Du lovade Karim att mejla ledningsgruppen före tolv."),
+        c.promise("p4_fraga_lena")?.status === "open" &&
+          tanke("Du lovade Karim besked före tolv om han kan presentera nästa månad."),
+      ),
+    choices: [
+      {
+        id: "hall",
+        label: "Gör det du lovade Karim nu",
+        minutes: 15,
+        when: (c) => c.promise("p4_mejl")?.status === "open" || c.promise("p4_fraga_lena")?.status === "open",
+        resolve: () => ({
+          observe: [obs("F2", "R3", "visat", "Du höll det du lovade, före tolv, en dag när annat drog.")],
+          effects: [
+            { t: "keep", id: "p4_mejl" },
+            { t: "keep", id: "p4_fraga_lena" },
+          ],
+          next: "P4.slut",
+          log: "Du höll det du lovat Karim.",
+        }),
+      },
+      {
+        id: "senare",
+        label: "Ta det efter lunch",
+        minutes: 240,
+        when: (c) => c.promise("p4_mejl")?.status === "open" || c.promise("p4_fraga_lena")?.status === "open",
+        resolve: () => ({
+          observe: [
+            obs("F2", "R3", "ej", "Tolv passerade. Löftet till Karim förföll samma vecka som det gavs."),
+          ],
+          next: "P4.slut",
+          log: "Du sköt det du lovat Karim till efter lunch.",
+        }),
+      },
+      {
+        id: "fortsatt",
+        label: "Fortsätt dagen",
+        when: (c) => c.promise("p4_mejl")?.status !== "open" && c.promise("p4_fraga_lena")?.status !== "open",
+        resolve: () => ({ next: "P4.slut" }),
+      },
+    ],
+  },
+  {
+    id: "P4.slut",
+    case: "P4",
+    title: "Efteråt",
+    mode: "prov",
+    body: (c) =>
+      when(
+        c.promise("p4_fraga_lena")?.status === "kept" &&
+          notis("Lena: Självklart. Karim tar uppföljningen den 14:e. Bra att du frågade."),
+        c.promise("p4_mejl")?.status === "kept" &&
+          notis("Ledningsgruppen: Tack för förtydligandet. Hälsa Karim att analysen var bra."),
+        c.flag("brutet:p4_mejl") === true || c.flag("brutet:p4_fraga_lena") === true
+          ? n("Karim frågar inte igen. Han hälsar, men han berättar inte längre vad han arbetar med.")
+          : n("Karim nickar åt dig vid kaffemaskinen."),
+        tanke("Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick."),
+      ),
+    choices: [{ id: "tillbaka", label: "Tillbaka till knutpunkten", resolve: () => ({ next: "knut" }) }],
+  },
+];
+
 // ———————————————————————————————————————————— Knutpunkt och slut
 
 const knut: Scene = {
@@ -681,4 +942,4 @@ const slut: Scene = {
   ],
 };
 
-export const fall: Scene[] = [...p1, ...p2, ...p3, knut, slut];
+export const fall: Scene[] = [...p1, ...p2, ...p3, ...p4, knut, slut];

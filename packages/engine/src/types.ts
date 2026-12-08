@@ -217,6 +217,8 @@ export interface WorldState {
   /** Scener där spelaren tagit stöd (ledtråd eller omval). */
   supported: string[];
   visited: string[];
+  /** Scenen där spelaren fick veta varje fakta. Används för att visa det aktuella fallets kunskap. */
+  factScene: Record<string, string>;
   /** Antal godtagna händelser. Nästa händelse måste ange samma nummer. */
   seq: number;
   finished: boolean;

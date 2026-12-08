@@ -3,7 +3,11 @@
 import { describe, expect, it } from "vitest";
 import {
   explore,
+  forklara,
+  newGame,
+  preview,
   randomWalk,
+  step,
   recommend,
   replay,
   seeded,
@@ -232,28 +236,40 @@ describe("bedömning i kapitlet", () => {
 });
 
 describe("provfallen efter kapitlet", () => {
-  const starts = [
-    chapterLeaves.find((g) => recommend(course, g.state).some((r) => r.offer.id === "o-p2"))!,
-    chapterLeaves.find((g) => recommend(course, g.state).some((r) => r.offer.id === "o-p3"))!,
-    chapterLeaves.find((g) => recommend(course, g.state).some((r) => r.offer.id === "o-p1"))!,
-  ];
+  // Varje provfall utforskas för sig: från en knutpunkt som erbjuder det, till tillbaka vid knutpunkten.
+  // Att utforska alla ordningar mellan fallen samtidigt växer kombinatoriskt utan att pröva något mer.
+  const erbjudanden = course.offers.map((o) => o.id);
+  const fallStart = (offer: string): Game | undefined => {
+    const leaf = chapterLeaves.find((g) => recommend(course, g.state).some((r) => r.offer.id === offer));
+    return leaf && step(course, leaf, { kind: "choose", seq: leaf.state.seq, choice: offer });
+  };
 
-  it("varje fall går att spela till slut från olika knutpunkter, utan återvändsgränder", () => {
-    for (const start of starts) {
-      expect(start).toBeDefined();
-      const rep = explore(course, { combos: "pairwise", structural: true, onState: checkView }, start);
-      expect(rep.truncated).toBe(false);
-      expect(rep.errors).toEqual([]);
-      expect(rep.deadEnds).toEqual([]);
+  it("varje provfall går att spela till slut, utan återvändsgränder", () => {
+    const reached = new Set<string>();
+    for (const offer of erbjudanden) {
+      const start = fallStart(offer);
+      if (!start) continue;
+      const rep = explore(
+        course,
+        { stopAt: (id) => id === "knut", combos: "pairwise", structural: true, onState: checkView },
+        start,
+      );
+      expect(rep.truncated, offer).toBe(false);
+      expect(rep.errors, offer).toEqual([]);
+      expect(rep.deadEnds, offer).toEqual([]);
+      for (const id of rep.reached) reached.add(id);
     }
+    const fall = Object.keys(course.scenes).filter((id) => /^P|knut/.test(id));
+    expect(
+      fall.filter((id) => !reached.has(id)),
+      "provscener som aldrig nås",
+    ).toEqual([]);
   });
 
-  it("alla provfallens scener nås från någon knutpunkt", () => {
-    const reached = new Set<string>();
-    for (const s of starts)
-      for (const id of explore(course, { combos: "pairwise", structural: true }, s).reached) reached.add(id);
-    const fall = Object.keys(course.scenes).filter((id) => /^P|knut|slut/.test(id));
-    expect(fall.filter((id) => !reached.has(id))).toEqual([]);
+  it("varje erbjudande går att få från någon väg genom kapitlet eller efter ett tidigare fall", () => {
+    const direkt = erbjudanden.filter((o) => fallStart(o));
+    // P4 kan också komma efter P3. Det prövas i testet om att bedömningen går att slutföra.
+    expect(direkt).toEqual(expect.arrayContaining(["o-p1", "o-p2", "o-p3", "o-p4-prov"]));
   });
 
   it("slumpade hela omgångar slutar alltid, och varje steg har en begriplig motivering", () => {
@@ -281,5 +297,144 @@ describe("provfallen efter kapitlet", () => {
     ]);
     const f1 = summarize(course, g.state).find((x) => x.skill.id === "F1")!;
     expect(f1.status).toBe("godkand");
+  });
+});
+
+// ———————————————————————————————————————————— Fynd från provspelet 8 december
+
+describe("bedömningen går att slutföra", () => {
+  // En skicklig spelare: följer knutpunktens förslag och svarar väl i provfallen.
+  const bra: Record<
+    string,
+    GameEvent extends infer E ? (E extends { kind: "choose" } ? Omit<E, "seq" | "kind"> : never) : never
+  > = {
+    "P1.start": { choice: "till_nadia", picks: { lage: "osaker", kalla: "jonas", begaran: "paus" } },
+    "P1.slut": { choice: "tillbaka" },
+    "P2.start": { choice: "marcus" },
+    "P2.kontroll": {
+      choice: "till_ylva",
+      picks: { lage: "bekraftat", kalla: "aisha_med", begaran: "skjut" },
+    },
+    "P2.slut": { choice: "tillbaka" },
+    "P3.start": { choice: "till_petra", picks: { ansvar: "konkret", lyssna: "fraga", framat: "konkret" } },
+    "P3.svar": { choice: "vidare" },
+    "P3.dagen_efter": { choice: "skicka" },
+    "P4.start": { choice: "till_karim", picks: { ansvar: "konkret", lyssna: "fraga" } },
+    "P4.svar": { choice: "presentera" },
+    "P4.fredag": { choice: "hall" },
+    "P4.slut": { choice: "tillbaka" },
+  };
+
+  function spelaKlart(start: Game): Game {
+    let g = start;
+    for (let i = 0; i < 60 && !g.state.finished; i++) {
+      const s = g.state;
+      const v = view(course, g);
+      const drag = s.scene === "knut" ? { choice: v.choices[0]!.id } : bra[s.scene];
+      if (!drag) throw new Error(`Ingen strategi för ${s.scene}`);
+      g = step(course, g, { kind: "choose", seq: s.seq, ...drag } as GameEvent);
+    }
+    return g;
+  }
+
+  it("en skicklig spelare blir godkänd i båda färdigheterna, oavsett väg genom kapitlet", () => {
+    const urval = chapterLeaves.filter((_, i) => i % 25 === 0);
+    expect(urval.length).toBeGreaterThan(100);
+    for (const leaf of urval) {
+      const g = spelaKlart(leaf);
+      expect(g.state.finished).toBe(true);
+      expect(summarize(course, g.state).map((x) => [x.skill.id, x.status])).toEqual([
+        ["F1", "godkand"],
+        ["F2", "godkand"],
+      ]);
+    }
+  });
+
+  it("den som visade allt i reparationsprovet får ett andra, oberoende fall i stället för att fastna", () => {
+    // Testarens väg: ingen reparation i kapitlet, P3 som likvärdig uppgift med alla tre kriterierna visade.
+    const leaf = chapterLeaves.find(
+      (g) => summarize(course, g.state).find((x) => x.skill.id === "F2")?.status === "otillrackligt",
+    )!;
+    let g = step(course, leaf, { kind: "choose", seq: leaf.state.seq, choice: "o-p3" });
+    for (const sc of ["P3.start", "P3.svar", "P3.dagen_efter"])
+      g = step(course, g, { kind: "choose", seq: g.state.seq, ...bra[sc] } as GameEvent);
+    expect(recommend(course, g.state).map((r) => r.offer.id)).toContain("o-p4-prov");
+  });
+
+  it("varje färdighet har ett begripligt besked i slutet av varje slumpad omgång", () => {
+    const r = seeded(11);
+    for (const start of chapterLeaves.slice(0, 500)) {
+      const g = randomWalk(course, r, { start });
+      for (const f of forklara(course, g.state)) {
+        expect(f.besked.length).toBeGreaterThan(20);
+        if (f.status !== "godkand") expect(f.saknas.length + (f.nasta ? 1 : 0)).toBeGreaterThan(0);
+      }
+    }
+  });
+});
+
+describe("det spelaren skickar är det som bedöms", () => {
+  it("lägesfrasen nämner aldrig den som väckt frågan, så att källvalet ensamt avgör exponeringen", () => {
+    const namn = ["Samira", "Jonas", "Aisha", "Karim"];
+    const r = seeded(3);
+    for (const start of [newGame(course), ...chapterLeaves.slice(0, 50)]) {
+      const g = randomWalk(course, r, { start, maxSteps: 40 });
+      for (const comp of view(course, g).compose)
+        for (const slot of comp.slots.filter((s) => s.id === "lage"))
+          for (const o of slot.options)
+            for (const n of namn) expect(o.label, `${comp.id}/${o.id}`).not.toContain(n);
+    }
+  });
+
+  it("väljer spelaren att inte nämna Jonas syns han inte i meddelandet, och bedömningen säger samma sak", () => {
+    const start = chapterLeaves.find((x) => recommend(course, x.state).some((r) => r.offer.id === "o-p1"))!;
+    const atP1 = step(course, start, { kind: "choose", seq: start.state.seq, choice: "o-p1" });
+    const picks = { lage: "osaker", kalla: "inget", begaran: "paus" };
+    expect(preview(course, atP1, "till_nadia", picks)).not.toContain("Jonas");
+    const after = step(course, atP1, { kind: "choose", seq: atP1.state.seq, choice: "till_nadia", picks });
+    const k3 = after.state.observations.find((o) => o.case === "P1" && o.crit === "K3");
+    expect(k3?.level).toBe("delvis");
+    expect(after.state.log.at(-1)?.text ?? "").not.toContain("Jonas");
+  });
+
+  it("i reparationsprovet bedöms samma uppföljning olika beroende på vad spelaren tog reda på", () => {
+    const start = chapterLeaves[0]!;
+    const toP4 = (g: Game): Game => {
+      let x = g;
+      for (let i = 0; i < 30 && x.state.scene !== "P4.start"; i++) {
+        const v = view(course, x);
+        const o = v.knot ? (v.choices.find((c) => c.id === "o-p4-prov") ?? v.choices[0]!) : null;
+        if (!o) break;
+        x = step(course, x, { kind: "choose", seq: x.state.seq, choice: o.id });
+      }
+      return x;
+    };
+    const atP4 = toP4(start);
+    if (atP4.state.scene !== "P4.start") return; // vägen erbjöd inte P4 direkt; täcks av testet ovan
+    const fragade = step(course, atP4, {
+      kind: "choose",
+      seq: atP4.state.seq,
+      choice: "till_karim",
+      picks: { ansvar: "konkret", lyssna: "fraga" },
+    });
+    const mejl = step(course, fragade, { kind: "choose", seq: fragade.state.seq, choice: "mejla" });
+    expect(mejl.state.observations.find((o) => o.case === "P4" && o.crit === "R3")?.level).toBe("delvis");
+    const tyst = step(course, atP4, {
+      kind: "choose",
+      seq: atP4.state.seq,
+      choice: "till_karim",
+      picks: { ansvar: "konkret", lyssna: "inget" },
+    });
+    const mejl2 = step(course, tyst, { kind: "choose", seq: tyst.state.seq, choice: "mejla" });
+    expect(mejl2.state.observations.find((o) => o.case === "P4" && o.crit === "R3")).toBeUndefined();
+  });
+});
+
+describe("text som redan lästs ligger kvar", () => {
+  it("efter en följdfråga i samma scen finns allt tidigare kvar, i samma ordning, och det nya kommer sist", () => {
+    const fore = view(course, newGame(course)).paragraphs.map((p) => p.text);
+    const efter = view(course, play(["fraga"])).paragraphs.map((p) => p.text);
+    expect(efter.slice(0, fore.length)).toEqual(fore);
+    expect(efter.length).toBeGreaterThan(fore.length);
   });
 });
