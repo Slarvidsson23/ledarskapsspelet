@@ -373,7 +373,14 @@ export function parse(text: string, fil: string): Fall {
     fel("Falltypen kan just nu bara vara ”delat problem”.", 1);
   if (fall.meta.erbjudande !== undefined) {
     const e = fall.meta.erbjudande;
-    if (e !== "kapitel" && e !== "prov") fel("Erbjudandet är ”kapitel” eller ”prov”.", 1);
+    if (e !== "kapitel" && e !== "prov" && e !== "repetition")
+      fel("Erbjudandet är ”kapitel”, ”prov” eller ”repetition”.", 1);
+    if (e === "repetition") {
+      for (const k of ["etikett", "efter"])
+        if (!fall.meta[k]) fel(`En repetition behöver ”${k}:” överst.`, 1);
+      if (fall.scener.some((s) => s.val.some((v) => v.bedom.length > 0)))
+        fel("En repetition bedöms inte. Ta bort ”bedöm:”.", 1);
+    }
     if (e === "kapitel")
       for (const k of ["etikett", "varför"]) if (!fall.meta[k]) fel(`Ett kapitel behöver ”${k}:” överst.`, 1);
     if (e === "prov") {
@@ -475,7 +482,9 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
         ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: "prov", skill: ${S(m["färdighet"]!)}, crits: ${JSON.stringify(
             m.kriterier!.split(",").map((x) => x.trim()),
           )}, label: ${S(m.etikett!)}${m["kärna"] ? `, karna: ${S(m["kärna"])}` : ""} }`
-        : "undefined"
+        : m.erbjudande === "repetition"
+          ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: "repetition", skill: "", crits: [], label: ${S(m.etikett!)}, efter: ${S(m.efter!)} }`
+          : "undefined"
   },
   scenes: [${scener.join(", ")}],
 }`.replace(/\n\s*\n/g, "\n");

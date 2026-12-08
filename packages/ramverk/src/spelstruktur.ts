@@ -207,7 +207,7 @@ export const medaljregler = [
 
 // ———————————————————————————————————————————— Kunskapslagret
 
-export type KortSort = "kalla" | "citat" | "myt" | "metod" | "malkonflikt";
+export type KortSort = "kalla" | "citat" | "myt" | "metod" | "malkonflikt" | "jamforelse";
 
 export const kortsorter: Record<KortSort, { namn: string; krav: string }> = {
   kalla: {
@@ -225,6 +225,10 @@ export const kortsorter: Record<KortSort, { namn: string; krav: string }> = {
   metod: {
     namn: "Pedagogiskt grepp",
     krav: "Förklarar varför spelet gör som det gör, t.ex. hämtningsövning eller att pröva före teori.",
+  },
+  jamforelse: {
+    namn: "Två strategier",
+    krav: "Jämför två försvarbara strategier och anger villkoret som avgör när vardera passar.",
   },
   malkonflikt: {
     namn: "Målkonflikt",

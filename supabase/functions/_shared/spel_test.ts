@@ -81,3 +81,11 @@ Deno.test("startprovet kan väljas som första händelse, men inte senare", () =
   assertEquals(r.next.state.scene, "D0.start");
   assertEquals(tryStep(course, [], { kind: "start", seq: 0, scene: "P1.start" }).ok, false);
 });
+
+Deno.test("efterarbete tas emot med kortad fritext, men inte med fel typer", () => {
+  const lang = "x".repeat(1500);
+  const s = sanitize({ kind: "efterarbete", seq: 4, case: "P1", bad: lang, prova: "F1.K2", extra: 1 });
+  assert(s && s.kind === "efterarbete");
+  assertEquals((s as { bad: string }).bad.length, 1000);
+  assertEquals(sanitize({ kind: "efterarbete", seq: 4, case: "P1", bad: 3 }), null);
+});

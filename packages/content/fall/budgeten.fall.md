@@ -139,6 +139,7 @@ nästa: X2.slut
 
 ## X2.slut: Efteråt
 läge: prov
+kort: jamforelse_ratta_presentera
 
 [om x2_holl och x2_forslag = presentera] Ines presenterar uppföljningen i juni. Efteråt frågar två medlemmar om hon vill sitta kvar som kassör ett år till.
 

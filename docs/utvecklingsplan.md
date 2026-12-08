@@ -16,6 +16,7 @@ redan finns i spelet står under ”Gjort”.
 | 3d | Variantbank (kärnor och varianter i skrivformatet, omspel ger en ny variant), diagnostiskt startprov | Gjort |
 | 3d+ | Efter tioperspektivstestet: entydigt nästa steg (rekommenderat steg, besked direkt efter fallet, uppdragsrad, omstart landar i första scenen), fokus och tangentbord, tydligare intyg och diplom, tydligare utvecklingskarta | Gjort |
 | 3e (del 1) | Kärnan aterge-erkannande (F2) med varianterna Lektionsupplägget (lärare), Yrkandet (facklig företrädare) och Träningsplanen (tränare); mobilvy; upplägg för valideringsstudien (docs/valideringsstudie.md) | Gjort |
+| 3e (del 2) | Efterarbete efter ett fall (vad personen bad om, vad du antog, vad som ska följas upp, något att pröva), jämförelser av två strategier i varje kärna, repetitioner några fall senare | Gjort |
 | 3e | Flera fall samtidigt, fler kärnor (en per kriterium och färdighet), varianter i de roller som listas nedan | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |
@@ -80,10 +81,10 @@ begrepp och personer, ”relaterat” (andra fall och kort om samma sak), och na
   beslutskvalitet, som omförhandlingen med Samira på måndagen.
 - **Påverka systemet, inte bara individen.** En gren där spelaren föreslår ett säkrare sätt att lyfta avvikelser,
   och nästa skift använder det (N15).
-- **Utvecklingssamtal efter scenen.** Spelaren formulerar vad personen bad om, vad spelaren själv antog och vad
+- **Utvecklingssamtal efter scenen.** (gjort) Spelaren formulerar vad personen bad om, vad spelaren själv antog och vad
   som ska följas upp, och väljer ett litet beteende att pröva i ett riktigt möte.
-- **Jämför två strategier i återblicken**, och visa villkoret som avgör när vardera passar.
-- **En senare uppgift** några dagar efter fallet, för att se om färdigheten håller (spridd övning, post 96).
+- **Jämför två strategier i återblicken** (gjort), och visa villkoret som avgör när vardera passar.
+- **En senare uppgift** (gjort) några dagar efter fallet, för att se om färdigheten håller (spridd övning, post 96).
 - **Mobil (gjort i första version):** scen, val och följd först; läget i en hopfälld panel; byggarens
   förhandsvisning och skicka-knapp ligger kvar i nederkant. Behöver testas på riktiga telefoner.
 - **Tillgänglighet:** revision med skärmläsare och mobil, som inte ingick i testet.

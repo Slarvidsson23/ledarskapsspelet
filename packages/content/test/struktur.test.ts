@@ -516,3 +516,33 @@ describe("startprovet", () => {
     expect(hoppad.state.caseLevel.S1).toBe("normal");
   });
 });
+
+describe("repetitioner och jämförelser", () => {
+  it("repetitionerna följer upp spelade fall, bedöms inte och slutar vid knutpunkten", () => {
+    const reps = course.offers.filter((o) => o.kind === "repetition");
+    expect(reps.length).toBeGreaterThanOrEqual(2);
+    for (const o of reps) {
+      expect(course.cases?.[o.efter!], o.id).toBeDefined();
+      const g0: Game = { state: { ...newGame(course).state, scene: o.scene }, stack: [] };
+      const slut: Game[] = [];
+      const rep = explore(course, { stopAt: (x) => x === "knut", onLeaf: (g) => slut.push(g) }, g0);
+      expect(rep.deadEnds, o.id).toEqual([]);
+      for (const g of slut) expect(g.state.observations, o.id).toEqual([]);
+    }
+  });
+
+  it("varje kärna har en jämförelse av två strategier i sin sista scen", () => {
+    for (const k of new Set(Object.values(course.cases ?? {}).flatMap((c) => (c.karna ? [c.karna] : [])))) {
+      const fall = Object.values(course.cases ?? {}).filter((c) => c.karna === k);
+      for (const f of fall) {
+        const kort = Object.values(course.scenes)
+          .filter((s) => s.case === f.id)
+          .flatMap((s) => s.cards ?? []);
+        expect(
+          kort.some((id) => course.cards?.[id]?.kind === "jamforelse"),
+          f.id,
+        ).toBe(true);
+      }
+    }
+  });
+});

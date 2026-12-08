@@ -295,6 +295,7 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
       title: "Fredag förmiddag",
       mode: "prov",
       setClock: 6390,
+      cards: ["jamforelse_vanta_eskalera"],
       body: (c) => [
         ...(c.flag("v2_vag") === "grupp"
           ? [{ text: "Hanna plockar ut artikeln. Supportteamet skriver om den till nästa vecka." }]

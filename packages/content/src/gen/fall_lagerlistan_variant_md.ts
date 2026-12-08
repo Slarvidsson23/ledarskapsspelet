@@ -296,6 +296,7 @@ export const fall_lagerlistan_variant_md: FallFil = {
       title: "Torsdag förmiddag",
       mode: "prov",
       setClock: 4950,
+      cards: ["jamforelse_vanta_eskalera"],
       body: (c) => [
         ...(c.flag("v3_vag") === "grupp"
           ? [

@@ -345,6 +345,7 @@ export const fall_budgeten: FallFil = {
       case: "X2",
       title: "Efteråt",
       mode: "prov",
+      cards: ["jamforelse_ratta_presentera"],
       body: (c) => [
         ...(c.is("x2_holl") && c.flag("x2_forslag") === "presentera"
           ? [

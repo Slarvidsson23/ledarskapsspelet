@@ -122,6 +122,7 @@ nästa: X1.slut
 
 ## X1.slut: Fredag
 läge: prov
+kort: jamforelse_vanta_eskalera
 klocka: fredag 11.30
 
 [om x1_vag = arbetslaget] Maria skjuter upp fastställandet till måndag. Fjorton elever får sina betyg rättade innan de ser dem.

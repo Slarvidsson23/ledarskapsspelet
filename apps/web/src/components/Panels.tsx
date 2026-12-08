@@ -305,6 +305,7 @@ export function Profile({
           </table>
         </div>
       ))}
+      <Atagaden game={game} />
       <Diplom game={game} />
       <Relationer game={game} />
       <Medaljer game={game} />
@@ -426,6 +427,24 @@ function Matris({ game, skill }: { game: Game; skill: string }) {
         försök.
       </p>
     </details>
+  );
+}
+
+/** Det spelaren valt att pröva i verkligheten i sitt efterarbete. */
+function Atagaden({ game }: { game: Game }) {
+  const rader = Object.entries(game.state.efterarbete ?? {}).filter(([, e]) => e.prova && tips[e.prova]);
+  if (rader.length === 0) return null;
+  return (
+    <div className="skill">
+      <h3>Att pröva i vardagen</h3>
+      <ul>
+        {rader.map(([c, e]) => (
+          <li key={c}>
+            {tips[e.prova!]!.vardag} <span className="small">(efter {CASE_NAME[c] ?? c})</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

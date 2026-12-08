@@ -242,6 +242,23 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
         });
     }
   }
+  // Repetition: ett fall som spelats för en stund sedan följs upp med en kort fråga (spridd övning, post 96).
+  for (const o of open.filter((x) => x.kind === "repetition" && !s.flags[`hoppad:${x.id}`])) {
+    const efter = o.efter ?? "";
+    const forsta = s.visited.findIndex((id) => course.scenes[id]?.case === efter);
+    if (forsta < 0) continue;
+    const sedan = new Set(
+      s.visited
+        .slice(forsta)
+        .map((id) => course.scenes[id]?.case)
+        .filter((c) => c && c !== efter && c !== "knut" && c !== course.scenes[o.scene]?.case),
+    );
+    if (sedan.size >= 2)
+      out.push({
+        offer: o,
+        why: `En kort fråga om ${course.cases?.[efter]?.title ?? efter}, som du spelade för ett tag sedan. Att plocka fram något efter en tid gör att det sitter bättre.`,
+      });
+  }
   // Nya kapitel erbjuds tills de spelats: de ger nya arenor och nya personer, oavsett bedömningen.
   for (const o of open.filter((x) => x.kind === "kapitel" && !s.flags[`hoppad:${x.id}`]))
     out.push({ offer: o, why: o.why ?? "Ett nytt kapitel med andra personer och en annan arena." });
@@ -378,6 +395,7 @@ export function bidrag(course: Course, s: WorldState, offer: Offer): string {
   if (offer.kind === "prov") return "Nytt prov · kan uppfylla provkravet";
   if (offer.kind === "ovning") return "Övning · ger underlag men inget prov";
   if (offer.kind === "likvardig") return "Likvärdig uppgift · ger underlag där det saknas";
+  if (offer.kind === "repetition") return "Repetition · en kort fråga, inga betyg";
   const spelade = new Set(
     s.visited
       .map((id) => course.cases?.[course.scenes[id]?.case ?? ""]?.arena)

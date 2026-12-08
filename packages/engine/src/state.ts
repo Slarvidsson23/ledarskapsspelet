@@ -252,6 +252,7 @@ export function newGame(course: Course, start: string = course.startScene): Game
     caseState: {},
     trustLog: [],
     caseLevel: {},
+    efterarbete: {},
     knownLog: [],
     seq: 0,
     finished: false,
@@ -445,6 +446,21 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
   const s = clone(game.state);
   const scene = sceneOf(course, s.scene);
   // Kort går att läsa också när omgången är slut, t.ex. från återblicken.
+  if (ev.kind === "efterarbete") {
+    const spelat = Object.values(course.scenes).some((x) => x.case === ev.case && s.visited.includes(x.id));
+    if (!spelat || ev.case === "knut") throw new EngineError("INVALID", "Fallet har inte spelats.");
+    const kort = (x?: string) => (x && x.trim() ? x.trim().slice(0, 1000) : undefined);
+    s.efterarbete[ev.case] = {
+      bad: kort(ev.bad),
+      antog: kort(ev.antog),
+      foljupp: kort(ev.foljupp),
+      prova: kort(ev.prova),
+      seq: s.seq,
+    };
+    s.seq += 1;
+    return { state: s, stack: game.stack };
+  }
+
   if (ev.kind === "read") {
     if (!course.cards?.[ev.card]) throw new EngineError("INVALID", `Kortet ${ev.card} finns inte.`);
     if (!s.opened.includes(ev.card)) s.opened.push(ev.card);

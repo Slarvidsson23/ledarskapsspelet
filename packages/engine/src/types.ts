@@ -81,7 +81,7 @@ export interface Quest {
   when: (c: Ctx) => boolean;
 }
 
-export type CardKind = "kalla" | "citat" | "myt" | "metod" | "malkonflikt";
+export type CardKind = "kalla" | "citat" | "myt" | "metod" | "malkonflikt" | "jamforelse";
 
 /** Fördjupning bakom ett val: källa, citat, myt, pedagogiskt grepp eller målkonflikt. */
 export interface Card {
@@ -251,8 +251,13 @@ export interface Scene {
 export interface Offer {
   id: string;
   scene: string;
-  /** "kapitel" erbjuds alltid tills det spelats, oberoende av bedömningen. */
-  kind: "prov" | "ovning" | "likvardig" | "kapitel";
+  /**
+   * "kapitel" erbjuds alltid tills det spelats. "repetition" erbjuds när fallet i `efter` spelats och spelaren
+   * har spelat minst två andra fall sedan dess (spridd övning).
+   */
+  kind: "prov" | "ovning" | "likvardig" | "kapitel" | "repetition";
+  /** För en repetition: fallet den följer upp. */
+  efter?: string;
   skill: string;
   /** Kriterier uppgiften gör synliga. */
   crits: string[];
@@ -356,6 +361,11 @@ export interface WorldState {
     why?: string;
     refs?: string[];
   }[];
+  /** Efterarbete per fall. */
+  efterarbete: Record<
+    string,
+    { bad?: string; antog?: string; foljupp?: string; prova?: string; seq: number }
+  >;
   /** Svårigheten i varje fall, bestämd när fallet börjar utifrån det spelaren visat dittills. */
   caseLevel: Record<string, Svarighet>;
   /** När varje person fick veta något. */
@@ -400,6 +410,19 @@ export type GameEvent =
   | { kind: "hint"; seq: number }
   /** Första händelsen kan välja en annan startscen, t.ex. det diagnostiska startprovet. */
   | { kind: "start"; seq: number; scene: string }
+  /**
+   * Efterarbete efter ett fall: vad personen bad om, vad spelaren antog, vad som ska följas upp och ett litet
+   * beteende att pröva i verkligheten. Frivilligt, poängsätts inte.
+   */
+  | {
+      kind: "efterarbete";
+      seq: number;
+      case: string;
+      bad?: string;
+      antog?: string;
+      foljupp?: string;
+      prova?: string;
+    }
   /** Spelaren öppnade ett fördjupningskort. Påverkar varken berättelsen eller bedömningen. */
   | { kind: "read"; seq: number; card: string }
   | { kind: "undo"; seq: number };

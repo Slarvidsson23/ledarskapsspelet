@@ -350,6 +350,10 @@ describe("bedömningen går att slutföra", () => {
     "H1.motet": { choice: "pappa_forst" },
     "H1.fredag": { choice: "aka" },
     "H1.slut": { choice: "tillbaka" },
+    "R1.start": { choice: "tid" },
+    "R1.slut": { choice: "tillbaka" },
+    "R2.start": { choice: "fragade" },
+    "R2.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {

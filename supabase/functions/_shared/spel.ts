@@ -23,6 +23,18 @@ export function sanitize(raw: unknown): GameEvent | null {
     return e.seq === 0 && typeof e.scene === "string" && ID.test(e.scene)
       ? { kind: "start", seq: 0, scene: e.scene }
       : null;
+  if (e.kind === "efterarbete") {
+    if (typeof e.case !== "string" || !ID.test(e.case)) return null;
+    const out: Record<string, unknown> = { kind: "efterarbete", seq: e.seq, case: e.case };
+    for (const k of ["bad", "antog", "foljupp", "prova"] as const) {
+      const v = e[k];
+      if (v === undefined) continue;
+      if (typeof v !== "string") return null;
+      const r = v.trim().slice(0, 1000);
+      if (r) out[k] = r;
+    }
+    return out as GameEvent;
+  }
   if (e.kind === "read")
     return typeof e.card === "string" && ID.test(e.card) ? { kind: "read", seq: e.seq, card: e.card } : null;
   if (e.kind !== "choose" || typeof e.choice !== "string" || !ID.test(e.choice)) return null;

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { bidrag, preview, summarize, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
-import { course } from "@ledarskapsspelet/content";
+import { course, tips } from "@ledarskapsspelet/content";
 import { Composer } from "./Composer.tsx";
 import { Besked } from "./Panels.tsx";
 import { KortLista } from "./Kort.tsx";
@@ -115,7 +115,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
         </aside>
       )}
 
-      {v.knot && <SenasteFallet game={game} />}
+      {v.knot && <SenasteFallet game={game} dispatch={dispatch} />}
       {v.knot && (
         <div className="knot-status">
           <Besked game={game} kort />
@@ -322,7 +322,13 @@ function Smakprov({ offerId, game }: { offerId: string; game: Game }) {
  * Besked direkt efter ett fall: vad som visades i det senaste fallet, om det var ett prov, och om en färdighet
  * nu är godkänd. Så behöver spelaren inte gå till profilen för att se vad som hände.
  */
-function SenasteFallet({ game }: { game: Game }) {
+function SenasteFallet({
+  game,
+  dispatch,
+}: {
+  game: Game;
+  dispatch: (ev: EventInput) => Promise<string | null>;
+}) {
   const obs = game.state.observations;
   const sista = obs[obs.length - 1];
   if (!sista) return null;
@@ -359,11 +365,94 @@ function SenasteFallet({ game }: { game: Game }) {
           );
         })}
       </ul>
+      <Efterarbete
+        game={game}
+        caseId={caseId}
+        skills={[...new Set(iFallet.map((o) => `${o.skill}.${o.crit}`))]}
+        dispatch={dispatch}
+      />
       {intyg.map((s) => (
         <p key={s.skill.id} className="intyg-besked">
           ✓ {s.skill.label}: godkänd · internt intyg utfärdat
         </p>
       ))}
     </section>
+  );
+}
+
+/**
+ * Efterarbete, som ett kort utvecklingssamtal med sig själv: vad bad personen om, vad antog jag, vad ska följas
+ * upp, och vilket litet beteende provar jag i ett riktigt möte. Frivilligt och utan betyg.
+ */
+function Efterarbete({
+  game,
+  caseId,
+  skills,
+  dispatch,
+}: {
+  game: Game;
+  caseId: string;
+  skills: string[];
+  dispatch: (ev: EventInput) => Promise<string | null>;
+}) {
+  const sparat = game.state.efterarbete?.[caseId];
+  const [bad, setBad] = useState("");
+  const [antog, setAntog] = useState("");
+  const [foljupp, setFoljupp] = useState("");
+  const [prova, setProva] = useState("");
+  const forslag = skills.map((k) => ({ k, t: tips[k] })).filter((x) => x.t);
+  if (sparat)
+    return (
+      <p className="small">
+        Efterarbetet är sparat.
+        {sparat.prova && tips[sparat.prova] && <> Du ska pröva: {tips[sparat.prova]!.vardag}</>}
+      </p>
+    );
+  return (
+    <details className="efterarbete">
+      <summary>Efterarbete: tre frågor och något att pröva (frivilligt)</summary>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void dispatch({ kind: "efterarbete", case: caseId, bad, antog, foljupp, prova });
+        }}
+      >
+        <label>
+          Vad bad personen om, med sina egna ord?
+          <textarea value={bad} onChange={(e) => setBad(e.target.value)} rows={2} />
+        </label>
+        <label>
+          Vad antog du själv, utan att fråga?
+          <textarea value={antog} onChange={(e) => setAntog(e.target.value)} rows={2} />
+        </label>
+        <label>
+          Vad behöver följas upp, och när?
+          <textarea value={foljupp} onChange={(e) => setFoljupp(e.target.value)} rows={2} />
+        </label>
+        {forslag.length > 0 && (
+          <fieldset>
+            <legend>Något litet att pröva i ett riktigt möte den här veckan</legend>
+            {forslag.map(({ k, t }) => (
+              <label key={k} className={prova === k ? "opt on" : "opt"}>
+                <input
+                  type="radio"
+                  name={`prova-${caseId}`}
+                  value={k}
+                  checked={prova === k}
+                  onChange={() => setProva(k)}
+                />
+                <span>{t!.vardag}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <p className="small">
+          Skriv inga verkliga namn. Svaren sparas för dig och för bedömarna, men poängsätts inte.
+        </p>
+        <button type="submit" className="btn primary">
+          Spara efterarbetet
+        </button>
+      </form>
+    </details>
   );
 }

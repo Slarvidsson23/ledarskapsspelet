@@ -1404,3 +1404,27 @@ h1[tabindex="-1"]:focus {
     flex-wrap: wrap;
   }
 }
+.efterarbete {
+  margin-top: 0.75rem;
+}
+.efterarbete summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.efterarbete label {
+  display: block;
+  margin: 0.6rem 0;
+  font-size: 0.9rem;
+}
+.efterarbete textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font: inherit;
+}
+.efterarbete fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0.6rem 0;
+}

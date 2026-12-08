@@ -141,6 +141,7 @@ nästa: {{id}}.slut
 
 ## {{id}}.slut: Efteråt
 läge: prov
+kort: jamforelse_ratta_presentera
 
 [om {{id_lc}}_holl och {{id_lc}}_forslag = presentera] {{utfall_presentera}}
 

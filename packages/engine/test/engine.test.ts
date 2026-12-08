@@ -672,3 +672,56 @@ describe("hoppa över och vad en uppgift bidrar med", () => {
     expect(text).toContain("kravet på 2 fall är uppfyllt");
   });
 });
+
+describe("efterarbete och repetition", () => {
+  it("efterarbete sparas per spelat fall, kortas av och räknas som reflektion, men inte för ospelade fall", () => {
+    let g = replay(meta, godkandVag);
+    g = step(meta, g, {
+      kind: "efterarbete",
+      seq: g.state.seq,
+      case: "P1",
+      bad: "Att jag skulle vänta",
+      prova: "F1.K2",
+    });
+    expect(g.state.efterarbete.P1).toMatchObject({ bad: "Att jag skulle vänta", prova: "F1.K2" });
+    expect(medalFacts(meta, g.state).reflections).toBeGreaterThanOrEqual(1);
+    expect(() => step(meta, g, { kind: "efterarbete", seq: g.state.seq, case: "Q1" })).toThrowError(
+      EngineError,
+    );
+  });
+
+  it("en repetition erbjuds först när två andra fall spelats sedan fallet den följer upp", () => {
+    const m: Course = {
+      ...meta,
+      offers: [
+        ...meta.offers,
+        {
+          id: "o-rep",
+          scene: "rep",
+          kind: "repetition",
+          skill: "",
+          crits: [],
+          label: "Repetition",
+          efter: "O1",
+        },
+      ],
+      scenes: {
+        ...meta.scenes,
+        rep: {
+          id: "rep",
+          case: "R1",
+          title: "Repetition",
+          mode: "ovning",
+          body: () => [],
+          choices: [{ id: "ok", label: "Ok", resolve: () => ({ next: "knut" }) }],
+        },
+      },
+    };
+    const g = replay(m, godkandVag);
+    expect(recommend(m, g.state).map((r) => r.offer.id)).not.toContain("o-rep");
+    const s2 = { ...g.state, visited: [...g.state.visited, "sq"] };
+    const r = recommend(m, s2).find((x) => x.offer.id === "o-rep");
+    expect(r?.why).toContain("efter en tid");
+    expect(bidrag(m, s2, r!.offer)).toContain("Repetition");
+  });
+});

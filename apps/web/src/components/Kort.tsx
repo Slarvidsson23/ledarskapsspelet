@@ -8,6 +8,7 @@ const SORT: Record<CardKind, string> = {
   myt: "Myt",
   metod: "Varför spelet gör så",
   malkonflikt: "Målkonflikt",
+  jamforelse: "Två strategier",
 };
 
 const STATUS = {

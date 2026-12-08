@@ -299,6 +299,7 @@ export const fall_betygslistan: FallFil = {
       title: "Fredag",
       mode: "prov",
       setClock: 6450,
+      cards: ["jamforelse_vanta_eskalera"],
       body: (c) => [
         ...(c.flag("x1_vag") === "arbetslaget"
           ? [

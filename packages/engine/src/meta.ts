@@ -52,7 +52,9 @@ export function medalFacts(course: Course, s: WorldState): MedalFacts {
     cardsRead,
     cardKindsRead: kinds,
     questsDone: (course.quests ?? []).filter((q) => questDone(s, q)).map((q) => ({ id: q.id, kind: q.kind })),
-    reflections: Object.keys(s.flags).filter((k) => k.startsWith("reflektion:")).length,
+    reflections:
+      Object.keys(s.flags).filter((k) => k.startsWith("reflektion:")).length +
+      Object.keys(s.efterarbete ?? {}).length,
     retries: s.retries,
   };
 }

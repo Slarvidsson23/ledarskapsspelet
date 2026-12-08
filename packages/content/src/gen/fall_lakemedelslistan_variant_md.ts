@@ -298,6 +298,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
       title: "Morgonen efter",
       mode: "prov",
       setClock: 3315,
+      cards: ["jamforelse_vanta_eskalera"],
       body: (c) => [
         ...(c.flag("v1_vag") === "grupp"
           ? [{ text: "Ulla skjuter upp listan ett dygn. Fyra patienter hade fått dubbel dos." }]

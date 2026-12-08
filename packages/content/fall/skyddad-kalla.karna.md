@@ -123,6 +123,7 @@ nästa: {{id}}.slut
 
 ## {{id}}.slut: {{scen2}}
 läge: prov
+kort: jamforelse_vanta_eskalera
 klocka: {{klocka_slut}}
 
 [om {{id_lc}}_vag = grupp] {{utfall_bra}}

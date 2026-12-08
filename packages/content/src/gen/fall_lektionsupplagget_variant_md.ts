@@ -345,6 +345,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
       case: "V4",
       title: "Efteråt",
       mode: "prov",
+      cards: ["jamforelse_ratta_presentera"],
       body: (c) => [
         ...(c.is("v4_holl") && c.flag("v4_forslag") === "presentera"
           ? [

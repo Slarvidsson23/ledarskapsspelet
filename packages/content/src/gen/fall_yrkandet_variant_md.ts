@@ -345,6 +345,7 @@ export const fall_yrkandet_variant_md: FallFil = {
       case: "V5",
       title: "Efteråt",
       mode: "prov",
+      cards: ["jamforelse_ratta_presentera"],
       body: (c) => [
         ...(c.is("v5_holl") && c.flag("v5_forslag") === "presentera"
           ? [{ text: "Birgitta för fram uppföljningen. Arbetsgivaren förlänger försöket ett halvår." }]

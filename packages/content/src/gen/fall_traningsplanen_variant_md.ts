@@ -334,6 +334,7 @@ export const fall_traningsplanen_variant_md: FallFil = {
       case: "V6",
       title: "Efteråt",
       mode: "prov",
+      cards: ["jamforelse_ratta_presentera"],
       body: (c) => [
         ...(c.is("v6_holl") && c.flag("v6_forslag") === "presentera"
           ? [

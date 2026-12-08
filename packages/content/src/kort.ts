@@ -134,4 +134,26 @@ export const cards: Record<string, Card> = {
     ],
     refs: ["71"],
   },
+  jamforelse_ratta_presentera: {
+    id: "jamforelse_ratta_presentera",
+    kind: "jamforelse",
+    title: "Rätta i efterhand eller låta personen synas nästa gång",
+    text: [
+      "Att rätta vem som gjorde arbetet återställer historien: de som var där får veta vems det var. Det passar när personen vill ha erkännandet för det som redan hänt, eller när det är oklart vad hon vill.",
+      "Att låta personen presentera nästa gång ger henne något hon själv gör. Det passar när hon har sagt att hon vill synas med sitt arbete, inte bli tackad för det.",
+      "Villkoret som avgör är vad personen själv sa. Därför bedöms samma rättelse som visat när du inte visste, och som delvis visat när hon hade sagt att hon ville presentera.",
+    ],
+    refs: ["60"],
+  },
+  jamforelse_vanta_eskalera: {
+    id: "jamforelse_vanta_eskalera",
+    kind: "jamforelse",
+    title: "Vänta, föra vidare eller omförhandla",
+    text: [
+      "Att vänta passar när det finns tid kvar före beslutet och den som såg felet vill kontrollera först. Att föra vidare passar när tiden inte räcker för en kontroll, eller när ett fel är svårt att ta tillbaka. Att omförhandla en tid passar när du inte kan hålla det du lovat men kan säga när du kan.",
+      "Villkoren som avgör är hur lång tid som är kvar, om det som beslutas går att ändra efteråt och vad den som såg felet vill. Samma val kan vara klokt i ett läge och fel i ett annat.",
+      "Forskningen om att säga ifrån visar att många väntar av rädsla snarare än av omdöme. Att kunna säga vilket villkor som gör att du väntar skiljer de två åt.",
+    ],
+    refs: ["22", "24"],
+  },
 };
