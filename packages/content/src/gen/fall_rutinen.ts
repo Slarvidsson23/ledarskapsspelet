@@ -1,0 +1,348 @@
+// Genererad från packages/content/fall/rutinen.fall.md med `pnpm fall`. Ändra källfilen, inte den här.
+import type { FallFil } from "../fallfil.ts";
+
+export const fall_rutinen: FallFil = {
+  info: {
+    id: "G1",
+    title: "Rutinen för avvikelser",
+    arena: "naringsliv",
+    ansvar: "samordnare",
+    uppdrag:
+      "Lin vill att du tar fram ett förslag till fredag på hur avvikelser ska lyftas, så att det inte hänger på tur nästa gång.",
+  },
+  quest: undefined,
+  facts: {
+    g1_monster:
+      "Tre gånger det senaste halvåret kom en avvikelse fram först efter att något skickats. Varje gång hade någon sett den tidigare men väntat.",
+    g1_samira: "Samira säger att hon hade sagt något tidigare om hon vetat att det var okej att vara osäker.",
+    g1_kvall: "Kvällsskiftet är aldrig med på måndagsmötet.",
+  },
+  characters: {
+    nils: {
+      id: "nils",
+      name: "Nils Ek",
+      role: "analytiker på kvällsskiftet",
+      mandate: "Ny sedan en månad. Arbetar mest när de andra har gått hem.",
+    },
+  },
+  start: false,
+  offer: {
+    id: "o-G1",
+    scene: "G1.start",
+    kind: "ovning",
+    skill: "F3",
+    crits: ["U1", "U2", "U3"],
+    label: "Riktad övning: Rutinen för avvikelser",
+  },
+  scenes: [
+    {
+      id: "G1.start",
+      case: "G1",
+      title: "Måndag, två veckor senare",
+      mode: "ovning",
+      setClock: 20710,
+      freshCase: true,
+      cards: ["kalla_rutiner"],
+      hint: "Hände det här bara en gång?",
+      body: () => [
+        {
+          who: "lin",
+          text: "”Det där med oktoberfelet. Jag vill inte att det hänger på tur nästa gång. Kan du ta fram ett förslag till fredag?”",
+        },
+        { kind: "tanke" as const, text: "Du har en full vecka redan." },
+      ],
+      choices: [
+        {
+          id: "monster",
+          label: "Gå igenom det senaste halvårets leveranser och se hur avvikelser kom fram",
+          detail: "Kostar en förmiddag.",
+          minutes: 180,
+          resolve: () => ({
+            minutes: 180,
+            effects: [{ t: "learn", who: ["du"], fact: "g1_monster" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "visat",
+                why: "Du tog reda på om det hänt förut. Tre gånger på ett halvår gör det till ett mönster, inte en olycka, och det är mönstret förslaget ska ändra.",
+              },
+            ],
+            next: "G1.forankra",
+            log: "Du gick igenom halvårets leveranser.",
+          }),
+        },
+        {
+          id: "samira",
+          label: "Fråga Samira hur det borde ha gått till",
+          detail: "Kostar en halvtimme.",
+          minutes: 30,
+          resolve: () => ({
+            minutes: 30,
+            effects: [{ t: "learn", who: ["du"], fact: "g1_samira" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "delvis",
+                why: "Samiras svar är viktigt, men det gäller ett fall. Du vet inte om det hänt förut eller hur ofta.",
+              },
+            ],
+            next: "G1.forankra",
+            log: "Du frågade Samira hur det borde ha gått till.",
+          }),
+        },
+        {
+          id: "regel",
+          label: "Skriv en regel direkt: alla avvikelser mejlas till Lin samma dag",
+          detail: "Kostar tio minuter.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "ej",
+                why: "Regeln löser det senaste fallet. Den säger inget om varför folk väntade, och därför inte om den kommer att följas.",
+              },
+            ],
+            next: "G1.forankra",
+            log: "Du skrev en regel om att mejla avvikelser till Lin.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "G1.forankra",
+      case: "G1",
+      title: "Onsdag",
+      mode: "ovning",
+      setClock: 23820,
+      hint: "Vilka ska använda det här, och vem beslutar?",
+      body: (c) => [
+        ...(c.knows("du", "g1_monster")
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Alla tre gångerna fanns det någon som hade sett felet. Ingen av dem var med på måndagsmötet när det var dags.",
+              },
+            ]
+          : []),
+        { text: "Du har ett utkast i huvudet. Fredag är om två dagar." },
+      ],
+      choices: [
+        {
+          id: "tillsammans",
+          label:
+            "Bjud in Samira, Erik och Nils från kvällsskiftet till en halvtimme, och visa Lin förslaget innan fredag",
+          detail: "Kostar två timmars samlad arbetstid, och Erik tycker att det är onödigt.",
+          minutes: 30,
+          resolve: () => ({
+            minutes: 30,
+            effects: [
+              { t: "learn", who: ["du"], fact: "g1_kvall" },
+              { t: "trust", who: "erik", d: -1, why: "Han tycker att mötet tar tid från leveransen." },
+              { t: "trust", who: "samira", d: 1, why: "Hon fick vara med och forma det som gällde henne." },
+              { t: "set", k: "g1_tillsammans", v: true },
+            ],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "visat",
+                why: "De som ska använda rutinen var med och formade den, också kvällsskiftet. Lin, som beslutar, såg den i tid. Det kostade tid och lite av Eriks tålamod.",
+              },
+            ],
+            next: "G1.form",
+            log: "Du tog fram förslaget med Samira, Erik och Nils och visade Lin.",
+          }),
+        },
+        {
+          id: "remiss",
+          label: "Skriv förslaget själv och skicka det till alla för synpunkter",
+          detail: "Kostar en timme av din tid. Ingen annans.",
+          minutes: 60,
+          resolve: () => ({
+            minutes: 60,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "delvis",
+                why: "Alla får tycka till, men ingen får forma förslaget. Synpunkter på ett färdigt dokument blir ofta tystnad.",
+              },
+            ],
+            next: "G1.form",
+            log: "Du skickade förslaget på remiss.",
+          }),
+        },
+        {
+          id: "lin",
+          label: "Skicka ditt utkast till Lin och be henne besluta direkt",
+          detail: "Kostar tio minuter. Snabbast.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "ej",
+                why: "Lin kan besluta, men de som ska använda rutinen har inte varit med. Ett beslut går att fatta på tio minuter; att det följs går inte att besluta.",
+              },
+            ],
+            next: "G1.form",
+            log: "Du bad Lin besluta direkt.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "G1.form",
+      case: "G1",
+      title: "Fredag",
+      mode: "ovning",
+      setClock: 26520,
+      hint: "Vad behöver den som är osäker, klockan åtta en kväll?",
+      body: (c) => [
+        ...(c.is("g1_tillsammans")
+          ? [
+              {
+                who: "nils",
+                text: "”Jag är aldrig med på måndagsmötet. Om det bara finns där når det inte mig.”",
+              },
+            ]
+          : []),
+        { text: "Lin har tio minuter för förslaget." },
+      ],
+      choices: [
+        {
+          id: "punkt",
+          label:
+            "En fast fråga först på måndagsmötet, ”Har någon sett något som inte stämmer?”, och en delad lista där man kan skriva även om man är osäker. Lin går igenom listan varje fredag.",
+          detail: "Kostar fem minuter i veckan för Lin.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            effects: [{ t: "set", k: "g1_rutin", v: "enkel" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "visat",
+                why: "Rutinen är kort, når också den som inte är på mötet och har en bestämd uppföljning varje fredag. Den passar hur gruppen redan arbetar.",
+              },
+            ],
+            next: "G1.senare",
+            log: "Du föreslog en fast fråga på måndagsmötet och en delad lista som Lin går igenom varje fredag.",
+          }),
+        },
+        {
+          id: "formular",
+          label: "Ett avvikelseformulär med tolv fält i kvalitetssystemet",
+          detail: "Kostar inget nu. Kostar tid för den som ska fylla i.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            effects: [{ t: "set", k: "g1_rutin", v: "tung" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "ej",
+                why: "Ett formulär med tolv fält är byggt för det som redan är säkert. Den som är osäker, som Samira var, skriver inte i det.",
+              },
+            ],
+            next: "G1.senare",
+            log: "Du föreslog ett avvikelseformulär.",
+          }),
+        },
+        {
+          id: "princip",
+          label: "En mening i gruppens riktlinjer: ”Vi uppmuntrar alla att säga ifrån.”",
+          detail: "Kostar ingenting.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            effects: [{ t: "set", k: "g1_rutin", v: "princip" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "ej",
+                why: "Ingen kan vara emot meningen, men den säger inte hur, när eller till vem. Den ändrar inget i vardagen.",
+              },
+            ],
+            next: "G1.senare",
+            log: "Du föreslog en mening om att säga ifrån i riktlinjerna.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "G1.senare",
+      case: "G1",
+      title: "Onsdag kväll, tre veckor senare",
+      mode: "ovning",
+      setClock: 54495,
+      perspective: "nils",
+      body: (c) => [
+        {
+          text: "Nils sitter ensam kvar på kontoret. Siffrorna för november ser konstiga ut: samma kund finns två gånger.",
+        },
+        ...(c.flag("g1_rutin") === "enkel"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Han öppnar den delade listan och skriver: ”Kanske dubbletter i novemberexporten. Osäker. /Nils.” Det tar en minut. På fredagen tar Lin upp det, och felet rättas innan rapporten går ut.",
+              },
+            ]
+          : []),
+        ...(c.flag("g1_rutin") === "tung"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Han öppnar formuläret. Fält tre frågar efter ”bekräftad orsak”. Han stänger det och tänker att han tar det på måndag. På måndag har han glömt det.",
+              },
+            ]
+          : []),
+        ...(c.flag("g1_rutin") === "princip"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Han vet att man ska säga ifrån. Han vet inte till vem, klockan kvart över åtta en onsdag. Han skriver en lapp till sig själv.",
+              },
+            ]
+          : []),
+      ],
+      choices: [
+        {
+          id: "vidare",
+          label: "Tillbaka till dig själv",
+          resolve: () => ({ next: "G1.slut" }),
+        },
+      ],
+    },
+    {
+      id: "G1.slut",
+      case: "G1",
+      title: "Efteråt",
+      mode: "ovning",
+      cards: ["jamforelse_vanta_eskalera"],
+      body: () => [
+        {
+          kind: "tanke" as const,
+          text: "Den här gången ändrade du inte vad en person gjorde, utan vägen som alla kan använda. Det var nästa skift som visade om den fungerade.",
+        },
+      ],
+      choices: [
+        {
+          id: "tillbaka",
+          label: "Tillbaka till knutpunkten",
+          resolve: () => ({ next: "knut" }),
+        },
+      ],
+    },
+  ],
+};

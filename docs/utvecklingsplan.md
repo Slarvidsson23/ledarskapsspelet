@@ -17,6 +17,7 @@ redan finns i spelet står under ”Gjort”.
 | 3d+ | Efter tioperspektivstestet: entydigt nästa steg (rekommenderat steg, besked direkt efter fallet, uppdragsrad, omstart landar i första scenen), fokus och tangentbord, tydligare intyg och diplom, tydligare utvecklingskarta | Gjort |
 | 3e (del 1) | Kärnan aterge-erkannande (F2) med varianterna Lektionsupplägget (lärare), Yrkandet (facklig företrädare) och Träningsplanen (tränare); mobilvy; upplägg för valideringsstudien (docs/valideringsstudie.md) | Gjort |
 | 3e (del 2) | Efterarbete efter ett fall (vad personen bad om, vad du antog, vad som ska följas upp, något att pröva), jämförelser av två strategier i varje kärna, repetitioner några fall senare | Gjort |
+| 3e (del 3) | Färdigheten Ändra en återkommande rutin (F3, nivå 15) med övningen Rutinen för avvikelser, där nästa skift visar följden, och provet Nattens läkemedel. Synliga kostnader i valen. | Gjort |
 | 3e | Flera fall samtidigt, fler kärnor (en per kriterium och färdighet), varianter i de roller som listas nedan | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |
@@ -77,9 +78,9 @@ begrepp och personer, ”relaterat” (andra fall och kort om samma sak), och na
 - **Validering av omdöme (före en pilot på egen hand).** Upplägg och bedömningsmall i `docs/valideringsstudie.md`. En nybörjare och en erfaren deltagare tänker högt inför
   samma dilemma, och två bedömare granskar svaren oberoende. Frågan är om deltagaren kan förklara *varför*
   omständigheterna ändrar valet: när det är klokt att vänta, eskalera eller omförhandla ett löfte.
-- **Fler avvägningar med olika kostnader.** Två rimliga val som kostar olika i tid, relation eller
+- **Fler avvägningar med olika kostnader (påbörjat i rutinfallen).** Två rimliga val som kostar olika i tid, relation eller
   beslutskvalitet, som omförhandlingen med Samira på måndagen.
-- **Påverka systemet, inte bara individen.** En gren där spelaren föreslår ett säkrare sätt att lyfta avvikelser,
+- **Påverka systemet, inte bara individen (gjort, F3).** En gren där spelaren föreslår ett säkrare sätt att lyfta avvikelser,
   och nästa skift använder det (N15).
 - **Utvecklingssamtal efter scenen.** (gjort) Spelaren formulerar vad personen bad om, vad spelaren själv antog och vad
   som ska följas upp, och väljer ett litet beteende att pröva i ett riktigt möte.

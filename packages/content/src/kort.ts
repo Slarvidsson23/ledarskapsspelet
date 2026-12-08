@@ -156,4 +156,15 @@ export const cards: Record<string, Card> = {
     ],
     refs: ["22", "24"],
   },
+  kalla_rutiner: {
+    id: "kalla_rutiner",
+    kind: "kalla",
+    title: "Ändringar som faktiskt används",
+    text: [
+      "Forskningen om hur nya arbetssätt sprids visar att de tas upp lättare när de är enkla, går att pröva i liten skala och passar ihop med hur folk redan arbetar. Det stödet är brett men av varierande kvalitet.",
+      "Att säga ifrån blir vanligare när det finns en känd, trygg väg att göra det, och när någon med mandat visar att det tas emot. En fast punkt på ett möte gör mer än en uppmaning i en riktlinje.",
+      "Att bara rätta det senaste felet är enkelkretslärande. Att ändra det som gjorde att felet kom fram för sent är dubbelkretslärande. Det senare är begreppsligt, inte väl uppmätt, men det hjälper att se skillnaden.",
+    ],
+    refs: ["90", "22", "82"],
+  },
 };

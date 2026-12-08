@@ -185,6 +185,30 @@ export const skills: Record<string, Skill> = {
       { id: "R3", label: "Hålla", lookFor: "Föreslår en uppföljning som går att genomföra och håller den." },
     ],
   },
+  F3: {
+    id: "F3",
+    label: "Ändra en återkommande rutin",
+    goal: "Ser att ett problem återkommer, tar fram en ändring tillsammans med dem som ska använda den och med den som beslutar, och gör den enkel att följa och följa upp.",
+    requiredCases: 2,
+    niva: "N15",
+    criteria: [
+      {
+        id: "U1",
+        label: "Mönster",
+        lookFor: "Undersöker om problemet återkommer och beskriver mönstret, inte bara det senaste fallet.",
+      },
+      {
+        id: "U2",
+        label: "Förankring",
+        lookFor: "Tar fram ändringen tillsammans med dem som ska använda den, och med den som kan besluta.",
+      },
+      {
+        id: "U3",
+        label: "Hållbarhet",
+        lookFor: "Gör ändringen enkel att följa i vardagen och bestämmer hur den följs upp.",
+      },
+    ],
+  },
 };
 
 /** Evidenskort: vad källan stödjer och vad som är manusantagande. Kopplade till kriterier och scener. */
@@ -245,6 +269,18 @@ export const evidence: EvidenceCard[] = [
     limits:
       "Ramverk för provdesign. Godkändregeln (två fall, varav ett prov) är ett pilotförslag att kalibrera.",
     design: "Varje val registrerar vad spelaren visste. Provfallen byter personer, mandat och tid.",
-    crits: ["F1.K1", "F1.K2", "F1.K3", "F2.R1", "F2.R2", "F2.R3"],
+    crits: ["F1.K1", "F1.K2", "F1.K3", "F2.R1", "F2.R2", "F2.R3", "F3.U1", "F3.U2", "F3.U3"],
+  },
+  {
+    id: "E06",
+    sources: "Rogers (innovationsspridning); Edmondson (psykologisk trygghet); Argyris och Schön",
+    register: [90, 22, 82],
+    claim:
+      "Nya arbetssätt tas upp lättare när de är enkla, går att pröva och passar hur man redan arbetar. Att säga ifrån blir vanligare när det finns en känd och trygg väg att göra det.",
+    limits:
+      "Spridningsforskningen har varierande kvalitet, och enkel- och dubbelkretslärande är begrepp snarare än uppmätta effekter. Att delaktighet gör att en rutin följs är ett rimligt antagande i manuset.",
+    design:
+      "Rutinfallen belönar att undersöka mönstret, att forma ändringen med dem som ska använda den och att göra den enkel och uppföljd. Nästa skift visar följden.",
+    crits: ["F3.U1", "F3.U2", "F3.U3"],
   },
 ];

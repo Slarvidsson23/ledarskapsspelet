@@ -546,3 +546,28 @@ describe("repetitioner och jämförelser", () => {
     }
   });
 });
+
+describe("att ändra en rutin", () => {
+  it("varje väg genom övningen och provet ger underlag för alla tre kriterierna, och nästa skift visar följden", () => {
+    for (const id of ["G1", "G2"]) {
+      const start = `${id}.start`;
+      const g0: Game = { state: { ...newGame(course).state, scene: start }, stack: [] };
+      const slut: Game[] = [];
+      const rep = explore(course, { stopAt: (x) => x === "knut", onLeaf: (g) => slut.push(g) }, g0);
+      expect(rep.deadEnds, id).toEqual([]);
+      for (const g of slut)
+        for (const k of ["U1", "U2", "U3"])
+          expect(
+            g.state.observations.some((o) => o.case === id && o.crit === k),
+            `${id} ${k}`,
+          ).toBe(true);
+    }
+    expect(course.scenes["G1.senare"]?.perspective).toBe("nils");
+  });
+
+  it("en färdighet som inte prövats börjar med övningen, inte provet", () => {
+    const g = vidKnuten[0]!;
+    const f3 = recommend(course, g.state).find((r) => r.offer.skill === "F3");
+    expect(f3?.offer.id).toBe("o-G1");
+  });
+});

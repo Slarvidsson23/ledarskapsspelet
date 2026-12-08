@@ -39,4 +39,19 @@ export const tips: Record<string, Tips> = {
       "När du lovar något den här veckan: säg ett klockslag eller en dag, och skriv in det i kalendern direkt.",
     kort: ["kalla_konkreta_planer"],
   },
+  "F3.U1": {
+    vardag:
+      "Tänk på ett problem som irriterat dig mer än en gång. Skriv ner när det hänt de tre senaste gångerna innan du föreslår något.",
+    kort: ["kalla_rutiner"],
+  },
+  "F3.U2": {
+    vardag:
+      "När du vill ändra hur något görs: fråga två av dem som ska göra det hur de skulle vilja ha det, innan du skriver förslaget.",
+    kort: ["kalla_rutiner"],
+  },
+  "F3.U3": {
+    vardag:
+      "Skriv din ändring så kort att den får plats på en lapp, och bestäm en dag då ni tittar på om den används.",
+    kort: ["kalla_rutiner", "kalla_konkreta_planer"],
+  },
 };

@@ -354,6 +354,14 @@ describe("bedömningen går att slutföra", () => {
     "R1.slut": { choice: "tillbaka" },
     "R2.start": { choice: "fragade" },
     "R2.slut": { choice: "tillbaka" },
+    "G1.start": { choice: "monster" },
+    "G1.forankra": { choice: "tillsammans" },
+    "G1.form": { choice: "punkt" },
+    "G1.senare": { choice: "vidare" },
+    "G1.slut": { choice: "tillbaka" },
+    "G2.start": { choice: "monster" },
+    "G2.forslag": { choice: "natt_med" },
+    "G2.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
@@ -377,6 +385,7 @@ describe("bedömningen går att slutföra", () => {
       expect(summarize(course, g.state).map((x) => [x.skill.id, x.status])).toEqual([
         ["F1", "godkand"],
         ["F2", "godkand"],
+        ["F3", "godkand"],
       ]);
       // Idrottskapitlet ger den andra arenan: diplomet i relationer blir klart. Påverka utan mandat saknar
       // fortfarande innehåll för nivå 12.

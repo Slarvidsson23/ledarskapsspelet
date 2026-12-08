@@ -201,6 +201,15 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
         });
         continue;
       }
+      // En färdighet som ännu inte prövats alls börjar med en övning, om det finns en.
+      const ovn = of("ovning")[0];
+      if (ovn && sum.crits.every((c) => c.observations.length === 0)) {
+        out.push({
+          offer: ovn,
+          why: `Du har inte prövat ${sum.skill.label.toLowerCase()} än. Övningen har ledtrådar, och ett prov kommer sedan.`,
+        });
+        continue;
+      }
     }
     // Uppfångning: något som visats förut håller inte längre. Ett nytt sammanhang i stället för samma fall igen.
     if (regressed.length > 0) {
