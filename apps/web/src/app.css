@@ -1480,3 +1480,46 @@ button.segment.vald {
     margin-top: 0.3rem;
   }
 }
+/* Smal skärm: kriterietabellen i profilen rullar i sidled i stället för att göra hela sidan bredare */
+@media (max-width: 560px) {
+  table.crits {
+    display: block;
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
+@media (max-width: 880px) {
+  .composer-foot {
+    padding: 0.35rem 0 0.5rem;
+  }
+  .composer-foot .bubble {
+    padding: 0.35rem 0.6rem;
+    margin: 0 0 0.35rem;
+  }
+  .composer-foot .bubble .small {
+    display: none;
+  }
+  .composer-foot .bubble p {
+    max-height: 3.2rem;
+    margin: 0;
+    font-size: 0.9rem;
+  }
+  .composer-foot .composer-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0;
+  }
+  .composer-foot .composer-actions .btn {
+    padding: 0.5rem 0.8rem;
+  }
+}
+@media (max-width: 880px) {
+  .composer-foot .composer-actions {
+    flex-wrap: nowrap;
+  }
+  .composer-foot .composer-actions .btn {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}
