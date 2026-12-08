@@ -46,3 +46,7 @@ verify_jwt = true
 
 [functions.rate]
 verify_jwt = true
+
+# E-posttjänsten behövs inte och krockar ibland om port 54324 på CI-maskinen.
+[inbucket]
+enabled = false
