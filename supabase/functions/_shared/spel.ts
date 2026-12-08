@@ -45,6 +45,25 @@ export function sanitize(raw: unknown): GameEvent | null {
     }
     return out as GameEvent;
   }
+  if (e.kind === "experiment") {
+    if (typeof e.id !== "string" || !ID.test(e.id)) return null;
+    const out: Record<string, unknown> = { kind: "experiment", seq: e.seq, id: e.id };
+    if (e.steg !== undefined) {
+      if (!Array.isArray(e.steg) || e.steg.length > 5 || e.steg.some((x) => typeof x !== "boolean"))
+        return null;
+      out.steg = e.steg;
+    }
+    if (e.reflektion !== undefined) {
+      if (typeof e.reflektion !== "string") return null;
+      const r = e.reflektion.trim().slice(0, 1000);
+      if (r) out.reflektion = r;
+    }
+    if (e.klar !== undefined) {
+      if (typeof e.klar !== "boolean") return null;
+      out.klar = e.klar;
+    }
+    return out as GameEvent;
+  }
   if (e.kind === "ledarsyfte") {
     const out: Record<string, unknown> = { kind: "ledarsyfte", seq: e.seq };
     for (const k of ["vara", "driver", "utveckla", "hur"] as const) {
@@ -75,6 +94,11 @@ export function sanitize(raw: unknown): GameEvent | null {
     if (typeof e.reflection !== "string") return null;
     const r = e.reflection.trim().slice(0, 2000);
     if (r) out.reflection = r;
+  }
+  if (e.sakerhet !== undefined) {
+    if (typeof e.sakerhet !== "number" || !Number.isFinite(e.sakerhet) || e.sakerhet < 0 || e.sakerhet > 100)
+      return null;
+    out.sakerhet = Math.round(e.sakerhet);
   }
   return out;
 }

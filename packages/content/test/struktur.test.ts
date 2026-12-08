@@ -20,7 +20,7 @@ import {
   type Game,
 } from "@ledarskapsspelet/engine";
 import { arenor, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
-import { course, tips } from "../src/index.ts";
+import { course, experiment, kontrafakta, tips } from "../src/index.ts";
 import { fyllMall, parse, FormatFel } from "../scripts/fallformat.ts";
 
 // Omgångar fram till första knutpunkten, längs slumpade men återskapbara vägar genom kapitlet.
@@ -955,5 +955,25 @@ describe("kursbanken", () => {
       ).toBe(true);
     const egna = fritt.filter((o) => val(g).includes(`valj-${o.id}`));
     for (const o of egna.slice(0, 3)) expect(valj(g, `valj-${o.id}`).state.scene).toBe(o.scene);
+  });
+});
+
+describe("vardagsexperiment och laboratoriet", () => {
+  it("varje kriterium har ett experiment med två till fem steg", () => {
+    const krit = Object.values(course.skills).flatMap((s) => s.criteria.map((c) => `${s.id}.${c.id}`));
+    for (const k of krit) {
+      const x = experiment.find((e) => e.crit === k);
+      expect(x, k).toBeDefined();
+      expect(x!.steg.length).toBeGreaterThanOrEqual(2);
+      expect(x!.steg.length).toBeLessThanOrEqual(5);
+    }
+  });
+
+  it("varje jämförelse bygger på fall som finns och har ett bästa val per villkor", () => {
+    for (const k of kontrafakta) {
+      for (const f of k.fall) expect(course.cases?.[f], `${k.id}: ${f}`).toBeDefined();
+      for (const i of [0, 1] as const)
+        expect(k.alternativ.filter((a) => a.bast.includes(i)).length, k.id).toBe(1);
+    }
   });
 });

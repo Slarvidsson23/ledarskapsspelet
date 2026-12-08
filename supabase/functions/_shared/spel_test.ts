@@ -162,3 +162,21 @@ Deno.test("en omgång kan flyttas till en ny version om loggen går att spela om
   assertEquals(kanFlyttas(course, []), true);
   assertEquals(kanFlyttas(course, [{ kind: "choose", seq: 0, choice: "finns-inte" }]), false);
 });
+
+Deno.test("säkerhet och experiment tas emot inom gränserna", () => {
+  assertEquals(sanitize({ kind: "choose", seq: 1, choice: "a", sakerhet: 79.6 }), {
+    kind: "choose",
+    seq: 1,
+    choice: "a",
+    sakerhet: 80,
+  });
+  assertEquals(sanitize({ kind: "choose", seq: 1, choice: "a", sakerhet: 140 }), null);
+  assertEquals(sanitize({ kind: "experiment", seq: 2, id: "x-r2", steg: [true, false], klar: true }), {
+    kind: "experiment",
+    seq: 2,
+    id: "x-r2",
+    steg: [true, false],
+    klar: true,
+  });
+  assertEquals(sanitize({ kind: "experiment", seq: 2, id: "x-r2", steg: ["ja"] }), null);
+});

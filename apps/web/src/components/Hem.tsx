@@ -4,6 +4,8 @@ import { medals, summarize, valbara, view, type EventInput, type Game } from "@l
 import { course, vardagsfraga } from "@ledarskapsspelet/content";
 import { senasteLedarsyfte } from "./Ledarsyfte.tsx";
 import { posterFor, EvidensLiten } from "./Evidens.tsx";
+import { ExperimentKort } from "./Experiment.tsx";
+import { oppnaLabb } from "./Labb.tsx";
 
 export function Hem({
   game,
@@ -141,6 +143,21 @@ export function Hem({
           </button>
         )}
       </div>
+
+      <ExperimentKort game={game} krit={fokusKrit} dispatch={dispatch} goto={goto} />
+
+      {oppnaLabb(game).length > 0 && (
+        <div className="hem-kort">
+          <p className="kicker">Vad hade ändrat ditt beslut?</p>
+          <p>
+            Samma dilemma med ett faktum ändrat. {oppnaLabb(game).length}{" "}
+            {oppnaLabb(game).length === 1 ? "jämförelse är öppen" : "jämförelser är öppna"}.
+          </p>
+          <button className="btn ghost small" onClick={() => goto("labb")}>
+            Öppna laboratoriet
+          </button>
+        </div>
+      )}
 
       {nytt.length > 0 && (
         <div className="hem-kort">

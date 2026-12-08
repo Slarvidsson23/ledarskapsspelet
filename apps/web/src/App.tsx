@@ -11,11 +11,33 @@ import { Rating } from "./components/Rating.tsx";
 import { EvidensBank, EvidensSida } from "./components/Evidens.tsx";
 import { KursSida, Kurser } from "./components/Kurser.tsx";
 import { Hem } from "./components/Hem.tsx";
+import { Labb } from "./components/Labb.tsx";
 
 type Tab =
-  "hem" | "spela" | "aterblick" | "utveckling" | "profil" | "kurser" | "evidens" | "om" | "bedom" | "minne";
+  | "hem"
+  | "labb"
+  | "spela"
+  | "aterblick"
+  | "utveckling"
+  | "profil"
+  | "kurser"
+  | "evidens"
+  | "om"
+  | "bedom"
+  | "minne";
 
-const TABS: Tab[] = ["hem", "spela", "aterblick", "utveckling", "profil", "kurser", "evidens", "om", "bedom"];
+const TABS: Tab[] = [
+  "hem",
+  "labb",
+  "spela",
+  "aterblick",
+  "utveckling",
+  "profil",
+  "kurser",
+  "evidens",
+  "om",
+  "bedom",
+];
 
 /** Vyn står i adressens #, så att webbläsarens fram och tillbaka fungerar och ett minne går att länka till. */
 function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean } {
@@ -151,6 +173,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
       <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main with-side" : "main"}>
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         {tab === "om" && <About mode={backend.kind} />}
+        {tab === "labb" && <Labb game={status.kind === "playing" ? status.game : undefined} goto={goto} />}
         {tab === "hem" && status.kind === "playing" && (
           <Hem game={status.game} goto={goto} dispatch={dispatch} />
         )}
@@ -172,104 +195,110 @@ export function App({ backend: injected }: { backend?: Backend }) {
             />
           ))}
 
-        {tab !== "om" && tab !== "bedom" && tab !== "evidens" && tab !== "kurser" && tab !== "hem" && (
-          <>
-            {status.kind === "loading" && <p className="center">Laddar …</p>}
-            {status.kind === "error" && (
-              <div className="panel">
-                <p role="alert">{status.message}</p>
-                <div className="row">
-                  <button className="btn primary" onClick={() => reload()}>
-                    Försök igen
-                  </button>
-                  <button
-                    className="btn ghost"
-                    onClick={() => {
-                      if (confirm("Börja en ny omgång? Den du har nu går inte att fortsätta.")) void start();
-                    }}
-                  >
-                    Börja en ny omgång
-                  </button>
-                </div>
-              </div>
-            )}
-            {status.kind === "outdated" && (
-              <div className="panel">
-                <h2>Kapitlet har uppdaterats</h2>
-                <p>
-                  Din omgång startades med en tidigare version av innehållet, och några av dina val finns inte
-                  längre i den nya. Därför går den inte att flytta, och du behöver börja om. Det händer bara
-                  när ett fall du spelat har skrivits om.
-                </p>
-                <button
-                  className="btn primary"
-                  onClick={() =>
-                    abandon()
-                      .then(() => start())
-                      .then(() => goto("spela"))
-                  }
-                >
-                  Börja om
-                </button>
-              </div>
-            )}
-            {status.kind === "none" && (
-              <Start
-                onStart={(scene) => void start(scene).then(() => goto("spela"))}
-                busy={busy}
-                mode={backend.kind}
-              />
-            )}
-            {status.kind === "playing" && tab === "spela" && (
-              <>
-                <SceneView
-                  game={status.game}
-                  busy={busy}
-                  dispatch={dispatch}
-                  onRetro={() => setTab("aterblick")}
-                  onProfile={() => setTab("profil")}
-                />
-                <Sidebar game={status.game} />
-              </>
-            )}
-            {status.kind === "playing" && tab === "aterblick" && (
-              <Retro game={status.game} dispatch={dispatch} goto={goto} />
-            )}
-            {status.kind === "playing" && tab === "minne" && route.seq !== undefined && (
-              <MinneVy
-                game={status.game}
-                events={status.session.events}
-                seq={route.seq}
-                goto={goto}
-                dispatch={dispatch}
-              />
-            )}
-            {status.kind === "playing" && tab === "utveckling" && (
-              <UtvecklingVy game={status.game} goto={goto} />
-            )}
-            {status.kind === "playing" && tab === "profil" && (
-              <>
-                <Profile game={status.game} dispatch={dispatch} goto={goto} />
-                <div className="panel quiet">
-                  <h3>Omgången</h3>
+        {tab !== "om" &&
+          tab !== "bedom" &&
+          tab !== "evidens" &&
+          tab !== "kurser" &&
+          tab !== "hem" &&
+          tab !== "labb" && (
+            <>
+              {status.kind === "loading" && <p className="center">Laddar …</p>}
+              {status.kind === "error" && (
+                <div className="panel">
+                  <p role="alert">{status.message}</p>
                   <div className="row">
-                    <Confirm
-                      label="Börja om"
-                      ask="Klicka igen för att börja om"
-                      onConfirm={() => void abandon()}
-                    />
-                    <Confirm
-                      label="Radera mina uppgifter"
-                      ask="Klicka igen: allt raderas och går inte att ångra"
-                      danger
-                      onConfirm={() => void deleteAll()}
-                    />
+                    <button className="btn primary" onClick={() => reload()}>
+                      Försök igen
+                    </button>
+                    <button
+                      className="btn ghost"
+                      onClick={() => {
+                        if (confirm("Börja en ny omgång? Den du har nu går inte att fortsätta."))
+                          void start();
+                      }}
+                    >
+                      Börja en ny omgång
+                    </button>
                   </div>
                 </div>
-              </>
-            )}
-          </>
-        )}
+              )}
+              {status.kind === "outdated" && (
+                <div className="panel">
+                  <h2>Kapitlet har uppdaterats</h2>
+                  <p>
+                    Din omgång startades med en tidigare version av innehållet, och några av dina val finns
+                    inte längre i den nya. Därför går den inte att flytta, och du behöver börja om. Det händer
+                    bara när ett fall du spelat har skrivits om.
+                  </p>
+                  <button
+                    className="btn primary"
+                    onClick={() =>
+                      abandon()
+                        .then(() => start())
+                        .then(() => goto("spela"))
+                    }
+                  >
+                    Börja om
+                  </button>
+                </div>
+              )}
+              {status.kind === "none" && (
+                <Start
+                  onStart={(scene) => void start(scene).then(() => goto("spela"))}
+                  busy={busy}
+                  mode={backend.kind}
+                />
+              )}
+              {status.kind === "playing" && tab === "spela" && (
+                <>
+                  <SceneView
+                    game={status.game}
+                    busy={busy}
+                    dispatch={dispatch}
+                    onRetro={() => setTab("aterblick")}
+                    onProfile={() => setTab("profil")}
+                  />
+                  <Sidebar game={status.game} />
+                </>
+              )}
+              {status.kind === "playing" && tab === "aterblick" && (
+                <Retro game={status.game} dispatch={dispatch} goto={goto} />
+              )}
+              {status.kind === "playing" && tab === "minne" && route.seq !== undefined && (
+                <MinneVy
+                  game={status.game}
+                  events={status.session.events}
+                  seq={route.seq}
+                  goto={goto}
+                  dispatch={dispatch}
+                />
+              )}
+              {status.kind === "playing" && tab === "utveckling" && (
+                <UtvecklingVy game={status.game} goto={goto} />
+              )}
+              {status.kind === "playing" && tab === "profil" && (
+                <>
+                  <Profile game={status.game} dispatch={dispatch} goto={goto} />
+                  <div className="panel quiet">
+                    <h3>Omgången</h3>
+                    <div className="row">
+                      <Confirm
+                        label="Börja om"
+                        ask="Klicka igen för att börja om"
+                        onConfirm={() => void abandon()}
+                      />
+                      <Confirm
+                        label="Radera mina uppgifter"
+                        ask="Klicka igen: allt raderas och går inte att ångra"
+                        danger
+                        onConfirm={() => void deleteAll()}
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+            </>
+          )}
       </main>
       <footer className="foot">
         <span>

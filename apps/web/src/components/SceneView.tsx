@@ -37,6 +37,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
   const [error, setError] = useState<string | null>(null);
 
   const story = useRef<HTMLDivElement>(null);
+  const [sakerhet, setSakerhet] = useState<number | undefined>(undefined);
   const seen = useRef<{ scene: string; count: number }>({ scene: "", count: 0 });
 
   // Ny scen: fokus till rubriken. Samma scen med nya stycken (svaret på en följdfråga): fokus till det första nya
@@ -44,6 +45,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
   useEffect(() => {
     setOpen(null);
     setReflection("");
+    setSakerhet(undefined);
     setError(null);
     const prev = seen.current;
     const count = v.paragraphs.length;
@@ -58,11 +60,16 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
   }, [v.sceneId, v.seq, v.paragraphs.length]);
 
   const send = async (ev: EventInput) => {
-    const withReflection =
+    let withReflection =
       ev.kind === "choose" && v.reflect && reflection.trim() ? { ...ev, reflection: reflection.trim() } : ev;
+    if (withReflection.kind === "choose" && fragaSakerhet && sakerhet !== undefined)
+      withReflection = { ...withReflection, sakerhet };
     const e = await dispatch(withReflection as EventInput);
     setError(e);
   };
+
+  // Säkerhet före valet frågas i proven, där valen är avgörande. Den används bara för kalibreringen i statistiken.
+  const fragaSakerhet = v.mode === "prov" && !v.knot && v.choices.length + v.compose.length > 1;
 
   const huvud = v.choices.filter(
     (c) => !/^(sq|om|utforska|hoppa|ateruppta|fortsatt|valj)-|^pausa$/.test(c.id),
@@ -241,6 +248,28 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
           <h3 className="actions-title" id="valen" tabIndex={-1}>
             {v.knot ? "Fler vägar" : "Vad gör du?"}
           </h3>
+
+          {fragaSakerhet && (
+            <fieldset className="sakerhet">
+              <legend>
+                Hur säker är du på det du tänker välja?{" "}
+                <span className="small">Frivilligt. Påverkar inte bedömningen.</span>
+              </legend>
+              <div className="sakerhet-val">
+                {SAKERHET.map(([varde, text]) => (
+                  <label key={varde}>
+                    <input
+                      type="radio"
+                      name={`sakerhet-${v.sceneId}`}
+                      checked={sakerhet === varde}
+                      onChange={() => setSakerhet(varde)}
+                    />
+                    {text}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
 
           {v.reflect && (
             <label className="reflect">
@@ -461,6 +490,14 @@ function Smakprov({ offerId, game }: { offerId: string; game: Game }) {
  * Besked direkt efter ett fall: vad som visades i det senaste fallet, om det var ett prov, och om en färdighet
  * nu är godkänd. Så behöver spelaren inte gå till profilen för att se vad som hände.
  */
+const SAKERHET: [number, string][] = [
+  [20, "Mycket osäker"],
+  [40, "Ganska osäker"],
+  [60, "Ganska säker"],
+  [80, "Säker"],
+  [100, "Helt säker"],
+];
+
 /** Knyter nästa steg till det spelaren själv skrivit om sitt ledarskap, eller bjuder in till frågorna. */
 function LedarKoppling({ game, onProfile }: { game: Game; onProfile: () => void }) {
   const l = senasteLedarsyfte(game);

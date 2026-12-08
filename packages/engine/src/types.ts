@@ -333,6 +333,8 @@ export interface Observation extends ObsSpec {
   rules: string;
   /** Vilket försök i fallet, från 1. */
   attempt: number;
+  /** Hur säker spelaren sa sig vara före valet, 0–100. Påverkar inte nivån. */
+  sakerhet?: number;
 }
 
 export interface LogEntry {
@@ -402,6 +404,8 @@ export interface WorldState {
   }[];
   /** Pågående utforskande omspel, med tillståndet som ska återställas. */
   utforskar?: { case: string; fore: WorldState };
+  /** Vardagsexperiment spelaren påbörjat, med det som bockats av. Saknas i omgångar från före fas 4c. */
+  experiment?: { id: string; start: number; steg: boolean[]; reflektion?: string; klar?: number }[];
   /** Fall som spelats klart, fram till knutpunkten. Saknas i omgångar från före robusthetsfasen. */
   klara?: string[];
   /** Fall som spelaren lämnat för nu, med scenen och klockan att fortsätta på. */
@@ -455,6 +459,11 @@ export type GameEvent =
       picks?: Record<string, string>;
       /** Fritextsvar på scenens reflektionsfråga. Lagras, poängsätts inte. */
       reflection?: string;
+      /**
+       * Hur säker spelaren var före valet, 0–100. Frivilligt. Påverkar varken bedömning, intyg eller berättelse;
+       * används bara för att visa om säkerheten stämmer med besluten över tid.
+       */
+      sakerhet?: number;
     }
   | { kind: "hint"; seq: number }
   /** Första händelsen kan välja en annan startscen, t.ex. det diagnostiska startprovet. */
@@ -479,6 +488,11 @@ export type GameEvent =
    * skrivas om när som helst. Bedöms aldrig och påverkar inga intyg.
    */
   | ({ kind: "ledarsyfte"; seq: number } & LedarsyfteSvar)
+  /**
+   * Ett vardagsexperiment: ett litet beteende att pröva i verkligheten, med steg att bocka av och en
+   * reflektion. Självrapporterat. Bedöms aldrig och påverkar inga intyg.
+   */
+  | { kind: "experiment"; seq: number; id: string; steg?: boolean[]; reflektion?: string; klar?: boolean }
   | { kind: "undo"; seq: number };
 
 /** En händelse innan den fått sitt nummer. */

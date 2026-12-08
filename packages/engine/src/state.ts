@@ -541,7 +541,13 @@ export function invalidPicks(
   return null;
 }
 
-function applyOutcome(course: Course, s: WorldState, out: Outcome, reflection: string | undefined): void {
+function applyOutcome(
+  course: Course,
+  s: WorldState,
+  out: Outcome,
+  reflection: string | undefined,
+  sakerhet?: number,
+): void {
   const scene = sceneOf(course, s.scene);
   const basis = [...(s.known[PLAYER] ?? [])];
   const supported = s.supported.includes(scene.id);
@@ -558,6 +564,7 @@ function applyOutcome(course: Course, s: WorldState, out: Outcome, reflection: s
       clock: s.clock,
       rules: RULES_VERSION,
       attempt: s.attempts[scene.case] ?? 1,
+      ...(sakerhet === undefined ? {} : { sakerhet }),
     });
   }
   if (out.log) s.log.push({ seq: s.seq, clock: s.clock, scene: scene.id, kind: "val", text: out.log, basis });
@@ -626,6 +633,23 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
     return { state: s, stack: game.stack };
   }
 
+  if (ev.kind === "experiment") {
+    const lista = [...(s.experiment ?? [])];
+    const i = lista.findIndex((x) => x.id === ev.id && x.klar === undefined);
+    const fore = i >= 0 ? lista[i]! : { id: ev.id, start: s.seq, steg: [] };
+    const nytt = {
+      ...fore,
+      steg: (ev.steg ?? fore.steg).slice(0, 5),
+      ...(ev.reflektion?.trim() ? { reflektion: ev.reflektion.trim().slice(0, 1000) } : {}),
+      ...(ev.klar ? { klar: s.seq } : {}),
+    };
+    if (i >= 0) lista[i] = nytt;
+    else lista.push(nytt);
+    s.experiment = lista;
+    s.seq += 1;
+    return { state: s, stack: game.stack };
+  }
+
   if (ev.kind === "ledarsyfte") {
     const kort = (x?: string) => (x && x.trim() ? x.trim().slice(0, 1000) : undefined);
     const svar = {
@@ -674,7 +698,11 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
     if (out.minutes === undefined) out = { ...out, minutes: comp.minutes };
   }
   if (choice && out.minutes === undefined) out = { ...out, minutes: choice.minutes };
-  applyOutcome(course, s, out, ev.kind === "choose" ? ev.reflection : undefined);
+  const sakerhet =
+    ev.kind === "choose" && typeof ev.sakerhet === "number" && ev.sakerhet >= 0 && ev.sakerhet <= 100
+      ? Math.round(ev.sakerhet)
+      : undefined;
+  applyOutcome(course, s, out, ev.kind === "choose" ? ev.reflection : undefined, sakerhet);
   s.seq += 1;
   return { state: s, stack: [...game.stack, before] };
 }

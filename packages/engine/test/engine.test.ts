@@ -784,3 +784,29 @@ describe("klara fall", () => {
     expect(g.state.klara).toContain("Q1");
   });
 });
+
+describe("säkerhet och vardagsexperiment", () => {
+  it("säkerheten följer med observationen men ändrar inte nivån", () => {
+    const utan = replay(meta, [choose(0, "lova")]);
+    const med = replay(meta, [{ kind: "choose", seq: 0, choice: "lova", sakerhet: 80 }]);
+    expect(med.state.observations.map((o) => o.level)).toEqual(utan.state.observations.map((o) => o.level));
+    for (const o of med.state.observations) expect(o.sakerhet).toBe(80);
+  });
+
+  it("ett experiment kan påbörjas, bockas av och avslutas utan att påverka bedömningen", () => {
+    let g = replay(meta, []);
+    g = step(meta, g, { kind: "experiment", seq: 0, id: "x-r2", steg: [false, false, false] });
+    g = step(meta, g, { kind: "experiment", seq: 1, id: "x-r2", steg: [true, false, true] });
+    g = step(meta, g, {
+      kind: "experiment",
+      seq: 2,
+      id: "x-r2",
+      reflektion: "Hon sa mer än vanligt.",
+      klar: true,
+    });
+    expect(g.state.experiment).toEqual([
+      { id: "x-r2", start: 0, steg: [true, false, true], reflektion: "Hon sa mer än vanligt.", klar: 2 },
+    ]);
+    expect(g.state.observations).toEqual([]);
+  });
+});

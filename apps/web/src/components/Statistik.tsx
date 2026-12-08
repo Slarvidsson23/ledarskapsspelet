@@ -124,6 +124,8 @@ export function Statistik({ game, goto }: { game: Game; goto: (hash: string) => 
         </div>
       )}
 
+      <Kalibrering obs={alla.filter((r) => r.senaste).map((r) => r.o)} />
+
       <h4>Alla bedömda val</h4>
       <div className="filter" role="group" aria-label="Filtrera valen">
         <label>
@@ -258,5 +260,64 @@ function Kurva({ game }: { game: Game }) {
         eftersom kurvan visar vägen, inte bara läget nu.
       </figcaption>
     </figure>
+  );
+}
+
+/**
+ * Stämmer säkerheten med besluten? Andelen visat per nivå av säkerhet, för de val där spelaren angav den.
+ * Påverkar aldrig bedömningen.
+ */
+function Kalibrering({ obs }: { obs: Observation[] }) {
+  const med = obs.filter((o) => typeof o.sakerhet === "number");
+  if (med.length < 3)
+    return (
+      <p className="small">
+        I proven kan du ange hur säker du är innan du väljer. Efter några sådana val visar spelet här om din
+        säkerhet stämmer med dina beslut.
+      </p>
+    );
+  const band: [string, (n: number) => boolean][] = [
+    ["Osäker (under 50)", (n) => n < 50],
+    ["Ganska säker (50–79)", (n) => n >= 50 && n < 80],
+    ["Säker (80 eller mer)", (n) => n >= 80],
+  ];
+  const rader = band.map(([namn, i]) => {
+    const x = med.filter((o) => i(o.sakerhet!));
+    return { namn, n: x.length, visat: x.filter((o) => o.level === "visat" && !o.supported).length };
+  });
+  const sakra = rader[2]!;
+  const osakra = rader[0]!;
+  const overmod = sakra.n >= 3 && sakra.visat / sakra.n < 0.5;
+  const undermod = osakra.n >= 3 && osakra.visat / osakra.n > 0.7;
+  return (
+    <div className="kalibrering">
+      <h4>Stämmer din säkerhet?</h4>
+      <table className="stat-tabell">
+        <thead>
+          <tr>
+            <th scope="col">Hur säker du var</th>
+            <th scope="col">Val</th>
+            <th scope="col">Visat på egen hand</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rader.map((r) => (
+            <tr key={r.namn}>
+              <td>{r.namn}</td>
+              <td>{r.n}</td>
+              <td>{r.n ? `${Math.round((r.visat / r.n) * 100)} %` : "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="small">
+        {overmod
+          ? "När du är säker visar du kriteriet i mindre än hälften av fallen. Det kan vara värt att stanna upp och fråga en gång till just när du känner dig säker."
+          : undermod
+            ? "När du känner dig osäker väljer du ofta bra. Du kan lita lite mer på ditt omdöme."
+            : "Underlaget är litet. Mönstret blir tydligare efter fler prov."}{" "}
+        Säkerheten påverkar aldrig bedömningen eller intygen.
+      </p>
+    </div>
   );
 }
