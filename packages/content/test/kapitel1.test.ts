@@ -382,6 +382,18 @@ describe("bedömningen går att slutföra", () => {
     "G6.val": { choice: "rutin" },
     "G6.med": { choice: "stam_av" },
     "G6.slut": { choice: "tillbaka" },
+    "PS1.start": { choice: "ga" },
+    "PS1.mitt": { choice: "vidare" },
+    "PS1.kvall": { choice: "mandag" },
+    "PS1.slut": { choice: "tillbaka" },
+    "PL1.start": { choice: "vidare" },
+    "PL1.besked": { choice: "vidare" },
+    "PL1.kvall": { choice: "kontroll" },
+    "PL1.slut": { choice: "tillbaka" },
+    "PE1.start": { choice: "saga" },
+    "PE1.efter": { choice: "vidare" },
+    "PE1.kvall": { choice: "kod" },
+    "PE1.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {

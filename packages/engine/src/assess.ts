@@ -268,6 +268,14 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
         why: `En kort fråga om ${course.cases?.[efter]?.title ?? efter}, som du spelade för ett tag sedan. Att plocka fram något efter en tid gör att det sitter bättre.`,
       });
   }
+  // Perspektiv: samma händelser ur någon annans ögon, när fallet de bygger på har spelats.
+  for (const o of open.filter((x) => x.kind === "perspektiv" && !s.flags[`hoppad:${x.id}`])) {
+    if (s.visited.some((id) => course.scenes[id]?.case === o.efter))
+      out.push({
+        offer: o,
+        why: `Samma händelser som i ${course.cases?.[o.efter ?? ""]?.title ?? o.efter}, men ur någon annans ögon. Det du valde där avgör vad du får se.`,
+      });
+  }
   // Nya kapitel erbjuds tills de spelats: de ger nya arenor och nya personer, oavsett bedömningen.
   for (const o of open.filter((x) => x.kind === "kapitel" && !s.flags[`hoppad:${x.id}`]))
     out.push({ offer: o, why: o.why ?? "Ett nytt kapitel med andra personer och en annan arena." });
@@ -405,6 +413,7 @@ export function bidrag(course: Course, s: WorldState, offer: Offer): string {
   if (offer.kind === "ovning") return "Övning · ger underlag men inget prov";
   if (offer.kind === "likvardig") return "Likvärdig uppgift · ger underlag där det saknas";
   if (offer.kind === "repetition") return "Repetition · en kort fråga, inga betyg";
+  if (offer.kind === "perspektiv") return "Perspektiv · samma händelser ur någon annans ögon, inga betyg";
   const spelade = new Set(
     s.visited
       .map((id) => course.cases?.[course.scenes[id]?.case ?? ""]?.arena)

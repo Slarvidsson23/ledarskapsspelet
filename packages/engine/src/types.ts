@@ -255,8 +255,8 @@ export interface Offer {
    * "kapitel" erbjuds alltid tills det spelats. "repetition" erbjuds när fallet i `efter` spelats och spelaren
    * har spelat minst två andra fall sedan dess (spridd övning).
    */
-  kind: "prov" | "ovning" | "likvardig" | "kapitel" | "repetition";
-  /** För en repetition: fallet den följer upp. */
+  kind: "prov" | "ovning" | "likvardig" | "kapitel" | "repetition" | "perspektiv";
+  /** För en repetition eller ett perspektiv: fallet den följer upp. Ett perspektiv erbjuds när fallet spelats. */
   efter?: string;
   skill: string;
   /** Kriterier uppgiften gör synliga. */

@@ -610,3 +610,35 @@ describe("prov som inte går att lösa med svarsmönster", () => {
         expect(u3(spela(fall, ["bara_fraga", val]), fall)).not.toBe("visat");
   });
 });
+
+describe("perspektiven på torsdagen", () => {
+  it("erbjuds efter kapitlet, bedöms inte, och samma scen ser olika ut beroende på vad spelaren gjorde", () => {
+    for (const id of ["PS1", "PL1", "PE1"]) expect(val(vidKnuten[0]!)).toContain(`o-${id}`);
+    const texter = new Set<string>();
+    for (const g of vidKnuten.slice(0, 60)) {
+      let p = valj(g, "o-PS1");
+      p = valj(p, "ga");
+      texter.add(
+        view(course, p)
+          .paragraphs.map((x) => x.text)
+          .join(" "),
+      );
+      const slut: Game[] = [];
+      explore(course, { stopAt: (x) => x === "knut", onLeaf: (s) => slut.push(s) }, p);
+      for (const s of slut) expect(s.state.observations.filter((o) => o.case === "PS1")).toEqual([]);
+    }
+    // Samiras eftermiddag ser olika ut för olika spelare.
+    expect(texter.size).toBeGreaterThan(2);
+  });
+
+  it("varje perspektivscen visas ur en karaktärs ögon och leder tillbaka till knutpunkten", () => {
+    for (const id of ["PS1", "PL1", "PE1"]) {
+      const scener = Object.values(course.scenes).filter((s) => s.case === id);
+      for (const s of scener) expect(s.perspective, s.id).toBeDefined();
+      const g0: Game = { state: { ...vidKnuten[0]!.state, scene: `${id}.start` }, stack: [] };
+      const rep = explore(course, { stopAt: (x) => x === "knut", structural: true }, g0);
+      expect(rep.deadEnds, id).toEqual([]);
+      expect(rep.errors, id).toEqual([]);
+    }
+  });
+});

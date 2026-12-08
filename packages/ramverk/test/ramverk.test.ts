@@ -140,3 +140,16 @@ describe("spelstrukturen", () => {
     expect(post("T28")?.klass).toBe("V");
   });
 });
+
+describe("karaktärsdjup", () => {
+  it("varje fördjupad karaktär har vilja, behov, lögn, sår, minst två maner och minst en båge", async () => {
+    const { djup } = await import("../src/karaktarsdjup.ts");
+    expect(djup.length).toBeGreaterThanOrEqual(6);
+    for (const d of djup) {
+      for (const k of ["vill", "behover", "logn", "sar", "hinder", "kansla"] as const)
+        expect(d[k].length, `${d.id}: ${k}`).toBeGreaterThan(15);
+      expect(d.maner.length, d.id).toBeGreaterThanOrEqual(2);
+      expect(d.bagar.length, d.id).toBeGreaterThanOrEqual(1);
+    }
+  });
+});

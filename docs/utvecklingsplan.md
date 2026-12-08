@@ -23,6 +23,8 @@ redan finns i spelet står under ”Gjort”.
 | 3e (del 6) | Efter omtestet av nivå 15 och 16: systerproven Den tomma listan och Den tomma pärmen (samma val, ett faktum avgör), knutpunkten med ett förstahandsval, Andra vägar, Uppskjutna uppgifter och Ångra, Gå till valen, kompetenskartan med tangentbord och beröring, högre kontrast. | Gjort |
 | 3e (del 7) | Systerproven Kylrummet på restaurangen (engångshändelse: tillfällig åtgärd rätt) och Kylrummet i skolköket (återkommande: förankrad rutin rätt) för nivå 15 | Gjort |
 | 3e (del 8) | Automatisk pilotkontroll (ny start, gamla länkar, omladdning, 320 och 390 px, tangentbord, axe) utan fynd efter rättningar; kompakt nederkant i meddelandebyggaren; testprotokoll för skärmläsare och telefoner | Gjort |
+| 3f | Skönlitteratur: karaktärsdjup (vilja, behov, lögn, sår, manér, reaktioner, bågar) för Samira, Lin, Erik, Karim, Jonna och Anna; prosaregler; perspektiven Samiras, Lins och Eriks torsdag, där spelarens val i kapitlet avgör vad de upplever och deras eget beslut på kvällen styr bågen; skarpare prosa i kapitel 1 | Gjort |
+| 3f+ | Prosagenomgång av alla scener mot prosareglerna; bågar som bär mellan kapitel (perspektivens beslut påverkar senare fall); fler perspektiv (Nils, Vera, Jonna, Bengt); karaktärsdjup för alla återkommande | Planerad |
 | 3e | Flera fall samtidigt, fler kärnor (en per kriterium och färdighet), varianter i de roller som listas nedan | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |

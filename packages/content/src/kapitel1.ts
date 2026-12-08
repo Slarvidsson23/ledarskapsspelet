@@ -305,13 +305,13 @@ const start: Scene = {
   body: (c) =>
     when(
       n(
-        "Kontorslandskapet på tredje våningen. Rapporten till Hallbergs Logistik ligger klar i den delade mappen. Kvartalets nyhet står i första stycket: transportkostnaderna har minskat med åtta procent.",
+        "Kontorslandskapet på tredje våningen luktar kaffe som stått på plattan sedan lunch. Rapporten till Hallbergs Logistik ligger klar i den delade mappen, och kvartalets nyhet står redan i första stycket: transportkostnaderna har minskat med åtta procent. Det är den sortens siffra som gör en kund glad.",
       ),
       n(
         "Klockan 15.00 ska Lin godkänna att den skickas. Kunden har frågat efter den två gånger den här veckan.",
       ),
       n(
-        "Samira rullar fram sin stol till ditt skrivbord. Hon har två flikar öppna och en penna hon inte använder.",
+        "Samira rullar fram sin stol till ditt skrivbord. Hon sitter längst ut på kanten, som om hon bara lånat platsen. Hon har två flikar öppna och en penna i handen som hon inte använder.",
       ),
       say(
         "samira",
@@ -444,6 +444,7 @@ const erikTidig: Scene = {
       "erik",
       "”Oktober kom in i den andra körningen.” Han lutar sig bakåt. ”Den är dubbel. Hela oktober. Det är min migrering.”",
     ),
+    n("Han säger det fort, som om det var bättre att säga det själv än att höra någon annan göra det."),
     say("samira", "”Så kostnaden per enhet halveras på pappret.”"),
     tanke("Klockan är 14.55. Genom glasväggen ser du Lin klicka på något och lägga ifrån sig telefonen."),
   ],
@@ -594,7 +595,9 @@ const avstamning: Scene = {
     when(
       n("Avstämningen är fem minuter vid whiteboarden. Lin står med telefonen i handen."),
       say("erik", "”En sak till. Samira tycker att oktobersiffrorna i Hallbergsrapporten är fel.”"),
-      n("Han säger det sakligt. Alla vänder sig mot Samira."),
+      n(
+        "Han säger det sakligt, som en punkt på dagordningen. Sex ansikten vänds mot Samira. Hon håller pennan med båda händerna.",
+      ),
       c.knows("samira", "fel_delvis")
         ? say(
             "samira",
@@ -602,7 +605,7 @@ const avstamning: Scene = {
           )
         : say("samira", "”Jag … det kan vara något med volymerna. Jag är inte säker än.”"),
       say("lin", "”Hur osäker? Jag godkänner om en kvart.”"),
-      n("Det blir tyst. Du samordnar leveransen."),
+      n("Det blir tyst. Någon harklar sig. Du samordnar leveransen, och alla i rummet vet det."),
     ),
   choices: [
     {
@@ -685,7 +688,7 @@ const skickad: Scene = {
   body: (c) =>
     when(
       notis("15.00 · Rapporten har skickats till Hallbergs Logistik."),
-      !felKant(c) && n("Samira tittar på sin skärm. Hon säger ingenting."),
+      !felKant(c) && n("Samira tittar på sin skärm. Hon säger ingenting. Pennan ligger på bordet nu."),
       tanke(
         "Uppdraget har bytt mål. Det handlar inte längre om godkännandet, utan om vad kunden gör med siffran.",
       ),
