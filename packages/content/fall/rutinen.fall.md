@@ -142,7 +142,7 @@ nästa: G1.slut
 
 ## G1.slut: Efteråt
 läge: övning
-kort: jamforelse_vanta_eskalera
+kort: jamforelse_snabbt_forankrat
 
 tanke: Den här gången ändrade du inte vad en person gjorde, utan vägen som alla kan använda. Det var nästa skift som visade om den fungerade.
 

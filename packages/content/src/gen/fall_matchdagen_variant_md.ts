@@ -1,0 +1,253 @@
+// Genererad från packages/content/fall/matchdagen.variant.md med `pnpm fall`. Ändra källfilen, inte den här.
+import type { FallFil } from "../fallfil.ts";
+
+export const fall_matchdagen_variant_md: FallFil = {
+  info: {
+    id: "V9",
+    title: "Matchdagen",
+    arena: "idrott",
+    ansvar: "samordnare",
+    karna: "rutin",
+    uppdrag:
+      "Du samordnar föreningens matchdagar. Kanslichefen Sanna vill ha ett förslag på en rutin till tränarmötet.",
+  },
+  quest: undefined,
+  facts: {
+    v9_monster:
+      "Tre gånger den senaste månaden saknades sjukvårdsväskan vid en match. Alla tre gångerna var en söndagsmorgon, när föräldrar är matchvärdar.",
+    v9_franvaro: "Matchvärdarna är aldrig med på tränarmötena.",
+  },
+  characters: {
+    sanna: {
+      id: "sanna",
+      name: "Sanna Holmberg",
+      role: "kanslichef",
+      mandate: "Beslutar om rutiner för hallen och materialet. Tränarmötet är om tio dagar.",
+    },
+    peter: {
+      id: "peter",
+      name: "Peter Nyström",
+      role: "förälder och matchvärd på söndagar",
+      mandate: "Är matchvärd två söndagar i månaden. Har aldrig varit på ett tränarmöte.",
+    },
+  },
+  start: false,
+  offer: {
+    id: "o-V9",
+    scene: "V9.start",
+    kind: "prov",
+    skill: "F3",
+    crits: ["U1", "U2", "U3"],
+    label: "Nytt prov: Matchdagen",
+    karna: "rutin",
+  },
+  scenes: [
+    {
+      id: "V9.start",
+      case: "V9",
+      title: "Måndag eftermiddag",
+      mode: "prov",
+      setClock: 1000,
+      freshCase: true,
+      body: (c) => [
+        {
+          who: "sanna",
+          text: "”Sjukvårdsväskan saknades igen i går. Kan du ta fram en rutin till tränarmötet?”",
+        },
+        ...(c.attempt() > 1
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.",
+              },
+            ]
+          : []),
+        ...(!(c.attempt() > 1)
+          ? [{ kind: "tanke" as const, text: "Provläge: inga ledtrådar och inga omval." }]
+          : []),
+      ],
+      choices: [
+        {
+          id: "monster",
+          label: "Gå igenom matchrapporterna för den senaste månaden",
+          detail: "Kostar en eftermiddag.",
+          minutes: 120,
+          resolve: () => ({
+            minutes: 120,
+            effects: [{ t: "learn", who: ["du"], fact: "v9_monster" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "visat",
+                why: "Du undersökte om det hänt förut och hittade mönstret. Det är mönstret, inte det senaste fallet, som rutinen ska ändra.",
+              },
+            ],
+            next: "V9.forslag",
+            log: "Du undersökte om det hänt förut.",
+          }),
+        },
+        {
+          id: "senaste",
+          label: "Fråga gårdagens matchvärd vad som hände",
+          detail: "Kostar tio minuter.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "delvis",
+                why: "Du får veta vad som hände senast, men inte om det har hänt förut eller när.",
+              },
+            ],
+            next: "V9.forslag",
+            log: "Du frågade om det senaste tillfället.",
+          }),
+        },
+        {
+          id: "lapp",
+          label: "Sätt upp en lapp på förrådsdörren: ”Glöm inte sjukvårdsväskan!”",
+          detail: "Kostar fem minuter.",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "ej",
+                why: "Påminnelsen svarar på det senaste fallet. Den säger inget om varför det händer, och därför inte om den hjälper.",
+              },
+            ],
+            next: "V9.forslag",
+            log: "Du satte upp en påminnelse.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "V9.forslag",
+      case: "V9",
+      title: "Förslaget",
+      mode: "prov",
+      setClock: 5400,
+      body: (c) => [
+        ...(c.knows("du", "v9_monster")
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Det händer alltid söndag morgon, när föräldrar är matchvärdar. Ingen matchvärd är någonsin med på tränarmötena.",
+              },
+            ]
+          : []),
+        { text: "Sanna vill ha förslaget till tränarmötet." },
+      ],
+      choices: [
+        {
+          id: "med",
+          label:
+            "Ta fram förslaget med Peter och en annan matchvärd på söndagens match, och visa Sanna innan tränarmötet. Förslaget: en rad för sjukvårdsväskan i matchvärdens nyckelkvittens, och en uppföljning efter fyra söndagar.",
+          detail: "Kostar en söndagsmorgon för dig.",
+          minutes: 30,
+          resolve: () => ({
+            minutes: 30,
+            effects: [
+              { t: "learn", who: ["du"], fact: "v9_franvaro" },
+              { t: "set", k: "v9_bra", v: true },
+            ],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "visat",
+                why: "De som ska använda rutinen formade den, på en tid när de kunde vara med, och Sanna såg den innan beslutet.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "visat",
+                why: "Ändringen ligger i något som redan görs, vid den tid då problemet uppstår, och den följs upp vid en bestämd tid.",
+              },
+            ],
+            next: "V9.slut",
+            log: "Du tog fram förslaget med matchvärdarna och visade Sanna.",
+          }),
+        },
+        {
+          id: "forum",
+          label: "Lägg fram ett förslag på tränarmötet och låt alla tycka till där",
+          detail: "Kostar ingenting extra.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "delvis",
+                why: "Alla som är där kan tycka till, men matchvärdarna är aldrig med på tränarmötet. De som ska använda rutinen är inte med.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "delvis",
+                why: "Förslaget kan bli bra, men det finns ingen bestämd uppföljning.",
+              },
+            ],
+            next: "V9.slut",
+            log: "Du lade fram förslaget på tränarmötet.",
+          }),
+        },
+        {
+          id: "tung",
+          label: "Skriv en matchvärdspärm på tjugo sidor och be Sanna besluta den",
+          detail: "Kostar två kvällar av din tid.",
+          minutes: 60,
+          resolve: () => ({
+            minutes: 60,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "ej",
+                why: "Sanna kan besluta, men ingen av matchvärdarna har varit med, och det är de som ska följa rutinen.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "ej",
+                why: "Rutinen är för tung för det enda tillfälle där problemet uppstår, och det finns ingen uppföljning.",
+              },
+            ],
+            next: "V9.slut",
+            log: "Du skrev en utförlig rutin och bad Sanna besluta den.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "V9.slut",
+      case: "V9",
+      title: "Fyra söndagar senare",
+      mode: "prov",
+      cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
+      body: (c) => [
+        ...(c.is("v9_bra") ? [{ text: "Sjukvårdsväskan har funnits på plats alla fyra söndagarna." }] : []),
+        ...(!c.is("v9_bra") ? [{ text: "Sjukvårdsväskan saknades igen förra söndagen." }] : []),
+        {
+          kind: "tanke" as const,
+          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+        },
+      ],
+      choices: [
+        {
+          id: "tillbaka",
+          label: "Tillbaka till knutpunkten",
+          resolve: () => ({ next: "knut" }),
+        },
+      ],
+    },
+  ],
+};

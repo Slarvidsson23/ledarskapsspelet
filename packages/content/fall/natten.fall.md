@@ -4,6 +4,7 @@ titel: Nattens läkemedel
 arena: offentlig
 ansvar: informell
 erbjudande: prov
+kärna: rutin
 etikett: Nytt prov: Nattens läkemedel
 färdighet: F3
 kriterier: U1, U2, U3
@@ -94,7 +95,7 @@ nästa: G2.slut
 
 ## G2.slut: En månad senare
 läge: prov
-kort: kalla_rutiner
+kort: kalla_rutiner, jamforelse_snabbt_forankrat
 
 [om vet du g2_natt] Avvikelserapporten för månaden visar en sen nattdos i stället för fyra.
 

@@ -329,7 +329,7 @@ export const fall_rutinen: FallFil = {
       case: "G1",
       title: "Efteråt",
       mode: "ovning",
-      cards: ["jamforelse_vanta_eskalera"],
+      cards: ["jamforelse_snabbt_forankrat"],
       body: () => [
         {
           kind: "tanke" as const,

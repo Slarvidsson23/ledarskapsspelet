@@ -133,4 +133,13 @@ export const diplomas: Diploma[] = [
     arenas: 2,
     pending: [],
   },
+  {
+    id: "D-utveckling",
+    label: "Stringent · Utveckla hur vi arbetar",
+    kategori: "utveckling",
+    steg: "D",
+    skills: ["F3"],
+    arenas: 2,
+    pending: ["Nivå 16, Få förbättringen att hålla: inget innehåll ännu."],
+  },
 ];

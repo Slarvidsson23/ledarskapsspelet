@@ -1,0 +1,256 @@
+// Genererad från packages/content/fall/skyddsronden.variant.md med `pnpm fall`. Ändra källfilen, inte den här.
+import type { FallFil } from "../fallfil.ts";
+
+export const fall_skyddsronden_variant_md: FallFil = {
+  info: {
+    id: "V7",
+    title: "Skyddsronden",
+    arena: "naringsliv",
+    ansvar: "fortroendevald",
+    karna: "rutin",
+    uppdrag:
+      "Du är skyddsombud på lagret. Platschefen Kim vill ha ett förslag på en rutin till nästa skyddsrond.",
+  },
+  quest: undefined,
+  facts: {
+    v7_monster:
+      "Tre tillbud med backande truckar den senaste månaden, alla vid skiftbytet klockan sex på morgonen när gången är full av folk.",
+    v7_franvaro: "Morgonskiftet är aldrig med på skyddsronderna, som hålls klockan tio.",
+  },
+  characters: {
+    kim: {
+      id: "kim",
+      name: "Kim Larsson",
+      role: "platschef",
+      mandate: "Beslutar om rutiner på lagret. Skyddsronden är om två veckor.",
+    },
+    dragan: {
+      id: "dragan",
+      name: "Dragan Ilić",
+      role: "truckförare på morgonskiftet",
+      mandate: "Har kört truck i tolv år. Arbetar 05.30–14.00 och har aldrig varit med på en skyddsrond.",
+    },
+  },
+  start: false,
+  offer: {
+    id: "o-V7",
+    scene: "V7.start",
+    kind: "prov",
+    skill: "F3",
+    crits: ["U1", "U2", "U3"],
+    label: "Nytt prov: Skyddsronden",
+    karna: "rutin",
+  },
+  scenes: [
+    {
+      id: "V7.start",
+      case: "V7",
+      title: "Tisdag förmiddag",
+      mode: "prov",
+      setClock: 2060,
+      freshCase: true,
+      body: (c) => [
+        {
+          who: "kim",
+          text: "”Det var ett tillbud med en truck igen i morse. Kan du ta fram en rutin till skyddsronden?”",
+        },
+        ...(c.attempt() > 1
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.",
+              },
+            ]
+          : []),
+        ...(!(c.attempt() > 1)
+          ? [{ kind: "tanke" as const, text: "Provläge: inga ledtrådar och inga omval." }]
+          : []),
+      ],
+      choices: [
+        {
+          id: "monster",
+          label: "Gå igenom tillbudsrapporterna för den senaste månaden",
+          detail: "Kostar en förmiddag.",
+          minutes: 120,
+          resolve: () => ({
+            minutes: 120,
+            effects: [{ t: "learn", who: ["du"], fact: "v7_monster" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "visat",
+                why: "Du undersökte om det hänt förut och hittade mönstret. Det är mönstret, inte det senaste fallet, som rutinen ska ändra.",
+              },
+            ],
+            next: "V7.forslag",
+            log: "Du undersökte om det hänt förut.",
+          }),
+        },
+        {
+          id: "senaste",
+          label: "Fråga föraren som var inblandad i morse vad som hände",
+          detail: "Kostar tio minuter.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "delvis",
+                why: "Du får veta vad som hände senast, men inte om det har hänt förut eller när.",
+              },
+            ],
+            next: "V7.forslag",
+            log: "Du frågade om det senaste tillfället.",
+          }),
+        },
+        {
+          id: "lapp",
+          label: "Sätt upp en skylt i gången: ”Se upp för truckar!”",
+          detail: "Kostar fem minuter.",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "ej",
+                why: "Påminnelsen svarar på det senaste fallet. Den säger inget om varför det händer, och därför inte om den hjälper.",
+              },
+            ],
+            next: "V7.forslag",
+            log: "Du satte upp en påminnelse.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "V7.forslag",
+      case: "V7",
+      title: "Förslaget",
+      mode: "prov",
+      setClock: 15240,
+      body: (c) => [
+        ...(c.knows("du", "v7_monster")
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Det händer alltid vid skiftbytet klockan sex. Ingen från morgonskiftet är någonsin med på skyddsronderna.",
+              },
+            ]
+          : []),
+        { text: "Kim vill ha förslaget till skyddsronden." },
+      ],
+      choices: [
+        {
+          id: "med",
+          label:
+            "Ta fram förslaget med Dragan och en till från morgonskiftet, klockan sex när de är på plats, och visa Kim innan ronden. Förslaget: inga truckar i gången mellan 05.55 och 06.10, och en uppföljning om en månad.",
+          detail:
+            "Kostar en tidig morgon för dig, och Kim behöver godkänna att truckarna står still en kvart.",
+          minutes: 30,
+          resolve: () => ({
+            minutes: 30,
+            effects: [
+              { t: "learn", who: ["du"], fact: "v7_franvaro" },
+              { t: "set", k: "v7_bra", v: true },
+            ],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "visat",
+                why: "De som ska använda rutinen formade den, på en tid när de kunde vara med, och Kim såg den innan beslutet.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "visat",
+                why: "Ändringen ligger i något som redan görs, vid den tid då problemet uppstår, och den följs upp vid en bestämd tid.",
+              },
+            ],
+            next: "V7.slut",
+            log: "Du tog fram förslaget med morgonskiftet och visade Kim.",
+          }),
+        },
+        {
+          id: "forum",
+          label: "Lägg fram ett förslag på skyddsronden och låt alla tycka till där",
+          detail: "Kostar ingenting extra.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "delvis",
+                why: "Alla som är där kan tycka till, men morgonskiftet är aldrig med på skyddsronden. De som ska använda rutinen är inte med.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "delvis",
+                why: "Förslaget kan bli bra, men det finns ingen bestämd uppföljning.",
+              },
+            ],
+            next: "V7.slut",
+            log: "Du lade fram förslaget på skyddsronden.",
+          }),
+        },
+        {
+          id: "tung",
+          label: "Skriv en rutin på fyra sidor för all truckkörning och be Kim besluta den",
+          detail: "Kostar en dag av din tid.",
+          minutes: 60,
+          resolve: () => ({
+            minutes: 60,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "ej",
+                why: "Kim kan besluta, men ingen av morgonskiftet har varit med, och det är de som ska följa rutinen.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "ej",
+                why: "Rutinen är för tung för det enda tillfälle där problemet uppstår, och det finns ingen uppföljning.",
+              },
+            ],
+            next: "V7.slut",
+            log: "Du skrev en utförlig rutin och bad Kim besluta den.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "V7.slut",
+      case: "V7",
+      title: "En månad senare",
+      mode: "prov",
+      cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
+      body: (c) => [
+        ...(c.is("v7_bra")
+          ? [{ text: "Tillbudsrapporten för månaden visar inga backande truckar vid skiftbytet." }]
+          : []),
+        ...(!c.is("v7_bra") ? [{ text: "Tillbudsrapporten för månaden ser ungefär ut som förra." }] : []),
+        {
+          kind: "tanke" as const,
+          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+        },
+      ],
+      choices: [
+        {
+          id: "tillbaka",
+          label: "Tillbaka till knutpunkten",
+          resolve: () => ({ next: "knut" }),
+        },
+      ],
+    },
+  ],
+};

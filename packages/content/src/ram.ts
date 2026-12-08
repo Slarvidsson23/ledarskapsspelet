@@ -189,7 +189,9 @@ export const skills: Record<string, Skill> = {
     id: "F3",
     label: "Ändra en återkommande rutin",
     goal: "Ser att ett problem återkommer, tar fram en ändring tillsammans med dem som ska använda den och med den som beslutar, och gör den enkel att följa och följa upp.",
-    requiredCases: 2,
+    // Steg D i ramverkets diplomregler: tre fall per nivå, varav två prov.
+    requiredCases: 3,
+    requiredProv: 2,
     niva: "N15",
     criteria: [
       {

@@ -7,6 +7,7 @@ export const fall_natten: FallFil = {
     title: "Nattens läkemedel",
     arena: "offentlig",
     ansvar: "informell",
+    karna: "rutin",
     uppdrag:
       "Du är sjuksköterska och ombud för patientsäkerhet. Enhetschefen Britt vill ha ett förslag på en rutin till nästa arbetsplatsträff.",
   },
@@ -38,6 +39,7 @@ export const fall_natten: FallFil = {
     skill: "F3",
     crits: ["U1", "U2", "U3"],
     label: "Nytt prov: Nattens läkemedel",
+    karna: "rutin",
   },
   scenes: [
     {
@@ -227,7 +229,7 @@ export const fall_natten: FallFil = {
       case: "G2",
       title: "En månad senare",
       mode: "prov",
-      cards: ["kalla_rutiner"],
+      cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
       body: (c) => [
         ...(c.knows("du", "g2_natt")
           ? [{ text: "Avvikelserapporten för månaden visar en sen nattdos i stället för fyra." }]

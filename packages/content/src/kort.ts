@@ -167,4 +167,15 @@ export const cards: Record<string, Card> = {
     ],
     refs: ["90", "22", "82"],
   },
+  jamforelse_snabbt_forankrat: {
+    id: "jamforelse_snabbt_forankrat",
+    kind: "jamforelse",
+    title: "Snabbt beslut eller förankrad ändring",
+    text: [
+      "Ett snabbt beslut från den som har mandat passar när det är bråttom, när risken är akut eller när ändringen är liten och lätt att ta tillbaka. Det kostar lite tid nu.",
+      "En ändring som formas med dem som ska använda den passar när problemet återkommer och när det är de som ska följa rutinen i ett läge där ingen chef är på plats. Det kostar mer tid nu, men rutinen används oftare.",
+      "Villkoren som avgör är hur akut det är och vem som ska bära rutinen i vardagen. En akut risk kan kräva båda: ett tillfälligt beslut i dag och en förankrad rutin sedan.",
+    ],
+    refs: ["90", "82"],
+  },
 };

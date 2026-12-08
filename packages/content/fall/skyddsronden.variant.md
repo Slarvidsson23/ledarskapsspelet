@@ -1,0 +1,46 @@
+---
+kärna: rutin
+fall: V7
+titel: Skyddsronden
+arena: naringsliv
+etikett: Nytt prov: Skyddsronden
+---
+
+// Variant av kärnan rutin. Roll: skyddsombud på ett lager.
+
+## värden
+id: V7
+id_lc: v7
+titel: Skyddsronden
+arena: naringsliv
+ansvar: fortroendevald
+uppdrag: Du är skyddsombud på lagret. Platschefen Kim vill ha ett förslag på en rutin till nästa skyddsrond.
+b: kim
+b_namn: Kim Larsson
+b_fornamn: Kim
+b_roll: platschef
+b_mandat: Beslutar om rutiner på lagret. Skyddsronden är om två veckor.
+a: dragan
+a_namn: Dragan Ilić
+a_roll: truckförare på morgonskiftet
+a_mandat: Har kört truck i tolv år. Arbetar 05.30–14.00 och har aldrig varit med på en skyddsrond.
+monster_fakta: Tre tillbud med backande truckar den senaste månaden, alla vid skiftbytet klockan sex på morgonen när gången är full av folk.
+franvaro_fakta: Morgonskiftet är aldrig med på skyddsronderna, som hålls klockan tio.
+scen1: Tisdag förmiddag
+klocka_start: tisdag 10.20
+b_replik: ”Det var ett tillbud med en truck igen i morse. Kan du ta fram en rutin till skyddsronden?”
+val_monster: Gå igenom tillbudsrapporterna för den senaste månaden
+kostnad_monster: Kostar en förmiddag.
+val_senaste: Fråga föraren som var inblandad i morse vad som hände
+val_lapp: Sätt upp en skylt i gången: ”Se upp för truckar!”
+klocka_forslag: torsdag vecka 2 14.00
+tanke_monster: Det händer alltid vid skiftbytet klockan sex. Ingen från morgonskiftet är någonsin med på skyddsronderna.
+forum: skyddsronden
+grupp: morgonskiftet
+val_med: Ta fram förslaget med Dragan och en till från morgonskiftet, klockan sex när de är på plats, och visa Kim innan ronden. Förslaget: inga truckar i gången mellan 05.55 och 06.10, och en uppföljning om en månad.
+kostnad_med: Kostar en tidig morgon för dig, och Kim behöver godkänna att truckarna står still en kvart.
+val_tung: Skriv en rutin på fyra sidor för all truckkörning och be Kim besluta den
+kostnad_tung: Kostar en dag av din tid.
+scen3: En månad senare
+utfall_bra: Tillbudsrapporten för månaden visar inga backande truckar vid skiftbytet.
+utfall_annat: Tillbudsrapporten för månaden ser ungefär ut som förra.

@@ -3,10 +3,12 @@ import type { FallFil } from "../fallfil.ts";
 import { fall_betygslistan } from "./fall_betygslistan.ts";
 import { fall_budgeten } from "./fall_budgeten.ts";
 import { fall_erik_kaffe } from "./fall_erik_kaffe.ts";
+import { fall_felanmalan_variant_md } from "./fall_felanmalan_variant_md.ts";
 import { fall_hjalpartikeln_variant_md } from "./fall_hjalpartikeln_variant_md.ts";
 import { fall_lagerlistan_variant_md } from "./fall_lagerlistan_variant_md.ts";
 import { fall_lakemedelslistan_variant_md } from "./fall_lakemedelslistan_variant_md.ts";
 import { fall_lektionsupplagget_variant_md } from "./fall_lektionsupplagget_variant_md.ts";
+import { fall_matchdagen_variant_md } from "./fall_matchdagen_variant_md.ts";
 import { fall_natten } from "./fall_natten.ts";
 import { fall_nivagrupperna } from "./fall_nivagrupperna.ts";
 import { fall_pappas_kok } from "./fall_pappas_kok.ts";
@@ -14,6 +16,7 @@ import { fall_rep_analysen } from "./fall_rep_analysen.ts";
 import { fall_rep_exporten } from "./fall_rep_exporten.ts";
 import { fall_rutinen } from "./fall_rutinen.ts";
 import { fall_samira_tyst } from "./fall_samira_tyst.ts";
+import { fall_skyddsronden_variant_md } from "./fall_skyddsronden_variant_md.ts";
 import { fall_startprovet } from "./fall_startprovet.ts";
 import { fall_traningsplanen_variant_md } from "./fall_traningsplanen_variant_md.ts";
 import { fall_yrkandet_variant_md } from "./fall_yrkandet_variant_md.ts";
@@ -22,10 +25,12 @@ export const filer: FallFil[] = [
   fall_betygslistan,
   fall_budgeten,
   fall_erik_kaffe,
+  fall_felanmalan_variant_md,
   fall_hjalpartikeln_variant_md,
   fall_lagerlistan_variant_md,
   fall_lakemedelslistan_variant_md,
   fall_lektionsupplagget_variant_md,
+  fall_matchdagen_variant_md,
   fall_natten,
   fall_nivagrupperna,
   fall_pappas_kok,
@@ -33,6 +38,7 @@ export const filer: FallFil[] = [
   fall_rep_exporten,
   fall_rutinen,
   fall_samira_tyst,
+  fall_skyddsronden_variant_md,
   fall_startprovet,
   fall_traningsplanen_variant_md,
   fall_yrkandet_variant_md,

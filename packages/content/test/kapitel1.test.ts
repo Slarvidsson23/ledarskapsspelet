@@ -369,7 +369,22 @@ describe("bedömningen går att slutföra", () => {
     for (let i = 0; i < 200 && !g.state.finished; i++) {
       const s = g.state;
       const v = view(course, g);
-      const drag = s.scene === "knut" ? { choice: v.choices[0]!.id } : bra[s.scene];
+      // Varianter i en kärna har samma val i varje variant: välj efter scenens namn utan fallets id.
+      const variant: Record<string, string> = {
+        start: "monster",
+        forslag: "med",
+        slut: "tillbaka",
+      };
+      const kortNamn = s.scene.split(".")[1] ?? "";
+      const drag =
+        s.scene === "knut"
+          ? { choice: v.choices[0]!.id }
+          : (bra[s.scene] ??
+            (/^V\d+\./.test(s.scene) &&
+            course.cases?.[s.scene.split(".")[0]!]?.karna === "rutin" &&
+            variant[kortNamn]
+              ? { choice: variant[kortNamn]! }
+              : undefined));
       if (!drag) throw new Error(`Ingen strategi för ${s.scene}`);
       g = step(course, g, { kind: "choose", seq: s.seq, ...drag } as GameEvent);
     }
@@ -392,6 +407,7 @@ describe("bedömningen går att slutföra", () => {
       expect(diplomas(course, g.state).map((d) => [d.diploma.id, d.status])).toEqual([
         ["C-paverkan", "pagar"],
         ["C-relationer", "klart"],
+        ["D-utveckling", "pagar"],
       ]);
     }
   });
