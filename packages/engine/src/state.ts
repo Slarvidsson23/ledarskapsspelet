@@ -60,6 +60,7 @@ export function ctx(course: Course, s: WorldState): Ctx {
     trust: (who) => s.trust[who] ?? 0,
     promise: (id) => s.promises.find((p) => p.id === id),
     visited: (id) => s.visited.includes(id),
+    attempt: () => s.attempts[scene?.case ?? ""] ?? 1,
     svarighet: () => s.caseLevel?.[scene?.case ?? ""] ?? "normal",
     time: (min) => course.clockLabel(min ?? s.clock),
   };
@@ -283,13 +284,23 @@ function knotChoices(course: Course, s: WorldState): Choice[] {
           detail: r.why,
           resolve: () => ({ next: r.offer.scene, log: `Du valde: ${r.offer.label}.` }),
         }));
+  // Varje förslag går att hoppa över. Ett annat förslag tar dess plats om det finns ett.
+  const hoppa: Choice[] = recs.map((r) => ({
+    id: `hoppa-${r.offer.id}`,
+    label: `Hoppa över: ${r.offer.label}`,
+    resolve: () => ({
+      effects: [{ t: "set", k: `hoppad:${r.offer.id}`, v: true }],
+      next: "knut",
+      log: `Du hoppade över ${r.offer.label}.`,
+    }),
+  }));
   const side: Choice[] = openQuests(course, s).map((q) => ({
     id: `sq-${q.id}`,
     label: `Sidouppdrag: ${q.label}`,
     detail: q.why,
     resolve: () => ({ next: q.scene, log: `Du tog sidouppdraget: ${q.label}.` }),
   }));
-  return [...main, ...side, ...retakeChoices(course, s)];
+  return [...main, ...hoppa, ...side, ...retakeChoices(course, s)];
 }
 
 /** Fall som spelats klart och går att göra om, med startscen. Ett fall per id, i den ordning de spelades. */

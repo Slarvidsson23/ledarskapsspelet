@@ -85,6 +85,7 @@ export function villkor(v: string, fel: (m: string) => never): string {
     if ((m = /^vet ([a-z0-9_]+) ([a-z0-9_:]+)$/.exec(t)))
       return `c.knows(${JSON.stringify(m[1])}, ${JSON.stringify(m[2])})`;
     if ((m = /^besökt ([A-Za-z0-9_.]+)$/.exec(t))) return `c.visited(${JSON.stringify(m[1])})`;
+    if (t === "omspel") return "c.attempt() > 1";
     if ((m = /^svårighet (stöd|normal|utmaning)$/.exec(t)))
       return `c.svarighet() === ${JSON.stringify(m[1] === "stöd" ? "stod" : m[1])}`;
     if ((m = /^([a-z0-9_:]+) (<=|>=|<|>|=) (-?\d+)$/.exec(t)))
@@ -366,8 +367,15 @@ export function parse(text: string, fil: string): Fall {
   if (fall.meta.typ !== undefined && fall.meta.typ !== "delat problem")
     fel("Falltypen kan just nu bara vara ”delat problem”.", 1);
   if (fall.meta.erbjudande !== undefined) {
-    if (fall.meta.erbjudande !== "kapitel") fel("Erbjudandet kan just nu bara vara ”kapitel”.", 1);
-    for (const k of ["etikett", "varför"]) if (!fall.meta[k]) fel(`Ett kapitel behöver ”${k}:” överst.`, 1);
+    const e = fall.meta.erbjudande;
+    if (e !== "kapitel" && e !== "prov") fel("Erbjudandet är ”kapitel” eller ”prov”.", 1);
+    if (e === "kapitel")
+      for (const k of ["etikett", "varför"]) if (!fall.meta[k]) fel(`Ett kapitel behöver ”${k}:” överst.`, 1);
+    if (e === "prov") {
+      for (const k of ["etikett", "färdighet", "kriterier"])
+        if (!fall.meta[k]) fel(`Ett prov behöver ”${k}:” överst.`, 1);
+      if (fall.scener.some((s) => s.lage !== "prov")) fel("Alla scener i ett prov ska ha ”läge: prov”.", 1);
+    }
   }
   if (fall.meta.sidouppdrag) {
     for (const k of ["gäller", "etikett", "varför", "villkor", "slutscen"])
@@ -456,7 +464,11 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
   offer: ${
     m.erbjudande === "kapitel"
       ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: "kapitel", skill: "", crits: [], label: ${S(m.etikett!)}, why: ${S(m["varför"]!)} }`
-      : "undefined"
+      : m.erbjudande === "prov"
+        ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: "prov", skill: ${S(m["färdighet"]!)}, crits: ${JSON.stringify(
+            m.kriterier!.split(",").map((x) => x.trim()),
+          )}, label: ${S(m.etikett!)} }`
+        : "undefined"
   },
   scenes: [${scener.join(", ")}],
 }`.replace(/\n\s*\n/g, "\n");

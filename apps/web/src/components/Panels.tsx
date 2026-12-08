@@ -479,8 +479,8 @@ export function About({ mode }: { mode: "lokal" | "moln" }) {
     <section className="panel" aria-labelledby="about-title">
       <h2 id="about-title">Om spelet</h2>
       <p className="lead">
-        En pilot för utbildningsspåret Vardagsledarskap: att leda utan att vara chef. Två färdigheter prövas:
-        att föra en invändning vidare och att reparera förtroende efter ett eget agerande.
+        Ledarskapslyftet, en pilot. Första spåret är Vardagsledarskap: att leda utan att vara chef. Två
+        färdigheter prövas: att föra en invändning vidare och att reparera förtroende efter ett eget agerande.
       </p>
       <h3>Dina uppgifter</h3>
       <p>

@@ -1,0 +1,150 @@
+---
+fall: X2
+titel: Budgeten på årsmötet
+arena: forening
+ansvar: fortroendevald
+erbjudande: prov
+etikett: Nytt prov: Budgeten på årsmötet
+färdighet: F2
+kriterier: R1, R2, R3
+---
+
+// Reservprov för F2 (fas 3c). Två försvarbara vägar att reparera: rätta vem som gjorde arbetet, eller ge
+// Ines möjlighet att själv presentera nästa gång. Det hon berättar avgör vilken väg som hjälper mest.
+
+## person ines
+namn: Ines Karlsson
+roll: kassör i bostadsrättsföreningen
+mandat: Gjorde budgetförslaget. Har inget emot att synas, men har aldrig fått presentera något på ett årsmöte.
+
+## fakta
+x2_arsmotet: På årsmötet presenterade du budgetförslaget som styrelsens. Ines nämndes inte. Flera medlemmar tackade dig.
+x2_vill_presentera: Ines vill själv presentera budgetuppföljningen på medlemsmötet i juni.
+
+## X2.start: Dagen efter årsmötet
+läge: prov
+klocka: torsdag 18.00
+nytt fall: ja
+
+Du är ordförande i bostadsrättsföreningen. I går presenterade du budgeten på årsmötet. Den var Ines arbete, men du sa ”styrelsen”. Flera medlemmar tackade dig efteråt.
+
+ines: ”Har du en kvart? Jag vill prata om i går.”
+
+[om omspel] tanke: Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.
+
+[om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
+
+### val namnge: ”I går presenterade jag din budget som styrelsens och nämnde inte dig. Det var fel av mig.”
+lär: du: x2_arsmotet
+förtroende: ines +1 | Hon fick höra exakt vad du gjorde, utan bortförklaring. | 60
+bedöm: F2.R1 visat: Du sa vad du gjorde, var och inför vilka, utan att förklara bort det.
+logg: Du sa till Ines att du presenterade hennes budget utan att nämna henne.
+nästa: X2.lyssna
+
+### val miss: ”Det blev visst lite fel i går.”
+lär: du: x2_arsmotet
+bedöm: F2.R1 delvis: Du tar upp det, men ”det blev fel” säger inte vad du gjorde. Ines får själv fylla i.
+logg: Du sa att det blev lite fel i går.
+nästa: X2.lyssna
+
+### val vet: ”Alla vet ju att budgeten är ditt jobb.”
+lär: du: x2_arsmotet
+förtroende: ines -1 | Det hon upplevde fick inget erkännande. | 60
+bedöm: F2.R1 ej: Det kan vara sant i styrelsen, men inte för de medlemmar som tackade dig. Förklaringen tog platsen för ansvaret.
+logg: Du sa att alla vet att budgeten är hennes jobb.
+nästa: X2.lyssna
+
+## X2.lyssna: Vad det betydde
+läge: prov
+
+Ines tittar på dig en stund innan hon säger något.
+
+### val fraga: Fråga vad det betydde för henne, och vänta på svaret
+tid: 5
+lär: du: x2_vill_presentera
+bedöm: F2.R2 visat: Du frågade efter följden och lät henne svara. Det var då hon sa vad hon egentligen vill.
+logg: Du frågade Ines vad det betydde för henne.
+nästa: X2.forslag
+
+### val tack: Tacka henne för budgeten
+tid: 1
+bedöm: F2.R2 ej: Tacket är förtjänt, men det ersätter samtalet om vad som hände. Ines får inte berätta vad det betydde för henne.
+logg: Du tackade Ines för budgeten.
+nästa: X2.forslag
+
+## X2.forslag: Hur det blir nu
+läge: prov
+
+[om vet du x2_vill_presentera] ines: ”Jag bryr mig inte så mycket om tack. Men jag skulle vilja presentera budgetuppföljningen själv i juni.”
+
+[om inte vet du x2_vill_presentera] Ines väntar på vad du föreslår.
+
+Två förslag är rimliga.
+
+### val ratta: Föreslå att du skriver i nyhetsbrevet att budgeten var Ines arbete, före nästa stopptid
+tid: 2
+sätt: x2_forslag = ratta
+logg: Du föreslog att rätta i nyhetsbrevet.
+nästa: X2.veckor
+
+### val presentera: Föreslå att Ines presenterar budgetuppföljningen på medlemsmötet i juni, och att du sätter upp det på dagordningen
+tid: 2
+sätt: x2_forslag = presentera
+logg: Du föreslog att Ines presenterar uppföljningen i juni.
+nästa: X2.veckor
+
+## X2.veckor: Två veckor senare
+läge: prov
+klocka: torsdag vecka 3 17.40
+
+[om x2_forslag = ratta] notis: Nyhetsbrevet, 17.30: ”Påminnelse: texter senast i kväll klockan 20.”
+
+[om x2_forslag = presentera] notis: Styrelsen, 17.30: ”Dagordningen för junimötet går ut i kväll. Sista chansen för punkter.”
+
+Du har ont i huvudet och en tvättid klockan 19.
+
+### val hall_ratta: Skriv de tre meningarna till nyhetsbrevet nu
+om: x2_forslag = ratta och vet du x2_vill_presentera
+tid: 15
+bedöm: F2.R3 delvis: Du höll det du lovade, en kväll när det var lätt att låta bli. Men Ines hade sagt att hon helst ville presentera själv, och det förslaget valde du bort.
+sätt: x2_holl
+logg: Du skrev rättelsen till nyhetsbrevet.
+nästa: X2.slut
+
+### val hall_ratta_ovetande: Skriv de tre meningarna till nyhetsbrevet nu
+om: x2_forslag = ratta och inte vet du x2_vill_presentera
+tid: 15
+förtroende: ines +1 | Det du lovade blev av.
+bedöm: F2.R3 visat: Du höll en konkret överenskommelse före stopptiden, en kväll när det var lätt att låta bli.
+sätt: x2_holl
+logg: Du skrev rättelsen till nyhetsbrevet.
+nästa: X2.slut
+
+### val hall_presentera: Sätt upp Ines som föredragande på dagordningen nu
+om: x2_forslag = presentera
+tid: 5
+förtroende: ines +1 | Det du lovade blev av, och det var det hon själv bett om.
+bedöm: F2.R3 visat: Du höll en konkret överenskommelse före stopptiden. Den gav Ines det hon själv sagt att hon ville.
+sätt: x2_holl
+logg: Du satte upp Ines på dagordningen.
+nästa: X2.slut
+
+### val senare: Det får bli nästa gång. Det har lagt sig nu.
+förtroende: ines -1 | Det andra löftet om samma sak hölls inte heller.
+bedöm: F2.R3 ej: Stopptiden var i kväll. Att skjuta upp gör överenskommelsen till ett löfte som inte hölls.
+logg: Du lät det vara till nästa gång.
+nästa: X2.slut
+
+## X2.slut: Efteråt
+läge: prov
+
+[om x2_holl och x2_forslag = presentera] Ines presenterar uppföljningen i juni. Efteråt frågar två medlemmar om hon vill sitta kvar som kassör ett år till.
+
+[om x2_holl och x2_forslag = ratta] Rättelsen kommer i nyhetsbrevet. Ines skickar en tumme. I juni presenterar du uppföljningen själv.
+
+[om inte x2_holl] I juni presenterar du uppföljningen själv. Ines sitter längst bak och säger ingenting.
+
+tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+
+### val tillbaka: Tillbaka till knutpunkten
+nästa: knut

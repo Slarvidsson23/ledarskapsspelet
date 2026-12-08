@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { preview, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
+import { bidrag, preview, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
 import { Composer } from "./Composer.tsx";
 import { Besked } from "./Panels.tsx";
@@ -59,7 +59,9 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
       <header className="scene-head">
         <div className="scene-meta">
           <span className="clock">{v.clock}</span>
-          <span className={`badge mode-${v.mode}`}>{v.mode === "prov" ? "Prov" : "Övning"}</span>
+          <span className={`badge mode-${v.mode === "prov" && v.attempt > 1 ? "ovning" : v.mode}`}>
+            {v.mode === "prov" ? (v.attempt > 1 ? "Omspel · övning" : "Prov") : "Övning"}
+          </span>
           {v.svarighet !== "normal" && (
             <span className={`badge svar-${v.svarighet}`} title={v.svarighetText}>
               <Term>{v.svarighet === "stod" ? "Stöd" : "Utmaning"}</Term>
@@ -70,12 +72,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
               <Term>Delat problem</Term>
             </span>
           )}
-          {v.attempt > 1 && (
-            <span className="badge attempt">
-              Försök {v.attempt}
-              {v.mode === "prov" ? " · räknas som övning" : ""}
-            </span>
-          )}
+          {v.attempt > 1 && <span className="badge attempt">Försök {v.attempt}</span>}
         </div>
         {v.perspective && (
           <p className="perspektiv">
@@ -160,9 +157,9 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
 
           <ul className={v.knot ? "choices knot" : "choices"}>
             {v.choices
-              .filter((c) => !c.id.startsWith("sq-"))
+              .filter((c) => !/^(sq|om|hoppa)-/.test(c.id))
               .map((c) => (
-                <li key={c.id}>
+                <li key={c.id} className={v.knot ? "med-hoppa" : undefined}>
                   <button
                     className="choice"
                     disabled={busy}
@@ -170,9 +167,18 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
                   >
                     <span className="choice-label">{c.label}</span>
                     {c.detail && <span className="choice-detail">{c.detail}</span>}
-                    {v.knot && <Smakprov offerId={c.id} />}
+                    {v.knot && <Smakprov offerId={c.id} game={game} />}
                     {minutes(c.minutes) && <span className="choice-time">{minutes(c.minutes)}</span>}
                   </button>
+                  {v.choices.some((x) => x.id === `hoppa-${c.id}`) && (
+                    <button
+                      className="btn link small hoppa"
+                      disabled={busy}
+                      onClick={() => send({ kind: "choose", choice: `hoppa-${c.id}` })}
+                    >
+                      Hoppa över
+                    </button>
+                  )}
                 </li>
               ))}
             {v.compose.map((c) => (
@@ -286,17 +292,18 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
 }
 
 /** Smakprov på ett erbjudande: arena, falltyp och om det kan ge intyg, så att spelaren kan välja med öppna ögon. */
-function Smakprov({ offerId }: { offerId: string }) {
+function Smakprov({ offerId, game }: { offerId: string; game: Game }) {
   const o = course.offers.find((x) => x.id === offerId);
   if (!o) return null;
+  const b = bidrag(course, game.state, o);
   const caseId = course.scenes[o.scene]?.case ?? "";
   const info = course.cases?.[caseId];
   const arena = course.arenas?.[info?.arena ?? ""];
   const skill = course.skills[o.skill];
   return (
     <span className="smakprov">
+      <span className="bidrag">{b}</span>
       {arena && <span className="arena">{arena.label}</span>}
-      {arena && !arena.intyg && <span className="arena">Övningsarena</span>}
       {info?.typ === "delat" && <span className="arena">Delat problem</span>}
       {skill && <span className="arena">{skill.label}</span>}
     </span>

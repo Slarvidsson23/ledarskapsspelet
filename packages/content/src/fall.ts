@@ -2,9 +2,16 @@
 // P1: prov, fem minuter, distans. Den som sett felet vill synas, till skillnad från Samira.
 // P2: riktad övning, beslut i morgon. Det finns tid att verifiera först.
 // P3: likvärdig uppgift och prov för reparation, för den vars väg inte gav tillfälle.
-import type { Compose, Effect, Outcome, Scene } from "@ledarskapsspelet/engine";
+import type { Compose, Ctx, Effect, Outcome, Scene } from "@ledarskapsspelet/engine";
 import { label, message, n, notis, obs, say, tanke, when } from "./hjalp.ts";
 import { FRE3, ONS2, T, TIS2, TIS3, TOR2 } from "./ram.ts";
+
+/** I ett prov: säg att det är prov. Vid omspel: säg att det räknas som övning, eftersom fallet redan är känt. */
+function provlage(c: Ctx, extra = "") {
+  return c.attempt() > 1
+    ? tanke(`Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.${extra}`)
+    : tanke(`Provläge: inga ledtrådar och inga omval.${extra}`);
+}
 
 // ———————————————————————————————————————————— P1 Exporten klockan 14.00
 
@@ -165,7 +172,7 @@ const p1: Scene[] = [
         who: ["du"],
         fact: f,
       })),
-    body: () => [
+    body: (c) => [
       n("Ett annat team, en annan vecka. Du leder ett arbetslag på distans som bygger en kundportal."),
       notis(
         "13.55 · Jonas: Jag tror exporten till kundportalen har fel urval. Norska kunder kommer med i den svenska listan. Den publiceras 14.00.",
@@ -176,7 +183,7 @@ const p1: Scene[] = [
       n(
         "Nadia, produktägaren, sitter i ett annat möte med kameran av. Hon är den enda som kan stoppa publiceringen. Tomas kan kontrollera urvalet på ungefär tre minuter, men han kan inte stoppa något.",
       ),
-      tanke("Provläge: inga ledtrådar och inga omval. Fem minuter."),
+      provlage(c, " Fem minuter."),
     ],
     choices: [
       {
@@ -509,7 +516,7 @@ const p3: Scene[] = [
     setClock: T(TOR2, 9, 0),
     freshCase: true,
     onEnter: () => [{ t: "learn", who: ["du"], fact: "p3_glomt" }],
-    body: () => [
+    body: (c) => [
       n(
         "Ett annat team. Förra veckan bad Petra dig ta med hennes fråga om semesterväxlingen till planeringsmötet. Hon kunde inte vara med själv.",
       ),
@@ -517,7 +524,7 @@ const p3: Scene[] = [
         "Du glömde. Mötet beslutade om sommarschemat utan hennes perspektiv. I morse fick hon veta det av en kollega.",
       ),
       say("petra", "”Har du fem minuter?”"),
-      tanke("Provläge: inga ledtrådar och inga omval."),
+      provlage(c),
     ],
     compose: [
       {
@@ -686,7 +693,7 @@ const p4: Scene[] = [
     freshCase: true,
     cards: ["kalla_reparation"],
     onEnter: () => [{ t: "learn", who: ["du"], fact: "p4_presentation" }],
-    body: () => [
+    body: (c) => [
       n(
         "Ett annat team. I torsdags presenterade du kvartalsanalysen för ledningsgruppen. Det mesta av analysen var Karims.",
       ),
@@ -694,7 +701,7 @@ const p4: Scene[] = [
         "Du sa ”vi” hela dragningen. Karim nämndes inte. I morse sa en av cheferna till honom i korridoren: ”Din kollega gjorde en stark presentation.”",
       ),
       say("karim", "”Har du tio minuter? Jag vill prata om torsdagen.”"),
-      tanke("Provläge: inga ledtrådar och inga omval."),
+      provlage(c),
     ],
     compose: [
       {

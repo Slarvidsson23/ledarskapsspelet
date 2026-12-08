@@ -1,4 +1,6 @@
-# Ledarskapsspelet
+# Ledarskapslyftet
+
+Sajten heter Ledarskapslyftet. Repot heter fortfarande ledarskapsspelet, så adressen på GitHub Pages är oförändrad.
 
 Ett adaptivt berättelsespel för utbildningsspåret **Vardagsledarskap: att leda utan att vara chef**. Första kapitlet,
 *Leveransen på fredag*, är piloten som ska bevisa hela kedjan: berättelse med minne och fördröjda följder,

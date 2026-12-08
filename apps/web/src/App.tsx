@@ -58,7 +58,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
       </a>
       <header className="top">
         <div className="brand">
-          <span className="kicker">Vardagsledarskap</span>
+          <span className="kicker">Ledarskapslyftet</span>
           <span className="title">{course.title}</span>
         </div>
         {(playing || tab !== "spela") && (

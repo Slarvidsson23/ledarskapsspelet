@@ -1,0 +1,375 @@
+// Genererad från packages/content/fall/budgeten.fall.md med `pnpm fall`. Ändra källfilen, inte den här.
+import type { FallFil } from "../fallfil.ts";
+
+export const fall_budgeten: FallFil = {
+  info: { id: "X2", title: "Budgeten på årsmötet", arena: "forening", ansvar: "fortroendevald" },
+  quest: undefined,
+  facts: {
+    x2_arsmotet:
+      "På årsmötet presenterade du budgetförslaget som styrelsens. Ines nämndes inte. Flera medlemmar tackade dig.",
+    x2_vill_presentera: "Ines vill själv presentera budgetuppföljningen på medlemsmötet i juni.",
+  },
+  characters: {
+    ines: {
+      id: "ines",
+      name: "Ines Karlsson",
+      role: "kassör i bostadsrättsföreningen",
+      mandate:
+        "Gjorde budgetförslaget. Har inget emot att synas, men har aldrig fått presentera något på ett årsmöte.",
+    },
+  },
+  offer: {
+    id: "o-X2",
+    scene: "X2.start",
+    kind: "prov",
+    skill: "F2",
+    crits: ["R1", "R2", "R3"],
+    label: "Nytt prov: Budgeten på årsmötet",
+  },
+  scenes: [
+    {
+      id: "X2.start",
+      case: "X2",
+      title: "Dagen efter årsmötet",
+      mode: "prov",
+      setClock: 5400,
+      freshCase: true,
+      body: (c) => [
+        {
+          text: "Du är ordförande i bostadsrättsföreningen. I går presenterade du budgeten på årsmötet. Den var Ines arbete, men du sa ”styrelsen”. Flera medlemmar tackade dig efteråt.",
+        },
+        { who: "ines", text: "”Har du en kvart? Jag vill prata om i går.”" },
+        ...(c.attempt() > 1
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.",
+              },
+            ]
+          : []),
+        ...(!(c.attempt() > 1)
+          ? [{ kind: "tanke" as const, text: "Provläge: inga ledtrådar och inga omval." }]
+          : []),
+      ],
+      choices: [
+        {
+          id: "namnge",
+          label:
+            "”I går presenterade jag din budget som styrelsens och nämnde inte dig. Det var fel av mig.”",
+          resolve: () => ({
+            effects: [
+              { t: "learn", who: ["du"], fact: "x2_arsmotet" },
+              {
+                t: "trust",
+                who: "ines",
+                d: 1,
+                why: "Hon fick höra exakt vad du gjorde, utan bortförklaring.",
+                refs: ["60"],
+              },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "visat",
+                why: "Du sa vad du gjorde, var och inför vilka, utan att förklara bort det.",
+              },
+            ],
+            next: "X2.lyssna",
+            log: "Du sa till Ines att du presenterade hennes budget utan att nämna henne.",
+          }),
+        },
+        {
+          id: "miss",
+          label: "”Det blev visst lite fel i går.”",
+          resolve: () => ({
+            effects: [{ t: "learn", who: ["du"], fact: "x2_arsmotet" }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "delvis",
+                why: "Du tar upp det, men ”det blev fel” säger inte vad du gjorde. Ines får själv fylla i.",
+              },
+            ],
+            next: "X2.lyssna",
+            log: "Du sa att det blev lite fel i går.",
+          }),
+        },
+        {
+          id: "vet",
+          label: "”Alla vet ju att budgeten är ditt jobb.”",
+          resolve: () => ({
+            effects: [
+              { t: "learn", who: ["du"], fact: "x2_arsmotet" },
+              {
+                t: "trust",
+                who: "ines",
+                d: -1,
+                why: "Det hon upplevde fick inget erkännande.",
+                refs: ["60"],
+              },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "ej",
+                why: "Det kan vara sant i styrelsen, men inte för de medlemmar som tackade dig. Förklaringen tog platsen för ansvaret.",
+              },
+            ],
+            next: "X2.lyssna",
+            log: "Du sa att alla vet att budgeten är hennes jobb.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "X2.lyssna",
+      case: "X2",
+      title: "Vad det betydde",
+      mode: "prov",
+      body: () => [{ text: "Ines tittar på dig en stund innan hon säger något." }],
+      choices: [
+        {
+          id: "fraga",
+          label: "Fråga vad det betydde för henne, och vänta på svaret",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            effects: [{ t: "learn", who: ["du"], fact: "x2_vill_presentera" }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "visat",
+                why: "Du frågade efter följden och lät henne svara. Det var då hon sa vad hon egentligen vill.",
+              },
+            ],
+            next: "X2.forslag",
+            log: "Du frågade Ines vad det betydde för henne.",
+          }),
+        },
+        {
+          id: "tack",
+          label: "Tacka henne för budgeten",
+          minutes: 1,
+          resolve: () => ({
+            minutes: 1,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "ej",
+                why: "Tacket är förtjänt, men det ersätter samtalet om vad som hände. Ines får inte berätta vad det betydde för henne.",
+              },
+            ],
+            next: "X2.forslag",
+            log: "Du tackade Ines för budgeten.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "X2.forslag",
+      case: "X2",
+      title: "Hur det blir nu",
+      mode: "prov",
+      body: (c) => [
+        ...(c.knows("du", "x2_vill_presentera")
+          ? [
+              {
+                who: "ines",
+                text: "”Jag bryr mig inte så mycket om tack. Men jag skulle vilja presentera budgetuppföljningen själv i juni.”",
+              },
+            ]
+          : []),
+        ...(!c.knows("du", "x2_vill_presentera") ? [{ text: "Ines väntar på vad du föreslår." }] : []),
+        { text: "Två förslag är rimliga." },
+      ],
+      choices: [
+        {
+          id: "ratta",
+          label: "Föreslå att du skriver i nyhetsbrevet att budgeten var Ines arbete, före nästa stopptid",
+          minutes: 2,
+          resolve: () => ({
+            minutes: 2,
+            effects: [{ t: "set", k: "x2_forslag", v: "ratta" }],
+            next: "X2.veckor",
+            log: "Du föreslog att rätta i nyhetsbrevet.",
+          }),
+        },
+        {
+          id: "presentera",
+          label:
+            "Föreslå att Ines presenterar budgetuppföljningen på medlemsmötet i juni, och att du sätter upp det på dagordningen",
+          minutes: 2,
+          resolve: () => ({
+            minutes: 2,
+            effects: [{ t: "set", k: "x2_forslag", v: "presentera" }],
+            next: "X2.veckor",
+            log: "Du föreslog att Ines presenterar uppföljningen i juni.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "X2.veckor",
+      case: "X2",
+      title: "Två veckor senare",
+      mode: "prov",
+      setClock: 25540,
+      body: (c) => [
+        ...(c.flag("x2_forslag") === "ratta"
+          ? [
+              {
+                kind: "notis" as const,
+                text: "Nyhetsbrevet, 17.30: ”Påminnelse: texter senast i kväll klockan 20.”",
+              },
+            ]
+          : []),
+        ...(c.flag("x2_forslag") === "presentera"
+          ? [
+              {
+                kind: "notis" as const,
+                text: "Styrelsen, 17.30: ”Dagordningen för junimötet går ut i kväll. Sista chansen för punkter.”",
+              },
+            ]
+          : []),
+        { text: "Du har ont i huvudet och en tvättid klockan 19." },
+      ],
+      choices: [
+        {
+          id: "hall_ratta",
+          label: "Skriv de tre meningarna till nyhetsbrevet nu",
+          minutes: 15,
+          when: (c) => c.flag("x2_forslag") === "ratta" && c.knows("du", "x2_vill_presentera"),
+          resolve: () => ({
+            minutes: 15,
+            effects: [{ t: "set", k: "x2_holl", v: true }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "delvis",
+                why: "Du höll det du lovade, en kväll när det var lätt att låta bli. Men Ines hade sagt att hon helst ville presentera själv, och det förslaget valde du bort.",
+              },
+            ],
+            next: "X2.slut",
+            log: "Du skrev rättelsen till nyhetsbrevet.",
+          }),
+        },
+        {
+          id: "hall_ratta_ovetande",
+          label: "Skriv de tre meningarna till nyhetsbrevet nu",
+          minutes: 15,
+          when: (c) => c.flag("x2_forslag") === "ratta" && !c.knows("du", "x2_vill_presentera"),
+          resolve: () => ({
+            minutes: 15,
+            effects: [
+              { t: "trust", who: "ines", d: 1, why: "Det du lovade blev av." },
+              { t: "set", k: "x2_holl", v: true },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "visat",
+                why: "Du höll en konkret överenskommelse före stopptiden, en kväll när det var lätt att låta bli.",
+              },
+            ],
+            next: "X2.slut",
+            log: "Du skrev rättelsen till nyhetsbrevet.",
+          }),
+        },
+        {
+          id: "hall_presentera",
+          label: "Sätt upp Ines som föredragande på dagordningen nu",
+          minutes: 5,
+          when: (c) => c.flag("x2_forslag") === "presentera",
+          resolve: () => ({
+            minutes: 5,
+            effects: [
+              {
+                t: "trust",
+                who: "ines",
+                d: 1,
+                why: "Det du lovade blev av, och det var det hon själv bett om.",
+              },
+              { t: "set", k: "x2_holl", v: true },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "visat",
+                why: "Du höll en konkret överenskommelse före stopptiden. Den gav Ines det hon själv sagt att hon ville.",
+              },
+            ],
+            next: "X2.slut",
+            log: "Du satte upp Ines på dagordningen.",
+          }),
+        },
+        {
+          id: "senare",
+          label: "Det får bli nästa gång. Det har lagt sig nu.",
+          resolve: () => ({
+            effects: [
+              { t: "trust", who: "ines", d: -1, why: "Det andra löftet om samma sak hölls inte heller." },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "ej",
+                why: "Stopptiden var i kväll. Att skjuta upp gör överenskommelsen till ett löfte som inte hölls.",
+              },
+            ],
+            next: "X2.slut",
+            log: "Du lät det vara till nästa gång.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "X2.slut",
+      case: "X2",
+      title: "Efteråt",
+      mode: "prov",
+      body: (c) => [
+        ...(c.is("x2_holl") && c.flag("x2_forslag") === "presentera"
+          ? [
+              {
+                text: "Ines presenterar uppföljningen i juni. Efteråt frågar två medlemmar om hon vill sitta kvar som kassör ett år till.",
+              },
+            ]
+          : []),
+        ...(c.is("x2_holl") && c.flag("x2_forslag") === "ratta"
+          ? [
+              {
+                text: "Rättelsen kommer i nyhetsbrevet. Ines skickar en tumme. I juni presenterar du uppföljningen själv.",
+              },
+            ]
+          : []),
+        ...(!c.is("x2_holl")
+          ? [
+              {
+                text: "I juni presenterar du uppföljningen själv. Ines sitter längst bak och säger ingenting.",
+              },
+            ]
+          : []),
+        {
+          kind: "tanke" as const,
+          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+        },
+      ],
+      choices: [
+        {
+          id: "tillbaka",
+          label: "Tillbaka till knutpunkten",
+          resolve: () => ({ next: "knut" }),
+        },
+      ],
+    },
+  ],
+};

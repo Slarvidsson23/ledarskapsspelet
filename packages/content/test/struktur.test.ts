@@ -6,6 +6,8 @@ import {
   medals,
   newGame,
   personHistorik,
+  bidrag,
+  recommend,
   randomWalk,
   summarize,
   seeded,
@@ -355,5 +357,75 @@ describe("tips", () => {
         expect(t!.vardag.length).toBeGreaterThan(40);
         for (const k of t!.kort) expect(course.cards?.[k], k).toBeDefined();
       }
+  });
+});
+
+describe("reservprov", () => {
+  it("den som missat exponering i exportprovet får ett nytt, osett prov när övningarna är gjorda", () => {
+    const leaf = vidKnuten.find((g) => val(g).includes("o-p1"))!;
+    expect(leaf).toBeDefined();
+    let g = valj(leaf, "o-p1");
+    g = step(course, g, {
+      kind: "choose",
+      seq: g.state.seq,
+      choice: "till_nadia",
+      picks: { lage: "osaker", kalla: "vi", begaran: "paus" },
+    });
+    g = valj(g, "tillbaka");
+    const f1 = () => summarize(course, g.state).find((x) => x.skill.id === "F1")!;
+    expect(f1().crits.find((c) => c.crit.id === "K3")?.provShown).toBe(false);
+    // Övningen visar exponering, men ett känt fall kan inte fylla provkravet.
+    if (val(g).includes("o-p2")) {
+      g = valj(g, "o-p2");
+      g = valj(g, "marcus");
+      g = step(course, g, {
+        kind: "choose",
+        seq: g.state.seq,
+        choice: "till_ylva",
+        picks: { lage: "bekraftat", kalla: "aisha_med", begaran: "skjut" },
+      });
+      g = valj(g, "tillbaka");
+    }
+    const recs = recommend(course, g.state).filter((r) => r.offer.skill === "F1");
+    expect(recs.map((r) => r.offer.id)).toContain("o-X1");
+    const o = course.offers.find((x) => x.id === "o-X1")!;
+    expect(bidrag(course, g.state, o)).toContain("provkravet");
+  });
+
+  it("reservproven går att spela till slut och består bara av provscener", () => {
+    for (const id of ["X1", "X2"]) {
+      const scener = Object.values(course.scenes).filter((s) => s.case === id);
+      expect(
+        scener.every((s) => s.mode === "prov"),
+        id,
+      ).toBe(true);
+      const start = scener[0]!;
+      const g0: Game = { state: { ...vidKnuten[0]!.state, scene: start.id }, stack: [] };
+      const rep = explore(course, { stopAt: (x) => x === "knut", structural: true }, g0);
+      expect(rep.errors, id).toEqual([]);
+      expect(rep.deadEnds, id).toEqual([]);
+      expect(
+        scener.filter((s) => !rep.reached.includes(s.id)).map((s) => s.id),
+        id,
+      ).toEqual([]);
+    }
+  });
+
+  it("i budgetprovet avgör det Ines berättar vilket förslag som hjälper mest", () => {
+    const slut: Game[] = [];
+    const g0: Game = { state: { ...vidKnuten[0]!.state, scene: "X2.start" }, stack: [] };
+    explore(course, { stopAt: (x) => x === "knut", onLeaf: (g) => slut.push(g) }, g0);
+    const r3 = (g: Game) => g.state.observations.find((o) => o.case === "X2" && o.crit === "R3")?.level;
+    const ratta = (vet: boolean) =>
+      slut.filter(
+        (g) =>
+          g.state.flags.x2_forslag === "ratta" &&
+          g.state.flags.x2_holl &&
+          Boolean(g.state.known.du?.includes("x2_vill_presentera")) === vet,
+      );
+    for (const g of ratta(true)) expect(r3(g)).toBe("delvis");
+    for (const g of ratta(false)) expect(r3(g)).toBe("visat");
+    expect(ratta(true).length).toBeGreaterThan(0);
+    expect(ratta(false).length).toBeGreaterThan(0);
   });
 });

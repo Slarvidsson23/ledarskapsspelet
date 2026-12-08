@@ -171,22 +171,36 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
     const missing = sum.crits.filter((c) => c.status === "otillrackligt");
     const weak = sum.crits.filter((c) => c.status === "ej" || c.status === "delvis" || c.supported);
     const regressed = sum.crits.filter((c) => c.regressed);
-    const of = (kind: Offer["kind"], crits: CritSummary[] = []) =>
+    // Överhoppade uppgifter kommer bara tillbaka när inget annat finns, så att spelaren aldrig blir utan nästa steg.
+    const of = (kind: Offer["kind"], crits: CritSummary[] = [], medHoppade = false) =>
       open.filter(
         (o) =>
           o.skill === id &&
           o.kind === kind &&
+          (medHoppade || !s.flags[`hoppad:${o.id}`]) &&
           (crits.length === 0 || crits.some((c) => o.crits.includes(c.crit.id))),
+      );
+    const antal = out.length;
+    // Prov som prövar just det som saknar provunderlag kommer först.
+    const utanProv = sum.crits
+      .filter((c) => c.provCases < (sum.skill.requiredProv ?? 1))
+      .map((c) => c.crit.id);
+    const provFor = () =>
+      [...of("prov")].sort(
+        (a, b) =>
+          b.crits.filter((c) => utanProv.includes(c)).length -
+          a.crits.filter((c) => utanProv.includes(c)).length,
       );
 
     if (missing.length === sum.crits.length) {
       const o = of("likvardig")[0];
-      if (o)
+      if (o) {
         out.push({
           offer: o,
           why: `Din väg gav inget tillfälle att visa ${sum.skill.label.toLowerCase()}. Det säger inget om din förmåga, bara att underlaget saknas. Den här uppgiften ger samma möjlighet.`,
         });
-      continue;
+        continue;
+      }
     }
     // Uppfångning: något som visats förut håller inte längre. Ett nytt sammanhang i stället för samma fall igen.
     if (regressed.length > 0) {
@@ -209,7 +223,7 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
         continue;
       }
     }
-    const o = of("prov")[0] ?? of("likvardig", missing)[0];
+    const o = provFor()[0] ?? of("likvardig", missing)[0];
     if (o)
       out.push({
         offer: o,
@@ -218,9 +232,18 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
             ? "Ett nytt fall utan ledtrådar prövar om ditt omdöme håller när personer, mandat och tidspress är andra."
             : `${list(missing.map((c) => c.crit.label))} saknar fortfarande underlag.`,
       });
+    // Har spelaren hoppat över allt som passar kommer det överhoppade tillbaka, så att ingen blir utan nästa steg.
+    if (out.length === antal) {
+      const o = (["ovning", "prov", "likvardig"] as const).flatMap((k) => of(k, [], true))[0];
+      if (o)
+        out.push({
+          offer: o,
+          why: "Du hoppade över den här tidigare. Det finns ingen annan uppgift för det här just nu.",
+        });
+    }
   }
   // Nya kapitel erbjuds tills de spelats: de ger nya arenor och nya personer, oavsett bedömningen.
-  for (const o of open.filter((x) => x.kind === "kapitel"))
+  for (const o of open.filter((x) => x.kind === "kapitel" && !s.flags[`hoppad:${x.id}`]))
     out.push({ offer: o, why: o.why ?? "Ett nytt kapitel med andra personer och en annan arena." });
   // Samma uppgift kan rekommenderas för två färdigheter. Visa den en gång.
   return out.filter((r, i) => out.findIndex((x) => x.offer.id === r.offer.id) === i);
@@ -280,6 +303,9 @@ export function forklara(course: Course, s: WorldState): Forklaring[] {
       .filter((c) => c.cases.length < req || c.provCases < (sum.skill.requiredProv ?? 1))
       .map((c) => {
         if (c.status === "otillrackligt") return `${c.crit.label}: inget underlag än.`;
+        // Kravet på antal fall kan vara uppfyllt medan provet saknas. Då ska det stå så, inte "3 av 2".
+        if (c.cases.length >= req)
+          return `${c.crit.label}: kravet på ${req} fall är uppfyllt (${c.cases.length} fall), men inte i ett nytt prov än.`;
         const delar = [`visat självständigt i ${c.cases.length} av ${req} fall`];
         if (!c.provShown) delar.push("inte i ett prov än");
         return `${c.crit.label}: ${delar.join(", ")}.`;
@@ -335,3 +361,23 @@ export const SVARIGHET_TEXT: Record<Svarighet, string> = {
   utmaning:
     "Utmaning: fallet är mer tvetydigt och har mindre tid, eftersom du oftast har visat kriterierna självständigt.",
 };
+
+/**
+ * Vad en uppgift kan bidra med, så att spelaren ser skillnaden mellan övning, intyg och diplom redan vid valet.
+ */
+export function bidrag(course: Course, s: WorldState, offer: Offer): string {
+  const caseId = course.scenes[offer.scene]?.case ?? "";
+  const arenaId = course.cases?.[caseId]?.arena;
+  const arena = arenaId ? course.arenas?.[arenaId] : undefined;
+  if (arena && !arena.intyg) return "Övningsarena · syns i profilen men ger inget intyg";
+  if (offer.kind === "prov") return "Nytt prov · kan uppfylla provkravet";
+  if (offer.kind === "ovning") return "Övning · ger underlag men inget prov";
+  if (offer.kind === "likvardig") return "Likvärdig uppgift · ger underlag där det saknas";
+  const spelade = new Set(
+    s.visited
+      .map((id) => course.cases?.[course.scenes[id]?.case ?? ""]?.arena)
+      .filter((x) => x !== undefined),
+  );
+  if (arenaId && !spelade.has(arenaId)) return "Ny arena · kan bidra till diplom";
+  return "Nytt kapitel · ger underlag";
+}

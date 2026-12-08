@@ -18,6 +18,7 @@ import {
   paverkan,
   personHistorik,
   svarighetFor,
+  bidrag,
   medals,
   questDone,
   relations,
@@ -616,5 +617,58 @@ describe("anpassad svårighet och förklarade reaktioner", () => {
       why: "Lin fick inget besked.",
       refs: ["60"],
     });
+  });
+});
+
+describe("hoppa över och vad en uppgift bidrar med", () => {
+  it("ett förslag går att hoppa över, och kommer tillbaka om inget annat finns", () => {
+    const g = replay(meta, [choose(0, "lova"), choose(1, "hall")]);
+    const forst = recommend(meta, g.state).map((r) => r.offer.id);
+    expect(view(meta, g).choices.map((c) => c.id)).toContain(`hoppa-${forst[0]}`);
+    const efter = step(meta, g, choose(2, `hoppa-${forst[0]}`));
+    expect(efter.state.scene).toBe("knut");
+    // En annan sorts uppgift tar platsen. Finns ingen kommer det överhoppade tillbaka, så att spelaren inte fastnar.
+    const nu = recommend(meta, efter.state).map((r) => r.offer.id);
+    expect(nu.length).toBeGreaterThan(0);
+    expect(nu[0]).not.toBe(forst[0]);
+  });
+
+  it("bidraget skiljer nytt prov, övning, ny arena och övningsarena", () => {
+    const s = newGame(meta).state;
+    expect(
+      bidrag(
+        meta,
+        s,
+        meta.offers.find((o) => o.kind === "prov")!,
+      ),
+    ).toContain("provkravet");
+    expect(
+      bidrag(
+        meta,
+        s,
+        meta.offers.find((o) => o.kind === "ovning")!,
+      ),
+    ).toContain("inget prov");
+    const fam: Course = {
+      ...meta,
+      cases: { ...meta.cases, P1: { id: "P1", title: "Prov", arena: "familj" } },
+    };
+    expect(
+      bidrag(
+        fam,
+        s,
+        fam.offers.find((o) => o.kind === "prov")!,
+      ),
+    ).toContain("Övningsarena");
+  });
+
+  it("när antalet fall räcker men provet saknas säger beskedet det, inte 3 av 2", () => {
+    const vag = [...godkandVag.slice(0, 5), choose(5, "daligt")];
+    let g = replay(meta, vag);
+    g = step(meta, g, choose(g.state.seq, "om-P1"));
+    g = step(meta, g, choose(g.state.seq, "ok"));
+    const text = forklara(meta, g.state)[0]!.saknas.join(" ");
+    expect(text).not.toMatch(/\d+ av 2 fall/);
+    expect(text).toContain("kravet på 2 fall är uppfyllt");
   });
 });

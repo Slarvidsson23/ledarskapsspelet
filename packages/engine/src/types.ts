@@ -371,6 +371,8 @@ export interface Ctx {
   trust(who: string): number;
   promise(id: string): PromiseState | undefined;
   visited(scene: string): boolean;
+  /** Försöket i det aktuella fallet, från 1. */
+  attempt(): number;
   /** Svårigheten i det aktuella fallet. */
   svarighet(): Svarighet;
   time(min?: number): string;

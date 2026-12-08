@@ -1262,3 +1262,18 @@ textarea {
   line-height: 1.4;
   align-self: flex-start;
 }
+.bidrag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #1d6b55;
+  color: #fff;
+}
+.med-hoppa {
+  position: relative;
+}
+.btn.hoppa {
+  margin: 0.2rem 0 0 0.25rem;
+}
