@@ -775,3 +775,12 @@ describe("ledarfrågorna", () => {
     expect(() => step(meta, g, { kind: "ledarsyfte", seq: 2, vara: "   " })).toThrow();
   });
 });
+
+describe("klara fall", () => {
+  it("ett fall räknas som klart när spelaren går från det till knutpunkten", () => {
+    let g = replay(meta, [choose(0, "lova"), choose(1, "ignorera"), choose(2, "sq-lin"), choose(3, "be")]);
+    expect(g.state.klara ?? []).not.toContain("Q1");
+    g = step(meta, g, choose(g.state.seq, "tillbaka"));
+    expect(g.state.klara).toContain("Q1");
+  });
+});

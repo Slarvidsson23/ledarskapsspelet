@@ -27,13 +27,18 @@ function lasRoute(): { tab: Tab; seq?: number; post?: string } {
 
 export function App({ backend: injected }: { backend?: Backend }) {
   const backend = useMemo(() => injected ?? (supabase ? cloudBackend(supabase) : localBackend()), [injected]);
-  const { status, busy, start, dispatch, abandon, deleteAll } = useGame(backend);
+  const { status, busy, start, dispatch, abandon, deleteAll, reload, sparfel, flyttad, glomFlytt } =
+    useGame(backend);
   const [route, setRoute] = useState(lasRoute);
   const tab = route.tab;
+  // Antal vybyten inne i appen. Tillbaka använder webbläsarens historik bara så långt, så att knappen aldrig
+  // leder ut ur tjänsten.
+  const inne = useRef(0);
   useEffect(() => {
     const on = () => {
       // Hopplänken (#main) ändrar inte vyn.
       if (location.hash === "#main") return;
+      inne.current += 1;
       setRoute(lasRoute());
       if (!navigator.userAgent.includes("jsdom")) window.scrollTo(0, 0);
     };
@@ -94,7 +99,13 @@ export function App({ backend: injected }: { backend?: Backend }) {
             {tab !== "spela" && (
               <button
                 className="tab tillbaka"
-                onClick={() => (history.length > 1 ? history.back() : goto("spela"))}
+                onClick={() => {
+                  if (inne.current > 0) {
+                    // Bakåt ger ett nytt vybyte; räkna bort både det och det vi går tillbaka från.
+                    inne.current -= 2;
+                    history.back();
+                  } else goto("spela");
+                }}
                 aria-label="Tillbaka till föregående vy"
               >
                 ← Tillbaka
@@ -116,6 +127,21 @@ export function App({ backend: injected }: { backend?: Backend }) {
         )}
       </header>
 
+      {sparfel && (
+        <p className="banner varning" role="alert">
+          Din omgång kunde inte sparas i webbläsaren, till exempel för att lagringen är avstängd eller full.
+          Du kan spela vidare, men om du laddar om sidan försvinner det du gjort sedan förra sparningen.
+        </p>
+      )}
+      {flyttad && playing && (
+        <p className="banner" role="status">
+          Innehållet har uppdaterats sedan du spelade senast. Din omgång fortsätter i den nya versionen, med
+          samma val; bedömningen är räknad med det nya innehållet.{" "}
+          <button className="btn link small" onClick={glomFlytt}>
+            Stäng
+          </button>
+        </p>
+      )}
       <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main with-side" : "main"}>
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         {tab === "om" && <About mode={backend.kind} />}
@@ -131,17 +157,28 @@ export function App({ backend: injected }: { backend?: Backend }) {
             {status.kind === "error" && (
               <div className="panel">
                 <p role="alert">{status.message}</p>
-                <button className="btn primary" onClick={() => void start()}>
-                  Försök igen
-                </button>
+                <div className="row">
+                  <button className="btn primary" onClick={() => reload()}>
+                    Försök igen
+                  </button>
+                  <button
+                    className="btn ghost"
+                    onClick={() => {
+                      if (confirm("Börja en ny omgång? Den du har nu går inte att fortsätta.")) void start();
+                    }}
+                  >
+                    Börja en ny omgång
+                  </button>
+                </div>
               </div>
             )}
             {status.kind === "outdated" && (
               <div className="panel">
                 <h2>Kapitlet har uppdaterats</h2>
                 <p>
-                  Din omgång startades med en tidigare version av innehållet. För att bedömningen ska gå att
-                  återge fortsätter den inte i den nya versionen.
+                  Din omgång startades med en tidigare version av innehållet, och några av dina val finns inte
+                  längre i den nya. Därför går den inte att flytta, och du behöver börja om. Det händer bara
+                  när ett fall du spelat har skrivits om.
                 </p>
                 <button
                   className="btn primary"

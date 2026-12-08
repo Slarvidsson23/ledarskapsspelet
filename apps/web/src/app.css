@@ -1926,3 +1926,16 @@ button.segment.vald {
 .pausa {
   margin-top: 1rem;
 }
+
+/* Robusthet: besked om sparfel och flyttad omgång */
+.banner {
+  max-width: 72rem;
+  margin: 0.5rem auto;
+  padding: 0.6rem 0.9rem;
+  border-left: 4px solid var(--accent);
+  background: var(--card, #fff);
+  font-size: 0.92rem;
+}
+.banner.varning {
+  border-left-color: #8a1c2b;
+}

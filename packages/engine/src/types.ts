@@ -402,6 +402,8 @@ export interface WorldState {
   }[];
   /** Pågående utforskande omspel, med tillståndet som ska återställas. */
   utforskar?: { case: string; fore: WorldState };
+  /** Fall som spelats klart, fram till knutpunkten. Saknas i omgångar från före robusthetsfasen. */
+  klara?: string[];
   /** Fall som spelaren lämnat för nu, med scenen och klockan att fortsätta på. */
   pausade?: { case: string; scene: string; clock: number; seq: number }[];
   /** Ledarfrågorna, varje version spelaren sparat. Saknas i omgångar från före fas 3h. */

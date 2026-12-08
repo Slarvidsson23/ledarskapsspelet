@@ -1,13 +1,14 @@
 // Spelservern. Varje händelse spelas mot hela loggen med samma motor som i webbläsaren innan den sparas.
 //   POST /play/start        { course_id, content_version }           → { id, version, events }
 //   POST /play/event        { playthrough_id, event, idempotency_key } → { events }
+//   POST /play/migrate      { playthrough_id }                         → { version, events }
 //   POST /play/abandon      { playthrough_id }                         → { ok }
 //   POST /play/delete-mine  {}                                         → { ok }
 import { CONTENT_VERSION, course } from "@ledarskapsspelet/content";
 import type { GameEvent } from "@ledarskapsspelet/engine";
 import { corsHeaders, json, problem, readJson, subpath, UUID_RE } from "../_shared/http.ts";
 import { dbError, requireUser, serviceClient } from "../_shared/supabase.ts";
-import { sanitize, tryStep } from "../_shared/spel.ts";
+import { kanFlyttas, sanitize, tryStep } from "../_shared/spel.ts";
 
 const KEY_RE = /^[A-Za-z0-9-]{8,80}$/;
 
@@ -90,6 +91,34 @@ Deno.serve(async (req) => {
     });
     if (error) return dbError(error);
     return json({ events: [...events, ev] });
+  }
+
+  // Ny innehållsversion: omgången flyttas om hela loggen går att spela om med det nya innehållet. Bedömningen
+  // räknas då om med samma val. Går det inte, får spelaren börja om, som förut.
+  if (path === "/migrate") {
+    const id = body.playthrough_id;
+    if (typeof id !== "string" || !UUID_RE.test(id)) return problem("BAD_REQUEST", "Ogiltig omgång.");
+    const { data: pt } = await db
+      .from("playthrough")
+      .select("id, user_id, content_version, status")
+      .eq("id", id)
+      .maybeSingle();
+    if (!pt || pt.user_id !== user || pt.status !== "active") return problem("NOT_FOUND", "Finns inte.");
+    const events = await loadEvents(id);
+    if (!events) return problem("INTERNAL", "Det gick inte att läsa omgången.");
+    if (pt.content_version === CONTENT_VERSION) return json({ version: CONTENT_VERSION, events });
+    if (!kanFlyttas(course, events))
+      return problem("CONFLICT", "Omgången går inte att flytta till den nya versionen.", {
+        reason: "VERSION",
+      });
+    const { error } = await db
+      .from("playthrough")
+      .update({ content_version: CONTENT_VERSION })
+      .eq("id", id)
+      .eq("user_id", user)
+      .eq("content_version", pt.content_version);
+    if (error) return dbError(error);
+    return json({ version: CONTENT_VERSION, events });
   }
 
   if (path === "/abandon") {

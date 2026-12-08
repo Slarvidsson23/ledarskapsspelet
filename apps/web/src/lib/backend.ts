@@ -18,6 +18,8 @@ export interface Backend {
   /** Skickar en händelse. Returnerar den godkända händelseloggen. */
   send(session: Session, ev: GameEvent): Promise<GameEvent[]>;
   abandon(session: Session): Promise<void>;
+  /** Flyttar omgången till innehållsversionen som gäller nu. Servern kontrollerar att loggen går att spela om. */
+  migrate(session: Session): Promise<Session>;
   /** Raderar alla spelomgångar och fritextsvar för den här spelaren. */
   deleteAll(): Promise<void>;
   /** Spelarens id i molnet, för bedömarläget. */
@@ -44,12 +46,18 @@ function readLocal(): Session | null {
   }
 }
 
+/** Meddelar gränssnittet om omgången gick att spara i webbläsaren eller inte. */
+export const SPARFEL = "ledarskapslyftet:sparfel";
+export const SPARAT = "ledarskapslyftet:sparat";
+
 function writeLocal(s: Session | null): void {
   try {
     if (s) localStorage.setItem(KEY, JSON.stringify(s));
     else localStorage.removeItem(KEY);
+    if (typeof window !== "undefined") window.dispatchEvent(new Event(SPARAT));
   } catch {
-    // Lagringen kan vara avstängd. Spelet fungerar ändå, men omgången sparas inte.
+    // Lagringen kan vara avstängd eller full. Spelet fungerar ändå, men spelaren ska veta att det inte sparas.
+    if (typeof window !== "undefined") window.dispatchEvent(new Event(SPARFEL));
   }
 }
 
@@ -68,6 +76,11 @@ export function localBackend(): Backend {
       return events;
     },
     abandon: async () => writeLocal(null),
+    migrate: async (session) => {
+      const s = { ...session, version: CONTENT_VERSION };
+      writeLocal(s);
+      return s;
+    },
     deleteAll: async () => writeLocal(null),
     userId: async () => null,
   };
@@ -155,6 +168,12 @@ export function cloudBackend(client: SupabaseClient): Backend {
     },
     abandon: async (session) => {
       await invoke(client, "play/abandon", { playthrough_id: session.id });
+    },
+    migrate: async (session) => {
+      const r = await invoke<{ version: string; events: GameEvent[] }>(client, "play/migrate", {
+        playthrough_id: session.id,
+      });
+      return { ...session, version: r.version, events: r.events };
     },
     deleteAll: async () => {
       await invoke(client, "play/delete-mine", {});

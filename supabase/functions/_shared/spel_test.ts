@@ -6,7 +6,7 @@ function assert(v: unknown): asserts v {
 }
 import { course } from "@ledarskapsspelet/content";
 import { type GameEvent, replay, view } from "@ledarskapsspelet/engine";
-import { sanitize, tryStep } from "./spel.ts";
+import { kanFlyttas, sanitize, tryStep } from "./spel.ts";
 
 Deno.test("sanitize tar bort okända fält och avvisar konstiga värden", () => {
   assertEquals(sanitize({ kind: "choose", seq: 0, choice: "fraga", extra: "x" }), {
@@ -156,4 +156,9 @@ Deno.test("ledarfrågorna tas emot med kortad fritext men inte tomma eller med f
   assertEquals(sanitize({ kind: "ledarsyfte", seq: 3, vara: 5 }), null);
   const lang = sanitize({ kind: "ledarsyfte", seq: 3, hur: "y".repeat(5000) }) as { hur: string };
   assertEquals(lang.hur.length, 1000);
+});
+
+Deno.test("en omgång kan flyttas till en ny version om loggen går att spela om", () => {
+  assertEquals(kanFlyttas(course, []), true);
+  assertEquals(kanFlyttas(course, [{ kind: "choose", seq: 0, choice: "finns-inte" }]), false);
 });

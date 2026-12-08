@@ -3,6 +3,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App.tsx";
 import { localBackend } from "./lib/backend.ts";
+import { CONTENT_VERSION, course } from "@ledarskapsspelet/content";
 
 beforeEach(() => {
   localStorage.clear();
@@ -132,5 +133,46 @@ describe("fas 3h och 3i", () => {
     render(<App backend={localBackend()} />);
     expect(await screen.findByRole("heading", { name: "Kurser och fall" })).toBeInTheDocument();
     expect(screen.getAllByText("Två saker på en gång").length).toBeGreaterThan(0);
+  });
+});
+
+describe("robusthet", () => {
+  const KEY = `ledarskapsspelet:${course.id}`;
+
+  it("en omgång från en tidigare version flyttas och fortsätter, med ett besked", async () => {
+    localStorage.setItem(KEY, JSON.stringify({ id: "lokal-1", version: "1999-01-01.1", events: [] }));
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByText(/Innehållet har uppdaterats sedan du spelade senast/)).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem(KEY)!).version).toBe(CONTENT_VERSION);
+  });
+
+  it("en trasig logg i samma version är ett fel, och Försök igen läser in i stället för att börja om", async () => {
+    const trasig = {
+      id: "lokal-2",
+      version: CONTENT_VERSION,
+      events: [{ kind: "choose", seq: 0, choice: "finns-inte" }],
+    };
+    localStorage.setItem(KEY, JSON.stringify(trasig));
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByText(/gick inte att läsa in/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Försök igen" }));
+    expect(await screen.findByText(/gick inte att läsa in/)).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem(KEY)!)).toEqual(trasig);
+  });
+
+  it("när webbläsaren inte kan spara syns det", async () => {
+    const orig = Storage.prototype.setItem;
+    Storage.prototype.setItem = () => {
+      throw new Error("full");
+    };
+    try {
+      const user = userEvent.setup();
+      render(<App backend={localBackend()} />);
+      await user.click(await screen.findByRole("button", { name: "Börja" }));
+      expect(await screen.findByText(/kunde inte sparas i webbläsaren/)).toBeInTheDocument();
+    } finally {
+      Storage.prototype.setItem = orig;
+    }
   });
 });

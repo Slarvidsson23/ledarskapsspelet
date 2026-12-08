@@ -14,6 +14,16 @@ import {
 const ID = /^[a-z0-9_.\-]{1,64}$/i;
 
 /** Tar bara med fält som motorn känner till, med rimliga längder. Returnerar null om händelsen är ogiltig. */
+/** Går hela händelseloggen att spela om med det innehåll som gäller nu? */
+export function kanFlyttas(course: Course, events: GameEvent[]): boolean {
+  try {
+    replay(course, events);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function sanitize(raw: unknown): GameEvent | null {
   if (!raw || typeof raw !== "object") return null;
   const e = raw as Record<string, unknown>;

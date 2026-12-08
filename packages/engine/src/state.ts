@@ -538,6 +538,9 @@ function applyOutcome(course: Course, s: WorldState, out: Outcome, reflection: s
   if (out.log) s.log.push({ seq: s.seq, clock: s.clock, scene: scene.id, kind: "val", text: out.log, basis });
   if (reflection && reflection.trim()) s.flags[`reflektion:${scene.id}`] = reflection.trim().slice(0, 2000);
   for (const e of out.effects ?? []) applyEffect(course, s, e);
+  // Ett fall är klart när spelaren går från det till knutpunkten, utan att ha lämnat det för nu.
+  if (!scene.knot && course.scenes[out.next]?.knot && !(s.pausade ?? []).some((p) => p.case === scene.case))
+    s.klara = [...new Set([...(s.klara ?? []), scene.case])];
   s.clock += out.minutes ?? 0;
   settle(course, s);
   enter(course, s, out.next);
