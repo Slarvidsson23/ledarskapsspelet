@@ -913,6 +913,12 @@ textarea {
 .choices.side .choice {
   border-style: dashed;
 }
-.choices.side { margin-bottom: 1.5rem; }
-.choices.knot + .actions-title { margin-top: 1.75rem; }
-.dipl-klart strong { color: #1d6b55; }
+.choices.side {
+  margin-bottom: 1.5rem;
+}
+.choices.knot + .actions-title {
+  margin-top: 1.75rem;
+}
+.dipl-klart strong {
+  color: #1d6b55;
+}
