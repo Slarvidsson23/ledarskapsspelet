@@ -1207,3 +1207,58 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* Svårighet, delat problem, smakprov, tips och skäl */
+.badge.svar-stod {
+  background: #e3eefc;
+  color: #1757ac;
+}
+.badge.svar-utmaning {
+  background: #fde6d8;
+  color: #8a3b12;
+}
+.badge.delat {
+  background: #ece6f7;
+  color: #5b3e8a;
+}
+.smakprov {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+.smakprov .arena {
+  margin-left: 0;
+}
+.vardag {
+  margin: 0.75rem 0;
+}
+.vardag summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.vardag ul {
+  padding-left: 1.1rem;
+}
+.varfor {
+  display: block;
+  font-size: 0.85rem;
+  color: #444;
+  margin: 0.15rem 0 0.35rem;
+}
+.tab.tillbaka {
+  margin-right: 0.5rem;
+}
+.choice .smakprov {
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  width: 100%;
+  align-items: flex-start;
+}
+.choice .smakprov .arena {
+  display: inline-block;
+  height: auto;
+  line-height: 1.4;
+  align-self: flex-start;
+}

@@ -123,4 +123,15 @@ export const cards: Record<string, Card> = {
       "Colquitt, J. A. m.fl. (2013). Justice at the millennium, a decade later: A meta-analytic test of social exchange and affect-based perspectives. Journal of Applied Psychology, 98(2), 199–236.",
     ],
   },
+  malkonflikt_sjalvbestammande: {
+    id: "malkonflikt_sjalvbestammande",
+    kind: "malkonflikt",
+    title: "Självbestämmande eller säkerhet",
+    text: [
+      "När en förälder blir äldre drar två goda mål åt olika håll: att han ska bestämma över sitt eget liv, och att han ska vara säker. Ju mer ni skyddar, desto mindre bestämmer han.",
+      "Forskningen om självbestämmande visar att människor mår bättre och följer beslut bättre när de upplever att de själva har haft inflytande. Det talar för att låta den det gäller tala först, också när ni andra redan tror er veta svaret.",
+      "Ingen äger det här problemet ensam. Varje person runt bordet har en del: den som bestämmer över sitt liv, de som oroar sig och de som kan ge hjälp. Det som går att göra väl är att se till att alla delar kommer fram.",
+    ],
+    refs: ["71"],
+  },
 };

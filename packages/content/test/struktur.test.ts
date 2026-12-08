@@ -5,14 +5,16 @@ import {
   explore,
   medals,
   newGame,
+  personHistorik,
   randomWalk,
+  summarize,
   seeded,
   step,
   view,
   type Game,
 } from "@ledarskapsspelet/engine";
 import { arenor, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
-import { course } from "../src/index.ts";
+import { course, tips } from "../src/index.ts";
 import { parse, FormatFel } from "../scripts/fallformat.ts";
 
 // Omgångar fram till första knutpunkten, längs slumpade men återskapbara vägar genom kapitlet.
@@ -286,5 +288,72 @@ describe("kapitlet Nivågrupperna", () => {
     expect(om.state.scene).toBe("I1.morgon");
     expect(om.state.attempts.I1).toBe(2);
     expect(Object.keys(om.state.flags).some((k) => k.startsWith("i1_"))).toBe(false);
+  });
+});
+
+describe("kapitlet Pappas kök och anpassningen", () => {
+  const start = valj(vidKnuten[0]!, "o-H1");
+  const slut: Game[] = [];
+  const rep = explore(
+    course,
+    { stopAt: (id) => id === "knut", onLeaf: (g) => slut.push(g), structural: true },
+    start,
+  );
+
+  it("är ett delat problem i familjearenan och går att spela till slut på alla vägar", () => {
+    expect(course.cases?.H1).toMatchObject({ arena: "familj", typ: "delat" });
+    expect(rep.errors).toEqual([]);
+    expect(rep.deadEnds).toEqual([]);
+    const scener = Object.values(course.scenes)
+      .filter((s) => s.case === "H1")
+      .map((s) => s.id);
+    expect(scener.filter((id) => !rep.reached.includes(id))).toEqual([]);
+  });
+
+  it("familjen är en övningsarena: det som visas där räknas inte mot godkänt", () => {
+    for (const g of slut) {
+      for (const sum of summarize(course, g.state))
+        for (const c of sum.crits) expect(c.cases).not.toContain("H1");
+    }
+    const visat = slut.find((g) =>
+      summarize(course, g.state).some((x) => x.crits.some((c) => c.practiceCases.includes("H1"))),
+    );
+    expect(visat).toBeDefined();
+  });
+
+  it("svårigheten ändrar vad spelaren ser, inte hur valet bedöms", () => {
+    const med = (lvl: "stod" | "normal" | "utmaning"): Game => ({
+      ...start,
+      state: { ...start.state, caseLevel: { ...start.state.caseLevel, H1: lvl } },
+    });
+    const text = (g: Game) =>
+      view(course, g)
+        .paragraphs.map((p) => p.text)
+        .join(" ");
+    expect(text(med("stod"))).toContain("SPISEN");
+    expect(text(med("normal"))).not.toContain("SPISEN");
+    expect(view(course, med("stod")).svarighetText).toContain("Stöd");
+  });
+
+  it("personernas reaktioner har skäl, och skälens källor finns i registret", () => {
+    const g = slut.find((x) => x.state.trustLog.some((t) => t.who === "bengt"))!;
+    const h = personHistorik(course, g.state, "bengt");
+    expect(h.punkter.length).toBeGreaterThan(0);
+    for (const p of h.punkter) {
+      expect(p.why?.length ?? 0).toBeGreaterThan(10);
+      for (const r of p.refs ?? []) expect(post(r), r).toBeDefined();
+    }
+  });
+});
+
+describe("tips", () => {
+  it("varje kriterium har en övning i vardagen och läsning som finns", () => {
+    for (const s of Object.values(course.skills))
+      for (const c of s.criteria) {
+        const t = tips[`${s.id}.${c.id}`];
+        expect(t, `${s.id}.${c.id}`).toBeDefined();
+        expect(t!.vardag.length).toBeGreaterThan(40);
+        for (const k of t!.kort) expect(course.cards?.[k], k).toBeDefined();
+      }
   });
 });

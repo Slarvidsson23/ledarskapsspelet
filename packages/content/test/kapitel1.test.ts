@@ -337,11 +337,20 @@ describe("bedömningen går att slutföra", () => {
     "I1.jonna_kvall": { choice: "vidare" },
     "I1.mote": { choice: "slut" },
     "I1.slut": { choice: "tillbaka" },
+    "H1.start": { choice: "fraga" },
+    "H1.chatten": { choice: "fraga_pappa" },
+    "H1.anna": { choice: "namnge" },
+    "H1.anna2": { choice: "fraga" },
+    "H1.anna3": { choice: "tva_kvallar" },
+    "H1.bengt": { choice: "vidare" },
+    "H1.motet": { choice: "pappa_forst" },
+    "H1.fredag": { choice: "aka" },
+    "H1.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
     let g = start;
-    for (let i = 0; i < 150 && !g.state.finished; i++) {
+    for (let i = 0; i < 200 && !g.state.finished; i++) {
       const s = g.state;
       const v = view(course, g);
       const drag = s.scene === "knut" ? { choice: v.choices[0]!.id } : bra[s.scene];

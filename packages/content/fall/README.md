@@ -15,6 +15,7 @@ fall: SQ1                       fallets id: versaler och siffror
 titel: Samira har blivit tyst
 arena: naringsliv               naringsliv, offentlig, forening, idrott, familj, relationer, sjalv
 ansvar: samordnare              spelarens roll i fallet (valfritt)
+typ: delat problem              ett problem som ingen äger ensam (valfritt)
 ---
 
 ## fakta
@@ -65,6 +66,7 @@ Rader som börjar med `//` är kommentarer och syns inte i spelet.
 | `om: villkor` | Valet finns bara när villkoret gäller. |
 | `sätt: pratat` / `sätt: forslag = sjalv` | Sätter en flagga, med eller utan värde. |
 | `förtroende: samira +1` | Ändrar förtroendet. Under noll räknas relationen som ansträngd. |
+| `förtroende: samira +1 \| Skälet. \| 60, T27` | Samma sak, med skälet till reaktionen och posterna i forskningsregistret som stöder det. Visas i Utveckling. |
 | `lär: du, samira: fakta_id` | De uppräknade får veta något. `du` är spelaren. |
 | `följd: …` | En följd som visas i återblicken. |
 | `bedöm: F2.R1 visat: Återkoppling.` | Bedömning: färdighet.kriterium, `visat`, `delvis` eller `ej`, och återkopplingen. |
@@ -84,6 +86,7 @@ hur ont om tid det var. Bedömningen gäller valet, aldrig hur det gick sedan.
 | `förtroende samira < 0` | Förtroendet jämförs med ett tal. |
 | `vet samira sq1_foljd` | Personen känner till en fakta. |
 | `besökt SQ1.veckan` | Spelaren har varit i scenen. |
+| `svårighet stöd` / `svårighet utmaning` | Fallets svårighet, som bestäms när fallet börjar utifrån det spelaren visat. Använd den för att göra signaler tydligare eller ge mindre tid, aldrig för att ändra bedömningen. |
 
 Flera villkor binds ihop med `och`.
 

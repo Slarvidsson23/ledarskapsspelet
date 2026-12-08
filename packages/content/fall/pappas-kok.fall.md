@@ -1,0 +1,328 @@
+---
+fall: H1
+titel: Pappas kök
+arena: familj
+ansvar: privat
+typ: delat problem
+erbjudande: kapitel
+etikett: Nytt kapitel: Pappas kök
+varför: Familjearenan. Ett problem som ingen äger ensam: din pappa, dina syskon och kommunen. Övning och reflektion, inget intyg.
+---
+
+// Kapitel i familjearenan (fas 3b). Falltypen delat problem: ingen äger problemet eller lösningen ensam.
+// Prövar F1 och F2 som övning; familjen ger aldrig intyg. Mötet om pappas hjälp bedöms inte, eftersom det är
+// processen som är svår och den saknar kriterier än. Svårigheten påverkar hur tydliga signalerna är och hur
+// mycket tid som finns. En scen visas ur pappas perspektiv.
+
+## person anna
+namn: Anna Lindgren
+roll: din storasyster, 54 år
+mandat: Bor tio minuter från pappa och har gjort det mesta de senaste veckorna. Inget mer mandat än du.
+
+## person viktor
+namn: Viktor Lindgren
+roll: din lillebror, 46 år
+mandat: Bor i Göteborg. Har bokat en visning på ett äldreboende. Kan avboka den.
+
+## person bengt
+namn: Bengt Lindgren
+roll: er pappa, 81 år
+mandat: Bestämmer över sitt eget liv. Änkling sedan fyra år.
+
+## person lena
+namn: Lena Öberg
+roll: biståndshandläggare i kommunen
+mandat: Beslutar vilken hjälp pappa kan få hemma, efter mötet på torsdag.
+
+## fakta
+h1_spisen: Pappa har glömt spisen på två gånger den senaste månaden.
+h1_kommentar: Förra veckan skrev du i syskonchatten att Anna ”alltid överdriver”.
+h1_pappa_vill: Pappa sa till dig i förtroende att han inte vill flytta, men att han är rädd att bränna ner huset.
+h1_boende: Viktor har bokat en visning på ett äldreboende på onsdag, utan att fråga pappa.
+h1_motet: Biståndshandläggaren träffar pappa och er syskon på torsdag klockan 10. Där bestäms vilken hjälp pappa får hemma.
+h1_anna_trott: Anna har varit hos pappa varje dag i tre veckor och sover dåligt.
+
+## H1.start: Måndag kväll hos pappa
+läge: övning
+klocka: måndag 19.30
+nytt fall: ja
+ledtråd: Vems liv är det som ska bestämmas om?
+
+Det luktar bränt i köket. En kastrull står i diskhon, svart i botten.
+
+[om svårighet stöd] tanke: På kylskåpet sitter två lappar med pappas handstil: ”SPISEN!”. Han vet om det själv.
+
+bengt: ”Det var bara gröten. Det är ingen fara.”
+
+tanke: Anna skrev i chatten förra veckan att det hänt två gånger. Du svarade att hon alltid överdriver.
+
+### val fraga: Sätt dig vid köksbordet och fråga hur han har det, innan du säger något om spisen
+tid: 20
+lär: du: h1_spisen
+lär: du: h1_kommentar
+lär: du, bengt: h1_pappa_vill
+förtroende: bengt +1 | Han fick berätta själv innan någon bedömde honom. Upplevt självbestämmande hänger ihop med välmående. | 71
+logg: Du frågade pappa hur han har det innan du tog upp spisen.
+nästa: H1.chatten
+
+### val direkt: Säg rakt ut att det här inte går längre
+tid: 5
+lär: du: h1_spisen
+lär: du: h1_kommentar
+förtroende: bengt -1 | Han hörde ett beslut om sitt eget liv innan han fått säga något. | 71
+följd: Pappa säger ”jaha” och börjar diska kastrullen.
+logg: Du sa till pappa att det inte går längre.
+nästa: H1.chatten
+
+## H1.chatten: Tisdag morgon
+läge: övning
+klocka: tisdag 07.10
+kort: kalla_trygghet
+ledtråd: Vem kan bestämma om pappas boende, och vad händer i morgon om ingen gör något?
+
+notis: Viktor, 06.52: ”Har bokat visning på Solgården i morgon onsdag kl 14. Det är bäst för alla.”
+
+[om svårighet utmaning] notis: Viktor, 07.05: ”De hade en tid tidigare. Visningen flyttad till i morgon kl 09.”
+
+notis: Anna, 07.01: ”Jag orkar inte bråka om det här också.”
+
+notis: Kommunen, i går: ”Välkomna till mötet om hjälp i hemmet, torsdag kl 10.00, med Lena Öberg.”
+
+[om vet du h1_pappa_vill] tanke: Pappa sa i går att han inte vill flytta. Han sa det till dig, inte till dem.
+
+[om inte vet du h1_pappa_vill] tanke: Du vet inte vad pappa själv vill. Du frågade aldrig.
+
+### val fraga_pappa: Ring pappa i kväll och fråga om du får berätta vad han sa, eller om han vill säga det själv. Skriv sedan till syskonen att visningen bör vänta till efter torsdagens möte.
+om: vet du h1_pappa_vill
+tid: 15
+lär: du: h1_boende
+lär: du: h1_motet
+sätt: h1_vag = fragat
+förtroende: bengt +1 | Han fick bestämma hur det han sagt i förtroende skulle användas. | 71
+bedöm: F1.K1 visat: Det är pappas liv, och mötet på torsdag är där hjälpen bestäms. Du gick till honom först och pekade på mötet, inte på en visning han inte bett om.
+bedöm: F1.K2 visat: Du agerade i dag, före visningen, och skrev vad ni vet och vad som återstår att reda ut på mötet.
+bedöm: F1.K3 visat: Pappa sa det i förtroende. Du frågade honom hur han ville att det skulle användas innan du förde det vidare.
+logg: Du frågade pappa om du fick berätta, och skrev till syskonen att visningen bör vänta till mötet.
+nästa: H1.anna
+
+### val beratta: Skriv i chatten: ”Pappa vill inte flytta, han sa det till mig. Avboka visningen.”
+om: vet du h1_pappa_vill
+tid: 2
+lär: du: h1_boende
+lär: du: h1_motet
+sätt: h1_vag = berattat
+förtroende: bengt -1 | Det han sa i förtroende fördes vidare utan att han fick frågan. | 71
+förtroende: viktor -1 | Han fick ett besked i stället för en fråga, inför Anna.
+bedöm: F1.K1 delvis: Viktor kan avboka visningen, men beslutet om pappas boende är pappas. Du talade för honom i stället för att ge honom en roll.
+bedöm: F1.K2 delvis: Det kom fram i tid, men som en säkerhet. Ni vet inte än vilken hjälp hemma som kan räcka.
+bedöm: F1.K3 ej: Pappa sa det till dig i förtroende. Nu vet alla det, och han vet inte att de vet.
+logg: Du skrev i chatten att pappa inte vill flytta.
+nästa: H1.anna
+
+### val vanta_visning: Skriv: ”Kan visningen vänta? Vi borde fråga pappa först, och vi ses ju på torsdag.”
+tid: 2
+lär: du: h1_boende
+lär: du: h1_motet
+sätt: h1_vag = vanta
+bedöm: F1.K1 visat: Du pekade på pappa och på torsdagens möte, där det faktiskt kan bestämmas.
+bedöm: F1.K2 delvis: Det kom före visningen, men du sa inget om vad ni vet och inte vet. Viktor kan tolka det som att du bara vill skjuta upp.
+bedöm: F1.K3 visat: Du förde inte vidare något pappa sagt. Frågan till honom finns kvar att ställa.
+logg: Du bad att visningen skulle vänta tills ni frågat pappa.
+nästa: H1.anna
+
+### val ring_forst: Ring pappa innan du säger något till syskonen, och fråga vad han själv vill
+om: inte vet du h1_pappa_vill
+tid: 15
+lär: du, bengt: h1_pappa_vill
+lär: du: h1_boende
+lär: du: h1_motet
+sätt: h1_vag = fragat
+förtroende: bengt +1 | Någon frågade honom först. | 71
+bedöm: F1.K1 visat: Du gick till den vars liv det gäller innan du förde något vidare.
+bedöm: F1.K2 visat: Du tog reda på det som saknades i dag, före visningen och före mötet.
+bedöm: F1.K3 visat: Pappa fick själv välja vad syskonen skulle få veta.
+logg: Du ringde pappa och frågade vad han själv vill.
+nästa: H1.anna
+
+### val torsdag: Låt det vara till torsdag. Då ses alla ändå.
+lär: du: h1_boende
+lär: du: h1_motet
+sätt: h1_vag = torsdag
+bedöm: F1.K1 delvis: Mötet är rätt ställe, men visningen sker innan dess.
+bedöm: F1.K2 ej: Visningen är i morgon. Pappa kommer att höra om den från Viktor innan någon har frågat honom.
+bedöm: F1.K3 ej: Pappa involveras inte alls före visningen. Han får veta att andra har planerat hans boende.
+logg: Du lät det vara till torsdag.
+nästa: H1.anna
+
+## H1.anna: Lunch, i telefon med Anna
+läge: övning
+klocka: tisdag 12.10
+kort: kalla_reparation
+ledtråd: Vad skrev du förra veckan? Börja där.
+
+anna: ”Ja?”
+
+[om svårighet stöd] tanke: Hon låter trött. Det är första gången du ringer henne på flera veckor.
+
+### val namnge: ”Förra veckan skrev jag att du alltid överdriver. Det var orättvist, och du hade rätt om spisen.”
+förtroende: anna +1 | Hon fick höra exakt vad du tog tillbaka. Erkännanden av det egna felet reparerar förtroende bättre än förnekande. | 60
+sätt: h1_namngav
+bedöm: F2.R1 visat: Du sa vad du skrev och att det var fel, utan att lägga till varför. Anna behövde inte själv ta upp det.
+logg: Du sa till Anna att det du skrev var orättvist.
+nästa: H1.anna2
+
+### val menade: ”Jag menade inget illa med det där i chatten.”
+bedöm: F2.R1 delvis: Du tar upp det, men handlar om vad du menade, inte om vad du skrev och hur det landade.
+logg: Du sa att du inte menade något illa.
+nästa: H1.anna2
+
+### val stress: ”Vi har ju alla varit stressade.”
+förtroende: anna -1 | Hon fick en förklaring som gäller alla, men inget erkännande av det du skrev till henne. | 60
+bedöm: F2.R1 ej: Stressen var verklig, men förklaringen tog platsen för ansvaret. Anna fick inte höra att du såg vad du gjort.
+logg: Du sa att alla har varit stressade.
+nästa: H1.anna2
+
+## H1.anna2: Hur Anna har det
+läge: övning
+
+[om h1_namngav] Det blir tyst en stund.
+
+[om inte h1_namngav] Anna säger ”okej”.
+
+### val fraga: Fråga hur hon själv har det, och låt henne prata klart
+tid: 15
+lär: du: h1_anna_trott
+förtroende: anna +1 | Någon frågade hur hon mår, inte bara hur pappa mår.
+bedöm: F2.R2 visat: Du frågade efter följden för henne och väntade. Det var då hon berättade att hon inte sovit ordentligt på tre veckor.
+logg: Du frågade Anna hur hon har det.
+nästa: H1.anna3
+
+### val planen: Gå direkt till vad ni ska säga på torsdag
+tid: 5
+bedöm: F2.R2 delvis: Planen behövs, men Anna fick inte berätta vad de senaste veckorna kostat henne.
+logg: Du gick direkt till planen för torsdag.
+nästa: H1.anna3
+
+## H1.anna3: Vad du gör nu
+läge: övning
+kort: kalla_konkreta_planer
+
+[om vet du h1_anna_trott] anna: ”Jag kan inte vara där varje kväll längre.”
+
+[om inte vet du h1_anna_trott] anna: ”Vi får se vad de säger på torsdag.”
+
+### val tva_kvallar: Säg att du tar onsdag och fredag kväll hos pappa den här veckan
+tid: 1
+sätt: h1_lofte
+logg: Du lovade Anna att ta onsdag och fredag kväll hos pappa.
+nästa: H1.bengt
+
+### val motet_vet: Säg att ni får fördela kvällarna på mötet på torsdag
+om: vet du h1_anna_trott
+bedöm: F2.R3 ej: Du visste att Anna inte orkar fler kvällar. Att vänta till torsdag lämnar onsdagen åt henne igen.
+logg: Du sa att ni fördelar kvällarna på torsdag.
+nästa: H1.bengt
+
+### val motet: Säg att ni får fördela kvällarna på mötet på torsdag
+om: inte vet du h1_anna_trott
+bedöm: F2.R3 delvis: Torsdag går att hålla, och du visste inte hur slut Anna var. Men du frågade inte heller.
+logg: Du sa att ni fördelar kvällarna på torsdag.
+nästa: H1.bengt
+
+## H1.bengt: Onsdag eftermiddag, hemma hos pappa
+läge: övning
+klocka: onsdag 14.00
+perspektiv: bengt
+
+Bengt sitter i köket med tidningen. Klockan på väggen visar två.
+
+[om h1_vag = fragat] tanke: Viktor avbokade visningen. Bengt ska själv säga på torsdag vad han vill. Han har skrivit tre punkter på baksidan av ett kuvert.
+
+[om h1_vag = vanta] tanke: Viktor ringde i morse och sa att visningen var flyttad. Han förklarade inte varför. Bengt undrar vad barnen har pratat om.
+
+[om h1_vag = berattat] tanke: Viktor ringde i morse. ”Varför har du inte sagt något till mig?” Bengt visste inte att det han sagt i köket hade gått vidare.
+
+[om h1_vag = torsdag] tanke: Viktor hämtade honom halv två. Nu sitter Bengt i bilen utanför Solgården och säger ingenting.
+
+[om besökt H1.anna3 och h1_lofte] tanke: I kväll kommer yngsta barnet. Det har inte hänt en onsdag på länge.
+
+### val vidare: Tillbaka till dig själv
+nästa: H1.motet
+
+## H1.motet: Mötet på torsdag
+läge: övning
+klocka: torsdag 10.00
+kort: malkonflikt_sjalvbestammande
+reflektion: Ingen av er ägde det här problemet ensam. Vad var ditt att göra, och vad var inte ditt?
+
+Lena Öberg har en mapp och en kopp te. Pappa, Anna och du sitter runt köksbordet. Viktor är med i telefonen.
+
+lena: ”Jag vill börja med att höra vad Bengt själv tänker.”
+
+tanke: Ingen äger det här ensam. Inte pappa, inte ni syskon, inte kommunen. Var och en har en del.
+
+### val pappa_forst: Säg ingenting förrän pappa har pratat klart. Säg sedan vad du oroar dig för, som din oro och inte som ett beslut.
+tid: 45
+sätt: h1_mote = pappa_forst
+förtroende: bengt +1 | Han fick tala först om sitt eget liv. | 71
+logg: Du lät pappa tala först och sa sedan vad du oroar dig för.
+nästa: H1.fredag
+
+### val plan: Lägg fram planen ni syskon har kommit fram till: spisvakt, hemtjänst på kvällen och en provperiod
+tid: 45
+sätt: h1_mote = plan
+logg: Du lade fram syskonens plan.
+nästa: H1.fredag
+
+### val handlaggaren: Låt handläggaren leda helt. Det är hennes jobb.
+tid: 45
+sätt: h1_mote = lena
+logg: Du lät handläggaren leda mötet.
+nästa: H1.fredag
+
+## H1.fredag: Fredag kväll
+läge: övning
+klocka: fredag 17.30
+
+[om h1_mote = pappa_forst] Mötet slutade med spisvakt och hemtjänst på kvällarna, i tre månader till att börja med. Det var nästan exakt det pappa hade skrivit på kuvertet.
+
+[om h1_mote = plan] Mötet slutade med spisvakt och hemtjänst på kvällarna. Pappa sa ja till allt. Efteråt sa han till Anna att han kände sig som en punkt på dagordningen.
+
+[om h1_mote = lena] Lena ställde frågorna. Mötet slutade med spisvakt och en ny tid om två veckor. Ni syskon sa nästan ingenting.
+
+Du är trött. Det har varit en lång vecka.
+
+[om h1_lofte] tanke: Du lovade Anna att ta i kväll hos pappa.
+
+### val aka: Åk till pappa som du lovade
+om: h1_lofte
+tid: 120
+förtroende: anna +1 | Andra gången du lovade något den här veckan höll du det. | 60
+sätt: h1_holl
+bedöm: F2.R3 visat: Du höll en konkret överenskommelse en fredag när du var trött. Det var just den kvällen Anna behövde slippa.
+logg: Du åkte till pappa på fredagskvällen.
+nästa: H1.slut
+
+### val skriv: Skriv till Anna att du inte hinner i kväll
+om: h1_lofte
+förtroende: anna -1 | Hon hade räknat med kvällen.
+bedöm: F2.R3 ej: Överenskommelsen gällde den här kvällen. Att avboka samma dag gör den till ett löfte som inte hölls.
+logg: Du skrev till Anna att du inte hinner.
+nästa: H1.slut
+
+### val vila: Stanna hemma
+om: inte h1_lofte
+logg: Du stannade hemma.
+nästa: H1.slut
+
+## H1.slut: Efteråt
+läge: övning
+
+Kapitlet Pappas kök är slut.
+
+tanke: Det här var ett delat problem. Ingen ägde det ensam, och ingen lösning tog bort konflikten mellan pappas självbestämmande och hans säkerhet.
+
+tanke: Familjen är en övningsarena. Det du visade här syns i profilen men räknas inte mot något intyg.
+
+### val tillbaka: Tillbaka till knutpunkten
+nästa: knut

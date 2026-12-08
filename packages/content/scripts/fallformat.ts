@@ -85,6 +85,8 @@ export function villkor(v: string, fel: (m: string) => never): string {
     if ((m = /^vet ([a-z0-9_]+) ([a-z0-9_:]+)$/.exec(t)))
       return `c.knows(${JSON.stringify(m[1])}, ${JSON.stringify(m[2])})`;
     if ((m = /^besökt ([A-Za-z0-9_.]+)$/.exec(t))) return `c.visited(${JSON.stringify(m[1])})`;
+    if ((m = /^svårighet (stöd|normal|utmaning)$/.exec(t)))
+      return `c.svarighet() === ${JSON.stringify(m[1] === "stöd" ? "stod" : m[1])}`;
     if ((m = /^([a-z0-9_:]+) (<=|>=|<|>|=) (-?\d+)$/.exec(t)))
       return `c.num(${JSON.stringify(m[1])}) ${OP[m[2]!]} ${m[3]}`;
     if ((m = /^([a-z0-9_:]+) = ([a-zåäö_]+)$/.exec(t)))
@@ -311,8 +313,18 @@ export function parse(text: string, fil: string): Fall {
         break;
       }
       case "förtroende": {
-        const s = /^([a-z0-9_]+)\s+([+-]\d+)$/.exec(val) ?? fel("Skriv ”förtroende: samira +1”.");
-        v.effekter.push(`{ t: "trust", who: ${JSON.stringify(s[1])}, d: ${Number(s[2])} }`);
+        const s =
+          /^([a-z0-9_]+)\s+([+-]\d+)(?:\s*\|\s*([^|]+?))?(?:\s*\|\s*([A-Za-z0-9 ,]+))?$/.exec(val) ??
+          fel(
+            "Skriv ”förtroende: samira +1”, gärna med skäl och källa: ”förtroende: samira +1 | Skälet. | 60”.",
+          );
+        const refs = (s[4] ?? "")
+          .split(",")
+          .map((x) => x.trim())
+          .filter(Boolean);
+        v.effekter.push(
+          `{ t: "trust", who: ${JSON.stringify(s[1])}, d: ${Number(s[2])}${s[3] ? `, why: ${JSON.stringify(s[3].trim())}` : ""}${refs.length ? `, refs: ${JSON.stringify(refs)}` : ""} }`,
+        );
         break;
       }
       case "lär": {
@@ -351,6 +363,8 @@ export function parse(text: string, fil: string): Fall {
   for (const s of fall.scener)
     if (s.perspektiv && s.val.some((v) => v.bedom.length > 0))
       fel(`Scenen ${s.id} visas ur ett annat perspektiv och får därför inte bedömas.`, s.rad);
+  if (fall.meta.typ !== undefined && fall.meta.typ !== "delat problem")
+    fel("Falltypen kan just nu bara vara ”delat problem”.", 1);
   if (fall.meta.erbjudande !== undefined) {
     if (fall.meta.erbjudande !== "kapitel") fel("Erbjudandet kan just nu bara vara ”kapitel”.", 1);
     for (const k of ["etikett", "varför"]) if (!fall.meta[k]) fel(`Ett kapitel behöver ”${k}:” överst.`, 1);
@@ -433,7 +447,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
   );
 
   const objekt = `{
-  info: { id: ${S(fallId)}, title: ${S(m.titel!)}, arena: ${S(m.arena!)}${m.ansvar ? `, ansvar: ${S(m.ansvar)}` : ""} },
+  info: { id: ${S(fallId)}, title: ${S(m.titel!)}, arena: ${S(m.arena!)}${m.ansvar ? `, ansvar: ${S(m.ansvar)}` : ""}${m.typ === "delat problem" ? `, typ: "delat"` : ""} },
   quest: ${quest},
   facts: { ${Object.entries(fall.fakta)
     .map(([k, v]) => `${S(k)}: ${S(v)}`)

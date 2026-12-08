@@ -1,6 +1,6 @@
 // Tillståndet och hur en händelse ändrar det. Allt är deterministiskt: spelomgången återskapas genom att
 // köra om händelseloggen mot samma innehållsversion. Det gör en provbedömning möjlig att återge i efterhand.
-import { recommend } from "./assess.ts";
+import { recommend, svarighetFor } from "./assess.ts";
 import { RULES_VERSION } from "./versions.ts";
 import {
   PLAYER,
@@ -60,6 +60,7 @@ export function ctx(course: Course, s: WorldState): Ctx {
     trust: (who) => s.trust[who] ?? 0,
     promise: (id) => s.promises.find((p) => p.id === id),
     visited: (id) => s.visited.includes(id),
+    svarighet: () => s.caseLevel?.[scene?.case ?? ""] ?? "normal",
     time: (min) => course.clockLabel(min ?? s.clock),
   };
 }
@@ -108,6 +109,8 @@ function restart(course: Course, s: WorldState, caseId: string): void {
     s.scheduled = s.scheduled.filter((x) => !st.scheduled.includes(x.id));
   }
   delete s.caseState[caseId];
+  // Svårigheten bestäms på nytt när fallet börjar om, utifrån allt spelaren visat sedan dess.
+  delete s.caseLevel[caseId];
   const scenes = new Set(
     Object.values(course.scenes)
       .filter((x) => x.case === caseId)
@@ -166,7 +169,16 @@ function applyEffect(course: Course, s: WorldState, e: Effect): void {
       const present = scene
         ? [...new Set(scene.body(ctx(course, s)).flatMap((p) => (p.who && p.who !== e.who ? [p.who] : [])))]
         : [];
-      s.trustLog.push({ seq: s.seq, clock: s.clock, scene: s.scene, who: e.who, d: e.d, present });
+      s.trustLog.push({
+        seq: s.seq,
+        clock: s.clock,
+        scene: s.scene,
+        who: e.who,
+        d: e.d,
+        present,
+        ...(e.why ? { why: e.why } : {}),
+        ...(e.refs?.length ? { refs: e.refs } : {}),
+      });
       return;
     }
     case "schedule":
@@ -208,6 +220,8 @@ function settle(course: Course, s: WorldState): void {
 function enter(course: Course, s: WorldState, id: string): void {
   const scene = sceneOf(course, id);
   s.scene = id;
+  if (scene.case !== "knut" && !(scene.case in s.caseLevel))
+    s.caseLevel[scene.case] = svarighetFor(course, s);
   if (scene.setClock !== undefined && (scene.freshCase || scene.setClock > s.clock)) s.clock = scene.setClock;
   if (!s.visited.includes(id)) s.visited.push(id);
   settle(course, s);
@@ -236,6 +250,7 @@ export function newGame(course: Course): Game {
     attempts: {},
     caseState: {},
     trustLog: [],
+    caseLevel: {},
     knownLog: [],
     seq: 0,
     finished: false,

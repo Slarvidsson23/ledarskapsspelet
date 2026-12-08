@@ -2,6 +2,7 @@
 import type { FallFil } from "../fallfil.ts";
 import { fall_erik_kaffe } from "./fall_erik_kaffe.ts";
 import { fall_nivagrupperna } from "./fall_nivagrupperna.ts";
+import { fall_pappas_kok } from "./fall_pappas_kok.ts";
 import { fall_samira_tyst } from "./fall_samira_tyst.ts";
 
-export const filer: FallFil[] = [fall_erik_kaffe, fall_nivagrupperna, fall_samira_tyst];
+export const filer: FallFil[] = [fall_erik_kaffe, fall_nivagrupperna, fall_pappas_kok, fall_samira_tyst];

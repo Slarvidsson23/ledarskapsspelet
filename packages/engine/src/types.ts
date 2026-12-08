@@ -45,10 +45,15 @@ export interface ArenaInfo {
   intyg: boolean;
 }
 
+/** Stöd: tydligare signaler och mer tid. Utmaning: mer tvetydighet och tidspress. */
+export type Svarighet = "stod" | "normal" | "utmaning";
+
 export interface CaseInfo {
   id: string;
   title: string;
   arena: string;
+  /** "delat": ett problem utan ensam ägare, där processen bedöms snarare än lösningen. */
+  typ?: "delat";
   /** Spelarens ansvarsnivå i fallet, t.ex. "samordnare". */
   ansvar?: string;
 }
@@ -145,7 +150,8 @@ export type Effect =
   /** Ett uttryckligt åtagande med tidsgräns. Förfaller av sig självt om det inte hålls i tid. */
   | { t: "promise"; id: string; to: string[]; what: string; due: number }
   | { t: "keep"; id: string }
-  | { t: "trust"; who: string; d: number }
+  /** Förtroendet ändras. why och refs gör reaktionen granskningsbar: varför, och vilken forskning som stöder det. */
+  | { t: "trust"; who: string; d: number; why?: string; refs?: string[] }
   /** En fördröjd följd: flaggan sätts när klockan når fram. */
   | { t: "schedule"; id: string; at: number; set: string }
   | { t: "log"; text: string }
@@ -330,7 +336,18 @@ export interface WorldState {
   /** Försök per fall. Saknas: första försöket. */
   attempts: Record<string, number>;
   /** Varje förändring av förtroendet, med vilka som talade i scenen. Underlag för personernas historik. */
-  trustLog: { seq: number; clock: number; scene: string; who: string; d: number; present: string[] }[];
+  trustLog: {
+    seq: number;
+    clock: number;
+    scene: string;
+    who: string;
+    d: number;
+    present: string[];
+    why?: string;
+    refs?: string[];
+  }[];
+  /** Svårigheten i varje fall, bestämd när fallet börjar utifrån det spelaren visat dittills. */
+  caseLevel: Record<string, Svarighet>;
   /** När varje person fick veta något. */
   knownLog: { seq: number; scene: string; who: string; fact: string }[];
   /** Vad varje fall har ändrat, så att fallet kan göras om från början. */
@@ -354,6 +371,8 @@ export interface Ctx {
   trust(who: string): number;
   promise(id: string): PromiseState | undefined;
   visited(scene: string): boolean;
+  /** Svårigheten i det aktuella fallet. */
+  svarighet(): Svarighet;
   time(min?: number): string;
 }
 

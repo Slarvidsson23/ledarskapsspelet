@@ -1,0 +1,800 @@
+// Genererad från packages/content/fall/pappas-kok.fall.md med `pnpm fall`. Ändra källfilen, inte den här.
+import type { FallFil } from "../fallfil.ts";
+
+export const fall_pappas_kok: FallFil = {
+  info: { id: "H1", title: "Pappas kök", arena: "familj", ansvar: "privat", typ: "delat" },
+  quest: undefined,
+  facts: {
+    h1_spisen: "Pappa har glömt spisen på två gånger den senaste månaden.",
+    h1_kommentar: "Förra veckan skrev du i syskonchatten att Anna ”alltid överdriver”.",
+    h1_pappa_vill:
+      "Pappa sa till dig i förtroende att han inte vill flytta, men att han är rädd att bränna ner huset.",
+    h1_boende: "Viktor har bokat en visning på ett äldreboende på onsdag, utan att fråga pappa.",
+    h1_motet:
+      "Biståndshandläggaren träffar pappa och er syskon på torsdag klockan 10. Där bestäms vilken hjälp pappa får hemma.",
+    h1_anna_trott: "Anna har varit hos pappa varje dag i tre veckor och sover dåligt.",
+  },
+  characters: {
+    anna: {
+      id: "anna",
+      name: "Anna Lindgren",
+      role: "din storasyster, 54 år",
+      mandate:
+        "Bor tio minuter från pappa och har gjort det mesta de senaste veckorna. Inget mer mandat än du.",
+    },
+    viktor: {
+      id: "viktor",
+      name: "Viktor Lindgren",
+      role: "din lillebror, 46 år",
+      mandate: "Bor i Göteborg. Har bokat en visning på ett äldreboende. Kan avboka den.",
+    },
+    bengt: {
+      id: "bengt",
+      name: "Bengt Lindgren",
+      role: "er pappa, 81 år",
+      mandate: "Bestämmer över sitt eget liv. Änkling sedan fyra år.",
+    },
+    lena: {
+      id: "lena",
+      name: "Lena Öberg",
+      role: "biståndshandläggare i kommunen",
+      mandate: "Beslutar vilken hjälp pappa kan få hemma, efter mötet på torsdag.",
+    },
+  },
+  offer: {
+    id: "o-H1",
+    scene: "H1.start",
+    kind: "kapitel",
+    skill: "",
+    crits: [],
+    label: "Nytt kapitel: Pappas kök",
+    why: "Familjearenan. Ett problem som ingen äger ensam: din pappa, dina syskon och kommunen. Övning och reflektion, inget intyg.",
+  },
+  scenes: [
+    {
+      id: "H1.start",
+      case: "H1",
+      title: "Måndag kväll hos pappa",
+      mode: "ovning",
+      setClock: 1170,
+      freshCase: true,
+      hint: "Vems liv är det som ska bestämmas om?",
+      body: (c) => [
+        { text: "Det luktar bränt i köket. En kastrull står i diskhon, svart i botten." },
+        ...(c.svarighet() === "stod"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "På kylskåpet sitter två lappar med pappas handstil: ”SPISEN!”. Han vet om det själv.",
+              },
+            ]
+          : []),
+        { who: "bengt", text: "”Det var bara gröten. Det är ingen fara.”" },
+        {
+          kind: "tanke" as const,
+          text: "Anna skrev i chatten förra veckan att det hänt två gånger. Du svarade att hon alltid överdriver.",
+        },
+      ],
+      choices: [
+        {
+          id: "fraga",
+          label: "Sätt dig vid köksbordet och fråga hur han har det, innan du säger något om spisen",
+          minutes: 20,
+          resolve: () => ({
+            minutes: 20,
+            effects: [
+              { t: "learn", who: ["du"], fact: "h1_spisen" },
+              { t: "learn", who: ["du"], fact: "h1_kommentar" },
+              { t: "learn", who: ["du", "bengt"], fact: "h1_pappa_vill" },
+              {
+                t: "trust",
+                who: "bengt",
+                d: 1,
+                why: "Han fick berätta själv innan någon bedömde honom. Upplevt självbestämmande hänger ihop med välmående.",
+                refs: ["71"],
+              },
+            ],
+            next: "H1.chatten",
+            log: "Du frågade pappa hur han har det innan du tog upp spisen.",
+          }),
+        },
+        {
+          id: "direkt",
+          label: "Säg rakt ut att det här inte går längre",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            effects: [
+              { t: "learn", who: ["du"], fact: "h1_spisen" },
+              { t: "learn", who: ["du"], fact: "h1_kommentar" },
+              {
+                t: "trust",
+                who: "bengt",
+                d: -1,
+                why: "Han hörde ett beslut om sitt eget liv innan han fått säga något.",
+                refs: ["71"],
+              },
+              { t: "log", text: "Pappa säger ”jaha” och börjar diska kastrullen." },
+            ],
+            next: "H1.chatten",
+            log: "Du sa till pappa att det inte går längre.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "H1.chatten",
+      case: "H1",
+      title: "Tisdag morgon",
+      mode: "ovning",
+      setClock: 1870,
+      cards: ["kalla_trygghet"],
+      hint: "Vem kan bestämma om pappas boende, och vad händer i morgon om ingen gör något?",
+      body: (c) => [
+        {
+          kind: "notis" as const,
+          text: "Viktor, 06.52: ”Har bokat visning på Solgården i morgon onsdag kl 14. Det är bäst för alla.”",
+        },
+        ...(c.svarighet() === "utmaning"
+          ? [
+              {
+                kind: "notis" as const,
+                text: "Viktor, 07.05: ”De hade en tid tidigare. Visningen flyttad till i morgon kl 09.”",
+              },
+            ]
+          : []),
+        { kind: "notis" as const, text: "Anna, 07.01: ”Jag orkar inte bråka om det här också.”" },
+        {
+          kind: "notis" as const,
+          text: "Kommunen, i går: ”Välkomna till mötet om hjälp i hemmet, torsdag kl 10.00, med Lena Öberg.”",
+        },
+        ...(c.knows("du", "h1_pappa_vill")
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Pappa sa i går att han inte vill flytta. Han sa det till dig, inte till dem.",
+              },
+            ]
+          : []),
+        ...(!c.knows("du", "h1_pappa_vill")
+          ? [{ kind: "tanke" as const, text: "Du vet inte vad pappa själv vill. Du frågade aldrig." }]
+          : []),
+      ],
+      choices: [
+        {
+          id: "fraga_pappa",
+          label:
+            "Ring pappa i kväll och fråga om du får berätta vad han sa, eller om han vill säga det själv. Skriv sedan till syskonen att visningen bör vänta till efter torsdagens möte.",
+          minutes: 15,
+          when: (c) => c.knows("du", "h1_pappa_vill"),
+          resolve: () => ({
+            minutes: 15,
+            effects: [
+              { t: "learn", who: ["du"], fact: "h1_boende" },
+              { t: "learn", who: ["du"], fact: "h1_motet" },
+              { t: "set", k: "h1_vag", v: "fragat" },
+              {
+                t: "trust",
+                who: "bengt",
+                d: 1,
+                why: "Han fick bestämma hur det han sagt i förtroende skulle användas.",
+                refs: ["71"],
+              },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "visat",
+                why: "Det är pappas liv, och mötet på torsdag är där hjälpen bestäms. Du gick till honom först och pekade på mötet, inte på en visning han inte bett om.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "visat",
+                why: "Du agerade i dag, före visningen, och skrev vad ni vet och vad som återstår att reda ut på mötet.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "visat",
+                why: "Pappa sa det i förtroende. Du frågade honom hur han ville att det skulle användas innan du förde det vidare.",
+              },
+            ],
+            next: "H1.anna",
+            log: "Du frågade pappa om du fick berätta, och skrev till syskonen att visningen bör vänta till mötet.",
+          }),
+        },
+        {
+          id: "beratta",
+          label: "Skriv i chatten: ”Pappa vill inte flytta, han sa det till mig. Avboka visningen.”",
+          minutes: 2,
+          when: (c) => c.knows("du", "h1_pappa_vill"),
+          resolve: () => ({
+            minutes: 2,
+            effects: [
+              { t: "learn", who: ["du"], fact: "h1_boende" },
+              { t: "learn", who: ["du"], fact: "h1_motet" },
+              { t: "set", k: "h1_vag", v: "berattat" },
+              {
+                t: "trust",
+                who: "bengt",
+                d: -1,
+                why: "Det han sa i förtroende fördes vidare utan att han fick frågan.",
+                refs: ["71"],
+              },
+              {
+                t: "trust",
+                who: "viktor",
+                d: -1,
+                why: "Han fick ett besked i stället för en fråga, inför Anna.",
+              },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "delvis",
+                why: "Viktor kan avboka visningen, men beslutet om pappas boende är pappas. Du talade för honom i stället för att ge honom en roll.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "delvis",
+                why: "Det kom fram i tid, men som en säkerhet. Ni vet inte än vilken hjälp hemma som kan räcka.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "ej",
+                why: "Pappa sa det till dig i förtroende. Nu vet alla det, och han vet inte att de vet.",
+              },
+            ],
+            next: "H1.anna",
+            log: "Du skrev i chatten att pappa inte vill flytta.",
+          }),
+        },
+        {
+          id: "vanta_visning",
+          label: "Skriv: ”Kan visningen vänta? Vi borde fråga pappa först, och vi ses ju på torsdag.”",
+          minutes: 2,
+          resolve: () => ({
+            minutes: 2,
+            effects: [
+              { t: "learn", who: ["du"], fact: "h1_boende" },
+              { t: "learn", who: ["du"], fact: "h1_motet" },
+              { t: "set", k: "h1_vag", v: "vanta" },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "visat",
+                why: "Du pekade på pappa och på torsdagens möte, där det faktiskt kan bestämmas.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "delvis",
+                why: "Det kom före visningen, men du sa inget om vad ni vet och inte vet. Viktor kan tolka det som att du bara vill skjuta upp.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "visat",
+                why: "Du förde inte vidare något pappa sagt. Frågan till honom finns kvar att ställa.",
+              },
+            ],
+            next: "H1.anna",
+            log: "Du bad att visningen skulle vänta tills ni frågat pappa.",
+          }),
+        },
+        {
+          id: "ring_forst",
+          label: "Ring pappa innan du säger något till syskonen, och fråga vad han själv vill",
+          minutes: 15,
+          when: (c) => !c.knows("du", "h1_pappa_vill"),
+          resolve: () => ({
+            minutes: 15,
+            effects: [
+              { t: "learn", who: ["du", "bengt"], fact: "h1_pappa_vill" },
+              { t: "learn", who: ["du"], fact: "h1_boende" },
+              { t: "learn", who: ["du"], fact: "h1_motet" },
+              { t: "set", k: "h1_vag", v: "fragat" },
+              { t: "trust", who: "bengt", d: 1, why: "Någon frågade honom först.", refs: ["71"] },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "visat",
+                why: "Du gick till den vars liv det gäller innan du förde något vidare.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "visat",
+                why: "Du tog reda på det som saknades i dag, före visningen och före mötet.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "visat",
+                why: "Pappa fick själv välja vad syskonen skulle få veta.",
+              },
+            ],
+            next: "H1.anna",
+            log: "Du ringde pappa och frågade vad han själv vill.",
+          }),
+        },
+        {
+          id: "torsdag",
+          label: "Låt det vara till torsdag. Då ses alla ändå.",
+          resolve: () => ({
+            effects: [
+              { t: "learn", who: ["du"], fact: "h1_boende" },
+              { t: "learn", who: ["du"], fact: "h1_motet" },
+              { t: "set", k: "h1_vag", v: "torsdag" },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "delvis",
+                why: "Mötet är rätt ställe, men visningen sker innan dess.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "ej",
+                why: "Visningen är i morgon. Pappa kommer att höra om den från Viktor innan någon har frågat honom.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "ej",
+                why: "Pappa involveras inte alls före visningen. Han får veta att andra har planerat hans boende.",
+              },
+            ],
+            next: "H1.anna",
+            log: "Du lät det vara till torsdag.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "H1.anna",
+      case: "H1",
+      title: "Lunch, i telefon med Anna",
+      mode: "ovning",
+      setClock: 2170,
+      cards: ["kalla_reparation"],
+      hint: "Vad skrev du förra veckan? Börja där.",
+      body: (c) => [
+        { who: "anna", text: "”Ja?”" },
+        ...(c.svarighet() === "stod"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Hon låter trött. Det är första gången du ringer henne på flera veckor.",
+              },
+            ]
+          : []),
+      ],
+      choices: [
+        {
+          id: "namnge",
+          label:
+            "”Förra veckan skrev jag att du alltid överdriver. Det var orättvist, och du hade rätt om spisen.”",
+          resolve: () => ({
+            effects: [
+              {
+                t: "trust",
+                who: "anna",
+                d: 1,
+                why: "Hon fick höra exakt vad du tog tillbaka. Erkännanden av det egna felet reparerar förtroende bättre än förnekande.",
+                refs: ["60"],
+              },
+              { t: "set", k: "h1_namngav", v: true },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "visat",
+                why: "Du sa vad du skrev och att det var fel, utan att lägga till varför. Anna behövde inte själv ta upp det.",
+              },
+            ],
+            next: "H1.anna2",
+            log: "Du sa till Anna att det du skrev var orättvist.",
+          }),
+        },
+        {
+          id: "menade",
+          label: "”Jag menade inget illa med det där i chatten.”",
+          resolve: () => ({
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "delvis",
+                why: "Du tar upp det, men handlar om vad du menade, inte om vad du skrev och hur det landade.",
+              },
+            ],
+            next: "H1.anna2",
+            log: "Du sa att du inte menade något illa.",
+          }),
+        },
+        {
+          id: "stress",
+          label: "”Vi har ju alla varit stressade.”",
+          resolve: () => ({
+            effects: [
+              {
+                t: "trust",
+                who: "anna",
+                d: -1,
+                why: "Hon fick en förklaring som gäller alla, men inget erkännande av det du skrev till henne.",
+                refs: ["60"],
+              },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "ej",
+                why: "Stressen var verklig, men förklaringen tog platsen för ansvaret. Anna fick inte höra att du såg vad du gjort.",
+              },
+            ],
+            next: "H1.anna2",
+            log: "Du sa att alla har varit stressade.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "H1.anna2",
+      case: "H1",
+      title: "Hur Anna har det",
+      mode: "ovning",
+      body: (c) => [
+        ...(c.is("h1_namngav") ? [{ text: "Det blir tyst en stund." }] : []),
+        ...(!c.is("h1_namngav") ? [{ text: "Anna säger ”okej”." }] : []),
+      ],
+      choices: [
+        {
+          id: "fraga",
+          label: "Fråga hur hon själv har det, och låt henne prata klart",
+          minutes: 15,
+          resolve: () => ({
+            minutes: 15,
+            effects: [
+              { t: "learn", who: ["du"], fact: "h1_anna_trott" },
+              { t: "trust", who: "anna", d: 1, why: "Någon frågade hur hon mår, inte bara hur pappa mår." },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "visat",
+                why: "Du frågade efter följden för henne och väntade. Det var då hon berättade att hon inte sovit ordentligt på tre veckor.",
+              },
+            ],
+            next: "H1.anna3",
+            log: "Du frågade Anna hur hon har det.",
+          }),
+        },
+        {
+          id: "planen",
+          label: "Gå direkt till vad ni ska säga på torsdag",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "delvis",
+                why: "Planen behövs, men Anna fick inte berätta vad de senaste veckorna kostat henne.",
+              },
+            ],
+            next: "H1.anna3",
+            log: "Du gick direkt till planen för torsdag.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "H1.anna3",
+      case: "H1",
+      title: "Vad du gör nu",
+      mode: "ovning",
+      cards: ["kalla_konkreta_planer"],
+      body: (c) => [
+        ...(c.knows("du", "h1_anna_trott")
+          ? [{ who: "anna", text: "”Jag kan inte vara där varje kväll längre.”" }]
+          : []),
+        ...(!c.knows("du", "h1_anna_trott")
+          ? [{ who: "anna", text: "”Vi får se vad de säger på torsdag.”" }]
+          : []),
+      ],
+      choices: [
+        {
+          id: "tva_kvallar",
+          label: "Säg att du tar onsdag och fredag kväll hos pappa den här veckan",
+          minutes: 1,
+          resolve: () => ({
+            minutes: 1,
+            effects: [{ t: "set", k: "h1_lofte", v: true }],
+            next: "H1.bengt",
+            log: "Du lovade Anna att ta onsdag och fredag kväll hos pappa.",
+          }),
+        },
+        {
+          id: "motet_vet",
+          label: "Säg att ni får fördela kvällarna på mötet på torsdag",
+          when: (c) => c.knows("du", "h1_anna_trott"),
+          resolve: () => ({
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "ej",
+                why: "Du visste att Anna inte orkar fler kvällar. Att vänta till torsdag lämnar onsdagen åt henne igen.",
+              },
+            ],
+            next: "H1.bengt",
+            log: "Du sa att ni fördelar kvällarna på torsdag.",
+          }),
+        },
+        {
+          id: "motet",
+          label: "Säg att ni får fördela kvällarna på mötet på torsdag",
+          when: (c) => !c.knows("du", "h1_anna_trott"),
+          resolve: () => ({
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "delvis",
+                why: "Torsdag går att hålla, och du visste inte hur slut Anna var. Men du frågade inte heller.",
+              },
+            ],
+            next: "H1.bengt",
+            log: "Du sa att ni fördelar kvällarna på torsdag.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "H1.bengt",
+      case: "H1",
+      title: "Onsdag eftermiddag, hemma hos pappa",
+      mode: "ovning",
+      setClock: 3720,
+      perspective: "bengt",
+      body: (c) => [
+        { text: "Bengt sitter i köket med tidningen. Klockan på väggen visar två." },
+        ...(c.flag("h1_vag") === "fragat"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Viktor avbokade visningen. Bengt ska själv säga på torsdag vad han vill. Han har skrivit tre punkter på baksidan av ett kuvert.",
+              },
+            ]
+          : []),
+        ...(c.flag("h1_vag") === "vanta"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Viktor ringde i morse och sa att visningen var flyttad. Han förklarade inte varför. Bengt undrar vad barnen har pratat om.",
+              },
+            ]
+          : []),
+        ...(c.flag("h1_vag") === "berattat"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Viktor ringde i morse. ”Varför har du inte sagt något till mig?” Bengt visste inte att det han sagt i köket hade gått vidare.",
+              },
+            ]
+          : []),
+        ...(c.flag("h1_vag") === "torsdag"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Viktor hämtade honom halv två. Nu sitter Bengt i bilen utanför Solgården och säger ingenting.",
+              },
+            ]
+          : []),
+        ...(c.visited("H1.anna3") && c.is("h1_lofte")
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "I kväll kommer yngsta barnet. Det har inte hänt en onsdag på länge.",
+              },
+            ]
+          : []),
+      ],
+      choices: [
+        {
+          id: "vidare",
+          label: "Tillbaka till dig själv",
+          resolve: () => ({ next: "H1.motet" }),
+        },
+      ],
+    },
+    {
+      id: "H1.motet",
+      case: "H1",
+      title: "Mötet på torsdag",
+      mode: "ovning",
+      setClock: 4920,
+      cards: ["malkonflikt_sjalvbestammande"],
+      reflect: "Ingen av er ägde det här problemet ensam. Vad var ditt att göra, och vad var inte ditt?",
+      body: () => [
+        {
+          text: "Lena Öberg har en mapp och en kopp te. Pappa, Anna och du sitter runt köksbordet. Viktor är med i telefonen.",
+        },
+        { who: "lena", text: "”Jag vill börja med att höra vad Bengt själv tänker.”" },
+        {
+          kind: "tanke" as const,
+          text: "Ingen äger det här ensam. Inte pappa, inte ni syskon, inte kommunen. Var och en har en del.",
+        },
+      ],
+      choices: [
+        {
+          id: "pappa_forst",
+          label:
+            "Säg ingenting förrän pappa har pratat klart. Säg sedan vad du oroar dig för, som din oro och inte som ett beslut.",
+          minutes: 45,
+          resolve: () => ({
+            minutes: 45,
+            effects: [
+              { t: "set", k: "h1_mote", v: "pappa_forst" },
+              { t: "trust", who: "bengt", d: 1, why: "Han fick tala först om sitt eget liv.", refs: ["71"] },
+            ],
+            next: "H1.fredag",
+            log: "Du lät pappa tala först och sa sedan vad du oroar dig för.",
+          }),
+        },
+        {
+          id: "plan",
+          label:
+            "Lägg fram planen ni syskon har kommit fram till: spisvakt, hemtjänst på kvällen och en provperiod",
+          minutes: 45,
+          resolve: () => ({
+            minutes: 45,
+            effects: [{ t: "set", k: "h1_mote", v: "plan" }],
+            next: "H1.fredag",
+            log: "Du lade fram syskonens plan.",
+          }),
+        },
+        {
+          id: "handlaggaren",
+          label: "Låt handläggaren leda helt. Det är hennes jobb.",
+          minutes: 45,
+          resolve: () => ({
+            minutes: 45,
+            effects: [{ t: "set", k: "h1_mote", v: "lena" }],
+            next: "H1.fredag",
+            log: "Du lät handläggaren leda mötet.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "H1.fredag",
+      case: "H1",
+      title: "Fredag kväll",
+      mode: "ovning",
+      setClock: 6810,
+      body: (c) => [
+        ...(c.flag("h1_mote") === "pappa_forst"
+          ? [
+              {
+                text: "Mötet slutade med spisvakt och hemtjänst på kvällarna, i tre månader till att börja med. Det var nästan exakt det pappa hade skrivit på kuvertet.",
+              },
+            ]
+          : []),
+        ...(c.flag("h1_mote") === "plan"
+          ? [
+              {
+                text: "Mötet slutade med spisvakt och hemtjänst på kvällarna. Pappa sa ja till allt. Efteråt sa han till Anna att han kände sig som en punkt på dagordningen.",
+              },
+            ]
+          : []),
+        ...(c.flag("h1_mote") === "lena"
+          ? [
+              {
+                text: "Lena ställde frågorna. Mötet slutade med spisvakt och en ny tid om två veckor. Ni syskon sa nästan ingenting.",
+              },
+            ]
+          : []),
+        { text: "Du är trött. Det har varit en lång vecka." },
+        ...(c.is("h1_lofte")
+          ? [{ kind: "tanke" as const, text: "Du lovade Anna att ta i kväll hos pappa." }]
+          : []),
+      ],
+      choices: [
+        {
+          id: "aka",
+          label: "Åk till pappa som du lovade",
+          minutes: 120,
+          when: (c) => c.is("h1_lofte"),
+          resolve: () => ({
+            minutes: 120,
+            effects: [
+              {
+                t: "trust",
+                who: "anna",
+                d: 1,
+                why: "Andra gången du lovade något den här veckan höll du det.",
+                refs: ["60"],
+              },
+              { t: "set", k: "h1_holl", v: true },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "visat",
+                why: "Du höll en konkret överenskommelse en fredag när du var trött. Det var just den kvällen Anna behövde slippa.",
+              },
+            ],
+            next: "H1.slut",
+            log: "Du åkte till pappa på fredagskvällen.",
+          }),
+        },
+        {
+          id: "skriv",
+          label: "Skriv till Anna att du inte hinner i kväll",
+          when: (c) => c.is("h1_lofte"),
+          resolve: () => ({
+            effects: [{ t: "trust", who: "anna", d: -1, why: "Hon hade räknat med kvällen." }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "ej",
+                why: "Överenskommelsen gällde den här kvällen. Att avboka samma dag gör den till ett löfte som inte hölls.",
+              },
+            ],
+            next: "H1.slut",
+            log: "Du skrev till Anna att du inte hinner.",
+          }),
+        },
+        {
+          id: "vila",
+          label: "Stanna hemma",
+          when: (c) => !c.is("h1_lofte"),
+          resolve: () => ({ next: "H1.slut", log: "Du stannade hemma." }),
+        },
+      ],
+    },
+    {
+      id: "H1.slut",
+      case: "H1",
+      title: "Efteråt",
+      mode: "ovning",
+      body: () => [
+        { text: "Kapitlet Pappas kök är slut." },
+        {
+          kind: "tanke" as const,
+          text: "Det här var ett delat problem. Ingen ägde det ensam, och ingen lösning tog bort konflikten mellan pappas självbestämmande och hans säkerhet.",
+        },
+        {
+          kind: "tanke" as const,
+          text: "Familjen är en övningsarena. Det du visade här syns i profilen men räknas inte mot något intyg.",
+        },
+      ],
+      choices: [
+        {
+          id: "tillbaka",
+          label: "Tillbaka till knutpunkten",
+          resolve: () => ({ next: "knut" }),
+        },
+      ],
+    },
+  ],
+};

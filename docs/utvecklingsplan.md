@@ -11,7 +11,8 @@ redan finns i spelet står under ”Gjort”.
 | 1 | Tre axlar (förmåga, arena, mognad), diplom, medaljer, sidouppdrag, fördjupningskort, skrivformat | Gjort |
 | 2 | Omtag utan gräns och utvecklingshistorik, uppfångning vid tillbakagång, perspektivscener, utvecklingsmatris, ett kapitel i idrottsarenan | Gjort |
 | 3 | Minnen, personernas utveckling och påverkan, begrepp vid muspekaren, taggar, navigering fram och tillbaka, diagram över kategorier och relationer | Gjort |
-| 3b | Anpassning av svårighet efter försökshistoriken, tips på läsning och praktiska övningar per svagt kriterium, kapitel i familjearenan, falltypen delat problem | Planerad |
+| 3b | Anpassning av svårighet efter försökshistoriken, tips på läsning och praktiska övningar per svagt kriterium, kapitel i familjearenan, falltypen delat problem, varför personer reagerar, tillbakaknapp, smakprov på kapitel | Pågår |
+| 3c | Diagnostiskt startprov, flera fall samtidigt, hoppa över fall efter ett smakprov | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |
 
@@ -66,6 +67,25 @@ vad du valde och vad det ledde till, med analys, evidens och läsning bredvid.
 begrepp och personer, ”relaterat” (andra fall och kort om samma sak), och navigering fram och tillbaka i
 återblicken. Allt ska också fungera med tangentbord och skärmläsare.
 
+## Spelets upplägg
+
+**Diagnostiskt startprov (3c).** Ett kort första fall med frågor över flera kategorier, som kalibrerar svårighet
+och föreslår var spelaren ska börja. Samma bedömningsregler: startprovet ger underlag, inte betyg.
+
+**Flera fall samtidigt (3c).** Två eller tre pågående fall med egna klockor, där spelaren väljer vad som får
+tid. Tid och uppmärksamhet blir en del av omdömet. Kräver att motorn kan ha flera aktiva fall i samma tillstånd.
+
+**Hoppa över fall (3c).** Varje fall visas först som ett smakprov: titel, arena, kategori, taggar och några
+rader. Spelaren kan välja bort det. Kräver många fall per kriterium, så att det alltid finns ett annat val.
+
+**Varför personerna reagerar (3b, sedan fortlöpande).** Varje förändring i förtroende får en kort förklaring och,
+där det finns, en hänvisning till forskningsregistret. Det gör personernas reaktioner granskningsbara och ger
+underlag för analys. Fler parametrar (t.ex. ork, tidspress, tidigare erfarenheter) läggs till bara när de har
+stöd.
+
+**Navigering (3b, sedan fortlöpande).** Det mesta ska gå att klicka på: personer, kriterier, fall, kort och
+minnen. En tillbakaknapp i spelet, utöver webbläsarens, så att man alltid kommer tillbaka dit man var.
+
 ## Nya förmågor och teman
 
 Kopplade till kompetensmodellens nivåer (N01–N16) och kategorier. Det som saknar nivå föreslås som ny nivå eller
@@ -83,7 +103,18 @@ som tvärgående kvalitet efter granskning.
 | Förtroende, trovärdighet, fakta och åsikt, normer, värderingar, kultur, tolerans | N02, N07, N11, tvärgående kvaliteter | 4 |
 | Samverkan, informellt och indirekt ledarskap, leda utan mandat | Kategorin Påverka utan mandat, N13 | 2 och framåt |
 | Ledarskap i idrott, med barn, med partner, familj, syskon och föräldrar | Arenorna idrott, familj och nära relationer | 2 (idrott), 3 (familj) |
-| Situationer utan enkel lösning eller ensam ägare | Falltypen *delat problem*, kort av typen målkonflikt | 3 |
+| Situationer utan enkel lösning eller ensam ägare | Falltypen *delat problem*, kort av typen målkonflikt | 3b |
+| Samsyn, samarbete, samverkan, samskapande | N06, N13, N14, kategorin Samverkan | 4 |
+| Framsyn, vision, mission och kultur | N15, N16, steg D, ny nivå efter granskning | 5 |
+| Att leda i den formella och den informella organisationen | Kategorin Påverka utan mandat, N13 | 4 |
+| Organisationsteori och systemteori som perspektiv | Kort av typen källa, falltypen delat problem, N10, N15 | 4–5 |
+
+## Mer som hör till ledarskap
+
+Förslag att pröva mot kompetensmodellen: motivation och självbestämmande, makt och status, förhandling,
+beslutsfattande under osäkerhet, etik och moraliskt mod, kommunikation och lyssnande, förändringsledning,
+coachning och att utveckla andra, mångfald och inkludering, krisledning, stress och återhämtning, den lärande
+organisationen, självkännedom och självledarskap, delegering, att leda på distans.
 
 ## Forskning att söka
 
@@ -92,3 +123,7 @@ som tvärgående kvalitet efter granskning.
 - Påverkan mellan arbete och privatliv åt båda hållen: forskning om work–family spillover.
 - Känslor och humör under arbetsdagen: forskning om affektiva händelser.
 - Teamdynamik och förändring: forskning om teamutveckling och motstånd mot förändring.
+- Diagnostiska prov och adaptiv svårighet: forskning om adaptivt lärande och svårighet i spel.
+- Samskapande och samverkan mellan organisationer: forskning om interorganisatoriskt samarbete.
+- Vision och kultur: forskning om visionärt ledarskap och organisationskultur.
+- Formell och informell organisation: forskning om informella nätverk och inflytande.

@@ -1,0 +1,42 @@
+// Tips per kriterium: en övning i vardagen och något att läsa. Visas för de kriterier som är svagast.
+// Läsningen hänvisar till fördjupningskort, som i sin tur hänvisar till forskningsregistret.
+
+export interface Tips {
+  /** En liten övning att pröva i verkliga livet den här veckan. */
+  vardag: string;
+  /** Fördjupningskort att läsa. */
+  kort: string[];
+}
+
+export const tips: Record<string, Tips> = {
+  "F1.K1": {
+    vardag:
+      "Nästa gång du vill att något ska ändras: skriv ner vem som faktiskt kan ändra det, innan du säger något till någon annan.",
+    kort: ["kalla_trygghet"],
+  },
+  "F1.K2": {
+    vardag:
+      "När du för en fråga vidare den här veckan: säg en mening om vad du vet, en om vad du inte vet och en om när beslutet fattas.",
+    kort: ["kalla_trygghet"],
+  },
+  "F1.K3": {
+    vardag:
+      "När någon berättar något för dig som du vill föra vidare: fråga först hur den vill att det förs fram, och om den vill bli nämnd.",
+    kort: ["kalla_trygghet", "malkonflikt_skydda_synas"],
+  },
+  "F2.R1": {
+    vardag:
+      "Tänk på något du gjort nyligen som landade fel hos någon. Formulera i en mening vad du gjorde, utan ordet ”men”.",
+    kort: ["kalla_reparation"],
+  },
+  "F2.R2": {
+    vardag:
+      "I nästa samtal där något gått snett: ställ en fråga om vad det ledde till för den andra, och vänta tre sekunder längre än du brukar.",
+    kort: ["kalla_reparation"],
+  },
+  "F2.R3": {
+    vardag:
+      "När du lovar något den här veckan: säg ett klockslag eller en dag, och skriv in det i kalendern direkt.",
+    kort: ["kalla_konkreta_planer"],
+  },
+};

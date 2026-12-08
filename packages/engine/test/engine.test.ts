@@ -17,6 +17,7 @@ import {
   minne,
   paverkan,
   personHistorik,
+  svarighetFor,
   medals,
   questDone,
   relations,
@@ -554,5 +555,66 @@ describe("historik och minnen", () => {
     expect(m.bedomning.map((o) => o.crit)).toEqual(["K1", "K2"]);
     expect(m.efter.sceneId).toBe("b");
     expect(minne(meta, godkandVag, 99)).toBeNull();
+  });
+});
+
+describe("anpassad svårighet och förklarade reaktioner", () => {
+  const obs = (c: string, level: "visat" | "delvis" | "ej", crit = "K1") => ({
+    skill: "F1",
+    crit,
+    level,
+    why: "",
+    seq: 0,
+    scene: "x",
+    case: c,
+    mode: "ovning" as const,
+    supported: false,
+    basis: [],
+    clock: 0,
+    rules: "pilot-2",
+    attempt: 1,
+  });
+
+  it("lite underlag ger normal svårighet, ofta visat ger utmaning, sällan visat ger stöd", () => {
+    const s = newGame(meta).state;
+    expect(svarighetFor(meta, s)).toBe("normal");
+    s.observations = ["A", "B", "C", "D"].flatMap((c) => [obs(c, "ej"), obs(c, "delvis", "K2")]);
+    expect(svarighetFor(meta, s)).toBe("stod");
+    s.observations = ["A", "B", "C", "D"].flatMap((c) => [obs(c, "visat"), obs(c, "visat", "K2")]);
+    expect(svarighetFor(meta, s)).toBe("utmaning");
+  });
+
+  it("svårigheten bestäms när fallet börjar, ligger fast i fallet och syns i spelvyn med en förklaring", () => {
+    const g = replay(meta, godkandVag.slice(0, 3));
+    const v = view(meta, g);
+    expect(g.state.caseLevel.O1).toBe(v.svarighet);
+    expect(v.svarighetText.length).toBeGreaterThan(10);
+  });
+
+  it("en förtroendeförändring kan bära ett skäl och en källa, och historiken visar dem", () => {
+    const m2: Course = {
+      ...meta,
+      scenes: {
+        ...meta.scenes,
+        b: {
+          ...meta.scenes.b!,
+          choices: [
+            {
+              id: "ignorera",
+              label: "Strunta i Lin",
+              resolve: () => ({
+                effects: [{ t: "trust", who: "lin", d: -1, why: "Lin fick inget besked.", refs: ["60"] }],
+                next: "knut",
+              }),
+            },
+          ],
+        },
+      },
+    };
+    const g = replay(m2, [choose(0, "lova"), choose(1, "ignorera")]);
+    expect(personHistorik(m2, g.state, "lin").punkter[0]).toMatchObject({
+      why: "Lin fick inget besked.",
+      refs: ["60"],
+    });
   });
 });

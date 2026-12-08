@@ -20,5 +20,9 @@ export const ordlista: Record<string, string> = {
   ansvar: "Att namnge den egna handlingen konkret, utan att förklara bort den.",
   lyssna: "Att ge den andra möjlighet att beskriva vad handlingen ledde till.",
   hålla: "Att föreslå en uppföljning som går att genomföra, och sedan hålla den.",
+  stöd: "Svårighet: tydligare signaler och mer tid, eftersom du ännu sällan visat kriterierna självständigt.",
+  utmaning: "Svårighet: mer tvetydighet och mindre tid, eftersom du oftast visat kriterierna självständigt.",
+  "delat problem":
+    "Ett problem som ingen äger ensam. Det går inte att lösa åt de andra, bara att se till att allas delar kommer fram.",
   "med stöd": "Du använde en ledtråd eller gjorde om valet. Det räknas inte som självständigt visat.",
 };

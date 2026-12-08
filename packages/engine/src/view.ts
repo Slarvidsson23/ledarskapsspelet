@@ -1,6 +1,7 @@
 // Vad spelaren ser. Räknas fram ur tillståndet, både i webbläsaren och på servern.
 import { availableChoices, availableCompose, ctx, sceneOf, type Game } from "./state.ts";
-import { PLAYER, type Course, type Mode, type Observation, type Paragraph } from "./types.ts";
+import { SVARIGHET_TEXT } from "./assess.ts";
+import { PLAYER, type Svarighet, type Course, type Mode, type Observation, type Paragraph } from "./types.ts";
 
 export interface SceneView {
   seq: number;
@@ -13,6 +14,9 @@ export interface SceneView {
   perspective?: string;
   /** Försöket i fallet, från 1. */
   attempt: number;
+  /** Svårigheten i fallet och varför. */
+  svarighet: Svarighet;
+  svarighetText: string;
   clock: string;
   paragraphs: (Paragraph & { name?: string })[];
   choices: { id: string; label: string; detail?: string; minutes?: number }[];
@@ -65,6 +69,8 @@ export function view(course: Course, game: Game): SceneView {
     title: scene.title,
     perspective: scene.perspective ? name(scene.perspective) : undefined,
     attempt: s.attempts[scene.case] ?? 1,
+    svarighet: c.svarighet(),
+    svarighetText: SVARIGHET_TEXT[c.svarighet()],
     clock: course.clockLabel(s.clock),
     paragraphs: scene.body(c).map((p) => (p.who ? { ...p, name: name(p.who) } : p)),
     choices: availableChoices(course, s).map(({ id, label, detail, minutes }) => ({

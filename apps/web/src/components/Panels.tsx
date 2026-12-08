@@ -17,7 +17,7 @@ import {
 import { useState } from "react";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
-import { castOrder, course, evidence } from "@ledarskapsspelet/content";
+import { castOrder, course, evidence, tips } from "@ledarskapsspelet/content";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
   visat: "Visat",
@@ -209,7 +209,13 @@ export function Retro({
   );
 }
 
-export function Profile({ game }: { game: Game }) {
+export function Profile({
+  game,
+  dispatch,
+}: {
+  game: Game;
+  dispatch: (ev: EventInput) => Promise<string | null>;
+}) {
   const sums = summarize(course, game.state);
   const certs = certificates(course, game.state);
   return (
@@ -231,6 +237,7 @@ export function Profile({ game }: { game: Game }) {
           <p className="small">{s.skill.goal}</p>
           <Besked game={game} skill={s.skill.id} />
           <Matris game={game} skill={s.skill.id} />
+          <Vardag game={game} skillId={s.skill.id} dispatch={dispatch} />
           <table className="crits">
             <thead>
               <tr>
@@ -286,6 +293,44 @@ export function Profile({ game }: { game: Game }) {
         </div>
       ))}
     </section>
+  );
+}
+
+/** Tips för de kriterier som ännu inte är uppfyllda: en övning i verkliga livet och något att läsa. */
+function Vardag({
+  game,
+  skillId,
+  dispatch,
+}: {
+  game: Game;
+  skillId: string;
+  dispatch: (ev: EventInput) => Promise<string | null>;
+}) {
+  const sum = summarize(course, game.state).find((x) => x.skill.id === skillId);
+  if (!sum || sum.status === "godkand") return null;
+  const svaga = sum.crits.filter((c) => c.cases.length < sum.skill.requiredCases).slice(0, 2);
+  const t = svaga.map((c) => ({ c, t: tips[`${skillId}.${c.crit.id}`] })).filter((x) => x.t);
+  if (t.length === 0) return null;
+  return (
+    <details className="vardag">
+      <summary>Prova i vardagen</summary>
+      <ul>
+        {t.map(({ c, t }) => (
+          <li key={c.crit.id}>
+            <strong>
+              <Term>{c.crit.label}</Term>:
+            </strong>{" "}
+            {t!.vardag}
+          </li>
+        ))}
+      </ul>
+      <KortLista
+        ids={[...new Set(t.flatMap((x) => x.t!.kort))]}
+        game={game}
+        dispatch={dispatch}
+        rubrik="Läs mer"
+      />
+    </details>
   );
 }
 

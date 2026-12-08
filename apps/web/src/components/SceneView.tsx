@@ -4,6 +4,7 @@ import { course } from "@ledarskapsspelet/content";
 import { Composer } from "./Composer.tsx";
 import { Besked } from "./Panels.tsx";
 import { KortLista } from "./Kort.tsx";
+import { Term } from "./Term.tsx";
 
 interface Props {
   game: Game;
@@ -59,6 +60,16 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
         <div className="scene-meta">
           <span className="clock">{v.clock}</span>
           <span className={`badge mode-${v.mode}`}>{v.mode === "prov" ? "Prov" : "Övning"}</span>
+          {v.svarighet !== "normal" && (
+            <span className={`badge svar-${v.svarighet}`} title={v.svarighetText}>
+              <Term>{v.svarighet === "stod" ? "Stöd" : "Utmaning"}</Term>
+            </span>
+          )}
+          {course.cases?.[v.caseId]?.typ === "delat" && (
+            <span className="badge delat">
+              <Term>Delat problem</Term>
+            </span>
+          )}
           {v.attempt > 1 && (
             <span className="badge attempt">
               Försök {v.attempt}
@@ -159,6 +170,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
                   >
                     <span className="choice-label">{c.label}</span>
                     {c.detail && <span className="choice-detail">{c.detail}</span>}
+                    {v.knot && <Smakprov offerId={c.id} />}
                     {minutes(c.minutes) && <span className="choice-time">{minutes(c.minutes)}</span>}
                   </button>
                 </li>
@@ -270,5 +282,23 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
         </div>
       )}
     </article>
+  );
+}
+
+/** Smakprov på ett erbjudande: arena, falltyp och om det kan ge intyg, så att spelaren kan välja med öppna ögon. */
+function Smakprov({ offerId }: { offerId: string }) {
+  const o = course.offers.find((x) => x.id === offerId);
+  if (!o) return null;
+  const caseId = course.scenes[o.scene]?.case ?? "";
+  const info = course.cases?.[caseId];
+  const arena = course.arenas?.[info?.arena ?? ""];
+  const skill = course.skills[o.skill];
+  return (
+    <span className="smakprov">
+      {arena && <span className="arena">{arena.label}</span>}
+      {arena && !arena.intyg && <span className="arena">Övningsarena</span>}
+      {info?.typ === "delat" && <span className="arena">Delat problem</span>}
+      {skill && <span className="arena">{skill.label}</span>}
+    </span>
   );
 }

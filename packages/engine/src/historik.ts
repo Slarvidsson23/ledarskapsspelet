@@ -17,6 +17,9 @@ export interface PersonPunkt {
   cause?: string;
   /** Andra personer som talade i scenen. */
   present: string[];
+  /** Varför personen reagerade, och forskningen bakom, om innehållet anger det. */
+  why?: string;
+  refs?: string[];
   /** En tydlig vändning: stor förändring, eller förtroendet byter tecken. */
   vandning: boolean;
 }
@@ -49,6 +52,8 @@ export function personHistorik(course: Course, s: WorldState, who: string): Pers
         total,
         cause: val?.text,
         present: x.present,
+        why: x.why,
+        refs: x.refs,
         vandning: Math.abs(x.d) >= 2 || Math.sign(fore) !== Math.sign(total),
       };
     });

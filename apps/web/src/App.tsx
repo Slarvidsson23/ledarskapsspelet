@@ -63,6 +63,15 @@ export function App({ backend: injected }: { backend?: Backend }) {
         </div>
         {(playing || tab !== "spela") && (
           <nav aria-label="Vyer">
+            {tab !== "spela" && (
+              <button
+                className="tab tillbaka"
+                onClick={() => (history.length > 1 ? history.back() : goto("spela"))}
+                aria-label="Tillbaka till föregående vy"
+              >
+                ← Tillbaka
+              </button>
+            )}
             {tabs
               .filter(([t]) => playing || t === "spela" || t === "om")
               .map(([t, l]) => (
@@ -136,7 +145,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
             )}
             {status.kind === "playing" && tab === "profil" && (
               <>
-                <Profile game={status.game} />
+                <Profile game={status.game} dispatch={dispatch} />
                 <div className="panel quiet">
                   <h3>Omgången</h3>
                   <div className="row">

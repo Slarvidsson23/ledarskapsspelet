@@ -5,7 +5,17 @@
 // ett prov räknas som prov bara första gången (regler pilot-2). Fall i arenor utan intyg (familj, nära
 // relationer, självledarskap) är övning: de syns i profilen men räknas inte mot godkänt.
 import { RULES_VERSION } from "./versions.ts";
-import type { CritStatus, Course, Criterion, Level, Observation, Offer, Skill, WorldState } from "./types.ts";
+import type {
+  Svarighet,
+  CritStatus,
+  Course,
+  Criterion,
+  Level,
+  Observation,
+  Offer,
+  Skill,
+  WorldState,
+} from "./types.ts";
 
 const RANK: Record<Level, number> = { ej: 0, delvis: 1, visat: 2 };
 
@@ -287,3 +297,41 @@ export function forklara(course: Course, s: WorldState): Forklaring[] {
     };
   });
 }
+
+/**
+ * Svårigheten för nästa fall, utifrån det senaste försöket i varje fall. Med lite underlag: normal. Den som
+ * oftast visat självständigt får utmaning, den som sällan gjort det får stöd. Reglerna är en pilot och ska
+ * kalibreras; de visas för spelaren så att anpassningen går att förstå.
+ */
+export function svarighetFor(course: Course, s: WorldState): Svarighet {
+  const punkter = summarize(course, s).flatMap((x) => x.crits);
+  let visat = 0;
+  let totalt = 0;
+  for (const c of punkter) {
+    // Senaste försöket per fall för kriteriet.
+    const senaste = new Map<string, { a: number; ok: boolean }>();
+    for (const o of c.observations) {
+      const a = o.attempt ?? 1;
+      const p = senaste.get(o.case);
+      const ok = o.level === "visat" && !o.supported;
+      if (!p || a > p.a) senaste.set(o.case, { a, ok });
+      else if (a === p.a) p.ok &&= ok;
+    }
+    for (const v of senaste.values()) {
+      totalt++;
+      if (v.ok) visat++;
+    }
+  }
+  if (totalt < 4) return "normal";
+  const andel = visat / totalt;
+  if (andel < 0.35) return "stod";
+  if (andel >= 0.75 && totalt >= 6) return "utmaning";
+  return "normal";
+}
+
+export const SVARIGHET_TEXT: Record<Svarighet, string> = {
+  stod: "Stöd: fallet visar tydligare signaler och ger mer tid, eftersom du ännu sällan visat kriterierna självständigt.",
+  normal: "Normal svårighet.",
+  utmaning:
+    "Utmaning: fallet är mer tvetydigt och har mindre tid, eftersom du oftast har visat kriterierna självständigt.",
+};

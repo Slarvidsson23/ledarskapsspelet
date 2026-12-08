@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { paverkan, personHistorik, relations, summarize, type Game } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
-import { diplomniva, kategorier, nivaer } from "@ledarskapsspelet/ramverk";
+import { diplomniva, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
 import { Term } from "./Term.tsx";
 
 // Kategorisk palett i fast ordning (validerad mot ljus yta: CVD och normalseende godkända; kontrasten kräver
@@ -247,6 +247,23 @@ function Personer({ game, goto }: { game: Game; goto: (hash: string) => void }) 
                     <span>{x.sceneTitle}</span>
                   )}
                   {x.vandning && <span className="small"> · vändning</span>}
+                  {x.why && (
+                    <span className="varfor">
+                      {x.why}
+                      {x.refs && x.refs.length > 0 && (
+                        <span className="small">
+                          {" "}
+                          Stöd:{" "}
+                          {x.refs
+                            .map((r) => post(r))
+                            .filter((p) => p !== undefined)
+                            .map((p) => `${p.namn} (${p.upphov})`)
+                            .join("; ")}
+                          .
+                        </span>
+                      )}
+                    </span>
+                  )}
                   {x.present.length > 0 && (
                     <span className="small"> · i scenen: {x.present.map(name).join(", ")}</span>
                   )}
