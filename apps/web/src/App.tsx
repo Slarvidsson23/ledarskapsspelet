@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { course } from "@ledarskapsspelet/content";
 import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
 import { supabase } from "./lib/supabase.ts";
@@ -41,6 +41,20 @@ export function App({ backend: injected }: { backend?: Backend }) {
     else location.hash = hash;
   }, []);
   const setTab = (t: Tab) => goto(t);
+  // När vyn byts (också med webbläsarens bakåtknapp) flyttas fokus till vyns rubrik, så att tangentbord och
+  // skärmläsare hamnar i den nya vyn. Inte vid första visningen.
+  const forsta = useRef(true);
+  useEffect(() => {
+    if (forsta.current) {
+      forsta.current = false;
+      return;
+    }
+    const h = document.querySelector<HTMLElement>("main h2, main h1");
+    if (h) {
+      h.setAttribute("tabindex", "-1");
+      h.focus();
+    }
+  }, [route]);
   const playing = status.kind === "playing";
 
   const tabs: [Tab, string][] = [
@@ -53,7 +67,15 @@ export function App({ backend: injected }: { backend?: Backend }) {
 
   return (
     <div className="app">
-      <a className="skip" href="#main">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          // Flytta fokus till innehållet utan att ändra adressen, så att vyn bevaras vid omladdning.
+          e.preventDefault();
+          document.getElementById("main")?.focus();
+        }}
+      >
         Hoppa till innehållet
       </a>
       <header className="top">
@@ -88,7 +110,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
         )}
       </header>
 
-      <main id="main" className={playing && tab === "spela" ? "main with-side" : "main"}>
+      <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main with-side" : "main"}>
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         {tab === "om" && <About mode={backend.kind} />}
 
@@ -110,13 +132,24 @@ export function App({ backend: injected }: { backend?: Backend }) {
                   Din omgång startades med en tidigare version av innehållet. För att bedömningen ska gå att
                   återge fortsätter den inte i den nya versionen.
                 </p>
-                <button className="btn primary" onClick={() => abandon().then(() => start())}>
+                <button
+                  className="btn primary"
+                  onClick={() =>
+                    abandon()
+                      .then(() => start())
+                      .then(() => goto("spela"))
+                  }
+                >
                   Börja om
                 </button>
               </div>
             )}
             {status.kind === "none" && (
-              <Start onStart={(scene) => void start(scene)} busy={busy} mode={backend.kind} />
+              <Start
+                onStart={(scene) => void start(scene).then(() => goto("spela"))}
+                busy={busy}
+                mode={backend.kind}
+              />
             )}
             {status.kind === "playing" && tab === "spela" && (
               <>
@@ -147,7 +180,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
             )}
             {status.kind === "playing" && tab === "profil" && (
               <>
-                <Profile game={status.game} dispatch={dispatch} />
+                <Profile game={status.game} dispatch={dispatch} goto={goto} />
                 <div className="panel quiet">
                   <h3>Omgången</h3>
                   <div className="row">

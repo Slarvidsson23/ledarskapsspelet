@@ -461,7 +461,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
 
   const anpassad = scener.some((x) => x.includes("c.svarighet()"));
   const objekt = `{
-  info: { id: ${S(fallId)}, title: ${S(m.titel!)}, arena: ${S(m.arena!)}${m.ansvar ? `, ansvar: ${S(m.ansvar)}` : ""}${m.typ === "delat problem" ? `, typ: "delat"` : ""}${m["kärna"] ? `, karna: ${S(m["kärna"])}` : ""}${anpassad ? ", anpassad: true" : ""} },
+  info: { id: ${S(fallId)}, title: ${S(m.titel!)}, arena: ${S(m.arena!)}${m.ansvar ? `, ansvar: ${S(m.ansvar)}` : ""}${m.typ === "delat problem" ? `, typ: "delat"` : ""}${m["kärna"] ? `, karna: ${S(m["kärna"])}` : ""}${anpassad ? ", anpassad: true" : ""}${m.uppdrag ? `, uppdrag: ${S(m.uppdrag)}` : ""} },
   quest: ${quest},
   facts: { ${Object.entries(fall.fakta)
     .map(([k, v]) => `${S(k)}: ${S(v)}`)

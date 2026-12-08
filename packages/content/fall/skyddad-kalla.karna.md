@@ -8,6 +8,7 @@ etikett: Nytt prov: {{titel}}
 färdighet: F1
 kriterier: K1, K2, K3
 kärna: skyddad-kalla
+uppdrag: {{k_fornamn}} såg felet. {{b_fornamn}} kan stoppa {{beslutet}}, {{tidsgrans}}.
 ---
 
 // Kärna i variantbanken: Någon har sett ett fel i något en annan byggt. Den som kan stoppa beslutet är en

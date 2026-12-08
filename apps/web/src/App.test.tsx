@@ -75,4 +75,29 @@ describe("en genomspelning i webbläsaren", () => {
     history.back();
     expect(await screen.findByRole("heading", { name: "Återblick" })).toBeInTheDocument();
   });
+
+  it("tangentbord: hopplänken fokuserar innehållet utan att byta vy, och vybyte flyttar fokus till rubriken", async () => {
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    await user.click(await screen.findByRole("button", { name: "Börja" }));
+    await screen.findByRole("button", { name: /Be Erik ta upp Samiras fynd/ });
+    await user.click(screen.getByRole("button", { name: "Profil" }));
+    expect(await screen.findByRole("heading", { name: "Din profil" })).toHaveFocus();
+    // En tom profil leder till spelet, inte till ett prov.
+    expect(screen.getByRole("button", { name: /Börja kapitlet|Fortsätt spela/ })).toBeInTheDocument();
+    await user.click(screen.getByText("Hoppa till innehållet"));
+    expect(document.getElementById("main")).toHaveFocus();
+    expect(location.hash).toBe("#profil");
+    history.back();
+    expect(await screen.findByRole("heading", { name: "Rapporten till Hallbergs" })).toHaveFocus();
+  });
+
+  it("en ny omgång från en gammal länk till profilen landar i första scenen", async () => {
+    history.replaceState(null, "", "/#profil");
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    await user.click(await screen.findByRole("button", { name: "Börja" }));
+    expect(await screen.findByRole("button", { name: /Be Erik ta upp Samiras fynd/ })).toBeInTheDocument();
+    expect(location.hash).toBe("#spela");
+  });
 });

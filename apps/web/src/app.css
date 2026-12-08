@@ -1277,3 +1277,93 @@ textarea {
 .btn.hoppa {
   margin: 0.2rem 0 0 0.25rem;
 }
+
+/* Nästa steg, besked efter fall och tydligare karta */
+.senaste {
+  border: 1px solid #cfe3da;
+  background: #f3f9f6;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+}
+.senaste h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.senaste ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.senaste li.lv-visat {
+  color: #1d6b55;
+}
+.senaste li.lv-delvis {
+  color: #6b4a12;
+}
+.senaste li.lv-ej {
+  color: #8a1c2b;
+}
+.intyg-besked {
+  font-weight: 700;
+  color: #1d6b55;
+  margin: 0.5rem 0 0;
+}
+.rek-etikett {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1d6b55;
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+}
+.rek-etikett.andra {
+  color: #666;
+  margin-top: 1rem;
+}
+.rekommenderad .choice {
+  border-width: 2px;
+  border-color: #1d6b55;
+}
+.grund {
+  margin: 0.35rem 0 0;
+}
+.spelbara {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+}
+.spelbara li {
+  padding: 0.35rem 0;
+  font-size: 1rem;
+}
+.spelbara .ikon {
+  display: inline-block;
+  width: 1.2rem;
+  text-align: center;
+  font-weight: 700;
+}
+.spelbara li.st-godkand .ikon {
+  color: #1d6b55;
+}
+.spelbara li.st-pagar .ikon {
+  color: #6b4a12;
+}
+.segment {
+  font-size: 0.9rem;
+}
+main:focus {
+  outline: none;
+}
+h2[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus {
+  outline: 2px solid #257de0;
+  outline-offset: 4px;
+}
+.uppdrag {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+  color: #444;
+  border-left: 3px solid #1d6b55;
+  padding-left: 0.6rem;
+}

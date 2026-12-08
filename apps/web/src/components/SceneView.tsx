@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { bidrag, preview, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
+import { bidrag, preview, summarize, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
 import { Composer } from "./Composer.tsx";
 import { Besked } from "./Panels.tsx";
@@ -74,6 +74,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
           )}
           {v.attempt > 1 && <span className="badge attempt">Försök {v.attempt}</span>}
         </div>
+        {course.cases?.[v.caseId]?.uppdrag && <p className="uppdrag">{course.cases[v.caseId]!.uppdrag}</p>}
         {v.perspective && (
           <p className="perspektiv">
             Ur {v.perspective}s perspektiv. Den här scenen visar en följd av dina val och bedöms inte.
@@ -114,6 +115,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
         </aside>
       )}
 
+      {v.knot && <SenasteFallet game={game} />}
       {v.knot && (
         <div className="knot-status">
           <Besked game={game} kort />
@@ -158,8 +160,13 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
           <ul className={v.knot ? "choices knot" : "choices"}>
             {v.choices
               .filter((c) => !/^(sq|om|hoppa)-/.test(c.id))
-              .map((c) => (
-                <li key={c.id} className={v.knot ? "med-hoppa" : undefined}>
+              .map((c, i) => (
+                <li
+                  key={c.id}
+                  className={v.knot ? (i === 0 ? "med-hoppa rekommenderad" : "med-hoppa") : undefined}
+                >
+                  {v.knot && i === 0 && <p className="rek-etikett">Rekommenderat nästa steg</p>}
+                  {v.knot && i === 1 && <p className="rek-etikett andra">Andra vägar</p>}
                   <button
                     className="choice"
                     disabled={busy}
@@ -172,6 +179,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
                   </button>
                   {v.choices.some((x) => x.id === `hoppa-${c.id}`) && (
                     <button
+                      aria-label={`Hoppa över: ${c.label}`}
                       className="btn link small hoppa"
                       disabled={busy}
                       onClick={() => send({ kind: "choose", choice: `hoppa-${c.id}` })}
@@ -307,5 +315,55 @@ function Smakprov({ offerId, game }: { offerId: string; game: Game }) {
       {info?.typ === "delat" && <span className="arena">Delat problem</span>}
       {skill && <span className="arena">{skill.label}</span>}
     </span>
+  );
+}
+
+/**
+ * Besked direkt efter ett fall: vad som visades i det senaste fallet, om det var ett prov, och om en färdighet
+ * nu är godkänd. Så behöver spelaren inte gå till profilen för att se vad som hände.
+ */
+function SenasteFallet({ game }: { game: Game }) {
+  const obs = game.state.observations;
+  const sista = obs[obs.length - 1];
+  if (!sista) return null;
+  const caseId = sista.case;
+  const forsok = Math.max(...obs.filter((o) => o.case === caseId).map((o) => o.attempt ?? 1));
+  const iFallet = obs.filter((o) => o.case === caseId && (o.attempt ?? 1) === forsok);
+  const rank = { ej: 0, delvis: 1, visat: 2 } as const;
+  const perKrit = new Map<string, (typeof iFallet)[number]>();
+  for (const o of iFallet) {
+    const k = `${o.skill}.${o.crit}`;
+    const p = perKrit.get(k);
+    if (!p || rank[o.level] < rank[p.level]) perKrit.set(k, o);
+  }
+  const prov = sista.mode === "prov" && forsok === 1;
+  const sums = summarize(course, game.state);
+  const intyg = sums.filter((s) => s.status === "godkand" && iFallet.some((o) => o.skill === s.skill.id));
+  const ord = { visat: "visad", delvis: "delvis visad", ej: "inte visad än" } as const;
+  return (
+    <section className="senaste" aria-label="Det senaste fallet">
+      <h3>
+        {course.cases?.[caseId]?.title ?? caseId}
+        {prov ? " · prov" : " · övning"}
+      </h3>
+      <ul>
+        {[...perKrit.values()].map((o) => {
+          const crit = course.skills[o.skill]?.criteria.find((c) => c.id === o.crit);
+          return (
+            <li key={`${o.skill}.${o.crit}`} className={`lv-${o.level}`}>
+              <span aria-hidden="true">{o.level === "visat" ? "✓" : o.level === "delvis" ? "◐" : "○"} </span>
+              {crit?.label} {ord[o.level]}
+              {prov && o.level === "visat" && !o.supported ? " i prov" : ""}
+              {o.supported ? " med stöd" : ""}
+            </li>
+          );
+        })}
+      </ul>
+      {intyg.map((s) => (
+        <p key={s.skill.id} className="intyg-besked">
+          ✓ {s.skill.label}: godkänd · internt intyg utfärdat
+        </p>
+      ))}
+    </section>
   );
 }

@@ -2,7 +2,13 @@
 import type { FallFil } from "../fallfil.ts";
 
 export const fall_samira_tyst: FallFil = {
-  info: { id: "SQ1", title: "Samira har blivit tyst", arena: "naringsliv", ansvar: "samordnare" },
+  info: {
+    id: "SQ1",
+    title: "Samira har blivit tyst",
+    arena: "naringsliv",
+    ansvar: "samordnare",
+    uppdrag: "Frivilligt. Samira har blivit tyst sedan torsdagen.",
+  },
   quest: {
     id: "SQ1",
     kind: "reparera",

@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Nytt prov: Budgeten på årsmötet
 färdighet: F2
 kriterier: R1, R2, R3
+uppdrag: Du är ordförande. Budgeten var Ines arbete, men du presenterade den utan att nämna henne.
 ---
 
 // Reservprov för F2 (fas 3c). Två försvarbara vägar att reparera: rätta vem som gjorde arbetet, eller ge

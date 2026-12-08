@@ -9,6 +9,7 @@ etikett: Samira har blivit tyst
 varför: Samira säger mindre än förut. Relationen tog skada på torsdagen och har inte lagats.
 villkor: förtroende samira < 0
 slutscen: SQ1.slut
+uppdrag: Frivilligt. Samira har blivit tyst sedan torsdagen.
 ---
 
 // Ett frivilligt reparationsuppdrag. Erbjuds bara när förtroendet mellan spelaren och Samira är ansträngt.

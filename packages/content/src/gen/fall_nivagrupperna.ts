@@ -2,7 +2,13 @@
 import type { FallFil } from "../fallfil.ts";
 
 export const fall_nivagrupperna: FallFil = {
-  info: { id: "I1", title: "Nivågrupperna", arena: "idrott", ansvar: "samordnare" },
+  info: {
+    id: "I1",
+    title: "Nivågrupperna",
+    arena: "idrott",
+    ansvar: "samordnare",
+    uppdrag: "Du är lagledare, ideellt. Tobias äger listorna. De går ut till föräldrarna söndag klockan 18.",
+  },
   quest: undefined,
   facts: {
     i1_lofte_mira:

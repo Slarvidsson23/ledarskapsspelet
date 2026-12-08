@@ -36,11 +36,31 @@ function KategoriStaplar({ game }: { game: Game }) {
     const s = sums.find((x) => x.skill.niva === nivaId);
     return s ? s.status : "saknas";
   };
+  const ikon = { godkand: "✓", pagar: "◐", otillrackligt: "○", saknas: "–" } as const;
   return (
     <div className="chart">
+      <h3>Dina färdigheter</h3>
+      <ul className="spelbara">
+        {sums.map((s) => (
+          <li key={s.skill.id} className={`st-${s.status}`}>
+            <span aria-hidden="true" className="ikon">
+              {ikon[s.status]}
+            </span>{" "}
+            <strong>{s.skill.label}</strong> · {STATUS[s.status].label}
+            {s.skill.niva && (
+              <span className="small">
+                {" "}
+                · nivå {Number(s.skill.niva.slice(1))} i kategorin{" "}
+                {kategorier.find((k) => k.nivaer.includes(Number(s.skill.niva!.slice(1))))?.namn}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
       <h3>Kategorier och nivåer</h3>
       <p className="small">
-        En ruta per nivå i kompetensmodellen, i stegordning. De flesta nivåer saknar ännu innehåll.
+        Hela kompetensmodellen, en ruta per nivå i stegordning. ✓ godkänd, ◐ pågår, ○ inget underlag än, –
+        spelet saknar ännu uppgifter. Håll muspekaren över en ruta för nivåns namn.
       </p>
       <ul className="legend" aria-label="Förklaring">
         {Object.values(STATUS).map((s) => (
@@ -69,7 +89,7 @@ function KategoriStaplar({ game }: { game: Game }) {
                       aria-label={text}
                       role="img"
                     >
-                      {n.nr}
+                      <span aria-hidden="true">{ikon[status(n.id)]}</span>
                     </span>
                   );
                 })}

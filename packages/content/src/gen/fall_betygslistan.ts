@@ -2,7 +2,14 @@
 import type { FallFil } from "../fallfil.ts";
 
 export const fall_betygslistan: FallFil = {
-  info: { id: "X1", title: "Betygslistan", arena: "offentlig", ansvar: "informell", karna: "skyddad-kalla" },
+  info: {
+    id: "X1",
+    title: "Betygslistan",
+    arena: "offentlig",
+    ansvar: "informell",
+    karna: "skyddad-kalla",
+    uppdrag: "Nora såg felet. Rektor Maria fastställer betygen fredag klockan 12.",
+  },
   quest: undefined,
   facts: {
     x1_felet: "Betygsunderlaget i matte ger F till elever som hade rätt att göra om ett prov de missat.",

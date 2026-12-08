@@ -15,11 +15,43 @@ export const arenas: Record<string, ArenaInfo> = {
 
 /** Fallen som är skrivna direkt i TypeScript. Fall i skrivformatet anger sin arena själva. */
 export const handskrivnaFall: Record<string, CaseInfo> = {
-  S1: { id: "S1", title: "Leveransen på fredag", arena: "naringsliv", ansvar: "samordnare" },
-  P1: { id: "P1", title: "Exporten klockan 14.00", arena: "naringsliv", ansvar: "samordnare" },
-  P2: { id: "P2", title: "Schemat som beslutas i morgon", arena: "offentlig", ansvar: "samordnare" },
-  P3: { id: "P3", title: "Frågan som aldrig kom upp", arena: "naringsliv", ansvar: "medarbetare" },
-  P4: { id: "P4", title: "Analysen som blev din", arena: "naringsliv", ansvar: "informell" },
+  S1: {
+    id: "S1",
+    title: "Leveransen på fredag",
+    arena: "naringsliv",
+    ansvar: "samordnare",
+    uppdrag:
+      "Du samordnar leveransen men är inte chef. Lin äger beslutet. Rapporten ska till kunden klockan 15.00.",
+  },
+  P1: {
+    id: "P1",
+    title: "Exporten klockan 14.00",
+    arena: "naringsliv",
+    ansvar: "samordnare",
+    uppdrag:
+      "Du leder arbetslaget. Nadia, produktägare, kan stoppa publiceringen. Exporten publiceras 14.00.",
+  },
+  P2: {
+    id: "P2",
+    title: "Schemat som beslutas i morgon",
+    arena: "offentlig",
+    ansvar: "samordnare",
+    uppdrag: "Du samordnar införandet av schemat. Ylva beslutar om det i morgon klockan 08.00.",
+  },
+  P3: {
+    id: "P3",
+    title: "Frågan som aldrig kom upp",
+    arena: "naringsliv",
+    ansvar: "medarbetare",
+    uppdrag: "Du lovade ta med Petras fråga till planeringsmötet och glömde. Nu vill hon prata.",
+  },
+  P4: {
+    id: "P4",
+    title: "Analysen som blev din",
+    arena: "naringsliv",
+    ansvar: "informell",
+    uppdrag: "Du presenterade Karims analys som ”vi”. Nu vill han prata om torsdagen.",
+  },
 };
 
 /**

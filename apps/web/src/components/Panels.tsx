@@ -212,12 +212,25 @@ export function Retro({
 export function Profile({
   game,
   dispatch,
+  goto,
 }: {
   game: Game;
   dispatch: (ev: EventInput) => Promise<string | null>;
+  goto: (hash: string) => void;
 }) {
   const sums = summarize(course, game.state);
   const certs = certificates(course, game.state);
+  // En tom profil ska leda till spelet, inte rekommendera prov innan spelaren sett första scenen.
+  if (game.state.observations.length === 0)
+    return (
+      <section className="panel" aria-labelledby="profile-title">
+        <h2 id="profile-title">Din profil</h2>
+        <p className="lead">Här syns det du visar i fallen. Du har inte gjort några bedömda val än.</p>
+        <button className="btn primary" onClick={() => goto("spela")}>
+          {game.state.visited.length <= 1 ? "Börja kapitlet" : "Fortsätt spela"}
+        </button>
+      </section>
+    );
   return (
     <section className="panel" aria-labelledby="profile-title">
       <h2 id="profile-title">Din profil</h2>
@@ -412,12 +425,25 @@ function Diplom({ game }: { game: Game }) {
           <li key={d.diploma.id} className={`dipl-${d.status}`}>
             <strong>{d.diploma.label}</strong>{" "}
             <span className={`badge st-${d.status === "klart" ? "godkand" : "pagar"}`}>
-              {d.status === "klart" ? "Klart" : "Pågår"}
+              {d.status === "klart"
+                ? "Klart"
+                : (d.diploma.pending?.length ?? 0) > 0
+                  ? "Kan ännu inte slutföras i piloten"
+                  : "Pågår"}
             </span>
+            <p className="small grund">
+              {d.status === "klart"
+                ? `Grundas på: godkända färdigheter, visade i uppgifter i ${d.arenas.length} simulerade sammanhang (${d.arenas.map((a) => course.arenas?.[a]?.label ?? a).join(", ")}), med minst ett prov per kriterium.`
+                : "Kräver godkända färdigheter i alla kategorins nivåer på steget, visade i flera simulerade sammanhang."}{" "}
+              Ett internt intyg från en simulering. Det säger inget om hur du agerar i din arbetsvardag; det
+              kräver uppföljning där.
+            </p>
             {d.saknas.length > 0 && (
               <ul className="small">
                 {d.saknas.map((s) => (
-                  <li key={s}>{s}</li>
+                  <li key={s}>
+                    {s.replace(/: inget innehåll ännu\./, ": spelet saknar ännu uppgifter för den nivån.")}
+                  </li>
                 ))}
               </ul>
             )}

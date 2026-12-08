@@ -2,7 +2,14 @@
 import type { FallFil } from "../fallfil.ts";
 
 export const fall_lagerlistan_variant_md: FallFil = {
-  info: { id: "V3", title: "Lägerlistan", arena: "forening", ansvar: "informell", karna: "skyddad-kalla" },
+  info: {
+    id: "V3",
+    title: "Lägerlistan",
+    arena: "forening",
+    ansvar: "informell",
+    karna: "skyddad-kalla",
+    uppdrag: "Moa såg felet. Siv kan stoppa beställningen, i morgon klockan 10.",
+  },
   quest: undefined,
   facts: {
     v3_felet: "Deltagarlistan saknar allergiuppgifterna för två barn. Matbeställningen bygger på listan.",

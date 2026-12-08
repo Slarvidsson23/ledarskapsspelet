@@ -6,6 +6,7 @@ ansvar: samordnare
 erbjudande: kapitel
 etikett: Nytt kapitel: Nivågrupperna
 varför: Ett nytt sammanhang. Du är lagledare i en idrottsförening och ska genomföra ett beslut som någon annan har fattat. Diplomen kräver att förmågan visas i mer än en arena.
+uppdrag: Du är lagledare, ideellt. Tobias äger listorna. De går ut till föräldrarna söndag klockan 18.
 ---
 
 // Kapitel i idrottsarenan (fas 2). Prövar F1 (föra en invändning vidare) och F2 (reparera förtroende) i en ny

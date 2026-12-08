@@ -2,7 +2,13 @@
 import type { FallFil } from "../fallfil.ts";
 
 export const fall_erik_kaffe: FallFil = {
-  info: { id: "SQ2", title: "Kaffe med Erik", arena: "naringsliv", ansvar: "samordnare" },
+  info: {
+    id: "SQ2",
+    title: "Kaffe med Erik",
+    arena: "naringsliv",
+    ansvar: "samordnare",
+    uppdrag: "Frivilligt. Bygg förtroende med Erik innan nästa leverans.",
+  },
   quest: {
     id: "SQ2",
     kind: "buffra",

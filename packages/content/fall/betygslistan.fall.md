@@ -8,6 +8,7 @@ kärna: skyddad-kalla
 etikett: Nytt prov: Betygslistan
 färdighet: F1
 kriterier: K1, K2, K3
+uppdrag: Nora såg felet. Rektor Maria fastställer betygen fredag klockan 12.
 ---
 
 // Reservprov för F1 (fas 3c). Kort och nytt, för den som förbrukat sitt första prov. Tyngden ligger på

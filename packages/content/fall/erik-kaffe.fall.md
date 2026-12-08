@@ -9,6 +9,7 @@ etikett: Kaffe med Erik innan nästa leverans
 varför: Relationen med Erik är stabil. Det är ett bra läge att bygga förtroende inför nästa gång något går snett.
 villkor: förtroende erik >= 0
 slutscen: SQ2.slut
+uppdrag: Frivilligt. Bygg förtroende med Erik innan nästa leverans.
 ---
 
 // Ett frivilligt förebyggande uppdrag. Ingen bedömning: uppdraget är övning i att bygga förtroende i förväg.

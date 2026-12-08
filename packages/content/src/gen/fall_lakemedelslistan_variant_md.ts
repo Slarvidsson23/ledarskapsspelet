@@ -8,6 +8,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
     arena: "offentlig",
     ansvar: "informell",
     karna: "skyddad-kalla",
+    uppdrag: "Sara såg felet. Ulla kan stoppa att listan tas i bruk, i morgon klockan 07.",
   },
   quest: undefined,
   facts: {

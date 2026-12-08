@@ -7,6 +7,7 @@ typ: delat problem
 erbjudande: kapitel
 etikett: Nytt kapitel: Pappas kök
 varför: Familjearenan. Ett problem som ingen äger ensam: din pappa, dina syskon och kommunen. Övning och reflektion, inget intyg.
+uppdrag: Det är pappas liv. Ni syskon, pappa och kommunen har var sin del. Mötet om hjälp är torsdag klockan 10.
 ---
 
 // Kapitel i familjearenan (fas 3b). Falltypen delat problem: ingen äger problemet eller lösningen ensam.

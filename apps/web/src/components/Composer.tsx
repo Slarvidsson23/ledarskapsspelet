@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SceneView } from "@ledarskapsspelet/engine";
 
 interface Props {
@@ -12,11 +12,17 @@ interface Props {
 /** Spelaren sätter ihop sitt meddelande av delar. Inget är förvalt, så att inget alternativ signalerar rätt svar. */
 export function Composer({ compose, busy, preview, onSend, onCancel }: Props) {
   const [picks, setPicks] = useState<Record<string, string>>({});
+  const form = useRef<HTMLFormElement>(null);
+  // När byggaren öppnas hamnar fokus på första svarsalternativet, inte på sidan.
+  useEffect(() => {
+    form.current?.querySelector<HTMLInputElement>("input")?.focus();
+  }, []);
   const done = compose.slots.every((s) => picks[s.id]);
   const text = preview(picks);
 
   return (
     <form
+      ref={form}
       className="composer"
       onSubmit={(e) => {
         e.preventDefault();

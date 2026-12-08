@@ -2,7 +2,13 @@
 import type { FallFil } from "../fallfil.ts";
 
 export const fall_budgeten: FallFil = {
-  info: { id: "X2", title: "Budgeten på årsmötet", arena: "forening", ansvar: "fortroendevald" },
+  info: {
+    id: "X2",
+    title: "Budgeten på årsmötet",
+    arena: "forening",
+    ansvar: "fortroendevald",
+    uppdrag: "Du är ordförande. Budgeten var Ines arbete, men du presenterade den utan att nämna henne.",
+  },
   quest: undefined,
   facts: {
     x2_arsmotet:

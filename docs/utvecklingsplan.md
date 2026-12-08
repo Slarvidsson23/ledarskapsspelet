@@ -14,6 +14,7 @@ redan finns i spelet står under ”Gjort”.
 | 3b | Anpassning av svårighet efter försökshistoriken, tips på läsning och praktiska övningar per svagt kriterium, kapitel i familjearenan, falltypen delat problem, varför personer reagerar, tillbakaknapp, smakprov på kapitel | Gjort |
 | 3c | Reservprov (ett osett prov när det första är förbrukat), hoppa över förslag, vad varje förslag bidrar med (prov, övning, ny arena, övningsarena), omspel märkt som övning | Gjort |
 | 3d | Variantbank (kärnor och varianter i skrivformatet, omspel ger en ny variant), diagnostiskt startprov | Gjort |
+| 3d+ | Efter tioperspektivstestet: entydigt nästa steg (rekommenderat steg, besked direkt efter fallet, uppdragsrad, omstart landar i första scenen), fokus och tangentbord, tydligare intyg och diplom, tydligare utvecklingskarta | Gjort |
 | 3e | Flera fall samtidigt, fler kärnor (en per kriterium och färdighet), varianter i de roller som listas nedan | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |
@@ -68,6 +69,23 @@ vad du valde och vad det ledde till, med analys, evidens och läsning bredvid.
 **Rik information (fas 3).** Taggar på scener och kort (förmåga, arena, ämne), förklaringar vid muspekaren för
 begrepp och personer, ”relaterat” (andra fall och kort om samma sak), och navigering fram och tillbaka i
 återblicken. Allt ska också fungera med tangentbord och skärmläsare.
+
+## Inför en pilot (från tioperspektivstestet 2026-12-08)
+
+- **Validering av omdöme (före en pilot på egen hand).** En nybörjare och en erfaren deltagare tänker högt inför
+  samma dilemma, och två bedömare granskar svaren oberoende. Frågan är om deltagaren kan förklara *varför*
+  omständigheterna ändrar valet: när det är klokt att vänta, eskalera eller omförhandla ett löfte.
+- **Fler avvägningar med olika kostnader.** Två rimliga val som kostar olika i tid, relation eller
+  beslutskvalitet, som omförhandlingen med Samira på måndagen.
+- **Påverka systemet, inte bara individen.** En gren där spelaren föreslår ett säkrare sätt att lyfta avvikelser,
+  och nästa skift använder det (N15).
+- **Utvecklingssamtal efter scenen.** Spelaren formulerar vad personen bad om, vad spelaren själv antog och vad
+  som ska följas upp, och väljer ett litet beteende att pröva i ett riktigt möte.
+- **Jämför två strategier i återblicken**, och visa villkoret som avgör när vardera passar.
+- **En senare uppgift** några dagar efter fallet, för att se om färdigheten håller (spridd övning, post 96).
+- **Mobil:** scen, val och följd först; personer, fakta och löften i en panel. Meddelandebyggarens förhandsvisning
+  och skicka-knapp ska vara lätta att nå.
+- **Tillgänglighet:** revision med skärmläsare och mobil, som inte ingick i testet.
 
 ## Spelets upplägg
 

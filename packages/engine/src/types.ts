@@ -56,6 +56,8 @@ export interface CaseInfo {
   typ?: "delat";
   /** Kärnan i variantbanken. */
   karna?: string;
+  /** En rad om roll, uppgift och tidsgräns, som visas högst upp i fallets scener. */
+  uppdrag?: string;
   /** Fallet har text som ändras med svårigheten. Annars visas ingen svårighet för fallet. */
   anpassad?: boolean;
   /** Spelarens ansvarsnivå i fallet, t.ex. "samordnare". */

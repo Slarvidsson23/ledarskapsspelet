@@ -8,6 +8,7 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
     arena: "naringsliv",
     ansvar: "informell",
     karna: "skyddad-kalla",
+    uppdrag: "Amira såg felet. Hanna kan stoppa utskicket, i morgon klockan 09.",
   },
   quest: undefined,
   facts: {
