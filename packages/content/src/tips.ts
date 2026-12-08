@@ -54,4 +54,19 @@ export const tips: Record<string, Tips> = {
       "Skriv din ändring så kort att den får plats på en lapp, och bestäm en dag då ni tittar på om den används.",
     kort: ["kalla_rutiner", "kalla_konkreta_planer"],
   },
+  "F4.H1": {
+    vardag:
+      "Välj en sak ni ändrade för ett tag sedan. Ta reda på med en siffra och en fråga till någon som gör det om den fortfarande används.",
+    kort: ["kalla_halla"],
+  },
+  "F4.H2": {
+    vardag:
+      "När något har börjat glida: fråga vad som har ändrats sedan det infördes, innan du påminner om hur det ska vara.",
+    kort: ["kalla_halla"],
+  },
+  "F4.H3": {
+    vardag:
+      "Bestäm vem på plats som äger en rutin ni har, och skriv in en dag i kalendern då ni tittar på den igen.",
+    kort: ["kalla_halla", "kalla_konkreta_planer"],
+  },
 };

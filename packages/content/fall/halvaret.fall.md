@@ -1,0 +1,124 @@
+---
+fall: L1
+titel: Ett halvår senare
+arena: naringsliv
+ansvar: samordnare
+erbjudande: ovning
+etikett: Riktad övning: Ett halvår senare
+färdighet: F4
+kriterier: H1, H2, H3
+uppdrag: Rutinen för avvikelser infördes för ett halvår sedan. Lin undrar om den fortfarande fungerar.
+---
+
+// Övning för F4 (nivå 16). Fortsättning på Rutinen för avvikelser: rutinen har börjat glida. Valen har synliga
+// kostnader. Ingen väg är gratis.
+
+## person vera
+namn: Vera Lind
+roll: analytiker, ny sedan två månader
+mandat: Arbetar kvällar. Har aldrig hört talas om den delade listan.
+
+## fakta
+l1_glider: Den delade listan har fått två rader de senaste tre månaderna, mot tolv de första tre. Två avvikelser kom fram först hos kunden.
+l1_orsak: Nils har slutat. Ingen har berättat om listan för de nya på kvällsskiftet, och Lin har slutat gå igenom den varje fredag.
+
+## L1.start: Ett halvår senare
+läge: övning
+klocka: måndag vecka 28 09.15
+nytt fall: ja
+ledtråd: Hur vet du att den fungerar?
+kort: kalla_halla
+
+lin: ”Den där listan för avvikelser. Används den fortfarande? Jag har inte hört något klagomål.”
+
+### val kolla: Titta på hur många rader listan fått per månad, och fråga två på kvällsskiftet om de använder den
+detalj: Kostar en timme.
+tid: 60
+lär: du: l1_glider
+bedöm: F4.H1 visat: Du tog reda på det med både en siffra och dem som ska använda listan. Att ingen klagat säger inget om att den används.
+logg: Du räknade raderna i listan och frågade kvällsskiftet.
+nästa: L1.orsak
+
+### val anta: Svara Lin att den nog fungerar, eftersom ingen har klagat
+detalj: Kostar ingenting.
+bedöm: F4.H1 ej: Att ingen klagar är vad man ser både när en rutin fungerar och när ingen längre använder den.
+logg: Du svarade att den nog fungerar.
+nästa: L1.orsak
+
+### val paminn: Skicka en påminnelse till alla om att använda listan
+detalj: Kostar fem minuter.
+tid: 5
+bedöm: F4.H1 delvis: Påminnelsen kan hjälpa, men du vet inte om listan används eller varför den inte gör det.
+logg: Du skickade en påminnelse om listan.
+nästa: L1.orsak
+
+## L1.orsak: Varför den glider
+läge: övning
+klocka: onsdag vecka 28 20.00
+ledtråd: Vad har ändrats sedan rutinen infördes?
+kort: jamforelse_skarpa_justera
+
+[om vet du l1_glider] tanke: Två rader på tre månader. Två avvikelser hittades av kunden i stället.
+
+Du är kvar en kväll. Vera, som är ny, sitter två bord bort.
+
+### val fraga: Fråga Vera hur hon gör när något ser konstigt ut, och vad hon vet om listan
+detalj: Kostar en kvart, och Vera blir förvånad.
+tid: 15
+lär: du: l1_orsak
+bedöm: F4.H2 visat: Du frågade någon som var ny. Det var så du fick veta vad som ändrats: Nils har slutat, de nya har inte fått höra om listan, och fredagsgenomgången har somnat.
+logg: Du frågade Vera hur hon gör och vad hon vet om listan.
+nästa: L1.agarskap
+
+### val skarp: Skriv till alla att listan är obligatorisk och att den följs upp
+detalj: Kostar tio minuter.
+tid: 10
+bedöm: F4.H2 ej: Du skärpte kravet innan du visste varför listan inte används. De som aldrig hört talas om den får ett krav utan förklaring.
+logg: Du skrev att listan är obligatorisk.
+nästa: L1.agarskap
+
+### val kontroll: Lägg till en kontroll där Lin skriver under listan varje vecka
+detalj: Kostar Lin tjugo minuter i veckan.
+tid: 10
+bedöm: F4.H2 delvis: Kontrollen kan få fart på listan, men du vet inte varför den slutade användas. Om orsaken finns kvar glider den igen.
+logg: Du föreslog att Lin skriver under listan varje vecka.
+nästa: L1.agarskap
+
+## L1.agarskap: Vem som håller i den
+läge: övning
+klocka: fredag vecka 28 10.00
+ledtråd: Vem finns där listan används, och när tittar ni nästa gång?
+
+Lin har en kvart för listan på fredagens möte.
+
+[om vet du l1_orsak] vera: ”Om någon hade visat mig listan första veckan hade jag använt den. Jag kan visa den för nästa person som börjar.”
+
+### val lamna: Justera listan med kvällsskiftet, gör den till en punkt i introduktionen för nya, och låt Vera äga den med en genomgång med Lin första fredagen varje månad
+detalj: Kostar två timmar nu, och Lin måste lita på att Vera håller i den.
+tid: 120
+förtroende: lin +1 | Hon fick en plan med en ägare och ett datum, inte bara en påminnelse. | 75
+bedöm: F4.H3 visat: Rutinen justerades med dem som använder den, någon på plats äger den, och det finns ett datum för nästa uppföljning.
+logg: Du lät Vera äga listan, med introduktion för nya och en genomgång med Lin varje månad.
+nästa: L1.slut
+
+### val sjalv: Lova Lin att du själv går igenom listan varje fredag från och med nu
+detalj: Kostar dig en halvtimme varje vecka, och du är inte på kvällsskiftet.
+tid: 10
+bedöm: F4.H3 delvis: Det finns en uppföljning, men rutinen vilar återigen på en person som inte finns där den används. Det var så den gled förra gången.
+logg: Du lovade att själv gå igenom listan varje fredag.
+nästa: L1.slut
+
+### val stang: Föreslå att listan läggs ned, eftersom ingen använder den
+detalj: Kostar ingenting nu.
+tid: 5
+bedöm: F4.H3 ej: Listan slutade användas av skäl som går att åtgärda. Att lägga ned den tar bort den enda vägen kvällsskiftet hade.
+logg: Du föreslog att listan läggs ned.
+nästa: L1.slut
+
+## L1.slut: Efteråt
+läge: övning
+
+tanke: En förbättring som fungerade första halvåret kan glida utan att någon gör något fel. Det som håller den är någon på plats som äger den och ett datum då ni tittar igen.
+
+### val tillbaka: Tillbaka till knutpunkten
+nästa: knut

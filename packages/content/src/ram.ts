@@ -211,6 +211,35 @@ export const skills: Record<string, Skill> = {
       },
     ],
   },
+  F4: {
+    id: "F4",
+    label: "Få förbättringen att hålla",
+    goal: "Följer upp om en ändring används, tar reda på varför den glider innan kraven skärps, och justerar den med dem som använder den och med någon som äger den på plats.",
+    // Steg D i ramverkets diplomregler: tre fall per nivå, varav två prov.
+    requiredCases: 3,
+    requiredProv: 2,
+    niva: "N16",
+    criteria: [
+      {
+        id: "H1",
+        label: "Uppföljning",
+        lookFor:
+          "Tar reda på om ändringen används, med uppgifter och med dem som använder den, i stället för att anta det.",
+      },
+      {
+        id: "H2",
+        label: "Orsak",
+        lookFor:
+          "Söker varför ändringen glider, till exempel nya personer eller ändrade villkor, innan kraven skärps.",
+      },
+      {
+        id: "H3",
+        label: "Ägarskap",
+        lookFor:
+          "Justerar ändringen med dem som använder den och lämnar ägarskapet till någon som finns där den används, med en bestämd tid för nästa uppföljning.",
+      },
+    ],
+  },
 };
 
 /** Evidenskort: vad källan stödjer och vad som är manusantagande. Kopplade till kriterier och scener. */
@@ -271,7 +300,20 @@ export const evidence: EvidenceCard[] = [
     limits:
       "Ramverk för provdesign. Godkändregeln (två fall, varav ett prov) är ett pilotförslag att kalibrera.",
     design: "Varje val registrerar vad spelaren visste. Provfallen byter personer, mandat och tid.",
-    crits: ["F1.K1", "F1.K2", "F1.K3", "F2.R1", "F2.R2", "F2.R3", "F3.U1", "F3.U2", "F3.U3"],
+    crits: [
+      "F1.K1",
+      "F1.K2",
+      "F1.K3",
+      "F2.R1",
+      "F2.R2",
+      "F2.R3",
+      "F3.U1",
+      "F3.U2",
+      "F3.U3",
+      "F4.H1",
+      "F4.H2",
+      "F4.H3",
+    ],
   },
   {
     id: "E06",
@@ -284,5 +326,18 @@ export const evidence: EvidenceCard[] = [
     design:
       "Rutinfallen belönar att undersöka mönstret, att forma ändringen med dem som ska använda den och att göra den enkel och uppföljd. Nästa skift visar följden.",
     crits: ["F3.U1", "F3.U2", "F3.U3"],
+  },
+  {
+    id: "E07",
+    sources:
+      "Gollwitzer och Sheeran (genomförandeavsikter); Rogers (innovationsspridning); Argyris och Schön",
+    register: [75, 90, 82],
+    claim:
+      "Konkreta planer för när och var något ska göras hålls oftare. Arbetssätt som passar hur folk redan arbetar och som går att justera tas upp lättare.",
+    limits:
+      "Att förbättringar glider tillbaka när de vilar på en person eller när nya inte introduceras är ett vanligt mönster i förändringsarbete, men registret har ännu ingen post som mäter det. I manuset är det ett antagande.",
+    design:
+      "Fallen om att få förbättringen att hålla belönar att följa upp med uppgifter och användare, att söka orsaken innan kraven skärps, och att lämna ägarskapet till någon på plats med en bestämd uppföljning.",
+    crits: ["F4.H1", "F4.H2", "F4.H3"],
   },
 ];

@@ -362,6 +362,10 @@ describe("bedömningen går att slutföra", () => {
     "G2.start": { choice: "monster" },
     "G2.forslag": { choice: "natt_med" },
     "G2.slut": { choice: "tillbaka" },
+    "L1.start": { choice: "kolla" },
+    "L1.orsak": { choice: "fraga" },
+    "L1.agarskap": { choice: "lamna" },
+    "L1.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
@@ -369,22 +373,18 @@ describe("bedömningen går att slutföra", () => {
     for (let i = 0; i < 200 && !g.state.finished; i++) {
       const s = g.state;
       const v = view(course, g);
-      // Varianter i en kärna har samma val i varje variant: välj efter scenens namn utan fallets id.
-      const variant: Record<string, string> = {
-        start: "monster",
-        forslag: "med",
-        slut: "tillbaka",
+      // Varianter i en kärna har samma val i varje variant: välj efter kärnan och scenens namn utan fallets id.
+      const variant: Record<string, Record<string, string>> = {
+        rutin: { start: "monster", forslag: "med", slut: "tillbaka" },
+        halla: { start: "kolla", orsak: "fraga", agarskap: "lamna", slut: "tillbaka" },
       };
-      const kortNamn = s.scene.split(".")[1] ?? "";
+      const [fallId = "", kortNamn = ""] = s.scene.split(".");
+      const karna = course.cases?.[fallId]?.karna ?? "";
+      const val = /^V\d+$/.test(fallId) ? variant[karna]?.[kortNamn] : undefined;
       const drag =
         s.scene === "knut"
           ? { choice: v.choices[0]!.id }
-          : (bra[s.scene] ??
-            (/^V\d+\./.test(s.scene) &&
-            course.cases?.[s.scene.split(".")[0]!]?.karna === "rutin" &&
-            variant[kortNamn]
-              ? { choice: variant[kortNamn]! }
-              : undefined));
+          : (bra[s.scene] ?? (val ? { choice: val } : undefined));
       if (!drag) throw new Error(`Ingen strategi för ${s.scene}`);
       g = step(course, g, { kind: "choose", seq: s.seq, ...drag } as GameEvent);
     }
@@ -401,13 +401,14 @@ describe("bedömningen går att slutföra", () => {
         ["F1", "godkand"],
         ["F2", "godkand"],
         ["F3", "godkand"],
+        ["F4", "godkand"],
       ]);
       // Idrottskapitlet ger den andra arenan: diplomet i relationer blir klart. Påverka utan mandat saknar
       // fortfarande innehåll för nivå 12.
       expect(diplomas(course, g.state).map((d) => [d.diploma.id, d.status])).toEqual([
         ["C-paverkan", "pagar"],
         ["C-relationer", "klart"],
-        ["D-utveckling", "pagar"],
+        ["D-utveckling", "klart"],
       ]);
     }
   });

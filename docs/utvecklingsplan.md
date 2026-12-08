@@ -19,6 +19,7 @@ redan finns i spelet står under ”Gjort”.
 | 3e (del 2) | Efterarbete efter ett fall (vad personen bad om, vad du antog, vad som ska följas upp, något att pröva), jämförelser av två strategier i varje kärna, repetitioner några fall senare | Gjort |
 | 3e (del 3) | Färdigheten Ändra en återkommande rutin (F3, nivå 15) med övningen Rutinen för avvikelser, där nästa skift visar följden, och provet Nattens läkemedel. Synliga kostnader i valen. | Gjort |
 | 3e (del 4) | Kärnan rutin (F3) med varianterna Skyddsronden (skyddsombud), Felanmälningarna (bostadsrättsförening) och Matchdagen (idrott). F3 följer steg D: tre fall, varav två prov. Diplomet Stringent · Utveckla hur vi arbetar (väntar på nivå 16). | Gjort |
+| 3e (del 5) | Färdigheten Få förbättringen att hålla (F4, nivå 16): övningen Ett halvår senare och kärnan halla med Truckarna igen, Nattdoserna igen och Sommaren igen. Diplomet Stringent · Utveckla hur vi arbetar kan slutföras. | Gjort |
 | 3e | Flera fall samtidigt, fler kärnor (en per kriterium och färdighet), varianter i de roller som listas nedan | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |

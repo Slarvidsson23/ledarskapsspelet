@@ -178,4 +178,26 @@ export const cards: Record<string, Card> = {
     ],
     refs: ["90", "82"],
   },
+  kalla_halla: {
+    id: "kalla_halla",
+    kind: "kalla",
+    title: "När en förbättring glider",
+    text: [
+      "Konkreta planer för när och var något ska göras hålls oftare än allmänna föresatser. En uppföljning med ett datum är en sådan plan.",
+      "Arbetssätt som passar hur folk redan arbetar, och som de har kunnat justera, tas upp lättare. Det talar för att justera en rutin som glider, inte bara upprepa den.",
+      "Att förbättringar glider tillbaka när de vilar på en enda person, eller när nya medarbetare inte introduceras, är vanligt i förändringsarbete. Det är ett antagande i manuset: registret har ännu ingen post som mäter det.",
+    ],
+    refs: ["75", "90"],
+  },
+  jamforelse_skarpa_justera: {
+    id: "jamforelse_skarpa_justera",
+    kind: "jamforelse",
+    title: "Skärpa kraven eller justera rutinen",
+    text: [
+      "Att skärpa kraven passar när alla känner till rutinen, har förutsättningar att följa den och ändå väljer bort den. Det kostar lite tid, men kan kosta förtroende om förutsättningarna saknas.",
+      "Att justera rutinen passar när något har ändrats sedan den infördes: nya personer, andra tider, en person som slutat. Det kostar mer tid nu.",
+      "Villkoret som avgör är varför den glider. Därför går det inte att välja innan man har frågat.",
+    ],
+    refs: ["82", "90"],
+  },
 };
