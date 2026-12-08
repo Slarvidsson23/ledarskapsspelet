@@ -75,6 +75,58 @@ vad du valde och vad det ledde till, med analys, evidens och läsning bredvid.
 begrepp och personer, ”relaterat” (andra fall och kort om samma sak), och navigering fram och tillbaka i
 återblicken. Allt ska också fungera med tangentbord och skärmläsare.
 
+## Från omtestet av nivå 15 och 16 (version 2026-12-08.12)
+
+Testet gav två interna intyg (nivå 15 och 16) och diplomet *Utveckla hur vi arbetar*. Fokusproblemen från förra
+testet var rättade. Bedömning: använd versionen i en modererad pilot. Före en bredare lansering: mer varierade
+prov, enklare väg genom rekommendationerna och ett komplett prov på mobil och med tangentbord.
+
+### Prioriteringar med acceptanstest
+
+| Prio | Vad | Klart när |
+| --- | --- | --- |
+| 1 | **Variera de avancerade proven.** I dag följer rutinproven en tydlig svarsföljd, så en mönsterläsare kan välja som en skicklig spelare. Bygg ett prov där tidsramen kräver en snabb provisorisk lösning och ett där ett återkommande fel motiverar bred förankring. Minst två alternativ ska vara rimliga under olika villkor. Byt ordning på besluten i något prov, eller låt spelaren välja mellan två bra arbetssätt och motivera villkoret. | En deltagare kan förklara vad som gjorde alternativet lämpligt. Testerna visar att samma val bedöms olika när villkoret ändras. |
+| 2 | **En tydlig väg genom knutpunkten.** Den första rekommendationen ska ha eget utrymme och en motivering som knyter an till spelarens mål. Övriga övningar, arenor och sidouppdrag ligger under en sekundär rubrik. **Ångra direkt** efter Hoppa över, och en synlig väg tillbaka till uppskjutna uppgifter (i testet försvann Pappas kök utan återställning). | Hoppa över, återställ, ladda om och fortsätt utan att förlora läget. |
+| 3 | **Verklig första start och mobil.** Ny anonym identitet, både Börja och startprovet, gammal direktlänk, omladdning. Mobil vid 320 och 390 CSS-pixlar, tangentbord och en faktisk skärmläsare. | Inga hinder i något av flödena. |
+| 4 | **Mät vad utbildningen påverkar.** Tänka högt med olika erfarenhet, två oberoende bedömare, ett osett uppföljningsfall och, för slutsatser om arbetsvardagen, en konkret efterföljande arbetshändelse. Se `docs/valideringsstudie.md`. | Samstämmighet och skillnad mellan grupper enligt studiens gränser. |
+
+### Fel och detaljer att rätta
+
+- **Kontrast:** vit symbol mot provets gröna ruta mättes till omkring 3,03:1. Höj kontrasten.
+- **Kompetenskartan:** nivånamnen nås bara med muspekaren. Gör dem åtkomliga med tangentbord och beröring.
+- **Första skärmen:** första valet ligger under skärmkanten. Lägg en diskret *Gå till valen* nära uppdragsraden.
+- **Smal skärm:** långa svarsalternativ. Visa åtgärdens rubrik, tidskostnad och följd var för sig, i ett kompakt
+  lägeskort.
+
+### Idéer per perspektiv
+
+- **Erfaren ledare:** dra ut avvägningen i första kapitlet. Faktakontrollen gav bättre fakta men väntan fick lägre
+  bedömning. Visa när två minuter för ett preliminärt besked hjälper och när ett obekräftat larm vore för
+  kostsamt.
+- **Organisationsteori:** låt spelaren skilja ett fel som upprepas från en engångshändelse. Ett scenario där fler
+  avvikelser kan betyda att fler vågar rapportera.
+- **Ledarskapsutveckling:** ett nästa steg i praktiken, till exempel en överlämning som deltagaren provar vid ett
+  skiftbyte på jobbet och följer upp med mottagaren. Knyt träningen till en konkret utmaning i arbetet
+  (erfarenhetsbaserad utveckling, Center for Creative Leadership; granskarens tillämpning).
+- **Psykologiskt perspektiv:** i nivå 16 ska den nya kollegan kunna tacka nej till ägarskap eller be om stöd.
+  Följ upp vad som hjälpte den nya ägaren att lyckas.
+- **Pedagog:** se prio 1. Mönsterläsning är den största risken för provens giltighet.
+- **UX:** ett förstahandsval med motivering mot spelarens mål; resten sekundärt.
+- **Grafiker:** behåll den korta lägesbilden och textbeskedet efter prov. Färg förstärker text, ersätter den inte.
+  Den som bara vill fortsätta behöver en tydlig primär knapp.
+
+### Ett dilemma till nästa prov
+
+En rapporteringslista blir nästan tom efter ett chefsbyte, men natt- eller kvällsskiftet beskriver fortfarande
+problem. Gruppen kan byta kanal, stärka introduktionen eller pröva om minskningen speglar bättre kvalitet. Två
+rimliga alternativ och ett nytt faktum som ändrar vilket som passar bäst. Passar nivå 16 och prio 1.
+
+### Källor granskaren hänvisade till
+
+Center for Creative Leadership om erfarenhetsbaserad utveckling; Reason om system, fel och barriärer (registret,
+post 89); Edmondson om psykologisk trygghet och lärandebeteende (post 22); Mislevy, Almond och Lukas om
+Evidence-Centered Design (post 100); W3C, WCAG 2.2.
+
 ## Inför en pilot (från tioperspektivstestet 2026-12-08)
 
 - **Validering av omdöme (före en pilot på egen hand).** Upplägg och bedömningsmall i `docs/valideringsstudie.md`. En nybörjare och en erfaren deltagare tänker högt inför
