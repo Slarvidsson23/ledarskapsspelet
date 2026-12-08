@@ -78,7 +78,7 @@ läge: prov
 
 [om vet du g5_logg] tanke: Kylrummet har inte haft fel temperatur på åtta år. I natt var det strömavbrott i hela kvarteret i fyra timmar.
 
-Daniel vill ha ett förslag.
+Daniel står kvar i dörren till kylrummet med temperaturpärmen under armen. Han vill ha ett förslag.
 
 ### val tillfallig: En tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer
 om: vet du g5_logg

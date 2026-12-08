@@ -40,7 +40,7 @@ läge: prov
 klocka: onsdag 15.40
 nytt fall: ja
 
-Du är förstelärare på en högstadieskola. Nora kommer in i arbetsrummet med datorn.
+Du är förstelärare på en högstadieskola. Nora kommer in i arbetsrummet med datorn uppfälld på underarmen och stänger dörren efter sig.
 
 nora: ”Titta här. Alla som var sjuka på provet och skulle göra om det har fått F i underlaget. Formeln räknar en tom ruta som noll.”
 

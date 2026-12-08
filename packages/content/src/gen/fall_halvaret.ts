@@ -56,6 +56,22 @@ export const fall_halvaret: FallFil = {
               },
             ]
           : []),
+        ...(c.flag("pn1_beslut") === "skrev"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Nils sista rad i listan var en överlämning: ”Den här kolumnen är viktigast. Osäker räcker. /Nils.”",
+              },
+            ]
+          : []),
+        ...(c.flag("pn1_beslut") === "vantade"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Nils slutade i augusti utan att säga varför. Under hans tangentbord låg tre lappar.",
+              },
+            ]
+          : []),
         ...(c.flag("pe1_beslut") === "dela"
           ? [
               {
@@ -142,7 +158,9 @@ export const fall_halvaret: FallFil = {
               },
             ]
           : []),
-        { text: "Du är kvar en kväll. Vera, som är ny, sitter två bord bort." },
+        {
+          text: "Du är kvar en kväll. Vera, som är ny, sitter två bord bort med introduktionsdokumentet utskrivet och fullt av gula markeringar.",
+        },
       ],
       choices: [
         {

@@ -161,7 +161,9 @@ export const fall_kylrummet_restaurang: FallFil = {
               },
             ]
           : []),
-        { text: "Daniel vill ha ett förslag." },
+        {
+          text: "Daniel står kvar i dörren till kylrummet med temperaturpärmen under armen. Han vill ha ett förslag.",
+        },
       ],
       choices: [
         {

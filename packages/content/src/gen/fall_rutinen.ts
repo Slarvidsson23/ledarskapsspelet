@@ -60,7 +60,10 @@ export const fall_rutinen: FallFil = {
               },
             ]
           : []),
-        { kind: "tanke" as const, text: "Du har en full vecka redan." },
+        {
+          kind: "tanke" as const,
+          text: "Kalendern är redan full. Du ser den framför dig medan hon pratar, ruta för ruta.",
+        },
       ],
       choices: [
         {
@@ -251,7 +254,7 @@ export const fall_rutinen: FallFil = {
               },
             ]
           : []),
-        { text: "Lin har tio minuter för förslaget." },
+        { text: "Lin har tio minuter för förslaget. Överst på hennes block står ”rutin?”, med frågetecken." },
       ],
       choices: [
         {

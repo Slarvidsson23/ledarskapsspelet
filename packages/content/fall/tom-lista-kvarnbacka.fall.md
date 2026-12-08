@@ -71,9 +71,11 @@ läge: prov
 
 [om vet du g3_kv] vera: ”Vi slutade skriva. Ingen svarade efter att Lin slutade, så det kändes meningslöst.”
 
+[om vet du g3_kv och l1_agarskap_vera] vera: ”Jag visar fortfarande listan för alla nya. Men de frågar varför de ska skriva när ingen läser.”
+
 [om vet du g3_klag] tanke: Kundklagomålen om fel i rapporterna har ökat från två till sju i månaden sedan chefsbytet.
 
-Johan vill ha ett beslut.
+Johan har redan öppnat appens beställningssida i en flik. Han vill ha ett beslut.
 
 ### val introduktion: Behåll listan men gör om introduktionen: alla nya får den visad första veckan, och någon svarar på varje rad inom en vecka
 om: vet du g3_klag

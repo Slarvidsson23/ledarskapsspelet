@@ -138,7 +138,11 @@ export const fall_budgeten: FallFil = {
       case: "X2",
       title: "Vad det betydde",
       mode: "prov",
-      body: () => [{ text: "Ines tittar på dig en stund innan hon säger något." }],
+      body: () => [
+        {
+          text: "Ines har sitt kollegieblock med sig men öppnar det inte. Hon tittar på dig en stund innan hon säger något.",
+        },
+      ],
       choices: [
         {
           id: "fraga",

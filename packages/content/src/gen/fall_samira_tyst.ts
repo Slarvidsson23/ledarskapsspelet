@@ -39,7 +39,7 @@ export const fall_samira_tyst: FallFil = {
       hint: "Vad gjorde du själv i torsdags? Börja där, inte i hur Samira verkar må.",
       body: (c) => [
         {
-          text: "Måndagsmötet är slut. Erik gick igenom veckans leveranser. Samira satt längst bort och sa ingenting.",
+          text: "Måndagsmötet är slut. Erik gick igenom veckans leveranser i tjugo minuter. Samira satt längst bort, med anteckningsblocket uppslaget på en tom sida.",
         },
         {
           kind: "tanke" as const,
@@ -120,7 +120,9 @@ export const fall_samira_tyst: FallFil = {
       mode: "ovning",
       cards: ["myt_7_38_55"],
       body: () => [
-        { text: "Ni sätter er i det lilla mötesrummet. Samira lägger händerna på bordet och väntar." },
+        {
+          text: "Ni sätter er i det lilla mötesrummet. Samira lägger händerna platt på bordet, som inför ett besked.",
+        },
         { who: "samira", text: "”Vad gäller det?”" },
       ],
       choices: [
@@ -250,12 +252,7 @@ export const fall_samira_tyst: FallFil = {
             ]
           : []),
         ...(c.is("sq1_lyssnade")
-          ? [
-              {
-                kind: "tanke" as const,
-                text: "Det var det hon behövde säga. Det får följder långt efter torsdagen.",
-              },
-            ]
+          ? [{ kind: "tanke" as const, text: "Hon säger det till bordet, inte till dig." }]
           : []),
         ...(!c.is("sq1_lyssnade") ? [{ text: "Samira ser på klockan." }] : []),
         {
@@ -393,7 +390,7 @@ export const fall_samira_tyst: FallFil = {
         ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "sjalv"
           ? [
               {
-                text: "På måndagen tar Samira upp momsfelet själv. Hon pratar i två minuter och svarar på Eriks frågor. Efteråt säger hon att kvarten innan hjälpte.",
+                text: "På måndagen tar Samira upp momsfelet själv. Hon pratar i två minuter och svarar på Eriks frågor. Efteråt stannar hon i din dörr. ”Kvarten innan. Den hjälpte.” Sedan är hon borta innan du hinner svara.",
               },
             ]
           : []),

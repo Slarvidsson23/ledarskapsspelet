@@ -1,0 +1,155 @@
+---
+fall: {{id}}
+titel: {{titel}}
+arena: {{arena}}
+ansvar: {{ansvar}}
+erbjudande: prov
+etikett: Nytt prov: {{titel}}
+färdighet: F2
+kriterier: R1, R2, R3
+kärna: brutet-lofte
+uppdrag: {{uppdrag}}
+---
+
+// Kärna i variantbanken: Du lovade ett besked till en viss tid och hörde inte av dig. Två försvarbara vägar att
+// reparera: ett besked på fast tid, även när svaret är ”inte klart än”, eller en direkt väg till den som vet.
+// Det personen berättar om vad hon behövde avgör vilken som hjälper mest. Prövar F2 (ansvar, lyssna, hålla) på
+// samma villkor i varje variant.
+
+## person {{p}}
+namn: {{p_namn}}
+roll: {{p_roll}}
+mandat: {{p_mandat}}
+
+## fakta
+{{id_lc}}_lofte: {{lofte_fakta}}
+{{id_lc}}_behov: {{behov_fakta}}
+
+## {{id}}.start: {{scen1}}
+läge: prov
+klocka: {{klocka_start}}
+nytt fall: ja
+
+{{intro}}
+
+{{p}}: {{p_oppning}}
+
+[om omspel] tanke: Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.
+
+[om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
+
+### val namnge: {{val_namnge}}
+lär: du: {{id_lc}}_lofte
+förtroende: {{p}} +1 | Hon fick höra vad du lovade och att du inte höll det, utan bortförklaring. | 60
+bedöm: F2.R1 visat: Du sa vad du lovade, när, och att du inte höll det, utan att förklara bort det.
+logg: Du sa till {{p_fornamn}} vad du lovade och att du inte höll det.
+nästa: {{id}}.lyssna
+
+### val miss: {{val_miss}}
+lär: du: {{id_lc}}_lofte
+bedöm: F2.R1 delvis: Du tar upp det, men säger inte vad du lovade eller att du inte höll det. {{p_fornamn}} får själv fylla i.
+logg: Du sa att det blev rörigt.
+nästa: {{id}}.lyssna
+
+### val forklara: {{val_forklara}}
+lär: du: {{id_lc}}_lofte
+förtroende: {{p}} -1 | Hon fick höra varför, men inte att du såg vad det kostade henne. | 60
+bedöm: F2.R1 ej: Skälet kan vara sant, men det används för att slippa ansvaret. {{p_fornamn}} får försvara sig mot omständigheterna i stället för att bli lyssnad på.
+logg: Du förklarade varför du inte hann.
+nästa: {{id}}.lyssna
+
+## {{id}}.lyssna: Vad väntan kostade
+läge: prov
+
+{{tystnad}}
+
+### val fraga: Fråga vad väntan ledde till för henne, och vänta på svaret
+tid: 5
+lär: du: {{id_lc}}_behov
+bedöm: F2.R2 visat: Du frågade efter följden och lät henne svara. Det var då hon sa vad hon egentligen behövde.
+logg: Du frågade {{p_fornamn}} vad väntan ledde till.
+nästa: {{id}}.forslag
+
+### val lova: Säg att det inte ska hända igen
+tid: 1
+bedöm: F2.R2 ej: Löftet kommer innan du vet vad det förra kostade. {{p_fornamn}} får inte berätta vad väntan ledde till.
+logg: Du sa att det inte ska hända igen.
+nästa: {{id}}.forslag
+
+## {{id}}.forslag: Hur det blir nu
+läge: prov
+
+[om vet du {{id_lc}}_behov] {{p}}: {{p_behov}}
+
+[om inte vet du {{id_lc}}_behov] {{p_fornamn}} väntar på vad du föreslår.
+
+Två förslag är rimliga.
+
+### val fast_tid: {{val_fast_tid}}
+tid: 2
+sätt: {{id_lc}}_forslag = fast_tid
+logg: Du föreslog ett besked på fast tid, även när svaret inte är klart.
+nästa: {{id}}.senare
+
+### val direkt: {{val_direkt}}
+tid: 2
+sätt: {{id_lc}}_forslag = direkt
+logg: Du föreslog en direkt väg till den som vet.
+nästa: {{id}}.senare
+
+## {{id}}.senare: {{scen_senare}}
+läge: prov
+klocka: {{klocka_senare}}
+
+[om {{id_lc}}_forslag = fast_tid] notis: {{notis_fast_tid}}
+
+[om {{id_lc}}_forslag = direkt] notis: {{notis_direkt}}
+
+{{stress}}
+
+### val hall_fast_ovetande: {{hall_fast_tid}}
+om: {{id_lc}}_forslag = fast_tid och inte vet du {{id_lc}}_behov
+tid: 3
+sätt: {{id_lc}}_holl
+förtroende: {{p}} +1 | Beskedet kom på utsatt tid.
+bedöm: F2.R3 visat: Du höll en konkret överenskommelse på utsatt tid, en dag när svaret inte var klart och det var lätt att vänta.
+logg: Du skickade beskedet på utsatt tid.
+nästa: {{id}}.slut
+
+### val hall_fast: {{hall_fast_tid}}
+om: {{id_lc}}_forslag = fast_tid och vet du {{id_lc}}_behov
+tid: 3
+sätt: {{id_lc}}_holl
+bedöm: F2.R3 delvis: Du höll det du lovade på utsatt tid. Men {{p_fornamn}} hade sagt vad hon behövde, och det var inte ett besked från dig.
+logg: Du skickade beskedet på utsatt tid.
+nästa: {{id}}.slut
+
+### val hall_direkt: {{hall_direkt}}
+om: {{id_lc}}_forslag = direkt
+tid: 5
+sätt: {{id_lc}}_holl
+förtroende: {{p}} +1 | Det du lovade blev av, och det var det hon själv bett om.
+bedöm: F2.R3 visat: Du höll en konkret överenskommelse i tid. Den gav {{p_fornamn}} det hon själv sagt att hon behövde.
+logg: Du ordnade den direkta vägen.
+nästa: {{id}}.slut
+
+### val senare: Vänta tills du har ett riktigt svar att ge
+förtroende: {{p}} -1 | Det andra löftet hölls inte heller.
+bedöm: F2.R3 ej: Det var just väntan på ett riktigt svar som bröt det första löftet. Att vänta igen gör överenskommelsen till ett löfte som inte hölls.
+logg: Du väntade tills du hade ett riktigt svar.
+nästa: {{id}}.slut
+
+## {{id}}.slut: Efteråt
+läge: prov
+kort: jamforelse_vanta_eskalera
+
+[om {{id_lc}}_holl och {{id_lc}}_forslag = direkt] {{utfall_direkt}}
+
+[om {{id_lc}}_holl och {{id_lc}}_forslag = fast_tid] {{utfall_fast_tid}}
+
+[om inte {{id_lc}}_holl] {{utfall_inget}}
+
+tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+
+### val tillbaka: Tillbaka till knutpunkten
+nästa: knut

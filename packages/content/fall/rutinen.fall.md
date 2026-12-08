@@ -36,7 +36,7 @@ lin: ”Det där med oktoberfelet. Jag vill inte att det hänger på tur nästa 
 
 [om pl1_beslut = slappa] lin: ”Ni som gör jobbet vet bäst hur det ska se ut. Jag vill bara veta när det är bestämt.”
 
-tanke: Du har en full vecka redan.
+tanke: Kalendern är redan full. Du ser den framför dig medan hon pratar, ruta för ruta.
 
 ### val monster: Gå igenom det senaste halvårets leveranser och se hur avvikelser kom fram
 detalj: Kostar en förmiddag.
@@ -110,7 +110,7 @@ ledtråd: Vad behöver den som är osäker, klockan åtta en kväll?
 
 [om g1_tillsammans] nils: ”Jag är aldrig med på måndagsmötet. Om det bara finns där når det inte mig.”
 
-Lin har tio minuter för förslaget.
+Lin har tio minuter för förslaget. Överst på hennes block står ”rutin?”, med frågetecken.
 
 ### val punkt: En fast fråga först på måndagsmötet, ”Har någon sett något som inte stämmer?”, och en delad lista där man kan skriva även om man är osäker. Lin går igenom listan varje fredag.
 detalj: Kostar fem minuter i veckan för Lin.

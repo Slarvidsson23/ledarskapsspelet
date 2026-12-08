@@ -33,6 +33,10 @@ lin: ”Den där listan för avvikelser. Används den fortfarande? Jag har inte 
 
 [om ps1_beslut = rosten] tanke: Samira skriver nästan aldrig i listan längre. Hon tar upp saker direkt på mötena. Det syns inte i listan, och det är inte ett problem.
 
+[om pn1_beslut = skrev] tanke: Nils sista rad i listan var en överlämning: ”Den här kolumnen är viktigast. Osäker räcker. /Nils.”
+
+[om pn1_beslut = vantade] tanke: Nils slutade i augusti utan att säga varför. Under hans tangentbord låg tre lappar.
+
 [om pe1_beslut = dela] tanke: Nils lärde sig källtabellerna av Erik i höstas. När Nils slutade tog han en del av det med sig.
 
 ### val kolla: Titta på hur många rader listan fått per månad, och fråga två på kvällsskiftet om de använder den
@@ -64,7 +68,7 @@ kort: jamforelse_skarpa_justera
 
 [om vet du l1_glider] tanke: Två rader på tre månader. Två avvikelser hittades av kunden i stället.
 
-Du är kvar en kväll. Vera, som är ny, sitter två bord bort.
+Du är kvar en kväll. Vera, som är ny, sitter två bord bort med introduktionsdokumentet utskrivet och fullt av gula markeringar.
 
 ### val fraga: Fråga Vera hur hon gör när något ser konstigt ut, och vad hon vet om listan
 detalj: Kostar en kvart, och Vera blir förvånad.

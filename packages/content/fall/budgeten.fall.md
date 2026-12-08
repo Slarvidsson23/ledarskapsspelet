@@ -59,7 +59,7 @@ nästa: X2.lyssna
 ## X2.lyssna: Vad det betydde
 läge: prov
 
-Ines tittar på dig en stund innan hon säger något.
+Ines har sitt kollegieblock med sig men öppnar det inte. Hon tittar på dig en stund innan hon säger något.
 
 ### val fraga: Fråga vad det betydde för henne, och vänta på svaret
 tid: 5

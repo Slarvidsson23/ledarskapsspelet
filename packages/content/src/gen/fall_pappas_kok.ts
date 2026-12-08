@@ -386,7 +386,7 @@ export const fall_pappas_kok: FallFil = {
           ? [
               {
                 kind: "tanke" as const,
-                text: "Hon låter trött. Det är första gången du ringer henne på flera veckor.",
+                text: "Hon svarar efter sjätte signalen. I bakgrunden går en diskmaskin. Det är första gången du ringer henne på flera veckor.",
               },
             ]
           : []),
@@ -469,7 +469,9 @@ export const fall_pappas_kok: FallFil = {
       mode: "ovning",
       body: (c) => [
         ...(c.is("h1_namngav") ? [{ text: "Det blir tyst en stund." }] : []),
-        ...(!c.is("h1_namngav") ? [{ text: "Anna säger ”okej”." }] : []),
+        ...(!c.is("h1_namngav")
+          ? [{ text: "Anna säger ”okej”, på det sätt som betyder att samtalet är slut." }]
+          : []),
       ],
       choices: [
         {
@@ -721,7 +723,7 @@ export const fall_pappas_kok: FallFil = {
               },
             ]
           : []),
-        { text: "Du är trött. Det har varit en lång vecka." },
+        { text: "Klockan är halv nio. Du har ätit middag stående vid diskbänken tre kvällar i rad." },
         ...(c.is("h1_lofte")
           ? [{ kind: "tanke" as const, text: "Du lovade Anna att ta i kväll hos pappa." }]
           : []),

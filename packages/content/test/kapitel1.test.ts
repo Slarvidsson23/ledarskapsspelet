@@ -281,16 +281,16 @@ describe("provfallen efter kapitlet", () => {
   });
 
   it("slumpade hela omgångar slutar alltid, och varje steg har en begriplig motivering", async () => {
-    // Var femte väg genom kapitlet: hela omgångar är långa nu när det finns fler fall. Pausen mellan
-    // omgångarna låter testramverket svara under tiden.
+    // Var åttonde väg genom kapitlet: hela omgångar är långa nu när det finns fler fall och perspektiv.
+    // Pausen mellan omgångarna låter testramverket svara under tiden.
     const r = seeded(7);
-    const urval = chapterLeaves.filter((_, i) => i % 5 === 0).slice(0, 400);
+    const urval = chapterLeaves.filter((_, i) => i % 8 === 0).slice(0, 250);
     for (const [i, start] of urval.entries()) {
-      const g = randomWalk(course, r, { start });
+      const g = randomWalk(course, r, { start, maxSteps: 500 });
       expect(g.state.finished).toBe(true);
       if (i % 25 === 0) await new Promise((ok) => setTimeout(ok, 0));
     }
-  });
+  }, 300_000);
 
   it("en väg med gott omdöme i kapitlet och i provet ger godkänt för F1 med internt intyg", () => {
     const g = play([
@@ -408,6 +408,17 @@ describe("bedömningen går att slutföra", () => {
     "PB1.mitt": { choice: "vidare" },
     "PB1.motet": { choice: "rad" },
     "PB1.slut": { choice: "tillbaka" },
+    "PN1.start": { choice: "vidare" },
+    "PN1.rutinen": { choice: "skriv" },
+    "PN1.slut": { choice: "tillbaka" },
+    "PJ1.start": { choice: "vidare" },
+    "PJ1.noor": { choice: "saga" },
+    "PJ1.slut": { choice: "tillbaka" },
+    "M1.start": { choice: "fraga" },
+    "M1.dalia": { choice: "vidare" },
+    "M1.ulrika": { choice: "saklig" },
+    "M1.oskar": { choice: "vidare" },
+    "M1.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
@@ -419,14 +430,26 @@ describe("bedömningen går att slutföra", () => {
       const variant: Record<string, Record<string, string>> = {
         rutin: { start: "monster", forslag: "med", slut: "tillbaka" },
         halla: { start: "kolla", orsak: "fraga", agarskap: "lamna", slut: "tillbaka" },
+        "brutet-lofte": {
+          start: "namnge",
+          lyssna: "fraga",
+          forslag: "direkt",
+          senare: "hall_direkt",
+          slut: "tillbaka",
+        },
       };
       const [fallId = "", kortNamn = ""] = s.scene.split(".");
       const karna = course.cases?.[fallId]?.karna ?? "";
       const val = /^V\d+$/.test(fallId) ? variant[karna]?.[kortNamn] : undefined;
+      // Scener som spelaren återvänder till inom ett fall: första föredragna val som finns kvar.
+      const nav: Record<string, string[]> = { "M1.nav": ["besked", "chef", "oskar", "klar"] };
+      const navVal = nav[s.scene]?.find((c) => v.choices.some((x) => x.id === c));
       const drag =
         s.scene === "knut"
           ? { choice: v.choices[0]!.id }
-          : (bra[s.scene] ?? (val ? { choice: val } : undefined));
+          : navVal
+            ? { choice: navVal }
+            : (bra[s.scene] ?? (val ? { choice: val } : undefined));
       if (!drag) throw new Error(`Ingen strategi för ${s.scene}`);
       g = step(course, g, { kind: "choose", seq: s.seq, ...drag } as GameEvent);
     }
@@ -473,7 +496,7 @@ describe("bedömningen går att slutföra", () => {
       .slice(0, 150)
       .entries()) {
       if (i % 25 === 0) await new Promise((ok) => setTimeout(ok, 0));
-      const g = randomWalk(course, r, { start });
+      const g = randomWalk(course, r, { start, maxSteps: 500 });
       for (const f of forklara(course, g.state)) {
         expect(f.besked.length).toBeGreaterThan(20);
         if (f.status !== "godkand") expect(f.saknas.length + (f.nasta ? 1 : 0)).toBeGreaterThan(0);

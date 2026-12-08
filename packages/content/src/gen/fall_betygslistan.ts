@@ -56,7 +56,9 @@ export const fall_betygslistan: FallFil = {
       setClock: 3820,
       freshCase: true,
       body: (c) => [
-        { text: "Du är förstelärare på en högstadieskola. Nora kommer in i arbetsrummet med datorn." },
+        {
+          text: "Du är förstelärare på en högstadieskola. Nora kommer in i arbetsrummet med datorn uppfälld på underarmen och stänger dörren efter sig.",
+        },
         {
           who: "nora",
           text: "”Titta här. Alla som var sjuka på provet och skulle göra om det har fått F i underlaget. Formeln räknar en tom ruta som noll.”",

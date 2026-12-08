@@ -24,8 +24,9 @@ redan finns i spelet står under ”Gjort”.
 | 3e (del 7) | Systerproven Kylrummet på restaurangen (engångshändelse: tillfällig åtgärd rätt) och Kylrummet i skolköket (återkommande: förankrad rutin rätt) för nivå 15 | Gjort |
 | 3e (del 8) | Automatisk pilotkontroll (ny start, gamla länkar, omladdning, 320 och 390 px, tangentbord, axe) utan fynd efter rättningar; kompakt nederkant i meddelandebyggaren; testprotokoll för skärmläsare och telefoner | Gjort |
 | 3f | Skönlitteratur: karaktärsdjup (vilja, behov, lögn, sår, manér, reaktioner, bågar) för Samira, Lin, Erik, Karim, Jonna och Anna; prosaregler; perspektiven Samiras, Lins och Eriks torsdag, där spelarens val i kapitlet avgör vad de upplever och deras eget beslut på kvällen styr bågen; skarpare prosa i kapitel 1 | Gjort |
-| 3f+ | Prosagenomgång av alla scener mot prosareglerna; bågar som bär mellan kapitel (perspektivens beslut påverkar senare fall); fler perspektiv (Nils, Vera, Jonna, Bengt); karaktärsdjup för alla återkommande | Planerad |
-| 3e | Flera fall samtidigt, fler kärnor (en per kriterium och färdighet), varianter i de roller som listas nedan | Planerad |
+| 3f+ | Prosagenomgång av kapitel 1, provfallen och de skrivna fallen mot prosareglerna; bågar som bär mellan kapitel (Samiras, Lins, Eriks, Nils och Veras beslut syns i senare fall); perspektiven Veras första månad, Bengts vecka, Nils kväll och Jonnas tisdag; karaktärsdjup för Nils, Vera och Bengt; namnkrockar med bibeln rättade | Gjort |
+| 3e (del 9) | Flera saker samtidigt: kapitlet Två saker på en gång (kundtjänst), där ordningen bedöms. Kärnan brutet-lofte (F2) med varianterna Protokollet (mötesordförande), Återbudet (vård) och Återringningen (kundtjänst) | Gjort |
+| 3e (rest) | Fler kärnor för F1, F3 och F4, så att varje färdighet har minst två; flera fall som pågår samtidigt över knutpunkten, inte bara inom ett fall; Bengts och Jonnas bågar i ett senare familje- och idrottskapitel | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |
 

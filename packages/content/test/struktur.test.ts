@@ -632,7 +632,7 @@ describe("perspektiven på torsdagen", () => {
   });
 
   it("varje perspektivscen visas ur en karaktärs ögon och leder tillbaka till knutpunkten", () => {
-    for (const id of ["PS1", "PL1", "PE1", "PV1", "PB1"]) {
+    for (const id of ["PS1", "PL1", "PE1", "PV1", "PB1", "PN1", "PJ1"]) {
       const scener = Object.values(course.scenes).filter((s) => s.case === id);
       for (const s of scener) expect(s.perspective, s.id).toBeDefined();
       const g0: Game = { state: { ...vidKnuten[0]!.state, scene: `${id}.start` }, stack: [] };
@@ -659,5 +659,72 @@ describe("bågar som bär mellan kapitlen", () => {
     expect(text({ ps1_beslut: "tystnaden" })).toContain("lite för fort");
     expect(text({ pe1_beslut: "dela" })).toContain("kontroll i koden");
     expect(text({})).not.toContain("Tre punkter");
+  });
+
+  it("Nils beslut i hans perspektiv syns ett halvår senare", () => {
+    const s0 = vidKnuten[0]!.state;
+    const text = (v: string) =>
+      view(course, { state: { ...s0, scene: "L1.start", flags: { ...s0.flags, pn1_beslut: v } }, stack: [] })
+        .paragraphs.map((p) => p.text)
+        .join(" ");
+    expect(text("skrev")).toContain("Osäker räcker");
+    expect(text("vantade")).toContain("tre lappar");
+  });
+});
+
+describe("flera saker samtidigt", () => {
+  const start = (): Game => ({ state: { ...vidKnuten[0]!.state, scene: "M1.start" }, stack: [] });
+  const spela = (val_: string[]) => val_.reduce((g, c) => valj(g, c), start());
+  const niva = (g: Game, crit: string) =>
+    g.state.observations.filter((o) => o.case === "M1" && o.crit === crit).map((o) => o.level);
+
+  it("varje scen nås, och varje väg leder tillbaka till knutpunkten", () => {
+    const rep = explore(course, { stopAt: (x) => x === "knut", structural: true }, start());
+    expect(rep.deadEnds).toEqual([]);
+    expect(rep.errors).toEqual([]);
+    const scener = Object.keys(course.scenes).filter((id) => id.startsWith("M1."));
+    expect(scener.filter((id) => !rep.reached.includes(id))).toEqual([]);
+  });
+
+  it("ordningen bedöms: det tidskritiska först, med ett besked till den som får vänta", () => {
+    const bra = spela(["fraga", "vidare", "besked", "chef", "saklig", "oskar", "vidare", "klar"]);
+    expect(niva(bra, "K2")).toEqual(["visat"]);
+    expect(niva(bra, "K3")).toEqual(["visat"]);
+    const loftet = spela(["fraga", "vidare", "oskar_forst"]);
+    expect(niva(loftet, "K2")).toEqual(["ej"]);
+    const kon = spela(["fraga", "vidare", "ko", "chef"]);
+    expect(val(kon)).toContain("saklig_ko");
+    expect(niva(valj(kon, "saklig_ko"), "K2")).toEqual(["delvis"]);
+  });
+
+  it("samma ord till chefen bedöms olika beroende på om spelaren visste hur Dalia ville bli nämnd", () => {
+    const visste = spela(["fraga", "vidare", "chef", "saklig"]);
+    const ovetande = spela(["direkt", "chef", "saklig_ofragad"]);
+    expect(niva(visste, "K3")).toEqual(["visat"]);
+    expect(niva(ovetande, "K3")).toEqual(["delvis"]);
+  });
+});
+
+describe("kärnan det brutna löftet", () => {
+  const varianter = Object.values(course.cases ?? {}).filter((c) => c.karna === "brutet-lofte");
+  const spela = (id: string, drag: string[]) =>
+    drag.reduce((g, c) => valj(g, c), {
+      state: { ...vidKnuten[0]!.state, scene: `${id}.start` },
+      stack: [],
+    } as Game);
+  const r3 = (g: Game, id: string) =>
+    g.state.observations.filter((o) => o.case === id && o.crit === "R3").map((o) => o.level);
+
+  it("har varianter i minst tre roller", () => {
+    expect(new Set(varianter.map((c) => c.ansvar)).size).toBeGreaterThanOrEqual(3);
+  });
+
+  it("samma uppföljning bedöms olika beroende på vad spelaren tog reda på om behovet", () => {
+    for (const { id } of varianter) {
+      expect(r3(spela(id, ["namnge", "fraga", "fast_tid", "hall_fast"]), id), id).toEqual(["delvis"]);
+      expect(r3(spela(id, ["namnge", "lova", "fast_tid", "hall_fast_ovetande"]), id), id).toEqual(["visat"]);
+      expect(r3(spela(id, ["namnge", "fraga", "direkt", "hall_direkt"]), id), id).toEqual(["visat"]);
+      expect(r3(spela(id, ["namnge", "fraga", "direkt", "senare"]), id), id).toEqual(["ej"]);
+    }
   });
 });

@@ -286,7 +286,9 @@ export const fall_nivagrupperna: FallFil = {
       title: "Vad väntan ställde till med",
       mode: "ovning",
       body: (c) => [
-        ...(c.is("i1_namngav") ? [{ text: "Mira nickar. Hon ser lite mindre spänd ut." }] : []),
+        ...(c.is("i1_namngav")
+          ? [{ text: "Mira nickar. Hon släpper armarna, för första gången sedan träningen började." }]
+          : []),
         ...(!c.is("i1_namngav") ? [{ text: "Mira väntar på vad du ska säga sedan." }] : []),
       ],
       choices: [
@@ -887,7 +889,9 @@ export const fall_nivagrupperna: FallFil = {
       mode: "ovning",
       setClock: 11190,
       body: (c) => [
-        { text: "Trettio föräldrar i klubbstugan. Henrik förklarar nivågrupperna." },
+        {
+          text: "Trettio föräldrar i klubbstugan. Det luktar kaffe och blöta jackor. Henrik förklarar nivågrupperna.",
+        },
         ...(c.flag("i1_beslut") === "bakom"
           ? [
               {

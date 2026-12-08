@@ -242,7 +242,7 @@ export const djup: Djup[] = [
         utloses:
           "Spelaren frågar hur hon vill att det förs fram och skyddar henne (i1_namn = tillsammans eller inget).",
         riktning: "Henrik ber henne om hjälp med resultaten. Hon blir ledare på riktigt.",
-        scener: "Nivågrupperna, scenen ur Jonnas perspektiv.",
+        scener: "Nivågrupperna, scenen ur Jonnas perspektiv, och perspektivet Jonnas tisdag.",
       },
     ],
   },
@@ -303,7 +303,7 @@ export const djup: Djup[] = [
         namn: "Rösten på kvällsskiftet",
         utloses: "Rutinen är enkel och når kvällsskiftet (g1_rutin = enkel).",
         riktning: "Han skriver sin första rad, och felet rättas innan rapporten går ut.",
-        scener: "Rutinen för avvikelser, scenen ur Nils perspektiv.",
+        scener: "Rutinen för avvikelser, perspektivet Nils kväll. Syns igen i Ett halvår senare.",
       },
     ],
   },
@@ -322,7 +322,7 @@ export const djup: Djup[] = [
     bekraftelse: "Att få ett ansvar, inte en klapp på axeln.",
     uteblivenBekraftelse: "Tolkar det som att hon inte räcker till.",
     andra: "Har ännu inga kollegor hon litar på.",
-    chefer: "Vill imponera på Lin, och tror att varje fråga drar ned betyget.",
+    chefer: "Vill imponera på Lin, och senare på Johan som tar över. Tror att varje fråga drar ned betyget.",
     vaxerUrMotgang:
       "Hon upptäcker att introduktionen saknas, inte hennes förmåga, och blir den som skriver den.",
     vaxerUrMedgang: "Ägarskap: hon blir den som visar listan för nästa person som börjar.",

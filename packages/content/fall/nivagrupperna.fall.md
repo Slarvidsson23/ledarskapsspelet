@@ -159,7 +159,7 @@ nästa: I1.mira2
 ## I1.mira2: Vad väntan ställde till med
 läge: övning
 
-[om i1_namngav] Mira nickar. Hon ser lite mindre spänd ut.
+[om i1_namngav] Mira nickar. Hon släpper armarna, för första gången sedan träningen började.
 
 [om inte i1_namngav] Mira väntar på vad du ska säga sedan.
 
@@ -395,7 +395,7 @@ nästa: I1.mote
 läge: övning
 klocka: måndag vecka 2 18.30
 
-Trettio föräldrar i klubbstugan. Henrik förklarar nivågrupperna.
+Trettio föräldrar i klubbstugan. Det luktar kaffe och blöta jackor. Henrik förklarar nivågrupperna.
 
 [om i1_beslut = bakom] Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor som du tar med Henrik, och att barnen ska få pröva ett halvår. Han nickar.
 

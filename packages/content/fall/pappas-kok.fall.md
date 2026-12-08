@@ -163,7 +163,7 @@ ledtråd: Vad skrev du förra veckan? Börja där.
 
 anna: ”Ja?”
 
-[om svårighet stöd] tanke: Hon låter trött. Det är första gången du ringer henne på flera veckor.
+[om svårighet stöd] tanke: Hon svarar efter sjätte signalen. I bakgrunden går en diskmaskin. Det är första gången du ringer henne på flera veckor.
 
 ### val namnge: ”Förra veckan skrev jag att du alltid överdriver. Det var orättvist, och du hade rätt om spisen.”
 förtroende: anna +1 | Hon fick höra exakt vad du tog tillbaka. Erkännanden av det egna felet reparerar förtroende bättre än förnekande. | 60
@@ -188,7 +188,7 @@ läge: övning
 
 [om h1_namngav] Det blir tyst en stund.
 
-[om inte h1_namngav] Anna säger ”okej”.
+[om inte h1_namngav] Anna säger ”okej”, på det sätt som betyder att samtalet är slut.
 
 ### val fraga: Fråga hur hon själv har det, och låt henne prata klart
 tid: 15
@@ -291,7 +291,7 @@ klocka: fredag 17.30
 
 [om h1_mote = lena] Lena ställde frågorna. Mötet slutade med spisvakt och en ny tid om två veckor. Ni syskon sa nästan ingenting.
 
-Du är trött. Det har varit en lång vecka.
+Klockan är halv nio. Du har ätit middag stående vid diskbänken tre kvällar i rad.
 
 [om h1_lofte] tanke: Du lovade Anna att ta i kväll hos pappa.
 

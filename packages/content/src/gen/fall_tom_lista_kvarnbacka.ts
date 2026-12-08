@@ -156,6 +156,14 @@ export const fall_tom_lista_kvarnbacka: FallFil = {
               },
             ]
           : []),
+        ...(c.knows("du", "g3_kv") && c.is("l1_agarskap_vera")
+          ? [
+              {
+                who: "vera",
+                text: "”Jag visar fortfarande listan för alla nya. Men de frågar varför de ska skriva när ingen läser.”",
+              },
+            ]
+          : []),
         ...(c.knows("du", "g3_klag")
           ? [
               {
@@ -164,7 +172,7 @@ export const fall_tom_lista_kvarnbacka: FallFil = {
               },
             ]
           : []),
-        { text: "Johan vill ha ett beslut." },
+        { text: "Johan har redan öppnat appens beställningssida i en flik. Han vill ha ett beslut." },
       ],
       choices: [
         {

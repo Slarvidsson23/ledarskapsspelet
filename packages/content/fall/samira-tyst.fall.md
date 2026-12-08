@@ -28,7 +28,7 @@ nytt fall: ja
 kort: kalla_reparation
 ledtråd: Vad gjorde du själv i torsdags? Börja där, inte i hur Samira verkar må.
 
-Måndagsmötet är slut. Erik gick igenom veckans leveranser. Samira satt längst bort och sa ingenting.
+Måndagsmötet är slut. Erik gick igenom veckans leveranser i tjugo minuter. Samira satt längst bort, med anteckningsblocket uppslaget på en tom sida.
 
 tanke: Förra månaden var det hon som hittade felen i kundregistret. I dag frågade ingen henne, och hon sa inget själv.
 
@@ -73,7 +73,7 @@ nästa: SQ1.slut
 läge: övning
 kort: myt_7_38_55
 
-Ni sätter er i det lilla mötesrummet. Samira lägger händerna på bordet och väntar.
+Ni sätter er i det lilla mötesrummet. Samira lägger händerna platt på bordet, som inför ett besked.
 
 samira: ”Vad gäller det?”
 
@@ -124,7 +124,7 @@ reflektion: Vilket förslag valde du, och vad offrade du med det?
 
 [om sq1_lyssnade] samira: ”Jag har slutat ta upp saker innan jag är helt säker. Det känns inte värt det.”
 
-[om sq1_lyssnade] tanke: Det var det hon behövde säga. Det får följder långt efter torsdagen.
+[om sq1_lyssnade] tanke: Hon säger det till bordet, inte till dig.
 
 [om inte sq1_lyssnade] Samira ser på klockan.
 
@@ -178,7 +178,7 @@ nästa: SQ1.slut
 ## SQ1.slut: Efteråt
 läge: övning
 
-[om sq1_holl och sq1_forslag = sjalv] På måndagen tar Samira upp momsfelet själv. Hon pratar i två minuter och svarar på Eriks frågor. Efteråt säger hon att kvarten innan hjälpte.
+[om sq1_holl och sq1_forslag = sjalv] På måndagen tar Samira upp momsfelet själv. Hon pratar i två minuter och svarar på Eriks frågor. Efteråt stannar hon i din dörr. ”Kvarten innan. Den hjälpte.” Sedan är hon borta innan du hinner svara.
 
 [om sq1_holl och sq1_forslag = via_dig] På måndagen tar du upp momsfelet och säger att Samira hittade det. Erik frågar henne om detaljerna, och hon svarar kort. Hon står inte längre ensam med sina fynd, men hon tar inte heller upp dem själv.
 
