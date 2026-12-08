@@ -1,7 +1,8 @@
 // Bedömning och anpassning. Profilen räknas fram ur observationerna, aldrig ur hur berättelsen slutade.
 // Pilotregel (att kalibrera): ett kriterium räknas som självständigt visat i ett fall när alla observationer
 // av det i fallet är "visat" och ingen fick stöd. En färdighet är godkänd när varje kriterium har visats så i
-// minst requiredCases olika fall, varav minst requiredProv (1) prov. Fall i arenor utan intyg (familj, nära
+// minst requiredCases olika fall, varav minst requiredProv (1) prov. Per fall räknas senaste försöket, och
+// ett prov räknas som prov bara första gången (regler pilot-2). Fall i arenor utan intyg (familj, nära
 // relationer, självledarskap) är övning: de syns i profilen men räknas inte mot godkänt.
 import { RULES_VERSION } from "./versions.ts";
 import type { CritStatus, Course, Criterion, Level, Observation, Offer, Skill, WorldState } from "./types.ts";
@@ -20,6 +21,8 @@ export interface CritSummary {
   /** Antal av fallen i cases som var prov. */
   provCases: number;
   provShown: boolean;
+  /** Visat självständigt i ett tidigare försök, men inte i det senaste i samma fall. */
+  regressed: boolean;
   latest?: Observation;
   observations: Observation[];
 }
@@ -45,15 +48,31 @@ export function summarize(course: Course, s: WorldState): SkillSummary[] {
   return Object.values(course.skills).map((skill) => {
     const crits = skill.criteria.map((crit): CritSummary => {
       const obs = s.observations.filter((o) => o.skill === skill.id && o.crit === crit.id);
-      // Per fall räknas det svagaste valet: en senare bra handling döljer inte en tidigare brist i samma fall.
-      const byCase = new Map<string, { level: Level; supported: boolean; mode: Observation["mode"] }>();
+      // Per fall och försök räknas det svagaste valet: en senare bra handling döljer inte en tidigare brist.
+      type Utfall = { level: Level; supported: boolean; mode: Observation["mode"] };
+      const tries = new Map<string, Map<number, Utfall>>();
       for (const o of obs) {
-        const prev = byCase.get(o.case);
-        byCase.set(o.case, {
+        const perCase = tries.get(o.case) ?? new Map<number, Utfall>();
+        tries.set(o.case, perCase);
+        const a = o.attempt ?? 1;
+        const prev = perCase.get(a);
+        perCase.set(a, {
           level: prev && RANK[prev.level] < RANK[o.level] ? prev.level : o.level,
           supported: Boolean(prev?.supported) || o.supported,
           mode: o.mode,
         });
+      }
+      // Det senaste försöket i varje fall räknas. Ett prov räknas som prov bara om första försöket var ett
+      // självständigt visat prov och det senaste försöket håller.
+      const byCase = new Map<string, Utfall & { prov: boolean }>();
+      let regressed = false;
+      for (const [c, perCase] of tries) {
+        const latestTry = Math.max(...perCase.keys());
+        const latest = perCase.get(latestTry)!;
+        const first = perCase.get(1);
+        const ok = (u?: Utfall) => Boolean(u && u.level === "visat" && !u.supported);
+        byCase.set(c, { ...latest, prov: ok(latest) && first?.mode === "prov" && ok(first) });
+        if (!ok(latest) && [...perCase.entries()].some(([a, u]) => a < latestTry && ok(u))) regressed = true;
       }
       const all = [...byCase.entries()].filter(([, v]) => v.level === "visat" && !v.supported);
       const shown = all.filter(([c]) => countsForCertificate(course, c));
@@ -65,8 +84,9 @@ export function summarize(course: Course, s: WorldState): SkillSummary[] {
         supported: Boolean(latestCase?.supported),
         cases: shown.map(([c]) => c),
         practiceCases: all.filter(([c]) => !countsForCertificate(course, c)).map(([c]) => c),
-        provCases: shown.filter(([, v]) => v.mode === "prov").length,
-        provShown: shown.some(([, v]) => v.mode === "prov"),
+        provCases: shown.filter(([, v]) => v.prov).length,
+        provShown: shown.some(([, v]) => v.prov),
+        regressed,
         latest,
         observations: obs,
       };
@@ -76,6 +96,48 @@ export function summarize(course: Course, s: WorldState): SkillSummary[] {
     const none = crits.every((c) => c.status === "otillrackligt");
     return { skill, status: godkand ? "godkand" : none ? "otillrackligt" : "pagar", crits };
   });
+}
+
+/** En punkt i utvecklingen: ett kriterium i ett försök i ett fall. */
+export interface Utvecklingspunkt {
+  seq: number;
+  skill: string;
+  crit: string;
+  case: string;
+  attempt: number;
+  level: Level;
+  supported: boolean;
+  mode: Observation["mode"];
+}
+
+/**
+ * Hela utvecklingen i tidsordning: en punkt per kriterium och försök, med det svagaste valet i försöket. Visar
+ * både framsteg och tillbakagång. Underlag för utvecklingsmatrisen.
+ */
+export function utveckling(course: Course, s: WorldState): Utvecklingspunkt[] {
+  const out = new Map<string, Utvecklingspunkt>();
+  for (const o of s.observations) {
+    if (!course.skills[o.skill]) continue;
+    const a = o.attempt ?? 1;
+    const key = `${o.skill}/${o.crit}/${o.case}/${a}`;
+    const prev = out.get(key);
+    if (!prev)
+      out.set(key, {
+        seq: o.seq,
+        skill: o.skill,
+        crit: o.crit,
+        case: o.case,
+        attempt: a,
+        level: o.level,
+        supported: o.supported,
+        mode: o.mode,
+      });
+    else {
+      if (RANK[o.level] < RANK[prev.level]) prev.level = o.level;
+      prev.supported ||= o.supported;
+    }
+  }
+  return [...out.values()].sort((a, b) => a.seq - b.seq);
 }
 
 export interface Recommendation {
@@ -98,6 +160,7 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
     const id = sum.skill.id;
     const missing = sum.crits.filter((c) => c.status === "otillrackligt");
     const weak = sum.crits.filter((c) => c.status === "ej" || c.status === "delvis" || c.supported);
+    const regressed = sum.crits.filter((c) => c.regressed);
     const of = (kind: Offer["kind"], crits: CritSummary[] = []) =>
       open.filter(
         (o) =>
@@ -114,6 +177,17 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
           why: `Din väg gav inget tillfälle att visa ${sum.skill.label.toLowerCase()}. Det säger inget om din förmåga, bara att underlaget saknas. Den här uppgiften ger samma möjlighet.`,
         });
       continue;
+    }
+    // Uppfångning: något som visats förut håller inte längre. Ett nytt sammanhang i stället för samma fall igen.
+    if (regressed.length > 0) {
+      const o = of("ovning", regressed)[0] ?? of("likvardig")[0];
+      if (o) {
+        out.push({
+          offer: o,
+          why: `Du har visat ${list(regressed.map((c) => c.crit.label.toLowerCase()))} förut, men inte i ditt senaste försök. Det händer, särskilt när läget är ett annat. Här får du pröva i ett nytt sammanhang.`,
+        });
+        continue;
+      }
     }
     if (weak.length > 0) {
       const o = of("ovning", weak)[0];
@@ -135,6 +209,9 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
             : `${list(missing.map((c) => c.crit.label))} saknar fortfarande underlag.`,
       });
   }
+  // Nya kapitel erbjuds tills de spelats: de ger nya arenor och nya personer, oavsett bedömningen.
+  for (const o of open.filter((x) => x.kind === "kapitel"))
+    out.push({ offer: o, why: o.why ?? "Ett nytt kapitel med andra personer och en annan arena." });
   // Samma uppgift kan rekommenderas för två färdigheter. Visa den en gång.
   return out.filter((r, i) => out.findIndex((x) => x.offer.id === r.offer.id) === i);
 }

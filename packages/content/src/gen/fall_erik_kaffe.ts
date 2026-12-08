@@ -19,6 +19,7 @@ export const fall_erik_kaffe: FallFil = {
     sq2_migrering: "Erik har varit ensam om källtabellerna sedan migreringen och vill gärna lära upp någon.",
   },
   characters: {},
+  offer: undefined,
   scenes: [
     {
       id: "SQ2.start",

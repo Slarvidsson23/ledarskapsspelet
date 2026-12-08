@@ -5,6 +5,7 @@ import {
   medals,
   openQuests,
   relations,
+  utveckling,
   knownBy,
   retrospect,
   summarize,
@@ -169,7 +170,8 @@ export function Profile({ game }: { game: Game }) {
       <h2 id="profile-title">Din profil</h2>
       <p className="lead">
         Pilotregel: ett kriterium räknas som visat när du har visat det självständigt i två olika fall, varav
-        ett prov. Regeln ska kalibreras med målgruppen.
+        ett prov. Gör du om ett fall räknas det senaste försöket, och ett prov räknas som prov bara första
+        gången. Reglerna ska kalibreras med målgruppen.
       </p>
       {sums.map((s) => (
         <div key={s.skill.id} className="skill">
@@ -181,6 +183,7 @@ export function Profile({ game }: { game: Game }) {
           </div>
           <p className="small">{s.skill.goal}</p>
           <Besked game={game} skill={s.skill.id} />
+          <Matris game={game} skill={s.skill.id} />
           <table className="crits">
             <thead>
               <tr>
@@ -236,6 +239,66 @@ export function Profile({ game }: { game: Game }) {
         </div>
       ))}
     </section>
+  );
+}
+
+const KORT_LAGE: Record<Level, string> = { visat: "V", delvis: "D", ej: "E" };
+
+/**
+ * Utvecklingsmatrisen: kriterier som rader, försök i tidsordning som kolumner. Färgen visar läget, och texten
+ * i cellen gör det läsbart utan färg. Muspekaren (och skärmläsaren) får fall, försök och prövningsform.
+ */
+function Matris({ game, skill }: { game: Game; skill: string }) {
+  const punkter = utveckling(course, game.state).filter((p) => p.skill === skill);
+  if (punkter.length === 0) return null;
+  const kolumner: { case: string; attempt: number }[] = [];
+  for (const p of punkter)
+    if (!kolumner.some((k) => k.case === p.case && k.attempt === p.attempt))
+      kolumner.push({ case: p.case, attempt: p.attempt });
+  const crits = course.skills[skill]?.criteria ?? [];
+  return (
+    <details className="matris" open={kolumner.length > 1}>
+      <summary>Din utveckling ({kolumner.length} försök)</summary>
+      <div className="matris-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Kriterium</th>
+              {kolumner.map((k, i) => (
+                <th key={i} scope="col" title={`${CASE_NAME[k.case] ?? k.case}, försök ${k.attempt}`}>
+                  {k.case}
+                  {k.attempt > 1 && <sup>{k.attempt}</sup>}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {crits.map((c) => (
+              <tr key={c.id}>
+                <th scope="row">{c.label}</th>
+                {kolumner.map((k, i) => {
+                  const p = punkter.find(
+                    (x) => x.crit === c.id && x.case === k.case && x.attempt === k.attempt,
+                  );
+                  if (!p) return <td key={i} className="tom" aria-label="Inget underlag" />;
+                  const text = `${CASE_NAME[k.case] ?? k.case}, försök ${k.attempt}: ${LEVEL[p.level].toLowerCase()}${p.supported ? ", med stöd" : ""}${p.mode === "prov" && k.attempt === 1 ? ", prov" : ""}`;
+                  return (
+                    <td key={i} className={`lv-${p.level}${p.supported ? " stod" : ""}`} title={text}>
+                      <span aria-hidden="true">{KORT_LAGE[p.level]}</span>
+                      <span className="sr-only">{text}</span>
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="small">
+        V visat, D delvis, E ännu ej. Streckad ram: med stöd. Håll muspekaren över en ruta för fall och
+        försök.
+      </p>
+    </details>
   );
 }
 

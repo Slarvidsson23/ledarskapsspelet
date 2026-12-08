@@ -12,6 +12,7 @@ import {
   summarize,
   view,
   diplomas,
+  utveckling,
   medalFacts,
   medals,
   questDone,
@@ -255,7 +256,11 @@ describe("anpassning", () => {
     expect(recommend(course, g.state)[0]?.offer.id).toBe("o-prov");
     const done = step(course, step(course, g, choose(4, "o-prov")), choose(5, "ok"));
     expect(summarize(course, done.state)[0]?.status).toBe("godkand");
-    expect(view(course, done).choices.map((c) => c.id)).toEqual(["avsluta"]);
+    expect(
+      view(course, done)
+        .choices.map((c) => c.id)
+        .filter((x: string) => !x.startsWith("om-")),
+    ).toEqual(["avsluta"]);
   });
 });
 
@@ -331,6 +336,23 @@ const meta: Course = {
         },
       ],
     },
+    prov: {
+      ...course.scenes.prov!,
+      choices: [
+        ...(course.scenes.prov!.choices ?? []),
+        {
+          id: "daligt",
+          label: "Dåligt",
+          resolve: () => ({
+            observe: [
+              { skill: "F1", crit: "K1", level: "ej", why: "" },
+              { skill: "F1", crit: "K2", level: "ej", why: "" },
+            ],
+            next: "knut",
+          }),
+        },
+      ],
+    },
     sq: {
       id: "sq",
       case: "Q1",
@@ -341,7 +363,15 @@ const meta: Course = {
         {
           id: "be",
           label: "Be om ursäkt",
-          resolve: () => ({ effects: [{ t: "trust", who: "lin", d: 2 }], next: "sqslut" }),
+          resolve: () => ({
+            effects: [
+              { t: "trust", who: "lin", d: 2 },
+              { t: "set", k: "bad", v: true },
+              { t: "learn", who: ["du"], fact: "fel" },
+              { t: "learn", who: ["lin"], fact: "ursakt" },
+            ],
+            next: "sqslut",
+          }),
         },
         { id: "forklara", label: "Förklara dig", resolve: () => ({ next: "sqslut" }) },
       ],
@@ -434,5 +464,56 @@ describe("fördjupningskort och medaljer", () => {
     for (const forbjuden of ["flags", "trust", "observations", "known"])
       expect(keys).not.toContain(forbjuden);
     expect(f.arenas).toEqual(["naringsliv"]);
+  });
+});
+
+describe("omtag och utveckling", () => {
+  const efter = (g: ReturnType<typeof replay>, ...val: string[]) => {
+    for (const v of val) g = step(meta, g, choose(g.state.seq, v));
+    return g;
+  };
+
+  it("varje spelat fall går att göra om vid knutpunkten, och försöket räknas upp", () => {
+    const g = replay(meta, godkandVag);
+    expect(view(meta, g).choices.map((c) => c.id)).toEqual(expect.arrayContaining(["om-O1", "om-P1"]));
+    const om = efter(g, "om-P1");
+    expect(om.state.scene).toBe("prov");
+    expect(view(meta, om).attempt).toBe(2);
+  });
+
+  it("det senaste försöket räknas: den som går bakåt syns, och spelet märker det", () => {
+    const g = efter(replay(meta, godkandVag), "om-P1", "daligt");
+    const sum = summarize(meta, g.state)[0]!;
+    expect(sum.status).toBe("pagar");
+    expect(sum.crits.every((c) => c.regressed)).toBe(true);
+    const p1 = utveckling(meta, g.state).filter((u) => u.case === "P1" && u.crit === "K1");
+    expect(p1.map((u) => [u.attempt, u.level])).toEqual([
+      [1, "visat"],
+      [2, "ej"],
+    ]);
+  });
+
+  it("ett prov räknas som prov bara första gången: ett omtag som lyckas ger ett fall men inget prov", () => {
+    const vag = [...godkandVag.slice(0, 5), choose(5, "daligt")];
+    const g = efter(replay(meta, vag), "om-P1", "ok");
+    const k1 = summarize(meta, g.state)[0]!.crits[0]!;
+    expect(k1.cases).toContain("P1");
+    expect(k1.provShown).toBe(false);
+    expect(summarize(meta, g.state)[0]?.status).toBe("pagar");
+  });
+
+  it("ett omtag tar bort det fallet ändrat, men förtroendet och läsningen ligger kvar", () => {
+    let g = replay(meta, [choose(0, "lova"), choose(1, "ignorera"), choose(2, "sq-lin"), choose(3, "be")]);
+    g = efter(g, "tillbaka");
+    expect(g.state.flags.bad).toBe(true);
+    expect(g.state.known.lin).toContain("ursakt");
+    g = efter(g, "om-Q1");
+    expect(g.state.known.lin).not.toContain("ursakt");
+    expect(g.state.flags.bad).toBeUndefined();
+    expect(g.state.visited).not.toContain("sqslut");
+    expect(g.state.attempts.Q1).toBe(2);
+    expect(g.state.trust.lin).toBe(1);
+    // Faktan lärdes redan i S1. Att den nämns igen i Q1 gör inte att den glöms när Q1 görs om.
+    expect(g.state.known.du ?? []).toContain("fel");
   });
 });

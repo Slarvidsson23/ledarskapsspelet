@@ -64,34 +64,89 @@ export function ctx(course: Course, s: WorldState): Ctx {
   };
 }
 
-function learn(s: WorldState, who: string[], fact: string): void {
+/** Personerna får veta något. Returnerar vilka som inte visste det förut. */
+function learn(s: WorldState, who: string[], fact: string): string[] {
+  const nya: string[] = [];
   for (const w of who) {
     const list = (s.known[w] ??= []);
     if (!list.includes(fact)) {
       list.push(fact);
+      nya.push(w);
       if (w === PLAYER) s.factScene[fact] = s.scene;
     }
   }
+  return nya;
 }
 
-function applyEffect(s: WorldState, e: Effect): void {
+/** Nyckel för "personen lärde sig faktan i det här fallet". */
+const lard = (who: string, fact: string) => `${who}|${fact}`;
+
+/** Det aktuella fallets register över vad det ändrat. Knutpunkten räknas inte som ett fall. */
+function track(course: Course, s: WorldState) {
+  const c = course.scenes[s.scene]?.case;
+  if (!c || c === "knut") return undefined;
+  return (s.caseState[c] ??= { flags: [], facts: [], promises: [], scheduled: [] });
+}
+
+function remember(list: string[] | undefined, v: string): void {
+  if (list && !list.includes(v)) list.push(v);
+}
+
+/** Börjar om ett fall: tar bort det fallet ändrat och räknar upp försöket. Förtroende och läsning ligger kvar. */
+function restart(course: Course, s: WorldState, caseId: string): void {
+  const st = s.caseState[caseId];
+  if (st) {
+    for (const k of st.flags) delete s.flags[k];
+    // Bara det som lärdes i fallet tas bort. Det personerna visste innan ligger kvar.
+    for (const k of st.facts) {
+      const [w = "", f = ""] = k.split("|");
+      s.known[w] = (s.known[w] ?? []).filter((x) => x !== f);
+      if (w === PLAYER) delete s.factScene[f];
+    }
+    s.promises = s.promises.filter((p) => !st.promises.includes(p.id));
+    s.scheduled = s.scheduled.filter((x) => !st.scheduled.includes(x.id));
+  }
+  delete s.caseState[caseId];
+  const scenes = new Set(
+    Object.values(course.scenes)
+      .filter((x) => x.case === caseId)
+      .map((x) => x.id),
+  );
+  s.visited = s.visited.filter((id) => !scenes.has(id));
+  s.supported = s.supported.filter((id) => !scenes.has(id));
+  s.attempts[caseId] = (s.attempts[caseId] ?? 1) + 1;
+}
+
+function applyEffect(course: Course, s: WorldState, e: Effect): void {
+  const st = e.t === "restart" ? undefined : track(course, s);
   switch (e.t) {
+    case "restart":
+      restart(course, s, e.case);
+      return;
     case "set":
       s.flags[e.k] = e.v;
+      remember(st?.flags, e.k);
       return;
     case "add": {
       const v = s.flags[e.k];
       s.flags[e.k] = (typeof v === "number" ? v : 0) + e.d;
+      remember(st?.flags, e.k);
       return;
     }
     case "learn":
-      learn(s, e.who, e.fact);
+      for (const w of learn(s, e.who, e.fact)) remember(st?.facts, lard(w, e.fact));
       return;
     case "promise":
       // Samma löfte kan inte ges två gånger. Ett omladdat val skapar alltså inte två åtaganden.
       if (s.promises.some((p) => p.id === e.id)) return;
       s.promises.push({ id: e.id, to: e.to, what: e.what, due: e.due, made: s.clock, status: "open" });
-      learn(s, [PLAYER, ...e.to], `lofte:${e.id}`);
+      for (const w of learn(s, [PLAYER, ...e.to], `lofte:${e.id}`))
+        remember(st?.facts, lard(w, `lofte:${e.id}`));
+      remember(st?.promises, e.id);
+      // Löftet hör till fallet: att det hölls eller bröts glöms också när fallet görs om.
+      for (const w of [PLAYER, ...e.to])
+        for (const f of [`hallet:${e.id}`, `brutet:${e.id}`]) remember(st?.facts, lard(w, f));
+      remember(st?.flags, `brutet:${e.id}`);
       s.log.push({ seq: s.seq, clock: s.clock, scene: s.scene, kind: "lofte", text: `Du lovade: ${e.what}` });
       return;
     case "keep": {
@@ -108,6 +163,8 @@ function applyEffect(s: WorldState, e: Effect): void {
     case "schedule":
       if (!s.scheduled.some((x) => x.id === e.id))
         s.scheduled.push({ id: e.id, at: e.at, set: e.set, done: false });
+      remember(st?.scheduled, e.id);
+      remember(st?.flags, e.set);
       return;
     case "log":
       s.log.push({ seq: s.seq, clock: s.clock, scene: s.scene, kind: "folj", text: e.text });
@@ -145,7 +202,7 @@ function enter(course: Course, s: WorldState, id: string): void {
   if (scene.setClock !== undefined && (scene.freshCase || scene.setClock > s.clock)) s.clock = scene.setClock;
   if (!s.visited.includes(id)) s.visited.push(id);
   settle(course, s);
-  for (const e of scene.onEnter?.(ctx(course, s)) ?? []) applyEffect(s, e);
+  for (const e of scene.onEnter?.(ctx(course, s)) ?? []) applyEffect(course, s, e);
   if (scene.end) s.finished = true;
 }
 
@@ -167,6 +224,8 @@ export function newGame(course: Course): Game {
     factScene: {},
     opened: [],
     retries: 0,
+    attempts: {},
+    caseState: {},
     seq: 0,
     finished: false,
   };
@@ -204,7 +263,40 @@ function knotChoices(course: Course, s: WorldState): Choice[] {
     detail: q.why,
     resolve: () => ({ next: q.scene, log: `Du tog sidouppdraget: ${q.label}.` }),
   }));
-  return [...main, ...side];
+  return [...main, ...side, ...retakeChoices(course, s)];
+}
+
+/** Fall som spelats klart och går att göra om, med startscen. Ett fall per id, i den ordning de spelades. */
+export function retakeable(course: Course, s: WorldState): { case: string; scene: string; title: string }[] {
+  const starts = [...course.offers.map((o) => o.scene), ...(course.quests ?? []).map((q) => q.scene)];
+  const out: { case: string; scene: string; title: string }[] = [];
+  for (const id of s.visited) {
+    if (!starts.includes(id)) continue;
+    const c = course.scenes[id]?.case;
+    if (!c || out.some((x) => x.case === c)) continue;
+    out.push({ case: c, scene: id, title: course.cases?.[c]?.title ?? course.scenes[id]?.title ?? c });
+  }
+  return out;
+}
+
+/** Omtag: varje fall som spelats går att göra om hur många gånger som helst. Valen börjar med "om-". */
+function retakeChoices(course: Course, s: WorldState): Choice[] {
+  return retakeable(course, s).map((r) => {
+    const prov = course.scenes[r.scene]?.mode === "prov";
+    const n = (s.attempts[r.case] ?? 1) + 1;
+    return {
+      id: `om-${r.case}`,
+      label: `Gör om: ${r.title}`,
+      detail: prov
+        ? `Försök ${n}. Du känner redan fallet, så det räknas som övning. Ett prov räknas bara första gången.`
+        : `Försök ${n}. Det senaste försöket är det som räknas för fallet.`,
+      resolve: () => ({
+        effects: [{ t: "restart", case: r.case }],
+        next: r.scene,
+        log: `Du gjorde om ${r.title} (försök ${n}).`,
+      }),
+    };
+  });
 }
 
 export function availableChoices(course: Course, s: WorldState): Choice[] {
@@ -252,11 +344,12 @@ function applyOutcome(course: Course, s: WorldState, out: Outcome, reflection: s
       basis,
       clock: s.clock,
       rules: RULES_VERSION,
+      attempt: s.attempts[scene.case] ?? 1,
     });
   }
   if (out.log) s.log.push({ seq: s.seq, clock: s.clock, scene: scene.id, kind: "val", text: out.log, basis });
   if (reflection && reflection.trim()) s.flags[`reflektion:${scene.id}`] = reflection.trim().slice(0, 2000);
-  for (const e of out.effects ?? []) applyEffect(s, e);
+  for (const e of out.effects ?? []) applyEffect(course, s, e);
   s.clock += out.minutes ?? 0;
   settle(course, s);
   enter(course, s, out.next);

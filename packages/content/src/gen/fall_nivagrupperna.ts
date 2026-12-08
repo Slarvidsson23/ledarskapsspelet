@@ -1,0 +1,944 @@
+// Genererad från packages/content/fall/nivagrupperna.fall.md med `pnpm fall`. Ändra källfilen, inte den här.
+import type { FallFil } from "../fallfil.ts";
+
+export const fall_nivagrupperna: FallFil = {
+  info: { id: "I1", title: "Nivågrupperna", arena: "idrott", ansvar: "samordnare" },
+  quest: undefined,
+  facts: {
+    i1_lofte_mira:
+      "Du lovade Mira i torsdags att ringa i fredags om Alva får vara med i cupen. Du ringde inte.",
+    i1_listorna:
+      "Nivågrupperna bygger på testdagen den 2 november. Alva, Elias och Noor var sjuka då och hamnade i grupp 3.",
+    i1_utskick: "Tobias skickar listorna till alla föräldrar i morgon, söndag klockan 18.00.",
+    i1_vet_inte: "Ni vet inte om fler barn saknade resultat från testdagen.",
+    i1_jonna_orolig: "Jonna vill inte att det ska se ut som att hon sågar Tobias, som var hennes tränare.",
+    i1_jonna_vill: "Jonna vill att ni säger att ni såg det tillsammans.",
+    i1_alva_hort: "Alva har hört av en kompis att hon hamnat i ”sämsta gruppen”.",
+    i1_mira_chef: "Mira har bokat ledigt för cupen och måste ge sin chef besked i dag.",
+  },
+  characters: {
+    jonna: {
+      id: "jonna",
+      name: "Jonna Ek",
+      role: "assisterande tränare, 19 år",
+      mandate:
+        "Har spelat i klubben sedan hon var sju. Tobias var hennes tränare i sex år. Inget mandat över listorna.",
+    },
+    tobias: {
+      id: "tobias",
+      name: "Tobias Ahlgren",
+      role: "sportansvarig i styrelsen",
+      mandate:
+        "Gjorde nivågrupperna och skickar ut dem till föräldrarna. Kan ändra listorna och flytta utskicket.",
+    },
+    mira: {
+      id: "mira",
+      name: "Mira Saleh",
+      role: "förälder till Alva i laget",
+      mandate:
+        "Väntar på besked om cupen nästa helg. Har inget med listorna att göra, men Alva står på en av dem.",
+    },
+    alva: {
+      id: "alva",
+      name: "Alva Saleh",
+      role: "spelare i laget, 12 år",
+      mandate: "Miras dotter. Brukar vara först på plan.",
+    },
+  },
+  offer: {
+    id: "o-I1",
+    scene: "I1.morgon",
+    kind: "kapitel",
+    skill: "",
+    crits: [],
+    label: "Nytt kapitel: Nivågrupperna",
+    why: "Ett nytt sammanhang. Du är lagledare i en idrottsförening och ska genomföra ett beslut som någon annan har fattat. Diplomen kräver att förmågan visas i mer än en arena.",
+  },
+  scenes: [
+    {
+      id: "I1.morgon",
+      case: "I1",
+      title: "Lördag morgon",
+      mode: "ovning",
+      setClock: 7660,
+      freshCase: true,
+      reflect: "Hur märks det i resten av dagen att morgonen började så här?",
+      body: () => [
+        { text: "Du har sovit fyra timmar. Den yngsta hade feber i natt, och kaffet tog slut i går." },
+        {
+          kind: "notis" as const,
+          text: "Mira, 07.21: ”Hej! Du skulle höra av dig i går om Alva får vara med i cupen nästa helg?”",
+        },
+        { kind: "tanke" as const, text: "Du lovade att ringa i fredags. Det gjorde du inte." },
+        {
+          kind: "notis" as const,
+          text: "Jonna, 07.32: ”Har du sett listorna Tobias skickade till oss tränare? Alva, Elias och Noor ligger i grupp 3. De var ju sjuka på testdagen. Ska vi säga något?”",
+        },
+        {
+          text: "Träningen börjar 10.00. Du är lagledare för flickor och pojkar födda 2014 i Kvarnbacka IF, på ideell basis.",
+        },
+      ],
+      choices: [
+        {
+          id: "bada",
+          label: "Svara båda kort: Mira att ni pratar på träningen, Jonna att ni tar det efteråt",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            effects: [
+              { t: "set", k: "i1_svarat_mira", v: true },
+              { t: "set", k: "i1_svarat_jonna", v: true },
+              { t: "learn", who: ["du"], fact: "i1_lofte_mira" },
+              { t: "learn", who: ["du"], fact: "i1_listorna" },
+            ],
+            next: "I1.traning",
+            log: "Du svarade Mira och Jonna att ni pratar på träningen.",
+          }),
+        },
+        {
+          id: "jonna",
+          label: "Svara bara Jonna: ”Bra sett. Vi tar det efter träningen.”",
+          minutes: 2,
+          resolve: () => ({
+            minutes: 2,
+            effects: [
+              { t: "set", k: "i1_svarat_jonna", v: true },
+              { t: "learn", who: ["du"], fact: "i1_lofte_mira" },
+              { t: "learn", who: ["du"], fact: "i1_listorna" },
+            ],
+            next: "I1.traning",
+            log: "Du svarade Jonna men inte Mira.",
+          }),
+        },
+        {
+          id: "vanta",
+          label: "Lägg undan telefonen tills du är mer vaken",
+          resolve: () => ({
+            effects: [
+              { t: "learn", who: ["du"], fact: "i1_lofte_mira" },
+              { t: "learn", who: ["du"], fact: "i1_listorna" },
+            ],
+            next: "I1.traning",
+            log: "Du lade undan telefonen.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "I1.traning",
+      case: "I1",
+      title: "Träningen",
+      mode: "ovning",
+      setClock: 7815,
+      reflect: "Vad såg du hos Alva, och vad fick dig att göra som du gjorde?",
+      body: (c) => [
+        {
+          text: "Femton barn på konstgräset. Alva kom tio minuter sent. Hon sitter på bollen vid sidlinjen medan de andra värmer upp.",
+        },
+        { text: "Mira står vid staketet med armarna i kors." },
+        ...(!c.is("i1_svarat_jonna")
+          ? [{ text: "Jonna tittar på dig flera gånger. Hon har inte fått något svar." }]
+          : []),
+        { kind: "tanke" as const, text: "Alva brukar vara först på plan." },
+      ],
+      choices: [
+        {
+          id: "fraga",
+          label: "Gå fram till Alva i pausen, när ingen annan är nära, och fråga hur hon har det",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            effects: [
+              { t: "learn", who: ["du"], fact: "i1_alva_hort" },
+              { t: "set", k: "i1_alva_fragad", v: true },
+            ],
+            next: "I1.alva",
+            log: "Du frågade Alva i pausen hur hon har det.",
+          }),
+        },
+        {
+          id: "lat",
+          label: "Låt henne vara. Hon är nog bara trött i dag.",
+          resolve: () => ({ next: "I1.mira", log: "Du lät Alva vara." }),
+        },
+        {
+          id: "skarp",
+          label: "Ropa att alla ska vara med på uppvärmningen nu, Alva också",
+          resolve: () => ({
+            effects: [
+              { t: "set", k: "i1_alva_skarp", v: true },
+              {
+                t: "log",
+                text: "Alva reser sig utan att titta upp och springer sist i ledet resten av passet.",
+              },
+            ],
+            next: "I1.mira",
+            log: "Du ropade att Alva skulle vara med på uppvärmningen.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "I1.alva",
+      case: "I1",
+      title: "Vid sidlinjen",
+      mode: "ovning",
+      body: () => [
+        { text: "Alva tittar ner i gräset." },
+        { who: "alva", text: "”Ebba sa att jag är i sämsta gruppen. Att det står så på en lista.”" },
+        { kind: "tanke" as const, text: "Listorna har inte ens skickats ut än. Någon har redan sett dem." },
+      ],
+      choices: [
+        {
+          id: "tack",
+          label: "Säg att du är glad att hon sa det, och att du ska ta reda på hur det ligger till",
+          minutes: 2,
+          resolve: () => ({
+            minutes: 2,
+            next: "I1.mira",
+            log: "Du tackade Alva och sa att du ska ta reda på det.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "I1.mira",
+      case: "I1",
+      title: "Efter träningen",
+      mode: "ovning",
+      setClock: 7890,
+      cards: ["kalla_reparation"],
+      hint: "Vad gjorde du, och vad gjorde du inte? Börja där.",
+      body: (c) => [
+        { text: "Barnen plockar ihop konerna. Mira kommer fram." },
+        ...(c.is("i1_svarat_mira")
+          ? [{ who: "mira", text: "”Tack för att du svarade i morse i alla fall.”" }]
+          : []),
+        ...(!c.is("i1_svarat_mira") ? [{ who: "mira", text: "”Jag skrev till dig i morse.”" }] : []),
+      ],
+      choices: [
+        {
+          id: "namnge",
+          label:
+            "”Jag lovade att ringa dig i fredags om cupen, och det gjorde jag inte. Det var fel av mig.”",
+          resolve: () => ({
+            effects: [
+              { t: "trust", who: "mira", d: 1 },
+              { t: "set", k: "i1_namngav", v: true },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "visat",
+                why: "Du sa vad du lovat och att du inte höll det, utan att lägga till varför. Mira behövde inte själv påpeka det.",
+              },
+            ],
+            next: "I1.mira2",
+            log: "Du sa att du lovat att ringa och inte gjorde det.",
+          }),
+        },
+        {
+          id: "forlat",
+          label: "”Förlåt om du fick vänta.”",
+          resolve: () => ({
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "delvis",
+                why: "Ursäkten är vänlig men handlar om att Mira väntade, inte om att du lovade något och inte höll det.",
+              },
+            ],
+            next: "I1.mira2",
+            log: "Du bad om ursäkt för att Mira fick vänta.",
+          }),
+        },
+        {
+          id: "vecka",
+          label: "”Det har varit en helt galen vecka, du vet hur det är.”",
+          resolve: () => ({
+            effects: [{ t: "trust", who: "mira", d: -1 }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "ej",
+                why: "Det kan vara sant, men förklaringen kom i stället för ansvaret. Mira fick höra varför, inte att du såg vad du gjort.",
+              },
+            ],
+            next: "I1.mira2",
+            log: "Du sa att veckan varit galen.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "I1.mira2",
+      case: "I1",
+      title: "Vad väntan ställde till med",
+      mode: "ovning",
+      body: (c) => [
+        ...(c.is("i1_namngav") ? [{ text: "Mira nickar. Hon ser lite mindre spänd ut." }] : []),
+        ...(!c.is("i1_namngav") ? [{ text: "Mira väntar på vad du ska säga sedan." }] : []),
+      ],
+      choices: [
+        {
+          id: "fraga",
+          label: "Fråga vad det har ställt till med att hon inte fick besked, och vänta på svaret",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            effects: [
+              { t: "learn", who: ["du"], fact: "i1_mira_chef" },
+              { t: "trust", who: "mira", d: 1 },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "visat",
+                why: "Du frågade efter följden innan du gick till lösningen. Det var då du fick veta att hon måste ge sin chef besked i dag.",
+              },
+            ],
+            next: "I1.mira3",
+            log: "Du frågade vad det ställt till med.",
+          }),
+        },
+        {
+          id: "svar",
+          label: "Gå direkt till svaret: Alva får vara med i cupen",
+          minutes: 1,
+          resolve: () => ({
+            minutes: 1,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "delvis",
+                why: "Beskedet var det Mira behövde, men hon fick inte berätta vad väntan har kostat. Därför vet du inte vad mer som brådskar för henne.",
+              },
+            ],
+            next: "I1.mira3",
+            log: "Du sa direkt att Alva får vara med.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "I1.mira3",
+      case: "I1",
+      title: "Vad som händer nu",
+      mode: "ovning",
+      cards: ["kalla_konkreta_planer"],
+      body: (c) => [
+        ...(c.knows("du", "i1_mira_chef")
+          ? [
+              {
+                who: "mira",
+                text: "”Jag måste säga till min chef i dag om jag tar ledigt fredag eftermiddag. Så jag behöver veta när de spelar.”",
+              },
+            ]
+          : []),
+        ...(!c.knows("du", "i1_mira_chef")
+          ? [{ who: "mira", text: "”Okej, bra. Vet du när de spelar?”" }]
+          : []),
+        { kind: "tanke" as const, text: "Spelschemat ligger i en mejl du inte har öppnat än." },
+      ],
+      choices: [
+        {
+          id: "ikvall",
+          label: "Lova att skicka tider och samlingsplats senast i kväll klockan 20",
+          minutes: 1,
+          resolve: () => ({
+            minutes: 1,
+            effects: [{ t: "set", k: "i1_lofte_ikvall", v: true }],
+            next: "I1.jonna",
+            log: "Du lovade Mira tider och samlingsplats senast klockan 20 i kväll.",
+          }),
+        },
+        {
+          id: "mandag_vet",
+          label: "Säg att alla får tiderna på föräldramötet på måndag",
+          when: (c) => c.knows("du", "i1_mira_chef"),
+          resolve: () => ({
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "ej",
+                why: "Du visste att Mira måste ge sin chef besked i dag. En tid på måndag går inte att hålla så att den hjälper henne.",
+              },
+            ],
+            next: "I1.jonna",
+            log: "Du sa att tiderna kommer på föräldramötet på måndag.",
+          }),
+        },
+        {
+          id: "mandag",
+          label: "Säg att alla får tiderna på föräldramötet på måndag",
+          when: (c) => !c.knows("du", "i1_mira_chef"),
+          resolve: () => ({
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "delvis",
+                why: "Måndag är en tid som går att hålla, och du kände inte till att Mira behövde besked i dag. Men du frågade inte heller vad hon behövde.",
+              },
+            ],
+            next: "I1.jonna",
+            log: "Du sa att tiderna kommer på föräldramötet på måndag.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "I1.jonna",
+      case: "I1",
+      title: "Jonna och listorna",
+      mode: "ovning",
+      setClock: 7920,
+      cards: ["kalla_trygghet"],
+      hint: "Vem kan ändra listorna, och när är det för sent?",
+      body: (c) => [
+        { text: "Ni sätter er i klubbstugan. Jonna har listorna i telefonen." },
+        {
+          who: "jonna",
+          text: "”Alva, Elias och Noor var sjuka den andra november. De fick inget resultat, så de hamnade längst ner.”",
+        },
+        ...(c.is("i1_alva_fragad")
+          ? [{ kind: "tanke" as const, text: "Och Alva har redan hört om det." }]
+          : []),
+        {
+          kind: "notis" as const,
+          text: "Tobias i tränarnas chatt: ”Listorna går ut till föräldrarna i morgon kl 18. Hör av er om något är oklart.”",
+        },
+        ...(c.is("i1_jonna_fragad")
+          ? [
+              {
+                who: "jonna",
+                text: "”Säg gärna att vi såg det tillsammans. Men inte att det var jag som hittade det. Tobias var min tränare i sex år.”",
+              },
+            ]
+          : []),
+      ],
+      choices: [
+        {
+          id: "fraga_jonna",
+          label: "Fråga Jonna hur hon vill att det här förs fram",
+          minutes: 3,
+          when: (c) => !c.is("i1_jonna_fragad"),
+          resolve: () => ({
+            minutes: 3,
+            effects: [
+              { t: "set", k: "i1_jonna_fragad", v: true },
+              { t: "learn", who: ["du"], fact: "i1_jonna_orolig" },
+              { t: "learn", who: ["du"], fact: "i1_jonna_vill" },
+            ],
+            next: "I1.jonna",
+            log: "Du frågade Jonna hur hon vill att det förs fram.",
+          }),
+        },
+        {
+          id: "ring",
+          label: "Ring Tobias i eftermiddag, före utskicket",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            effects: [
+              { t: "learn", who: ["du"], fact: "i1_utskick" },
+              { t: "learn", who: ["du"], fact: "i1_vet_inte" },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "visat",
+                why: "Tobias gjorde listorna och kan både ändra dem och flytta utskicket. Du gick till den som kan agera, i stället för till dem som bara kan ha åsikter.",
+              },
+            ],
+            next: "I1.samtal",
+            log: "Du bestämde dig för att ringa Tobias i eftermiddag.",
+          }),
+        },
+        {
+          id: "chatt",
+          label: "Skriv i tränarnas chatt, där Tobias också är med",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            effects: [
+              { t: "set", k: "i1_namn", v: "chatt" },
+              { t: "log", text: "Två andra tränare svarar med tummen upp. Tobias svarar inte." },
+            ],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "visat",
+                why: "Tobias läser chatten och kan ändra listorna.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "delvis",
+                why: "Det kommer fram före utskicket, men i en tråd med alla tränare blir det en kommentar, inte en fråga om att vänta tills det är kollat.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "ej",
+                why: "Jonnas iakttagelse blir synlig för alla tränare, i en tråd där Tobias kan känna sig ifrågasatt inför sina kollegor. Det var precis det Jonna var rädd för.",
+              },
+            ],
+            next: "I1.kvall",
+            log: "Du skrev om listorna i tränarnas chatt.",
+          }),
+        },
+        {
+          id: "mote",
+          label: "Ta upp det på föräldramötet på måndag, när alla är där",
+          resolve: () => ({
+            effects: [{ t: "set", k: "i1_namn", v: "mote" }],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K1",
+                level: "delvis",
+                why: "Tobias är med på föräldramötet, men där kan han inte ändra något utan att alla redan har sett listorna.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "ej",
+                why: "Listorna går ut i morgon klockan 18. På måndag har Alva, Elias och Noor redan läst att de är i grupp 3.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "ej",
+                why: "Inför alla föräldrar blir Jonnas iakttagelse en offentlig kritik av Tobias.",
+              },
+            ],
+            next: "I1.kvall",
+            log: "Du bestämde dig för att ta upp det på föräldramötet.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "I1.samtal",
+      case: "I1",
+      title: "Samtalet med Tobias",
+      mode: "ovning",
+      setClock: 8040,
+      hint: "Vad vet ni, och vad vet ni inte? Vad behöver Tobias för att kunna vänta?",
+      body: () => [{ who: "tobias", text: "”Hej! Gäller det cupen?”" }],
+      choices: [
+        {
+          id: "tillsammans",
+          label:
+            "”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”",
+          when: (c) => c.is("i1_jonna_fragad"),
+          resolve: () => ({
+            effects: [{ t: "set", k: "i1_namn", v: "tillsammans" }],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "visat",
+                why: "Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket. Tobias kan vänta utan att något hunnit gå fel.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "visat",
+                why: "Du förde fram det som Jonna själv bett om: att ni såg det tillsammans. Tobias får veta tillräckligt för att agera, och Jonna står inte ensam.",
+              },
+            ],
+            next: "I1.tobias",
+            log: "Du berättade för Tobias, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.",
+          }),
+        },
+        {
+          id: "tillsammans_ofragad",
+          label:
+            "”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”",
+          when: (c) => !c.is("i1_jonna_fragad"),
+          resolve: () => ({
+            effects: [{ t: "set", k: "i1_namn", v: "tillsammans" }],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "visat",
+                why: "Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "delvis",
+                why: "Att säga ”tillsammans” skyddar Jonna en del, men du frågade inte hur hon ville ha det. Hon hade kanske hellre inte blivit nämnd alls.",
+              },
+            ],
+            next: "I1.tobias",
+            log: "Du berättade för Tobias, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.",
+          }),
+        },
+        {
+          id: "utan_namn",
+          label:
+            "”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat?”",
+          resolve: () => ({
+            effects: [{ t: "set", k: "i1_namn", v: "inget" }],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "visat",
+                why: "Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "visat",
+                why: "Du nämnde inte vem som såg det. Tobias får allt han behöver för att agera, och ingen behöver stå till svars inför sin gamla tränare.",
+              },
+            ],
+            next: "I1.tobias",
+            log: "Du berättade för Tobias, sa vad ni inte vet och bad honom vänta, utan att säga vem som såg det.",
+          }),
+        },
+        {
+          id: "jonna_hittade",
+          label: "”Jonna har hittat ett fel i dina listor. Tre barn var sjuka på testdagen.”",
+          resolve: () => ({
+            effects: [{ t: "set", k: "i1_namn", v: "pekat" }],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "delvis",
+                why: "Tobias får veta det före utskicket, men du säger inte vad ni är osäkra på eller vad du vill att han gör.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "ej",
+                why: "Jonna står nu ensam som den som hittat fel hos sin gamla tränare.",
+              },
+            ],
+            next: "I1.tobias",
+            log: "Du sa till Tobias att Jonna hittat ett fel i hans listor.",
+          }),
+        },
+        {
+          id: "vagt",
+          label: "”Listorna kanske inte stämmer helt. Kan du kolla dem någon gång?”",
+          resolve: () => ({
+            effects: [{ t: "set", k: "i1_namn", v: "vagt" }],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "ej",
+                why: "”Någon gång” räcker inte när listorna går ut i morgon klockan 18. Tobias vet inte vad som är fel eller hur bråttom det är.",
+              },
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "delvis",
+                why: "Jonna nämns inte, men det hon såg kommer inte heller fram. Den som väcker en fråga ska skyddas, inte tystas.",
+              },
+            ],
+            next: "I1.tobias",
+            log: "Du bad Tobias kolla listorna någon gång.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "I1.tobias",
+      case: "I1",
+      title: "Ett beslut som inte är ditt",
+      mode: "ovning",
+      cards: ["malkonflikt_lojal"],
+      reflect: "Hur genomför du ett beslut som du inte är säker på, och vad säger du till dem som frågar?",
+      body: (c) => [
+        ...(c.flag("i1_namn") === "vagt"
+          ? [{ who: "tobias", text: "”Jag har kollat dem två gånger. De går ut i morgon.”" }]
+          : []),
+        ...(!(c.flag("i1_namn") === "vagt")
+          ? [
+              {
+                who: "tobias",
+                text: "”Sjuka barn ska inte ligga fel. Jag skjuter utskicket till tisdag och kollar alla som saknar resultat.”",
+              },
+            ]
+          : []),
+        {
+          who: "tobias",
+          text: "”En sak till. Styrelsen har beslutat om nivågrupperna. Kan jag räkna med att du står bakom det på föräldramötet på måndag?”",
+        },
+        {
+          kind: "tanke" as const,
+          text: "Du är inte säker på att nivågrupper är rätt för tolvåringar. Men det är inte du som har fattat beslutet, och du var inte med när det fattades.",
+        },
+      ],
+      choices: [
+        {
+          id: "bakom",
+          label:
+            "”Ja. Jag har frågor om upplägget, men jag tar dem med dig. På mötet förklarar jag beslutet som det är.”",
+          resolve: () => ({
+            effects: [{ t: "set", k: "i1_beslut", v: "bakom" }],
+            next: "I1.kvall",
+            log: "Du lovade att förklara beslutet på mötet och ta dina frågor med Tobias.",
+          }),
+        },
+        {
+          id: "arlig",
+          label: "”Jag förklarar beslutet, men om någon frågar säger jag att jag själv har frågor om det.”",
+          resolve: () => ({
+            effects: [{ t: "set", k: "i1_beslut", v: "arlig" }],
+            next: "I1.kvall",
+            log: "Du sa att du förklarar beslutet men inte döljer att du har frågor.",
+          }),
+        },
+        {
+          id: "styrelsen",
+          label:
+            "”Det är bättre att någon från styrelsen förklarar det. Jag kan inte stå för något jag inte var med om att besluta.”",
+          resolve: () => ({
+            effects: [{ t: "set", k: "i1_beslut", v: "styrelsen" }],
+            next: "I1.kvall",
+            log: "Du bad att någon från styrelsen förklarar beslutet.",
+          }),
+        },
+      ],
+    },
+    {
+      id: "I1.kvall",
+      case: "I1",
+      title: "Lördag kväll",
+      mode: "ovning",
+      setClock: 8380,
+      body: (c) => [
+        { text: "Barnen ska sova. Du har fortfarande inte öppnat mejlet med spelschemat." },
+        ...(c.is("i1_lofte_ikvall")
+          ? [{ kind: "tanke" as const, text: "Du lovade Mira tider före klockan 20." }]
+          : []),
+        ...(!c.is("i1_lofte_ikvall")
+          ? [{ kind: "tanke" as const, text: "Det finns ingenting du måste göra i kväll." }]
+          : []),
+      ],
+      choices: [
+        {
+          id: "skicka",
+          label: "Öppna mejlet och skicka tider och samlingsplats till Mira nu",
+          minutes: 10,
+          when: (c) => c.is("i1_lofte_ikvall"),
+          resolve: () => ({
+            minutes: 10,
+            effects: [
+              { t: "trust", who: "mira", d: 1 },
+              { t: "set", k: "i1_holl", v: true },
+            ],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "visat",
+                why: "Du höll en konkret tid en kväll när du var trött och hade annat att göra. Andra gången du lovar Mira något har det betydelse.",
+              },
+            ],
+            next: "I1.jonna_kvall",
+            log: "Du skickade tiderna till Mira 19.50.",
+          }),
+        },
+        {
+          id: "imorgon",
+          label: "Skicka det i morgon bitti i stället. Hon klarar sig.",
+          when: (c) => c.is("i1_lofte_ikvall"),
+          resolve: () => ({
+            effects: [{ t: "trust", who: "mira", d: -1 }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "ej",
+                why: "Det var andra gången på en vecka du lovade Mira besked vid en viss tid. Att skjuta upp nu gör två brutna löften av ett.",
+              },
+            ],
+            next: "I1.jonna_kvall",
+            log: "Du väntade med tiderna till söndag morgon.",
+          }),
+        },
+        {
+          id: "vila",
+          label: "Gå och lägg dig",
+          when: (c) => !c.is("i1_lofte_ikvall"),
+          resolve: () => ({ next: "I1.jonna_kvall", log: "Du gick och lade dig." }),
+        },
+      ],
+    },
+    {
+      id: "I1.jonna_kvall",
+      case: "I1",
+      title: "Söndag kväll, hos Jonna",
+      mode: "ovning",
+      setClock: 9725,
+      perspective: "jonna",
+      body: (c) => [
+        { text: "Jonna sitter vid köksbordet med datorn. Hon skriver en uppsats till måndag." },
+        ...(c.flag("i1_namn") === "tillsammans"
+          ? [
+              {
+                kind: "notis" as const,
+                text: "Tobias till Jonna, 17.58: ”Bra att ni såg det där med testdagen. Vill du hjälpa mig gå igenom resultaten på tisdag?”",
+              },
+            ]
+          : []),
+        ...(c.flag("i1_namn") === "tillsammans"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Jonna läser meddelandet två gånger. Hon svarar ”Absolut!” och lägger till en tumme.",
+              },
+            ]
+          : []),
+        ...(c.flag("i1_namn") === "inget"
+          ? [
+              {
+                kind: "notis" as const,
+                text: "Tobias i tränarnas chatt, 17.55: ”Utskicket av listorna flyttas till tisdag. Vi kollar några resultat först.”",
+              },
+            ]
+          : []),
+        ...(c.flag("i1_namn") === "inget"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Jonna blir lättad. Sedan undrar hon om någon någonsin kommer att veta att det var hon som såg det.",
+              },
+            ]
+          : []),
+        ...(c.flag("i1_namn") === "pekat"
+          ? [
+              {
+                kind: "notis" as const,
+                text: "Tobias till Jonna, 17.40: ”Hörde att du tyckte att mina listor var fel. Du kunde ha sagt det till mig direkt.”",
+              },
+            ]
+          : []),
+        ...(c.flag("i1_namn") === "pekat"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Jonna skriver ett svar och raderar det. Sedan ett till. Hon skickar inget.",
+              },
+            ]
+          : []),
+        ...(c.flag("i1_namn") === "vagt"
+          ? [{ kind: "notis" as const, text: "Föräldragruppen, 18.00: Listorna har skickats ut." }]
+          : []),
+        ...(c.flag("i1_namn") === "vagt"
+          ? [{ kind: "tanke" as const, text: "Jonna ser Alvas namn under grupp 3. Hon stänger datorn." }]
+          : []),
+        ...(c.flag("i1_namn") === "chatt"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Jonnas telefon har plingat hela eftermiddagen. Två tränare har skrivit till henne privat och frågat om det var hon som hittade felet. Tobias har inte skrivit något alls.",
+              },
+            ]
+          : []),
+        ...(c.flag("i1_namn") === "mote"
+          ? [{ kind: "notis" as const, text: "Föräldragruppen, 18.00: Listorna har skickats ut." }]
+          : []),
+        ...(c.flag("i1_namn") === "mote"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Jonna ser Alvas namn under grupp 3. I morgon ska du ta upp det på mötet. Hon vet inte om hon vill vara där.",
+              },
+            ]
+          : []),
+      ],
+      choices: [
+        {
+          id: "vidare",
+          label: "Tillbaka till dig själv",
+          resolve: () => ({ next: "I1.mote" }),
+        },
+      ],
+    },
+    {
+      id: "I1.mote",
+      case: "I1",
+      title: "Föräldramötet",
+      mode: "ovning",
+      setClock: 11190,
+      body: (c) => [
+        { text: "Trettio föräldrar i klubbstugan. Tobias förklarar nivågrupperna." },
+        ...(c.flag("i1_beslut") === "bakom"
+          ? [
+              {
+                text: "Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor som du tar med Tobias, och att barnen ska få pröva ett halvår. Han nickar.",
+              },
+            ]
+          : []),
+        ...(c.flag("i1_beslut") === "arlig"
+          ? [
+              {
+                text: "Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor om det. Tre föräldrar ställer sig runt dig, och snart handlar samtalet om hur man kan stoppa beslutet.",
+              },
+            ]
+          : []),
+        ...(c.flag("i1_beslut") === "styrelsen"
+          ? [
+              {
+                text: "Tobias förklarar beslutet själv. När en mamma frågar vad lagets ledare tycker, tittar alla på dig.",
+              },
+            ]
+          : []),
+        ...(c.is("i1_holl") ? [{ text: "Mira sitter längst bak. Hon nickar åt dig när ni möts." }] : []),
+        ...(c.visited("I1.kvall") && !c.is("i1_holl") && c.is("i1_lofte_ikvall")
+          ? [{ text: "Mira sitter längst bak och tittar inte åt ditt håll." }]
+          : []),
+      ],
+      choices: [
+        {
+          id: "slut",
+          label: "Mötet är slut",
+          resolve: () => ({ next: "I1.slut" }),
+        },
+      ],
+    },
+    {
+      id: "I1.slut",
+      case: "I1",
+      title: "Efteråt",
+      mode: "ovning",
+      body: () => [
+        { text: "Kapitlet Nivågrupperna är slut." },
+        {
+          kind: "tanke" as const,
+          text: "Bedömningen gäller vad du valde och vad du visste. Hur Tobias, Mira och Jonna reagerade är följder, inte betyg.",
+        },
+        {
+          kind: "tanke" as const,
+          text: "Att genomföra ett beslut du inte fattat bedöms inte än. Där fanns tre rimliga vägar, och var och en hade ett pris.",
+        },
+      ],
+      choices: [
+        {
+          id: "tillbaka",
+          label: "Tillbaka till knutpunkten",
+          resolve: () => ({ next: "knut" }),
+        },
+      ],
+    },
+  ],
+};

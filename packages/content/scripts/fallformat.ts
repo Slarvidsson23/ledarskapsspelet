@@ -51,6 +51,7 @@ interface Scen {
   ledtrad?: string;
   reflektion?: string;
   slut: boolean;
+  perspektiv?: string;
   stycken: Stycke[];
   val: Val[];
 }
@@ -236,7 +237,7 @@ export function parse(text: string, fil: string): Fall {
       const scen = del.scen;
       if (del.huvud) {
         const kv = r ? nyckel(r) : null;
-        const kanda = ["läge", "klocka", "nytt fall", "kort", "ledtråd", "reflektion", "slut"];
+        const kanda = ["läge", "klocka", "nytt fall", "kort", "ledtråd", "reflektion", "slut", "perspektiv"];
         if (kv && kanda.includes(kv[0])) {
           const [k, v] = kv;
           if (k === "läge") {
@@ -252,6 +253,10 @@ export function parse(text: string, fil: string): Fall {
           else if (k === "ledtråd") scen.ledtrad = v;
           else if (k === "reflektion") scen.reflektion = v;
           else if (k === "slut") scen.slut = v === "ja";
+          else if (k === "perspektiv") {
+            if (!ID.test(v)) fel(`Perspektivet anges med personens id, t.ex. ”perspektiv: jonna”.`);
+            scen.perspektiv = v;
+          }
           continue;
         }
         if (!r) continue;
@@ -343,6 +348,13 @@ export function parse(text: string, fil: string): Fall {
     if (s.stycken.length === 0) fel(`Scenen ${s.id} har ingen text.`, s.rad);
   }
   for (const k of ["fall", "titel", "arena"]) if (!fall.meta[k]) fel(`Fallet saknar ”${k}:” överst.`, 1);
+  for (const s of fall.scener)
+    if (s.perspektiv && s.val.some((v) => v.bedom.length > 0))
+      fel(`Scenen ${s.id} visas ur ett annat perspektiv och får därför inte bedömas.`, s.rad);
+  if (fall.meta.erbjudande !== undefined) {
+    if (fall.meta.erbjudande !== "kapitel") fel("Erbjudandet kan just nu bara vara ”kapitel”.", 1);
+    for (const k of ["etikett", "varför"]) if (!fall.meta[k]) fel(`Ett kapitel behöver ”${k}:” överst.`, 1);
+  }
   if (fall.meta.sidouppdrag) {
     for (const k of ["gäller", "etikett", "varför", "villkor", "slutscen"])
       if (!fall.meta[k]) fel(`Ett sidouppdrag behöver ”${k}:” överst.`, 1);
@@ -394,6 +406,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
       ${s.ledtrad ? `hint: ${S(s.ledtrad)},` : ""}
       ${s.reflektion ? `reflect: ${S(s.reflektion)},` : ""}
       ${s.slut ? "end: true," : ""}
+      ${s.perspektiv ? `perspective: ${S(s.perspektiv)},` : ""}
       body: (${behoverC ? "c" : ""}) => [${stycken.join(", ")}],
       ${val.length ? `choices: [${val.join(", ")}],` : ""}
     }`;
@@ -426,6 +439,11 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
     .map(([k, v]) => `${S(k)}: ${S(v)}`)
     .join(", ")} },
   characters: { ${personer.join(", ")} },
+  offer: ${
+    m.erbjudande === "kapitel"
+      ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: "kapitel", skill: "", crits: [], label: ${S(m.etikett!)}, why: ${S(m["varför"]!)} }`
+      : "undefined"
+  },
   scenes: [${scener.join(", ")}],
 }`.replace(/\n\s*\n/g, "\n");
 

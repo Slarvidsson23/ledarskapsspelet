@@ -148,7 +148,9 @@ export type Effect =
   | { t: "trust"; who: string; d: number }
   /** En fördröjd följd: flaggan sätts när klockan når fram. */
   | { t: "schedule"; id: string; at: number; set: string }
-  | { t: "log"; text: string };
+  | { t: "log"; text: string }
+  /** Ett fall börjar om: det fallet ändrat i flaggor, fakta, löften och besök tas bort, och försöket räknas upp. */
+  | { t: "restart"; case: string };
 
 export interface ObsSpec {
   skill: string;
@@ -224,6 +226,8 @@ export interface Scene {
   hint?: string;
   /** Fråga efter valet. Svaret sparas för mänskliga bedömare och poängsätts inte av motorn. */
   reflect?: string;
+  /** Scenen visas ur en annan persons ögon (personens id). Perspektivscener bedöms inte. */
+  perspective?: string;
   /** Fördjupningskort som hör till scenen. Visas i återblicken. */
   cards?: string[];
   /** Knutpunkt där anpassningen väljer nästa steg. Valen byggs av motorn. */
@@ -235,11 +239,14 @@ export interface Scene {
 export interface Offer {
   id: string;
   scene: string;
-  kind: "prov" | "ovning" | "likvardig";
+  /** "kapitel" erbjuds alltid tills det spelats, oberoende av bedömningen. */
+  kind: "prov" | "ovning" | "likvardig" | "kapitel";
   skill: string;
   /** Kriterier uppgiften gör synliga. */
   crits: string[];
   label: string;
+  /** Motivering för ett kapitel. */
+  why?: string;
 }
 
 export interface Course {
@@ -286,6 +293,8 @@ export interface Observation extends ObsSpec {
   basis: string[];
   clock: number;
   rules: string;
+  /** Vilket försök i fallet, från 1. */
+  attempt: number;
 }
 
 export interface LogEntry {
@@ -318,6 +327,10 @@ export interface WorldState {
   opened: string[];
   /** Antal omval i övning. */
   retries: number;
+  /** Försök per fall. Saknas: första försöket. */
+  attempts: Record<string, number>;
+  /** Vad varje fall har ändrat, så att fallet kan göras om från början. */
+  caseState: Record<string, { flags: string[]; facts: string[]; promises: string[]; scheduled: string[] }>;
   /** Scenen där spelaren fick veta varje fakta. Används för att visa det aktuella fallets kunskap. */
   factScene: Record<string, string>;
   /** Antal godtagna händelser. Nästa händelse måste ange samma nummer. */

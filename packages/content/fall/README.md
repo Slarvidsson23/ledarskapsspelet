@@ -47,6 +47,7 @@ Rader som börjar med `//` är kommentarer och syns inte i spelet.
 | `ledtråd: …` | Ledtråden spelaren kan be om i övning. |
 | `reflektion: …` | En fråga efter valet. Svaret sparas för bedömarna men poängsätts inte. |
 | `slut: ja` | Scenen saknar val. |
+| `perspektiv: jonna` | Scenen visas ur en annan persons ögon. Den får inte bedömas. |
 
 ## Text i en scen
 
@@ -85,6 +86,20 @@ hur ont om tid det var. Bedömningen gäller valet, aldrig hur det gick sedan.
 | `besökt SQ1.veckan` | Spelaren har varit i scenen. |
 
 Flera villkor binds ihop med `och`.
+
+## Kapitel
+
+Ett fall blir ett nytt kapitel som erbjuds vid knutpunkten (tills det spelats) när fallets uppgifter överst
+har med:
+
+```
+erbjudande: kapitel
+etikett: Nytt kapitel: Nivågrupperna
+varför: Varför kapitlet erbjuds, som spelaren ser det.
+```
+
+Alla fall, kapitel och sidouppdrag går att göra om vid knutpunkten. Vid ett omtag glöms allt fallet ändrat
+(flaggor, fakta, löften, besökta scener), men förtroendet och det spelaren läst ligger kvar.
 
 ## Sidouppdrag
 

@@ -219,3 +219,72 @@ describe("skrivformatet", () => {
     expect(fel("## X1.a: Start\nklocka: fredagkväll\n\nText.\n").fel).toContain("måndag 09.30");
   });
 });
+
+describe("kapitlet Nivågrupperna", () => {
+  const start = () => {
+    const g = vidKnuten[0]!;
+    expect(val(g)).toContain("o-I1");
+    return valj(g, "o-I1");
+  };
+  const slut: Game[] = [];
+  const rep = explore(
+    course,
+    { stopAt: (id) => id === "knut", onLeaf: (g) => slut.push(g), structural: true },
+    start(),
+  );
+
+  it("erbjuds vid knutpunkten och går att spela till slut på alla vägar, utan återvändsgränder", () => {
+    expect(rep.truncated).toBe(false);
+    expect(rep.errors).toEqual([]);
+    expect(rep.deadEnds).toEqual([]);
+    const scener = Object.values(course.scenes)
+      .filter((s) => s.case === "I1")
+      .map((s) => s.id);
+    expect(scener.filter((id) => !rep.reached.includes(id))).toEqual([]);
+  });
+
+  it("ger underlag för alla kriterier i båda färdigheterna på varje väg", () => {
+    for (const g of slut) {
+      const obs = g.state.observations.filter((o) => o.case === "I1");
+      for (const k of ["F1.K1", "F1.K2", "F1.K3", "F2.R1", "F2.R2"])
+        expect(
+          obs.some((o) => `${o.skill}.${o.crit}` === k),
+          k,
+        ).toBe(true);
+    }
+  });
+
+  it("perspektivscenen bedöms inte, och visar följden av hur Jonna nämndes", () => {
+    const persp = Object.values(course.scenes).filter((s) => s.perspective);
+    expect(persp.map((s) => s.id)).toContain("I1.jonna_kvall");
+    for (const g of slut) {
+      expect(g.state.observations.some((o) => course.scenes[o.scene]?.perspective)).toBe(false);
+    }
+  });
+
+  it("samma löfte bedöms olika beroende på om spelaren visste att Mira behövde besked i dag", () => {
+    const niva = (g: Game) =>
+      g.state.observations.find((o) => o.case === "I1" && o.crit === "R3" && o.scene === "I1.mira3")?.level;
+    const visste = slut.filter((g) => g.state.known.du?.includes("i1_mira_chef") && niva(g));
+    const ovetande = slut.filter((g) => !g.state.known.du?.includes("i1_mira_chef") && niva(g));
+    expect(visste.length).toBeGreaterThan(0);
+    expect(ovetande.length).toBeGreaterThan(0);
+    for (const g of visste) expect(niva(g)).toBe("ej");
+    for (const g of ovetande) expect(niva(g)).toBe("delvis");
+  });
+
+  it("kapitlet ligger i idrottsarenan, så att förmågan kan visas i en andra arena", () => {
+    expect(course.cases?.I1?.arena).toBe("idrott");
+    expect(course.arenas?.idrott?.intyg).toBe(true);
+  });
+
+  it("kapitlet går att göra om: omtaget börjar från början och räknas som försök 2", () => {
+    const g = slut[0]!;
+    expect(g.state.scene).toBe("knut");
+    expect(val(g)).toContain("om-I1");
+    const om = valj(g, "om-I1");
+    expect(om.state.scene).toBe("I1.morgon");
+    expect(om.state.attempts.I1).toBe(2);
+    expect(Object.keys(om.state.flags).some((k) => k.startsWith("i1_"))).toBe(false);
+  });
+});

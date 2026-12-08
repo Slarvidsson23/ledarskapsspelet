@@ -19,6 +19,7 @@ export const fall_samira_tyst: FallFil = {
     sq1_overens: "Du och Samira har kommit överens om hur nästa avvikelse ska tas upp.",
   },
   characters: {},
+  offer: undefined,
   scenes: [
     {
       id: "SQ1.start",

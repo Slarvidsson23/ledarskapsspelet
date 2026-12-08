@@ -922,3 +922,81 @@ textarea {
 .dipl-klart strong {
   color: #1d6b55;
 }
+
+/* Omtag, perspektiv och utvecklingsmatris */
+.badge.attempt {
+  background: #f3ead8;
+  color: #6b4a12;
+}
+.perspektiv {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #5b3e8a;
+  background: #f1ecf7;
+  font-size: 0.9rem;
+}
+.omtag {
+  margin-top: 1.5rem;
+}
+.omtag summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.matris {
+  margin: 0.75rem 0;
+}
+.matris summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.matris-scroll {
+  overflow-x: auto;
+}
+.matris table {
+  border-collapse: separate;
+  border-spacing: 3px;
+  margin: 0.5rem 0;
+}
+.matris th {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 0.2rem 0.4rem;
+  white-space: nowrap;
+}
+.matris td {
+  width: 2.2rem;
+  height: 2rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+.matris td.lv-visat {
+  background: #cfeadf;
+  color: #1d6b55;
+}
+.matris td.lv-delvis {
+  background: #f6e7b8;
+  color: #6b4a12;
+}
+.matris td.lv-ej {
+  background: #f5d0d4;
+  color: #8a1c2b;
+}
+.matris td.tom {
+  background: #f2f0ec;
+}
+.matris td.stod {
+  outline: 2px dashed #888;
+  outline-offset: -3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

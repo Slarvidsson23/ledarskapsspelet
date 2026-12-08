@@ -96,4 +96,31 @@ export const cards: Record<string, Card> = {
     ],
     refs: ["22", "60"],
   },
+  kalla_konkreta_planer: {
+    id: "kalla_konkreta_planer",
+    kind: "kalla",
+    title: "Konkreta planer hålls oftare",
+    text: [
+      "Den som bestämmer när och var något ska göras gör det oftare än den som bara har bestämt sig för att göra det. Effekten är väl belagd i många metaanalyserade studier.",
+      "Ett löfte med ett klockslag, som ”senast i kväll klockan 20”, är därför lättare att hålla än ”så fort jag kan”. Det är också lättare för den andra att veta om det hölls.",
+    ],
+    refs: ["75"],
+    lasMer: [
+      "Gollwitzer, P. M. och Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis of effects and processes. Advances in Experimental Social Psychology, 38, 69–119.",
+    ],
+  },
+  malkonflikt_lojal: {
+    id: "malkonflikt_lojal",
+    kind: "malkonflikt",
+    title: "Lojal mot beslutet eller ärlig om tvivlen",
+    text: [
+      "När du ska genomföra ett beslut som någon annan har fattat drar två rimliga mål åt olika håll. Den som ska följa beslutet behöver en tydlig bild av vad som gäller. Samtidigt litar folk mindre på den som döljer att den har frågor.",
+      "Forskningen om rättvisa i organisationer visar att människor lättare accepterar ett beslut de inte gillar när de fått en förklaring, kunnat säga sin mening och blivit bemötta med respekt. Det talar för att ta dina frågor dit där de kan påverka, och att förklara beslutet så som det är.",
+      "Men det finns en gräns. Ett beslut som skadar någon ska inte genomföras tyst. Var gränsen går kan bara du avgöra i stunden.",
+    ],
+    refs: ["30"],
+    lasMer: [
+      "Colquitt, J. A. m.fl. (2013). Justice at the millennium, a decade later: A meta-analytic test of social exchange and affect-based perspectives. Journal of Applied Psychology, 98(2), 199–236.",
+    ],
+  },
 };

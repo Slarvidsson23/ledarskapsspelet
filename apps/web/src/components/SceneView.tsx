@@ -59,7 +59,18 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
         <div className="scene-meta">
           <span className="clock">{v.clock}</span>
           <span className={`badge mode-${v.mode}`}>{v.mode === "prov" ? "Prov" : "Övning"}</span>
+          {v.attempt > 1 && (
+            <span className="badge attempt">
+              Försök {v.attempt}
+              {v.mode === "prov" ? " · räknas som övning" : ""}
+            </span>
+          )}
         </div>
+        {v.perspective && (
+          <p className="perspektiv">
+            Ur {v.perspective}s perspektiv. Den här scenen visar en följd av dina val och bedöms inte.
+          </p>
+        )}
         <h2 id="scene-title" ref={heading} tabIndex={-1}>
           {v.title}
         </h2>
@@ -196,6 +207,32 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
                   ))}
               </ul>
             </>
+          )}
+
+          {v.knot && v.choices.some((c) => c.id.startsWith("om-")) && (
+            <details className="omtag">
+              <summary>Gör om ett fall</summary>
+              <p className="small">
+                Alla fall går att göra om hur många gånger som helst. Det senaste försöket räknas, och
+                profilen visar hur du utvecklats. Ett prov räknas som prov bara första gången.
+              </p>
+              <ul className="choices knot side">
+                {v.choices
+                  .filter((c) => c.id.startsWith("om-"))
+                  .map((c) => (
+                    <li key={c.id}>
+                      <button
+                        className="choice"
+                        disabled={busy}
+                        onClick={() => send({ kind: "choose", choice: c.id })}
+                      >
+                        <span className="choice-label">{c.label.replace(/^Gör om: /, "")}</span>
+                        {c.detail && <span className="choice-detail">{c.detail}</span>}
+                      </button>
+                    </li>
+                  ))}
+              </ul>
+            </details>
           )}
 
           {error && (

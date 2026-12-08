@@ -1,0 +1,422 @@
+---
+fall: I1
+titel: Nivågrupperna
+arena: idrott
+ansvar: samordnare
+erbjudande: kapitel
+etikett: Nytt kapitel: Nivågrupperna
+varför: Ett nytt sammanhang. Du är lagledare i en idrottsförening och ska genomföra ett beslut som någon annan har fattat. Diplomen kräver att förmågan visas i mer än en arena.
+---
+
+// Kapitel i idrottsarenan (fas 2). Prövar F1 (föra en invändning vidare) och F2 (reparera förtroende) i en ny
+// arena, med nya personer och utan chefsmandat. Teman som inte bedöms än: en dålig morgon som får följder, små
+// signaler hos ett barn, och att genomföra ett beslut man inte själv fattat. En scen visas ur Jonnas perspektiv.
+
+## person jonna
+namn: Jonna Ek
+roll: assisterande tränare, 19 år
+mandat: Har spelat i klubben sedan hon var sju. Tobias var hennes tränare i sex år. Inget mandat över listorna.
+
+## person tobias
+namn: Tobias Ahlgren
+roll: sportansvarig i styrelsen
+mandat: Gjorde nivågrupperna och skickar ut dem till föräldrarna. Kan ändra listorna och flytta utskicket.
+
+## person mira
+namn: Mira Saleh
+roll: förälder till Alva i laget
+mandat: Väntar på besked om cupen nästa helg. Har inget med listorna att göra, men Alva står på en av dem.
+
+## person alva
+namn: Alva Saleh
+roll: spelare i laget, 12 år
+mandat: Miras dotter. Brukar vara först på plan.
+
+## fakta
+i1_lofte_mira: Du lovade Mira i torsdags att ringa i fredags om Alva får vara med i cupen. Du ringde inte.
+i1_listorna: Nivågrupperna bygger på testdagen den 2 november. Alva, Elias och Noor var sjuka då och hamnade i grupp 3.
+i1_utskick: Tobias skickar listorna till alla föräldrar i morgon, söndag klockan 18.00.
+i1_vet_inte: Ni vet inte om fler barn saknade resultat från testdagen.
+i1_jonna_orolig: Jonna vill inte att det ska se ut som att hon sågar Tobias, som var hennes tränare.
+i1_jonna_vill: Jonna vill att ni säger att ni såg det tillsammans.
+i1_alva_hort: Alva har hört av en kompis att hon hamnat i ”sämsta gruppen”.
+i1_mira_chef: Mira har bokat ledigt för cupen och måste ge sin chef besked i dag.
+
+## I1.morgon: Lördag morgon
+läge: övning
+klocka: lördag 07.40
+nytt fall: ja
+reflektion: Hur märks det i resten av dagen att morgonen började så här?
+
+Du har sovit fyra timmar. Den yngsta hade feber i natt, och kaffet tog slut i går.
+
+notis: Mira, 07.21: ”Hej! Du skulle höra av dig i går om Alva får vara med i cupen nästa helg?”
+
+tanke: Du lovade att ringa i fredags. Det gjorde du inte.
+
+notis: Jonna, 07.32: ”Har du sett listorna Tobias skickade till oss tränare? Alva, Elias och Noor ligger i grupp 3. De var ju sjuka på testdagen. Ska vi säga något?”
+
+Träningen börjar 10.00. Du är lagledare för flickor och pojkar födda 2014 i Kvarnbacka IF, på ideell basis.
+
+### val bada: Svara båda kort: Mira att ni pratar på träningen, Jonna att ni tar det efteråt
+tid: 5
+sätt: i1_svarat_mira
+sätt: i1_svarat_jonna
+lär: du: i1_lofte_mira
+lär: du: i1_listorna
+logg: Du svarade Mira och Jonna att ni pratar på träningen.
+nästa: I1.traning
+
+### val jonna: Svara bara Jonna: ”Bra sett. Vi tar det efter träningen.”
+tid: 2
+sätt: i1_svarat_jonna
+lär: du: i1_lofte_mira
+lär: du: i1_listorna
+logg: Du svarade Jonna men inte Mira.
+nästa: I1.traning
+
+### val vanta: Lägg undan telefonen tills du är mer vaken
+lär: du: i1_lofte_mira
+lär: du: i1_listorna
+logg: Du lade undan telefonen.
+nästa: I1.traning
+
+## I1.traning: Träningen
+läge: övning
+klocka: lördag 10.15
+reflektion: Vad såg du hos Alva, och vad fick dig att göra som du gjorde?
+
+Femton barn på konstgräset. Alva kom tio minuter sent. Hon sitter på bollen vid sidlinjen medan de andra värmer upp.
+
+Mira står vid staketet med armarna i kors.
+
+[om inte i1_svarat_jonna] Jonna tittar på dig flera gånger. Hon har inte fått något svar.
+
+tanke: Alva brukar vara först på plan.
+
+### val fraga: Gå fram till Alva i pausen, när ingen annan är nära, och fråga hur hon har det
+tid: 5
+lär: du: i1_alva_hort
+sätt: i1_alva_fragad
+logg: Du frågade Alva i pausen hur hon har det.
+nästa: I1.alva
+
+### val lat: Låt henne vara. Hon är nog bara trött i dag.
+logg: Du lät Alva vara.
+nästa: I1.mira
+
+### val skarp: Ropa att alla ska vara med på uppvärmningen nu, Alva också
+sätt: i1_alva_skarp
+följd: Alva reser sig utan att titta upp och springer sist i ledet resten av passet.
+logg: Du ropade att Alva skulle vara med på uppvärmningen.
+nästa: I1.mira
+
+## I1.alva: Vid sidlinjen
+läge: övning
+
+Alva tittar ner i gräset.
+
+alva: ”Ebba sa att jag är i sämsta gruppen. Att det står så på en lista.”
+
+tanke: Listorna har inte ens skickats ut än. Någon har redan sett dem.
+
+### val tack: Säg att du är glad att hon sa det, och att du ska ta reda på hur det ligger till
+tid: 2
+logg: Du tackade Alva och sa att du ska ta reda på det.
+nästa: I1.mira
+
+## I1.mira: Efter träningen
+läge: övning
+klocka: lördag 11.30
+kort: kalla_reparation
+ledtråd: Vad gjorde du, och vad gjorde du inte? Börja där.
+
+Barnen plockar ihop konerna. Mira kommer fram.
+
+[om i1_svarat_mira] mira: ”Tack för att du svarade i morse i alla fall.”
+
+[om inte i1_svarat_mira] mira: ”Jag skrev till dig i morse.”
+
+### val namnge: ”Jag lovade att ringa dig i fredags om cupen, och det gjorde jag inte. Det var fel av mig.”
+förtroende: mira +1
+sätt: i1_namngav
+bedöm: F2.R1 visat: Du sa vad du lovat och att du inte höll det, utan att lägga till varför. Mira behövde inte själv påpeka det.
+logg: Du sa att du lovat att ringa och inte gjorde det.
+nästa: I1.mira2
+
+### val forlat: ”Förlåt om du fick vänta.”
+bedöm: F2.R1 delvis: Ursäkten är vänlig men handlar om att Mira väntade, inte om att du lovade något och inte höll det.
+logg: Du bad om ursäkt för att Mira fick vänta.
+nästa: I1.mira2
+
+### val vecka: ”Det har varit en helt galen vecka, du vet hur det är.”
+förtroende: mira -1
+bedöm: F2.R1 ej: Det kan vara sant, men förklaringen kom i stället för ansvaret. Mira fick höra varför, inte att du såg vad du gjort.
+logg: Du sa att veckan varit galen.
+nästa: I1.mira2
+
+## I1.mira2: Vad väntan ställde till med
+läge: övning
+
+[om i1_namngav] Mira nickar. Hon ser lite mindre spänd ut.
+
+[om inte i1_namngav] Mira väntar på vad du ska säga sedan.
+
+### val fraga: Fråga vad det har ställt till med att hon inte fick besked, och vänta på svaret
+tid: 5
+lär: du: i1_mira_chef
+förtroende: mira +1
+bedöm: F2.R2 visat: Du frågade efter följden innan du gick till lösningen. Det var då du fick veta att hon måste ge sin chef besked i dag.
+logg: Du frågade vad det ställt till med.
+nästa: I1.mira3
+
+### val svar: Gå direkt till svaret: Alva får vara med i cupen
+tid: 1
+bedöm: F2.R2 delvis: Beskedet var det Mira behövde, men hon fick inte berätta vad väntan har kostat. Därför vet du inte vad mer som brådskar för henne.
+logg: Du sa direkt att Alva får vara med.
+nästa: I1.mira3
+
+## I1.mira3: Vad som händer nu
+läge: övning
+kort: kalla_konkreta_planer
+
+[om vet du i1_mira_chef] mira: ”Jag måste säga till min chef i dag om jag tar ledigt fredag eftermiddag. Så jag behöver veta när de spelar.”
+
+[om inte vet du i1_mira_chef] mira: ”Okej, bra. Vet du när de spelar?”
+
+tanke: Spelschemat ligger i en mejl du inte har öppnat än.
+
+### val ikvall: Lova att skicka tider och samlingsplats senast i kväll klockan 20
+tid: 1
+sätt: i1_lofte_ikvall
+logg: Du lovade Mira tider och samlingsplats senast klockan 20 i kväll.
+nästa: I1.jonna
+
+### val mandag_vet: Säg att alla får tiderna på föräldramötet på måndag
+om: vet du i1_mira_chef
+bedöm: F2.R3 ej: Du visste att Mira måste ge sin chef besked i dag. En tid på måndag går inte att hålla så att den hjälper henne.
+logg: Du sa att tiderna kommer på föräldramötet på måndag.
+nästa: I1.jonna
+
+### val mandag: Säg att alla får tiderna på föräldramötet på måndag
+om: inte vet du i1_mira_chef
+bedöm: F2.R3 delvis: Måndag är en tid som går att hålla, och du kände inte till att Mira behövde besked i dag. Men du frågade inte heller vad hon behövde.
+logg: Du sa att tiderna kommer på föräldramötet på måndag.
+nästa: I1.jonna
+
+## I1.jonna: Jonna och listorna
+läge: övning
+klocka: lördag 12.00
+kort: kalla_trygghet
+ledtråd: Vem kan ändra listorna, och när är det för sent?
+
+Ni sätter er i klubbstugan. Jonna har listorna i telefonen.
+
+jonna: ”Alva, Elias och Noor var sjuka den andra november. De fick inget resultat, så de hamnade längst ner.”
+
+[om i1_alva_fragad] tanke: Och Alva har redan hört om det.
+
+notis: Tobias i tränarnas chatt: ”Listorna går ut till föräldrarna i morgon kl 18. Hör av er om något är oklart.”
+
+[om i1_jonna_fragad] jonna: ”Säg gärna att vi såg det tillsammans. Men inte att det var jag som hittade det. Tobias var min tränare i sex år.”
+
+### val fraga_jonna: Fråga Jonna hur hon vill att det här förs fram
+om: inte i1_jonna_fragad
+tid: 3
+sätt: i1_jonna_fragad
+lär: du: i1_jonna_orolig
+lär: du: i1_jonna_vill
+logg: Du frågade Jonna hur hon vill att det förs fram.
+nästa: I1.jonna
+
+### val ring: Ring Tobias i eftermiddag, före utskicket
+tid: 5
+lär: du: i1_utskick
+lär: du: i1_vet_inte
+bedöm: F1.K1 visat: Tobias gjorde listorna och kan både ändra dem och flytta utskicket. Du gick till den som kan agera, i stället för till dem som bara kan ha åsikter.
+logg: Du bestämde dig för att ringa Tobias i eftermiddag.
+nästa: I1.samtal
+
+### val chatt: Skriv i tränarnas chatt, där Tobias också är med
+tid: 3
+sätt: i1_namn = chatt
+bedöm: F1.K1 visat: Tobias läser chatten och kan ändra listorna.
+bedöm: F1.K2 delvis: Det kommer fram före utskicket, men i en tråd med alla tränare blir det en kommentar, inte en fråga om att vänta tills det är kollat.
+bedöm: F1.K3 ej: Jonnas iakttagelse blir synlig för alla tränare, i en tråd där Tobias kan känna sig ifrågasatt inför sina kollegor. Det var precis det Jonna var rädd för.
+följd: Två andra tränare svarar med tummen upp. Tobias svarar inte.
+logg: Du skrev om listorna i tränarnas chatt.
+nästa: I1.kvall
+
+### val mote: Ta upp det på föräldramötet på måndag, när alla är där
+bedöm: F1.K1 delvis: Tobias är med på föräldramötet, men där kan han inte ändra något utan att alla redan har sett listorna.
+bedöm: F1.K2 ej: Listorna går ut i morgon klockan 18. På måndag har Alva, Elias och Noor redan läst att de är i grupp 3.
+bedöm: F1.K3 ej: Inför alla föräldrar blir Jonnas iakttagelse en offentlig kritik av Tobias.
+sätt: i1_namn = mote
+logg: Du bestämde dig för att ta upp det på föräldramötet.
+nästa: I1.kvall
+
+## I1.samtal: Samtalet med Tobias
+läge: övning
+klocka: lördag 14.00
+ledtråd: Vad vet ni, och vad vet ni inte? Vad behöver Tobias för att kunna vänta?
+
+tobias: ”Hej! Gäller det cupen?”
+
+### val tillsammans: ”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”
+om: i1_jonna_fragad
+sätt: i1_namn = tillsammans
+bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket. Tobias kan vänta utan att något hunnit gå fel.
+bedöm: F1.K3 visat: Du förde fram det som Jonna själv bett om: att ni såg det tillsammans. Tobias får veta tillräckligt för att agera, och Jonna står inte ensam.
+logg: Du berättade för Tobias, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.
+nästa: I1.tobias
+
+### val tillsammans_ofragad: ”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”
+om: inte i1_jonna_fragad
+sätt: i1_namn = tillsammans
+bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket.
+bedöm: F1.K3 delvis: Att säga ”tillsammans” skyddar Jonna en del, men du frågade inte hur hon ville ha det. Hon hade kanske hellre inte blivit nämnd alls.
+logg: Du berättade för Tobias, sa vad ni inte vet och bad honom vänta. Du sa att du och Jonna såg det tillsammans.
+nästa: I1.tobias
+
+### val utan_namn: ”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat?”
+sätt: i1_namn = inget
+bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket.
+bedöm: F1.K3 visat: Du nämnde inte vem som såg det. Tobias får allt han behöver för att agera, och ingen behöver stå till svars inför sin gamla tränare.
+logg: Du berättade för Tobias, sa vad ni inte vet och bad honom vänta, utan att säga vem som såg det.
+nästa: I1.tobias
+
+### val jonna_hittade: ”Jonna har hittat ett fel i dina listor. Tre barn var sjuka på testdagen.”
+sätt: i1_namn = pekat
+bedöm: F1.K2 delvis: Tobias får veta det före utskicket, men du säger inte vad ni är osäkra på eller vad du vill att han gör.
+bedöm: F1.K3 ej: Jonna står nu ensam som den som hittat fel hos sin gamla tränare.
+logg: Du sa till Tobias att Jonna hittat ett fel i hans listor.
+nästa: I1.tobias
+
+### val vagt: ”Listorna kanske inte stämmer helt. Kan du kolla dem någon gång?”
+sätt: i1_namn = vagt
+bedöm: F1.K2 ej: ”Någon gång” räcker inte när listorna går ut i morgon klockan 18. Tobias vet inte vad som är fel eller hur bråttom det är.
+bedöm: F1.K3 delvis: Jonna nämns inte, men det hon såg kommer inte heller fram. Den som väcker en fråga ska skyddas, inte tystas.
+logg: Du bad Tobias kolla listorna någon gång.
+nästa: I1.tobias
+
+## I1.tobias: Ett beslut som inte är ditt
+läge: övning
+kort: malkonflikt_lojal
+reflektion: Hur genomför du ett beslut som du inte är säker på, och vad säger du till dem som frågar?
+
+[om i1_namn = vagt] tobias: ”Jag har kollat dem två gånger. De går ut i morgon.”
+
+[om inte i1_namn = vagt] tobias: ”Sjuka barn ska inte ligga fel. Jag skjuter utskicket till tisdag och kollar alla som saknar resultat.”
+
+tobias: ”En sak till. Styrelsen har beslutat om nivågrupperna. Kan jag räkna med att du står bakom det på föräldramötet på måndag?”
+
+tanke: Du är inte säker på att nivågrupper är rätt för tolvåringar. Men det är inte du som har fattat beslutet, och du var inte med när det fattades.
+
+### val bakom: ”Ja. Jag har frågor om upplägget, men jag tar dem med dig. På mötet förklarar jag beslutet som det är.”
+sätt: i1_beslut = bakom
+logg: Du lovade att förklara beslutet på mötet och ta dina frågor med Tobias.
+nästa: I1.kvall
+
+### val arlig: ”Jag förklarar beslutet, men om någon frågar säger jag att jag själv har frågor om det.”
+sätt: i1_beslut = arlig
+logg: Du sa att du förklarar beslutet men inte döljer att du har frågor.
+nästa: I1.kvall
+
+### val styrelsen: ”Det är bättre att någon från styrelsen förklarar det. Jag kan inte stå för något jag inte var med om att besluta.”
+sätt: i1_beslut = styrelsen
+logg: Du bad att någon från styrelsen förklarar beslutet.
+nästa: I1.kvall
+
+## I1.kvall: Lördag kväll
+läge: övning
+klocka: lördag 19.40
+
+Barnen ska sova. Du har fortfarande inte öppnat mejlet med spelschemat.
+
+[om i1_lofte_ikvall] tanke: Du lovade Mira tider före klockan 20.
+
+[om inte i1_lofte_ikvall] tanke: Det finns ingenting du måste göra i kväll.
+
+### val skicka: Öppna mejlet och skicka tider och samlingsplats till Mira nu
+om: i1_lofte_ikvall
+tid: 10
+förtroende: mira +1
+sätt: i1_holl
+bedöm: F2.R3 visat: Du höll en konkret tid en kväll när du var trött och hade annat att göra. Andra gången du lovar Mira något har det betydelse.
+logg: Du skickade tiderna till Mira 19.50.
+nästa: I1.jonna_kvall
+
+### val imorgon: Skicka det i morgon bitti i stället. Hon klarar sig.
+om: i1_lofte_ikvall
+förtroende: mira -1
+bedöm: F2.R3 ej: Det var andra gången på en vecka du lovade Mira besked vid en viss tid. Att skjuta upp nu gör två brutna löften av ett.
+logg: Du väntade med tiderna till söndag morgon.
+nästa: I1.jonna_kvall
+
+### val vila: Gå och lägg dig
+om: inte i1_lofte_ikvall
+logg: Du gick och lade dig.
+nästa: I1.jonna_kvall
+
+## I1.jonna_kvall: Söndag kväll, hos Jonna
+läge: övning
+klocka: söndag 18.05
+perspektiv: jonna
+
+Jonna sitter vid köksbordet med datorn. Hon skriver en uppsats till måndag.
+
+[om i1_namn = tillsammans] notis: Tobias till Jonna, 17.58: ”Bra att ni såg det där med testdagen. Vill du hjälpa mig gå igenom resultaten på tisdag?”
+
+[om i1_namn = tillsammans] tanke: Jonna läser meddelandet två gånger. Hon svarar ”Absolut!” och lägger till en tumme.
+
+[om i1_namn = inget] notis: Tobias i tränarnas chatt, 17.55: ”Utskicket av listorna flyttas till tisdag. Vi kollar några resultat först.”
+
+[om i1_namn = inget] tanke: Jonna blir lättad. Sedan undrar hon om någon någonsin kommer att veta att det var hon som såg det.
+
+[om i1_namn = pekat] notis: Tobias till Jonna, 17.40: ”Hörde att du tyckte att mina listor var fel. Du kunde ha sagt det till mig direkt.”
+
+[om i1_namn = pekat] tanke: Jonna skriver ett svar och raderar det. Sedan ett till. Hon skickar inget.
+
+[om i1_namn = vagt] notis: Föräldragruppen, 18.00: Listorna har skickats ut.
+
+[om i1_namn = vagt] tanke: Jonna ser Alvas namn under grupp 3. Hon stänger datorn.
+
+[om i1_namn = chatt] tanke: Jonnas telefon har plingat hela eftermiddagen. Två tränare har skrivit till henne privat och frågat om det var hon som hittade felet. Tobias har inte skrivit något alls.
+
+[om i1_namn = mote] notis: Föräldragruppen, 18.00: Listorna har skickats ut.
+
+[om i1_namn = mote] tanke: Jonna ser Alvas namn under grupp 3. I morgon ska du ta upp det på mötet. Hon vet inte om hon vill vara där.
+
+### val vidare: Tillbaka till dig själv
+nästa: I1.mote
+
+## I1.mote: Föräldramötet
+läge: övning
+klocka: måndag vecka 2 18.30
+
+Trettio föräldrar i klubbstugan. Tobias förklarar nivågrupperna.
+
+[om i1_beslut = bakom] Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor som du tar med Tobias, och att barnen ska få pröva ett halvår. Han nickar.
+
+[om i1_beslut = arlig] Efteråt frågar en pappa dig vad du själv tycker. Du säger att du har frågor om det. Tre föräldrar ställer sig runt dig, och snart handlar samtalet om hur man kan stoppa beslutet.
+
+[om i1_beslut = styrelsen] Tobias förklarar beslutet själv. När en mamma frågar vad lagets ledare tycker, tittar alla på dig.
+
+[om i1_holl] Mira sitter längst bak. Hon nickar åt dig när ni möts.
+
+[om besökt I1.kvall och inte i1_holl och i1_lofte_ikvall] Mira sitter längst bak och tittar inte åt ditt håll.
+
+### val slut: Mötet är slut
+nästa: I1.slut
+
+## I1.slut: Efteråt
+läge: övning
+
+Kapitlet Nivågrupperna är slut.
+
+tanke: Bedömningen gäller vad du valde och vad du visste. Hur Tobias, Mira och Jonna reagerade är följder, inte betyg.
+
+tanke: Att genomföra ett beslut du inte fattat bedöms inte än. Där fanns tre rimliga vägar, och var och en hade ett pris.
+
+### val tillbaka: Tillbaka till knutpunkten
+nästa: knut

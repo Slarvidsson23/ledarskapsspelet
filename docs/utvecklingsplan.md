@@ -1,0 +1,93 @@
+# Utvecklingsplan
+
+Senast ändrad 2026-12-08. Här samlas idéer och önskemål, var de passar in i ramverket och när de byggs. Det som
+redan finns i spelet står under ”Gjort”.
+
+## Faser
+
+| Fas | Innehåll | Läge |
+| --- | --- | --- |
+| 0 | Pilotkapitlet *Leveransen på fredag*, fyra provfall, blind bedömning, Supabase och Pages | Gjort |
+| 1 | Tre axlar (förmåga, arena, mognad), diplom, medaljer, sidouppdrag, fördjupningskort, skrivformat | Gjort |
+| 2 | Omtag utan gräns och utvecklingshistorik, uppfångning vid tillbakagång, perspektivscener, utvecklingsmatris, ett kapitel i idrottsarenan | Pågår |
+| 3 | Utvecklingsprofil och minnen, personernas utveckling, rikare navigering, fler visualiseringar | Planerad |
+| 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
+| 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |
+
+## Lärande och bedömning
+
+**Göra om utan gräns (fas 2).** Varje fall, prov och sidouppdrag går att göra om hur många gånger som helst.
+Varje försök sparas, så att spelet kan visa utvecklingen över tid. Regler (pilot-2):
+- Per fall räknas det senaste försöket. Den som blivit bättre syns, och den som gått bakåt syns också.
+- Ett prov räknas som prov bara första gången. Gör man om det känner man redan fallet, och då är det en övning.
+  Ett prov som visats första gången räknas så länge senaste försöket i samma fall också håller.
+- Oberoende fall räknas som förut: att göra om samma fall ger inte ett nytt fall.
+
+**Uppfångning vid tillbakagång (fas 2).** Har spelaren visat ett kriterium tidigare men inte längre, föreslår
+spelet en övning i ett nytt sammanhang, inte samma fall igen. Motiveringen säger att förmågan har visats förut,
+inte att spelaren misslyckats. Det kräver många vägar till samma kriterium: fler fall, omvägar och varianter per
+nivå. Målet är minst tre fall per kriterium och arena med olika personer, tider och mandat.
+
+**Omedelbar återkoppling eller analys efteråt.** I övning: kort återkoppling direkt efter valet, med ledtråd och
+omval. I prov: ingen återkoppling förrän fallet är slut, sedan en genomgång av vad spelaren visste och valde.
+Teorin kommer efter valet (T06, produktivt misslyckande). Att pröva senare: en kort fråga några dagar efter ett
+fall (hämtningsövning, post 95, och spridd övning, post 96).
+
+**Anpassning till spelaren (fas 3).** Försökshistoriken styr svårighet och nästa steg: fler ledtrådar och
+tydligare signaler för den som kämpar, mer tvetydighet och tidspress för den som klarar sig. Tips på läsning och
+praktiska övningar i verkliga livet kopplas till de kriterier som är svagast.
+
+## Berättande
+
+**Perspektivscener (fas 2).** En scen kan spelas om ur en annan persons ögon, till exempel hur ett meddelande
+landade hos den som skickade det vidare. Perspektivscener bedöms inte. De visar följderna av ett val.
+
+**Personernas utveckling (fas 3).** Spelet sparar redan vad varje person vet och hur förtroendet ändras. Nästa
+steg är en tidslinje per person: var personen ändrade sig tydligt, och vilket val som låg bakom. Dessutom: hur en
+person påverkade en annan (direkt och indirekt ledarskap). Visas som en graf över personer och händelser.
+
+**Livet och jobbet.** Bra och dåliga morgnar, livsfaser, ålder och generation, olika erfarenhet och kompetens,
+känslor och personligheter. Byggs in som villkor i scenerna (en dålig morgon ger mindre tid och tålamod), och
+som karaktärsdrag i berättelsebibeln. Personlighetsmodeller med svagt stöd (t.ex. MBTI) används bara som myt.
+Idrottskapitlet i fas 2 börjar med en dålig morgon som får följder.
+
+## Visualisering och navigering
+
+**Utvecklingsmatris (fas 2).** Kriterier som rader, försök i tidsordning som kolumner, färg efter läge.
+
+**Fler visualiseringar (fas 3).** Staplar per kategori och steg, ett spindeldiagram över kategorierna, ett
+bubbeldiagram över fall (arena, svårighet, utfall för kriteriet), en tidslinje över relationerna.
+
+**Minnen (fas 3).** Återblicken blir ett arkiv: öppna ett gammalt fall och se scenen som den var, vad du visste,
+vad du valde och vad det ledde till, med analys, evidens och läsning bredvid.
+
+**Rik information (fas 3).** Taggar på scener och kort (förmåga, arena, ämne), förklaringar vid muspekaren för
+begrepp och personer, ”relaterat” (andra fall och kort om samma sak), och navigering fram och tillbaka i
+återblicken. Allt ska också fungera med tangentbord och skärmläsare.
+
+## Nya förmågor och teman
+
+Kopplade till kompetensmodellens nivåer (N01–N16) och kategorier. Det som saknar nivå föreslås som ny nivå eller
+som tvärgående kvalitet efter granskning.
+
+| Tema | Var det hör hemma | Fas |
+| --- | --- | --- |
+| Genomföra ett beslut någon annan tagit, med eller utan att hålla med. Ledaren som blir ledd. | N03 Förstå mandatet, N08 Lyfta en invändning, N06 Nå en överenskommelse | 2 |
+| Små signaler på att någon inte mår bra eller mår bra. När agera och när inte. | N01 Se vad som händer, N02 Fråga för att förstå | 2 (scen), 4 (bedömning) |
+| Återkoppling, positiv förstärkning, tillrättavisning, svåra samtal | N05 Ge återkoppling, N11 Reparera förtroende, N12 Sätta gräns | 4 |
+| Fatta beslut, förankra, hantera förväntningar | N06, N09 Leda ett gruppbeslut | 4 |
+| Systemtänkande, ifrågasätta premissen, rotorsak före symtom, väga många alternativ, mellanrummen | N01, N10 Hantera målkonflikt, N15 Ändra en återkommande rutin | 4 |
+| Tillstånd, kapacitet och kapabilitet skiljer sig över tid. Engagemang som smittar åt båda håll. | N04 Ta initiativ, N14 Fördela ledarskapet | 4 |
+| Team: dynamik, förändring, stagnation, oro för förändring, delaktighet | N09, N13, N14, N16 | 4–5 |
+| Förtroende, trovärdighet, fakta och åsikt, normer, värderingar, kultur, tolerans | N02, N07, N11, tvärgående kvaliteter | 4 |
+| Samverkan, informellt och indirekt ledarskap, leda utan mandat | Kategorin Påverka utan mandat, N13 | 2 och framåt |
+| Ledarskap i idrott, med barn, med partner, familj, syskon och föräldrar | Arenorna idrott, familj och nära relationer | 2 (idrott), 3 (familj) |
+| Situationer utan enkel lösning eller ensam ägare | Falltypen *delat problem*, kort av typen målkonflikt | 3 |
+
+## Forskning att söka
+
+- Signaler på mående och när man ska ingripa: forskning om stödjande ledarskap och tidiga tecken på ohälsa.
+- Att genomföra beslut man inte håller med om: forskning om mellanchefers roll i förändring och om förankring.
+- Påverkan mellan arbete och privatliv åt båda hållen: forskning om work–family spillover.
+- Känslor och humör under arbetsdagen: forskning om affektiva händelser.
+- Teamdynamik och förändring: forskning om teamutveckling och motstånd mot förändring.

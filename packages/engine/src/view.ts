@@ -9,6 +9,10 @@ export interface SceneView {
   sceneId: string;
   caseId: string;
   title: string;
+  /** Scenen visas ur den här personens ögon. */
+  perspective?: string;
+  /** Försöket i fallet, från 1. */
+  attempt: number;
   clock: string;
   paragraphs: (Paragraph & { name?: string })[];
   choices: { id: string; label: string; detail?: string; minutes?: number }[];
@@ -59,6 +63,8 @@ export function view(course: Course, game: Game): SceneView {
     sceneId: scene.id,
     caseId: scene.case,
     title: scene.title,
+    perspective: scene.perspective ? name(scene.perspective) : undefined,
+    attempt: s.attempts[scene.case] ?? 1,
     clock: course.clockLabel(s.clock),
     paragraphs: scene.body(c).map((p) => (p.who ? { ...p, name: name(p.who) } : p)),
     choices: availableChoices(course, s).map(({ id, label, detail, minutes }) => ({

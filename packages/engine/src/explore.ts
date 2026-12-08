@@ -126,7 +126,8 @@ export function explore(course: Course, opts: ExploreOptions = {}, start?: Game)
       continue;
     }
     const events: { ev: GameEvent; label: string }[] = [];
-    for (const ch of availableChoices(course, s))
+    // Omtag (om-) prövas för sig: annars tar utforskningen aldrig slut.
+    for (const ch of availableChoices(course, s).filter((x) => !x.id.startsWith("om-")))
       events.push({ ev: { kind: "choose", seq: s.seq, choice: ch.id }, label: `${s.scene}:${ch.id}` });
     for (const comp of availableCompose(course, s)) {
       const slots = comp.slots.map((sl) => ({
@@ -176,7 +177,7 @@ export function randomWalk(
     const s = g.state;
     if (i > 0 && opts.stopAt?.(s.scene)) break;
     const pick = <T>(xs: T[]): T => xs[Math.floor(rand() * xs.length)]!;
-    const choices = availableChoices(course, s);
+    const choices = availableChoices(course, s).filter((x) => !x.id.startsWith("om-"));
     const comps = availableCompose(course, s);
     const total = choices.length + comps.length;
     if (total === 0) throw new EngineError("UNAVAILABLE", `Återvändsgränd i ${s.scene}.`);

@@ -2,6 +2,7 @@
 // Provfallen från Berättelsemotor-vardagsledarskap ("Konkreta provfall för utvecklingen") finns här som tester.
 import { describe, expect, it } from "vitest";
 import {
+  diplomas,
   explore,
   forklara,
   newGame,
@@ -323,11 +324,24 @@ describe("bedömningen går att slutföra", () => {
     "P4.svar": { choice: "presentera" },
     "P4.fredag": { choice: "hall" },
     "P4.slut": { choice: "tillbaka" },
+    "I1.morgon": { choice: "bada" },
+    "I1.traning": { choice: "fraga" },
+    "I1.alva": { choice: "tack" },
+    "I1.mira": { choice: "namnge" },
+    "I1.mira2": { choice: "fraga" },
+    "I1.mira3": { choice: "ikvall" },
+    "I1.jonna": { choice: "ring" },
+    "I1.samtal": { choice: "utan_namn" },
+    "I1.tobias": { choice: "bakom" },
+    "I1.kvall": { choice: "skicka" },
+    "I1.jonna_kvall": { choice: "vidare" },
+    "I1.mote": { choice: "slut" },
+    "I1.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
     let g = start;
-    for (let i = 0; i < 60 && !g.state.finished; i++) {
+    for (let i = 0; i < 150 && !g.state.finished; i++) {
       const s = g.state;
       const v = view(course, g);
       const drag = s.scene === "knut" ? { choice: v.choices[0]!.id } : bra[s.scene];
@@ -346,6 +360,12 @@ describe("bedömningen går att slutföra", () => {
       expect(summarize(course, g.state).map((x) => [x.skill.id, x.status])).toEqual([
         ["F1", "godkand"],
         ["F2", "godkand"],
+      ]);
+      // Idrottskapitlet ger den andra arenan: diplomet i relationer blir klart. Påverka utan mandat saknar
+      // fortfarande innehåll för nivå 12.
+      expect(diplomas(course, g.state).map((d) => [d.diploma.id, d.status])).toEqual([
+        ["C-paverkan", "pagar"],
+        ["C-relationer", "klart"],
       ]);
     }
   });
