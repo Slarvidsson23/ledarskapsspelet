@@ -6,6 +6,8 @@ import { fall_erik_kaffe } from "./fall_erik_kaffe.ts";
 import { fall_felanmalan_variant_md } from "./fall_felanmalan_variant_md.ts";
 import { fall_halvaret } from "./fall_halvaret.ts";
 import { fall_hjalpartikeln_variant_md } from "./fall_hjalpartikeln_variant_md.ts";
+import { fall_kylrummet_restaurang } from "./fall_kylrummet_restaurang.ts";
+import { fall_kylrummet_skolkoket } from "./fall_kylrummet_skolkoket.ts";
 import { fall_lagerlistan_variant_md } from "./fall_lagerlistan_variant_md.ts";
 import { fall_lakemedelslistan_variant_md } from "./fall_lakemedelslistan_variant_md.ts";
 import { fall_lektionsupplagget_variant_md } from "./fall_lektionsupplagget_variant_md.ts";
@@ -34,6 +36,8 @@ export const filer: FallFil[] = [
   fall_felanmalan_variant_md,
   fall_halvaret,
   fall_hjalpartikeln_variant_md,
+  fall_kylrummet_restaurang,
+  fall_kylrummet_skolkoket,
   fall_lagerlistan_variant_md,
   fall_lakemedelslistan_variant_md,
   fall_lektionsupplagget_variant_md,

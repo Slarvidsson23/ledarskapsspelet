@@ -374,6 +374,14 @@ describe("bedömningen går att slutföra", () => {
     "G4.val": { choice: "behall" },
     "G4.agare": { choice: "agare" },
     "G4.slut": { choice: "tillbaka" },
+    "G5.start": { choice: "kolla" },
+    "G5.val": { choice: "tillfallig" },
+    "G5.med": { choice: "stam_av" },
+    "G5.slut": { choice: "tillbaka" },
+    "G6.start": { choice: "kolla" },
+    "G6.val": { choice: "rutin" },
+    "G6.med": { choice: "stam_av" },
+    "G6.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {

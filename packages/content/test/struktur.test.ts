@@ -596,4 +596,17 @@ describe("prov som inte går att lösa med svarsmönster", () => {
       for (const val of ["introduktion_ovetande", "behall_ovetande", "byt_ovetande"])
         expect(h2(spela(fall, ["bara_kv", val]), fall), `${fall} ${val}`).not.toBe("visat");
   });
+
+  it("i rutinproven avgör loggen om en tillfällig åtgärd eller en förankrad rutin är rätt", () => {
+    const u3 = (g: Game, fall: string) =>
+      g.state.observations.find((o) => o.case === fall && o.crit === "U3")?.level;
+    for (const val of ["tillfallig", "rutin"]) {
+      expect(u3(spela("G5", ["kolla", val]), "G5"), val).not.toBe(u3(spela("G6", ["kolla", val]), "G6"));
+    }
+    expect(u3(spela("G5", ["kolla", "tillfallig"]), "G5")).toBe("visat");
+    expect(u3(spela("G6", ["kolla", "rutin"]), "G6")).toBe("visat");
+    for (const fall of ["G5", "G6"])
+      for (const val of ["tillfallig_ovetande", "rutin_ovetande", "tung_ovetande"])
+        expect(u3(spela(fall, ["bara_fraga", val]), fall)).not.toBe("visat");
+  });
 });
