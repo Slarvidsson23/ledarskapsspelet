@@ -1,9 +1,10 @@
 // Kursbanken: alla fall, övningar, prov, kapitel och perspektiv, ordnade efter färdighet, med arena, roll och
 // var spelaren står. Fallen spelas via knutpunkten, där spelet föreslår dem när de passar.
 import { useMemo, useState } from "react";
-import { summarize, type Game, type Offer } from "@ledarskapsspelet/engine";
+import { summarize, view, type EventInput, type Game, type Offer } from "@ledarskapsspelet/engine";
 import { course, vardagsfraga } from "@ledarskapsspelet/content";
 import { nivaer } from "@ledarskapsspelet/ramverk";
+import { EvidensLiten, posterFor } from "./Evidens.tsx";
 
 const TYP: Record<Offer["kind"] | "sidouppdrag", string> = {
   ovning: "Övning",
@@ -71,15 +72,67 @@ function rader(): Rad[] {
   return ut;
 }
 
-export function Kurser({ game, goto }: { game?: Game; goto: (hash: string) => void }) {
+export type FallStatus = "klar" | "pausad" | "paborjad" | "ej";
+
+export function fallStatus(game: Game | undefined, caseId: string): FallStatus {
+  if (!game) return "ej";
+  const s = game.state;
+  if ((s.pausade ?? []).some((p) => p.case === caseId)) return "pausad";
+  if ((s.klara ?? []).includes(caseId)) return "klar";
+  if (s.visited.some((id) => course.scenes[id]?.case === caseId)) return "paborjad";
+  return "ej";
+}
+
+const STATUS: Record<FallStatus, string> = {
+  klar: "✓ Klar",
+  pausad: "Pausad",
+  paborjad: "Påbörjad",
+  ej: "Inte spelad",
+};
+
+/** Hur fallet kan startas just nu: ett val vid knutpunkten, eller varför det inte går. */
+export function startVal(game: Game | undefined, r: { id: string; caseId: string; typ: string }) {
+  if (!game) return { val: null, varfor: "Börja spela först. Kapitel 1 är början på berättelsen." };
+  const v = view(course, game);
+  const st = fallStatus(game, r.caseId);
+  const ids = v.choices.map((c) => c.id);
+  const kandidater =
+    st === "pausad"
+      ? [`fortsatt-${r.caseId}`]
+      : st === "klar"
+        ? [`utforska-${r.caseId}`]
+        : r.typ === "sidouppdrag"
+          ? [r.id.startsWith("sq-") ? r.id : `sq-${r.id}`]
+          : [r.id, `valj-${r.id}`, `ateruppta-${r.id}`];
+  const val = kandidater.find((k) => ids.includes(k)) ?? null;
+  if (val) return { val, varfor: null };
+  if (!v.knot)
+    return { val: null, varfor: "Du är mitt i ett fall. Spela klart det, eller lämna det vid en paus." };
+  if (r.typ === "prov" || r.typ === "likvardig")
+    return {
+      val: null,
+      varfor: "Prov erbjuds vid knutpunkten när du har övat färdigheten, så att provet mäter det det ska.",
+    };
+  if (st === "paborjad") return { val: null, varfor: "Fallet är påbörjat." };
+  return { val: null, varfor: "Öppnas senare i berättelsen." };
+}
+
+export function Kurser({
+  game,
+  goto,
+  dispatch,
+}: {
+  game?: Game;
+  goto: (hash: string) => void;
+  dispatch?: (ev: EventInput) => Promise<string | null>;
+}) {
   const alla = useMemo(rader, []);
   const [skill, setSkill] = useState("");
   const [arena, setArena] = useState("");
   const [typ, setTyp] = useState("");
   const [roll, setRoll] = useState("");
   const [visa, setVisa] = useState<"alla" | "ospelade" | "spelade">("alla");
-  const spelat = (caseId: string) =>
-    Boolean(game?.state.visited.some((id) => course.scenes[id]?.case === caseId));
+  const spelat = (caseId: string) => fallStatus(game, caseId) !== "ej";
   const sums = game ? summarize(course, game.state) : [];
   const lista = alla.filter(
     (r) =>
@@ -185,12 +238,21 @@ export function Kurser({ game, goto }: { game?: Game; goto: (hash: string) => vo
               {iGrupp.map((r) => (
                 <li key={r.id} className={spelat(r.caseId) ? "spelad" : undefined}>
                   <div className="kurs-rad">
-                    <strong>{r.title}</strong>
+                    <a
+                      href={`#kurs-${r.caseId}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        goto(`kurs-${r.caseId}`);
+                      }}
+                    >
+                      <strong>{r.title}</strong>
+                    </a>
                     <span className={`tagg typ-${r.typ}`}>{TYP[r.typ]}</span>
                     {r.arena && <span className="tagg">{course.arenas?.[r.arena]?.label ?? r.arena}</span>}
                     {r.ansvar && <span className="tagg">{ANSVAR[r.ansvar] ?? r.ansvar}</span>}
                     {r.karna && <span className="tagg">Variant</span>}
-                    {game && <span className="small">{spelat(r.caseId) ? "✓ Spelad" : "Inte spelad"}</span>}
+                    {game && <span className="small">{STATUS[fallStatus(game, r.caseId)]}</span>}
+                    <StartKnapp game={game} rad={r} goto={goto} dispatch={dispatch} kompakt />
                   </div>
                   {r.uppdrag && <p className="small">{r.uppdrag}</p>}
                   {r.crits.length > 0 && s && (
@@ -215,6 +277,166 @@ export function Kurser({ game, goto }: { game?: Game; goto: (hash: string) => vo
           {game ? "Till knutpunkten" : "Börja spela"}
         </button>
       </p>
+    </section>
+  );
+}
+
+function StartKnapp({
+  game,
+  rad,
+  goto,
+  dispatch,
+  kompakt,
+}: {
+  game?: Game;
+  rad: { id: string; caseId: string; typ: string };
+  goto: (hash: string) => void;
+  dispatch?: (ev: EventInput) => Promise<string | null>;
+  kompakt?: boolean;
+}) {
+  const [fel, setFel] = useState<string | null>(null);
+  const { val, varfor } = startVal(game, rad);
+  if (!val || !dispatch) return kompakt ? null : <p className="small">{varfor}</p>;
+  const text = val.startsWith("fortsatt-")
+    ? "Fortsätt"
+    : val.startsWith("utforska-")
+      ? "Prova en annan väg"
+      : "Starta";
+  return (
+    <>
+      <button
+        className={kompakt ? "btn ghost small" : "btn primary"}
+        onClick={() =>
+          void dispatch({ kind: "choose", choice: val }).then((e) => {
+            setFel(e);
+            if (!e) goto("spela");
+          })
+        }
+      >
+        {text}
+      </button>
+      {fel && (
+        <span className="error small" role="alert">
+          {fel}
+        </span>
+      )}
+    </>
+  );
+}
+
+/** Ett falls egen sida: vad det handlar om, vad det tränar, forskningen och hur det startas. */
+export function KursSida({
+  id,
+  game,
+  goto,
+  dispatch,
+}: {
+  id: string;
+  game?: Game;
+  goto: (hash: string) => void;
+  dispatch?: (ev: EventInput) => Promise<string | null>;
+}) {
+  const rad = rader().find((r) => r.caseId === id);
+  if (!rad)
+    return (
+      <section className="panel">
+        <h2>Fallet finns inte</h2>
+        <button className="btn ghost" onClick={() => goto("kurser")}>
+          Till kurserna
+        </button>
+      </section>
+    );
+  const s = rad.skill ? course.skills[rad.skill] : undefined;
+  const niva = s?.niva ? nivaer.find((n) => n.id === s.niva) : undefined;
+  const scener = Object.values(course.scenes).filter((x) => x.case === id).length;
+  const minuter = Math.max(3, Math.round(scener * 1.5));
+  const krit = rad.crits.map((c) => `${rad.skill}.${c}`);
+  const poster = [...new Set(krit.flatMap((k) => posterFor(k)))].slice(0, 4);
+  const syskon = rad.karna ? rader().filter((r) => r.karna === rad.karna && r.caseId !== id) : [];
+  const efter = course.offers.find((o) => o.id === rad.id)?.efter;
+  return (
+    <section className="panel kurs-sida" aria-labelledby="kurs-titel">
+      <p className="small">
+        <a
+          href="#kurser"
+          onClick={(e) => {
+            e.preventDefault();
+            goto("kurser");
+          }}
+        >
+          Kurser och fall
+        </a>{" "}
+        · {s?.label ?? "Utan bedömning"}
+      </p>
+      <h2 id="kurs-titel">{rad.title}</h2>
+      <div className="kurs-rad">
+        <span className={`tagg typ-${rad.typ}`}>{TYP[rad.typ]}</span>
+        {rad.arena && <span className="tagg">{course.arenas?.[rad.arena]?.label ?? rad.arena}</span>}
+        {rad.ansvar && <span className="tagg">{ANSVAR[rad.ansvar] ?? rad.ansvar}</span>}
+        <span className="tagg">Cirka {minuter} minuter</span>
+        {game && <span className="small">{STATUS[fallStatus(game, id)]}</span>}
+      </div>
+      {rad.uppdrag && <p className="lead">{rad.uppdrag}</p>}
+      <StartKnapp game={game} rad={rad} goto={goto} dispatch={dispatch} />
+      {krit.length > 0 && (
+        <>
+          <h3>Det här tränar du</h3>
+          <ul>
+            {krit.map((k) => (
+              <li key={k}>
+                <strong>{s?.criteria.find((c) => `${rad.skill}.${c.id}` === k)?.label ?? k}.</strong>{" "}
+                {vardagsfraga[k] ?? ""}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {(niva || efter) && (
+        <>
+          <h3>Svårighet och förkunskaper</h3>
+          <p>
+            {niva ? `Nivå ${niva.nr} i kompetensmodellen: ${niva.namn}. ` : ""}
+            {efter
+              ? `Bygger på ${course.cases?.[efter]?.title ?? efter}, som behöver vara spelat först.`
+              : ""}
+            {rad.typ === "prov" ? " Ett prov räknas som prov första gången du spelar det." : ""}
+          </p>
+        </>
+      )}
+      {poster.length > 0 && (
+        <>
+          <h3>Forskningen bakom</h3>
+          <div className="evidens-rad">
+            {poster.map((p) => (
+              <EvidensLiten key={p} id={p} goto={goto} />
+            ))}
+          </div>
+        </>
+      )}
+      {syskon.length > 0 && (
+        <>
+          <h3>Samma dilemma i andra sammanhang</h3>
+          <ul>
+            {syskon.map((x) => (
+              <li key={x.caseId}>
+                <a
+                  href={`#kurs-${x.caseId}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    goto(`kurs-${x.caseId}`);
+                  }}
+                >
+                  {x.title}
+                </a>{" "}
+                <span className="small">
+                  {course.arenas?.[x.arena]?.label ?? x.arena}
+                  {x.ansvar ? `, ${ANSVAR[x.ansvar] ?? x.ansvar}` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }

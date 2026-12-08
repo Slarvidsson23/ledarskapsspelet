@@ -176,3 +176,26 @@ describe("robusthet", () => {
     }
   });
 });
+
+describe("startsida och hemvy", () => {
+  it("startsidan berättar vad tjänsten är innan kapitlet börjar", async () => {
+    render(<App backend={localBackend()} />);
+    expect(
+      await screen.findByRole("heading", { name: "Ledarskap börjar med dina val." }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Börja" })).toBeInTheDocument();
+  });
+
+  it("den som kommer tillbaka utan adress landar i hemvyn", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(<App backend={localBackend()} />);
+    await user.click(await screen.findByRole("button", { name: "Börja" }));
+    await user.click(await screen.findByRole("button", { name: /Fråga Samira hur hon vill/ }));
+    unmount();
+    history.replaceState(null, "", "/");
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: "Din ledarskapsresa" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Fortsätt" }));
+    expect(await screen.findByRole("heading", { level: 2 })).toBeInTheDocument();
+  });
+});

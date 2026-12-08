@@ -9,20 +9,24 @@ import { MinneVy } from "./components/Minne.tsx";
 import { UtvecklingVy } from "./components/Utveckling.tsx";
 import { Rating } from "./components/Rating.tsx";
 import { EvidensBank, EvidensSida } from "./components/Evidens.tsx";
-import { Kurser } from "./components/Kurser.tsx";
+import { KursSida, Kurser } from "./components/Kurser.tsx";
+import { Hem } from "./components/Hem.tsx";
 
-type Tab = "spela" | "aterblick" | "utveckling" | "profil" | "kurser" | "evidens" | "om" | "bedom" | "minne";
+type Tab =
+  "hem" | "spela" | "aterblick" | "utveckling" | "profil" | "kurser" | "evidens" | "om" | "bedom" | "minne";
 
-const TABS: Tab[] = ["spela", "aterblick", "utveckling", "profil", "kurser", "evidens", "om", "bedom"];
+const TABS: Tab[] = ["hem", "spela", "aterblick", "utveckling", "profil", "kurser", "evidens", "om", "bedom"];
 
 /** Vyn står i adressens #, så att webbläsarens fram och tillbaka fungerar och ett minne går att länka till. */
-function lasRoute(): { tab: Tab; seq?: number; post?: string } {
+function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean } {
   const h = typeof location === "undefined" ? "" : location.hash.slice(1);
   const m = /^minne-(\d+)$/.exec(h);
   if (m) return { tab: "minne", seq: Number(m[1]) };
   const e = /^evidens-([A-Za-z0-9]+)$/.exec(h);
   if (e) return { tab: "evidens", post: e[1] };
-  return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela" };
+  const k = /^kurs-([A-Za-z0-9]+)$/.exec(h);
+  if (k) return { tab: "kurser", post: k[1] };
+  return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela", tom: h === "" };
 }
 
 export function App({ backend: injected }: { backend?: Backend }) {
@@ -30,7 +34,8 @@ export function App({ backend: injected }: { backend?: Backend }) {
   const { status, busy, start, dispatch, abandon, deleteAll, reload, sparfel, flyttad, glomFlytt } =
     useGame(backend);
   const [route, setRoute] = useState(lasRoute);
-  const tab = route.tab;
+  // Den som kommer tillbaka till en påbörjad omgång utan en adress landar i hemvyn.
+  const tab: Tab = route.tom && status.kind === "playing" && status.game.state.seq > 0 ? "hem" : route.tab;
   // Antal vybyten inne i appen. Tillbaka använder webbläsarens historik bara så långt, så att knappen aldrig
   // leder ut ur tjänsten.
   const inne = useRef(0);
@@ -67,6 +72,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
   const playing = status.kind === "playing";
 
   const tabs: [Tab, string][] = [
+    ["hem", "Hem"],
     ["spela", "Spela"],
     ["aterblick", "Återblick"],
     ["utveckling", "Utveckling"],
@@ -145,13 +151,28 @@ export function App({ backend: injected }: { backend?: Backend }) {
       <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main with-side" : "main"}>
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         {tab === "om" && <About mode={backend.kind} />}
+        {tab === "hem" && status.kind === "playing" && (
+          <Hem game={status.game} goto={goto} dispatch={dispatch} />
+        )}
         {tab === "evidens" &&
           (route.post ? <EvidensSida id={route.post} goto={goto} /> : <EvidensBank goto={goto} />)}
-        {tab === "kurser" && (
-          <Kurser game={status.kind === "playing" ? status.game : undefined} goto={goto} />
-        )}
+        {tab === "kurser" &&
+          (route.post ? (
+            <KursSida
+              id={route.post}
+              game={status.kind === "playing" ? status.game : undefined}
+              goto={goto}
+              dispatch={dispatch}
+            />
+          ) : (
+            <Kurser
+              game={status.kind === "playing" ? status.game : undefined}
+              goto={goto}
+              dispatch={dispatch}
+            />
+          ))}
 
-        {tab !== "om" && tab !== "bedom" && tab !== "evidens" && tab !== "kurser" && (
+        {tab !== "om" && tab !== "bedom" && tab !== "evidens" && tab !== "kurser" && tab !== "hem" && (
           <>
             {status.kind === "loading" && <p className="center">Laddar …</p>}
             {status.kind === "error" && (
@@ -298,8 +319,29 @@ function Start({
 }) {
   return (
     <section className="start" aria-labelledby="start-title">
+      <div className="hero">
+        <p className="kicker">Ledarskapslyftet</p>
+        <h1 id="start-title">Ledarskap börjar med dina val.</h1>
+        <p className="lead">
+          Verklighetsnära dilemman med människor som minns vad du gjorde. Forskning om varför det spelar roll.
+          Och en resa där du ser vad du visat och vad du vill utveckla.
+        </p>
+        <ul className="pelare">
+          <li>
+            <strong>Upplev</strong> En berättelse med kollegor som har egna mål, minnen och skäl.
+          </li>
+          <li>
+            <strong>Förstå</strong> <a href="#evidens">Evidensbanken</a> visar forskningen bakom varje val,
+            och hur starkt stödet är.
+          </li>
+          <li>
+            <strong>Utvecklas</strong> Övningar, prov och diplom för det du visat, i{" "}
+            <a href="#kurser">kurser</a> efter färdighet.
+          </li>
+        </ul>
+      </div>
       <p className="kicker">Kapitel 1</p>
-      <h1 id="start-title">Leveransen på fredag</h1>
+      <h2>Leveransen på fredag</h2>
       <p className="lead">
         Torsdag 14.35. En rapport ska till kunden klockan 15.00. Samira, som är ny, har sett något som inte
         stämmer. Lin äger beslutet. Erik har källdatan. Du samordnar leveransen, men du är inte chef.

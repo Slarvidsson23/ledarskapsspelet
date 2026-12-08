@@ -13,6 +13,7 @@ import {
   type Outcome,
   type Quest,
   type Scene,
+  type Offer,
   type Utforskning,
   type WorldState,
 } from "./types.ts";
@@ -335,6 +336,21 @@ export function openQuests(course: Course, s: WorldState): Quest[] {
 }
 
 /** Valen vid en knutpunkt byggs av anpassningen. Sidouppdrag kommer efter förslagen och är frivilliga. */
+/**
+ * Det spelaren får välja själv i kursbanken: övningar, kapitel, perspektiv och repetitioner som är öppna och
+ * inte redan påbörjade. Prov och likvärdiga uppgifter erbjuds bara av anpassningen, när de passar, så att ett
+ * prov mäter det det ska. Ett erbjudande med "efter" öppnas när det fallet spelats.
+ */
+export function valbara(course: Course, s: WorldState): Offer[] {
+  const spelat = (c?: string) => !c || s.visited.some((id) => course.scenes[id]?.case === c);
+  return course.offers.filter(
+    (o) =>
+      ["ovning", "kapitel", "perspektiv", "repetition"].includes(o.kind) &&
+      !s.visited.includes(o.scene) &&
+      spelat(o.efter),
+  );
+}
+
 function knotChoices(course: Course, s: WorldState): Choice[] {
   const recs = recommend(course, s);
   const main: Choice[] =
@@ -380,6 +396,14 @@ function knotChoices(course: Course, s: WorldState): Choice[] {
     detail: q.why,
     resolve: () => ({ next: q.scene, log: `Du tog sidouppdraget: ${q.label}.` }),
   }));
+  // Fritt valda fall från kursbanken. Valen börjar med "valj-" och visas inte som förslag.
+  const fritt: Choice[] = valbara(course, s)
+    .filter((o) => !main.some((m) => m.id === o.id))
+    .map((o) => ({
+      id: `valj-${o.id}`,
+      label: o.label,
+      resolve: () => ({ next: o.scene, log: `Du valde själv i kursbanken: ${o.label}.` }),
+    }));
   // Pågående fall: det spelaren lämnat för nu går att fortsätta där det slutade.
   const fortsatt: Choice[] = (s.pausade ?? []).map((p) => {
     const titel = course.cases?.[p.case]?.title ?? p.case;
@@ -402,6 +426,7 @@ function knotChoices(course: Course, s: WorldState): Choice[] {
     ...side,
     ...retakeChoices(course, s),
     ...exploreChoices(course, s),
+    ...fritt,
   ];
 }
 

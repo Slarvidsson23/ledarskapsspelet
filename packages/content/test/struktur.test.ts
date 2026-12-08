@@ -15,6 +15,7 @@ import {
   step,
   view,
   jamforelse,
+  valbara,
   retrospect,
   type Game,
 } from "@ledarskapsspelet/engine";
@@ -937,5 +938,22 @@ describe("fortsättningskapitel", () => {
         .join(" ");
     expect(text("vardighet")).toContain("egen lista");
     expect(text("punkt")).toContain("ingen fara");
+  });
+});
+
+describe("kursbanken", () => {
+  it("övningar, kapitel och perspektiv går att välja själv, prov aldrig", () => {
+    const g = vidKnuten[0]!;
+    const fritt = valbara(course, g.state);
+    expect(fritt.length).toBeGreaterThan(0);
+    expect(fritt.some((o) => o.kind === "prov" || o.kind === "likvardig")).toBe(false);
+    // Varje fritt valbart erbjudande finns vid knutpunkten, som förslag eller som eget val.
+    for (const o of fritt)
+      expect(
+        val(g).some((x) => x === o.id || x === `valj-${o.id}`),
+        o.id,
+      ).toBe(true);
+    const egna = fritt.filter((o) => val(g).includes(`valj-${o.id}`));
+    for (const o of egna.slice(0, 3)) expect(valj(g, `valj-${o.id}`).state.scene).toBe(o.scene);
   });
 });

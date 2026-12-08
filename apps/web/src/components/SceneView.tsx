@@ -64,7 +64,9 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
     setError(e);
   };
 
-  const huvud = v.choices.filter((c) => !/^(sq|om|utforska|hoppa|ateruppta|fortsatt)-|^pausa$/.test(c.id));
+  const huvud = v.choices.filter(
+    (c) => !/^(sq|om|utforska|hoppa|ateruppta|fortsatt|valj)-|^pausa$/.test(c.id),
+  );
   const pagaende = v.choices.filter((c) => c.id.startsWith("fortsatt-"));
   const pausa = v.choices.find((c) => c.id === "pausa");
   const uppskjutna = v.choices.filter((c) => c.id.startsWith("ateruppta-"));
