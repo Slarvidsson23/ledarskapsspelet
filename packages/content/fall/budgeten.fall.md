@@ -4,6 +4,7 @@ titel: Budgeten på årsmötet
 arena: forening
 ansvar: fortroendevald
 erbjudande: prov
+kärna: aterge-erkannande
 etikett: Nytt prov: Budgeten på årsmötet
 färdighet: F2
 kriterier: R1, R2, R3

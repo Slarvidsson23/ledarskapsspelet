@@ -7,6 +7,7 @@ export const fall_budgeten: FallFil = {
     title: "Budgeten på årsmötet",
     arena: "forening",
     ansvar: "fortroendevald",
+    karna: "aterge-erkannande",
     uppdrag: "Du är ordförande. Budgeten var Ines arbete, men du presenterade den utan att nämna henne.",
   },
   quest: undefined,
@@ -32,6 +33,7 @@ export const fall_budgeten: FallFil = {
     skill: "F2",
     crits: ["R1", "R2", "R3"],
     label: "Nytt prov: Budgeten på årsmötet",
+    karna: "aterge-erkannande",
   },
   scenes: [
     {

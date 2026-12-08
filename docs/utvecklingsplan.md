@@ -15,6 +15,7 @@ redan finns i spelet står under ”Gjort”.
 | 3c | Reservprov (ett osett prov när det första är förbrukat), hoppa över förslag, vad varje förslag bidrar med (prov, övning, ny arena, övningsarena), omspel märkt som övning | Gjort |
 | 3d | Variantbank (kärnor och varianter i skrivformatet, omspel ger en ny variant), diagnostiskt startprov | Gjort |
 | 3d+ | Efter tioperspektivstestet: entydigt nästa steg (rekommenderat steg, besked direkt efter fallet, uppdragsrad, omstart landar i första scenen), fokus och tangentbord, tydligare intyg och diplom, tydligare utvecklingskarta | Gjort |
+| 3e (del 1) | Kärnan aterge-erkannande (F2) med varianterna Lektionsupplägget (lärare), Yrkandet (facklig företrädare) och Träningsplanen (tränare); mobilvy; upplägg för valideringsstudien (docs/valideringsstudie.md) | Gjort |
 | 3e | Flera fall samtidigt, fler kärnor (en per kriterium och färdighet), varianter i de roller som listas nedan | Planerad |
 | 4 | Nya förmågor: återkoppling och svåra samtal, att se signaler, systemtänkande och rotorsaker, teamdynamik | Planerad |
 | 5 | Steg D, högre ansvarsnivåer, validering av diplomen | Planerad |
@@ -72,7 +73,7 @@ begrepp och personer, ”relaterat” (andra fall och kort om samma sak), och na
 
 ## Inför en pilot (från tioperspektivstestet 2026-12-08)
 
-- **Validering av omdöme (före en pilot på egen hand).** En nybörjare och en erfaren deltagare tänker högt inför
+- **Validering av omdöme (före en pilot på egen hand).** Upplägg och bedömningsmall i `docs/valideringsstudie.md`. En nybörjare och en erfaren deltagare tänker högt inför
   samma dilemma, och två bedömare granskar svaren oberoende. Frågan är om deltagaren kan förklara *varför*
   omständigheterna ändrar valet: när det är klokt att vänta, eskalera eller omförhandla ett löfte.
 - **Fler avvägningar med olika kostnader.** Två rimliga val som kostar olika i tid, relation eller
@@ -83,8 +84,8 @@ begrepp och personer, ”relaterat” (andra fall och kort om samma sak), och na
   som ska följas upp, och väljer ett litet beteende att pröva i ett riktigt möte.
 - **Jämför två strategier i återblicken**, och visa villkoret som avgör när vardera passar.
 - **En senare uppgift** några dagar efter fallet, för att se om färdigheten håller (spridd övning, post 96).
-- **Mobil:** scen, val och följd först; personer, fakta och löften i en panel. Meddelandebyggarens förhandsvisning
-  och skicka-knapp ska vara lätta att nå.
+- **Mobil (gjort i första version):** scen, val och följd först; läget i en hopfälld panel; byggarens
+  förhandsvisning och skicka-knapp ligger kvar i nederkant. Behöver testas på riktiga telefoner.
 - **Tillgänglighet:** revision med skärmläsare och mobil, som inte ingick i testet.
 
 ## Spelets upplägg

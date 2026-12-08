@@ -456,11 +456,16 @@ describe("variantbanken", () => {
       );
       return [...ut].sort();
     };
-    // Betygslistan är skriven för hand innan kärnan fanns, så varianterna jämförs med varandra.
-    const generade = varianter.filter((v) => v.id.startsWith("V"));
-    const forsta = signatur(generade[0]!.id);
-    expect(forsta.length).toBeGreaterThan(3);
-    for (const v of generade.slice(1)) expect(signatur(v.id), v.id).toEqual(forsta);
+    const karnor = new Set(Object.values(course.cases ?? {}).flatMap((c) => (c.karna ? [c.karna] : [])));
+    expect(karnor.size).toBeGreaterThanOrEqual(2);
+    for (const k of karnor) {
+      // Fall skrivna för hand innan kärnan fanns (X1, X2) jämförs inte: varianterna jämförs med varandra.
+      const generade = Object.values(course.cases ?? {}).filter((c) => c.karna === k && c.id.startsWith("V"));
+      expect(generade.length, k).toBeGreaterThanOrEqual(3);
+      const forsta = signatur(generade[0]!.id);
+      expect(forsta.length, k).toBeGreaterThan(3);
+      for (const v of generade.slice(1)) expect(signatur(v.id), `${k}: ${v.id}`).toEqual(forsta);
+    }
   });
 
   it("omspel av ett fall i kärnan erbjuder en ny variant i stället för samma fall", () => {

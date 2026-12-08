@@ -50,17 +50,20 @@ export function Composer({ compose, busy, preview, onSend, onCancel }: Props) {
           ))}
         </fieldset>
       ))}
-      <div className="bubble" aria-live="polite">
-        <span className="small">Det här säger du</span>
-        <p>{text || "…"}</p>
-      </div>
-      <div className="composer-actions">
-        <button type="submit" className="btn primary" disabled={!done || busy}>
-          {done ? "Skicka" : `Välj i alla ${compose.slots.length} delar`}
-        </button>
-        <button type="button" className="btn ghost" onClick={onCancel}>
-          Tillbaka
-        </button>
+      {/* På smal skärm ligger förhandsvisningen och skicka-knappen kvar i nederkant medan man väljer. */}
+      <div className="composer-foot">
+        <div className="bubble" aria-live="polite">
+          <span className="small">Det här säger du</span>
+          <p>{text || "…"}</p>
+        </div>
+        <div className="composer-actions">
+          <button type="submit" className="btn primary" disabled={!done || busy}>
+            {done ? "Skicka" : `Välj i alla ${compose.slots.length} delar`}
+          </button>
+          <button type="button" className="btn ghost" onClick={onCancel}>
+            Tillbaka
+          </button>
+        </div>
       </div>
     </form>
   );

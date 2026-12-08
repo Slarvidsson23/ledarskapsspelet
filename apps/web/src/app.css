@@ -1367,3 +1367,40 @@ h1[tabindex="-1"]:focus {
   border-left: 3px solid #1d6b55;
   padding-left: 0.6rem;
 }
+
+/* Mobil: scen, val och följd först; läget i en hopfälld panel; byggarens förhandsvisning och knapp nåbara */
+.side-toggle {
+  display: none;
+}
+@media (max-width: 880px) {
+  .side-toggle {
+    display: list-item;
+    cursor: pointer;
+    font-weight: 600;
+    padding: 0.6rem 0;
+  }
+  .side {
+    border-top: 1px solid #e2ddd2;
+  }
+  .composer-foot {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg, #f5f2ec);
+    padding: 0.5rem 0 0.75rem;
+    border-top: 1px solid #e2ddd2;
+    z-index: 3;
+  }
+  .composer-foot .bubble p {
+    max-height: 6.5rem;
+    overflow-y: auto;
+  }
+  .choices .choice {
+    padding: 0.8rem 0.9rem;
+  }
+  .stapel-rad {
+    grid-template-columns: 1fr;
+  }
+  .scene-meta {
+    flex-wrap: wrap;
+  }
+}

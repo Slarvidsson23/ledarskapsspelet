@@ -14,7 +14,7 @@ import {
   type Game,
   type Level,
 } from "@ledarskapsspelet/engine";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
 import { castOrder, course, evidence, tips } from "@ledarskapsspelet/content";
@@ -32,7 +32,22 @@ const CASE_NAME: Record<string, string> = Object.fromEntries(
 const arenaOf = (caseId: string) => course.arenas?.[course.cases?.[caseId]?.arena ?? ""];
 const RELATION = { anstrangd: "Ansträngd", stabil: "Stabil", stark: "Stark" };
 
+/** På smal skärm är panelen hopfälld, så att scen, val och följd kommer först. */
+function useBred() {
+  const q = "(min-width: 881px)";
+  const [bred, setBred] = useState(() => typeof matchMedia === "undefined" || matchMedia(q).matches);
+  useEffect(() => {
+    if (typeof matchMedia === "undefined") return;
+    const m = matchMedia(q);
+    const on = () => setBred(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return bred;
+}
+
 export function Sidebar({ game }: { game: Game }) {
+  const bred = useBred();
   const v = view(course, game);
   const inChapter = v.caseId === "S1";
   const present = new Set(v.paragraphs.map((p) => p.who).filter((x): x is string => Boolean(x)));
@@ -41,50 +56,55 @@ export function Sidebar({ game }: { game: Game }) {
   const known = knownBy(course, game, "du", v.caseId);
   return (
     <aside className="side" aria-label="Läget">
-      {v.promises.length > 0 && (
-        <section>
-          <h3>Dina åtaganden</h3>
-          <ul className="promises">
-            {v.promises.map((p) => (
-              <li key={p.id} className={p.overdueSoon ? "soon" : undefined}>
-                <span>{p.what}</span>
-                <span className="small">
-                  till {p.to} · senast {p.due}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      <section>
-        <h3>Personerna</h3>
-        <dl className="cast">
-          {cast.map((id) => {
-            const c = course.characters[id];
-            if (!c) return null;
-            return (
-              <div key={id}>
-                <dt>
-                  {c.name} <span className="small">{c.role}</span>
-                </dt>
-                <dd>{c.mandate}</dd>
-              </div>
-            );
-          })}
-        </dl>
-      </section>
-      {known.length > 0 && (
-        <details>
-          <summary>Det här vet du ({known.filter((k) => !/^(lofte|hallet|brutet):/.test(k)).length})</summary>
-          <ul className="known">
-            {known
-              .filter((k) => !/^(lofte|hallet|brutet):/.test(k))
-              .map((k) => (
-                <li key={k}>{k}</li>
+      <details className="side-panel" open={bred}>
+        <summary className="side-toggle">Läget: personer, det du vet och dina löften</summary>
+        {v.promises.length > 0 && (
+          <section>
+            <h3>Dina åtaganden</h3>
+            <ul className="promises">
+              {v.promises.map((p) => (
+                <li key={p.id} className={p.overdueSoon ? "soon" : undefined}>
+                  <span>{p.what}</span>
+                  <span className="small">
+                    till {p.to} · senast {p.due}
+                  </span>
+                </li>
               ))}
-          </ul>
-        </details>
-      )}
+            </ul>
+          </section>
+        )}
+        <section>
+          <h3>Personerna</h3>
+          <dl className="cast">
+            {cast.map((id) => {
+              const c = course.characters[id];
+              if (!c) return null;
+              return (
+                <div key={id}>
+                  <dt>
+                    {c.name} <span className="small">{c.role}</span>
+                  </dt>
+                  <dd>{c.mandate}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </section>
+        {known.length > 0 && (
+          <details>
+            <summary>
+              Det här vet du ({known.filter((k) => !/^(lofte|hallet|brutet):/.test(k)).length})
+            </summary>
+            <ul className="known">
+              {known
+                .filter((k) => !/^(lofte|hallet|brutet):/.test(k))
+                .map((k) => (
+                  <li key={k}>{k}</li>
+                ))}
+            </ul>
+          </details>
+        )}
+      </details>
     </aside>
   );
 }
