@@ -1523,3 +1523,97 @@ button.segment.vald {
     white-space: nowrap;
   }
 }
+
+/* Fas 3g: utforskande omspel, jämförelse, nästa steg vid resultatet, medaljer och vardagsfrågor */
+.utforskar {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #8a5a12;
+  background: #fbf3e4;
+  font-size: 0.9rem;
+}
+.nasta-steg {
+  margin: 0.5rem 0 1rem;
+}
+.nasta-steg .actions-title {
+  margin-top: 0;
+}
+.senaste .vardag {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.fb .vardag {
+  font-style: italic;
+}
+.jamf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.jamf h4 {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+.jamf ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.jamf li {
+  margin: 0.25rem 0;
+}
+.jamf-fb.lv-visat {
+  color: #1d6b55;
+}
+.jamf-fb.lv-delvis {
+  color: #6b4a12;
+}
+.jamf-fb.lv-ej {
+  color: #8a1c2b;
+}
+@media (max-width: 560px) {
+  .jamf {
+    grid-template-columns: 1fr;
+  }
+}
+.nya-medaljer {
+  margin-top: 0.5rem;
+}
+.medalj-besked {
+  margin: 0.25rem 0;
+}
+.omspel {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+.omspel li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--line);
+}
+.omspel-titel {
+  flex: 1 1 12rem;
+}
+.ersatt {
+  opacity: 0.7;
+}
+.ersatt-tagg {
+  display: inline-block;
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.medalj-slag {
+  padding-left: 1.1rem;
+}
+@media (prefers-color-scheme: dark) {
+  .utforskar {
+    background: #2b2416;
+    border-left-color: #d9a441;
+  }
+}

@@ -162,7 +162,12 @@ export type Effect =
   | { t: "schedule"; id: string; at: number; set: string }
   | { t: "log"; text: string }
   /** Ett fall börjar om: det fallet ändrat i flaggor, fakta, löften och besök tas bort, och försöket räknas upp. */
-  | { t: "restart"; case: string };
+  | { t: "restart"; case: string }
+  /**
+   * Ett utforskande omspel börjar: tillståndet sparas, fallet börjar om, och när spelaren är tillbaka vid
+   * knutpunkten återställs allt. Det som hände sparas bara som en jämförelse.
+   */
+  | { t: "utforska"; case: string };
 
 export interface ObsSpec {
   skill: string;
@@ -326,6 +331,18 @@ export interface LogEntry {
   kind: "val" | "folj" | "lofte";
   /** Det spelaren visste vid valet. Bara för kind "val". */
   basis?: string[];
+  /** Försöket gjordes om och ersattes. Syns i historiken, men inte som en del av berättelsen. */
+  ersatt?: boolean;
+}
+
+/** Ett utforskande omspel: vad som hände på den andra vägen. Ändrar ingenting i spelet. */
+export interface Utforskning {
+  case: string;
+  /** Händelsens nummer när utforskningen slutade. */
+  seq: number;
+  observations: Observation[];
+  log: LogEntry[];
+  trust: { who: string; d: number; why?: string; scene: string }[];
 }
 
 export interface WorldState {
@@ -360,7 +377,13 @@ export interface WorldState {
     present: string[];
     why?: string;
     refs?: string[];
+    /** Försöket gjordes om och ersattes: förändringen räknas inte längre. */
+    ersatt?: boolean;
   }[];
+  /** Pågående utforskande omspel, med tillståndet som ska återställas. */
+  utforskar?: { case: string; fore: WorldState };
+  /** Avslutade utforskande omspel. Saknas i omgångar från före fas 3g. */
+  utforskningar?: Utforskning[];
   /** Efterarbete per fall. */
   efterarbete: Record<
     string,

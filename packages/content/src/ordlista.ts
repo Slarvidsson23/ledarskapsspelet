@@ -25,4 +25,25 @@ export const ordlista: Record<string, string> = {
   "delat problem":
     "Ett problem som ingen äger ensam. Det går inte att lösa åt de andra, bara att se till att allas delar kommer fram.",
   "med stöd": "Du använde en ledtråd eller gjorde om valet. Det räknas inte som självständigt visat.",
+  underlag:
+    "Det bedömningen bygger på: de val där du hade tillfälle att visa något. Saknas underlag säger det inget om din förmåga.",
+};
+
+/**
+ * Varje kriterium som en vardaglig fråga. Visas bredvid kriteriets namn i resultat och återblick, så att
+ * begrepp som exponering inte behöver slås upp.
+ */
+export const vardagsfraga: Record<string, string> = {
+  "F1.K1": "Gick du till den som kan ändra beslutet?",
+  "F1.K2": "Sa du det i tid, och skilde du på det kända och det okända?",
+  "F1.K3": "Hur involverade du den som sa ifrån?",
+  "F2.R1": "Sa du vad du själv gjorde, utan bortförklaring?",
+  "F2.R2": "Fick den andra berätta vad det ledde till?",
+  "F2.R3": "Föreslog du något som gick att hålla, och höll du det?",
+  "F3.U1": "Tog du reda på om det hänt förut?",
+  "F3.U2": "Var de som ska använda rutinen med och formade den?",
+  "F3.U3": "Går rutinen att följa en vanlig dag, också på kvällen?",
+  "F4.H1": "Tittade ni igen efter en tid?",
+  "F4.H2": "Tog du reda på varför det gled?",
+  "F4.H3": "Finns det någon på plats som äger det nu?",
 };

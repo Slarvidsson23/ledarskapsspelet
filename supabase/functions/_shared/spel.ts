@@ -130,6 +130,8 @@ export function ratingItem(
   after: Game,
   ev: GameEvent & { kind: "choose" },
 ): RatingItem | null {
+  // En utforskad väg räknas inte och bedöms därför inte heller av människor.
+  if (before.state.utforskar || after.state.utforskar) return null;
   const obs = after.state.observations.filter((o) => o.seq === ev.seq);
   if (obs.length === 0) return null;
   const scene = sceneOf(course, before.state.scene);

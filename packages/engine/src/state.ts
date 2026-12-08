@@ -13,6 +13,7 @@ import {
   type Outcome,
   type Quest,
   type Scene,
+  type Utforskning,
   type WorldState,
 } from "./types.ts";
 
@@ -95,8 +96,24 @@ function remember(list: string[] | undefined, v: string): void {
   if (list && !list.includes(v)) list.push(v);
 }
 
-/** Börjar om ett fall: tar bort det fallet ändrat och räknar upp försöket. Förtroende och läsning ligger kvar. */
+/**
+ * Börjar om ett fall: tar bort det fallet ändrat och räknar upp försöket. Det nya försöket ersätter det gamla,
+ * också i berättelsen: förtroendet som det förra försöket ändrade räknas tillbaka, och det personerna lärde sig
+ * då glöms. Historiken behåller det gamla försöket, märkt som ersatt. Läsningen ligger kvar.
+ */
 function restart(course: Course, s: WorldState, caseId: string): void {
+  const sceneIds = new Set(
+    Object.values(course.scenes)
+      .filter((x) => x.case === caseId)
+      .map((x) => x.id),
+  );
+  for (const x of s.trustLog)
+    if (!x.ersatt && sceneIds.has(x.scene)) {
+      x.ersatt = true;
+      s.trust[x.who] = (s.trust[x.who] ?? 0) - x.d;
+    }
+  for (const l of s.log) if (sceneIds.has(l.scene)) l.ersatt = true;
+  s.knownLog = s.knownLog.filter((x) => !sceneIds.has(x.scene));
   const st = s.caseState[caseId];
   if (st) {
     for (const k of st.flags) delete s.flags[k];
@@ -128,6 +145,13 @@ function applyEffect(course: Course, s: WorldState, e: Effect): void {
     case "restart":
       restart(course, s, e.case);
       return;
+    case "utforska": {
+      const fore = clone(s);
+      delete fore.utforskar;
+      s.utforskar = { case: e.case, fore };
+      restart(course, s, e.case);
+      return;
+    }
     case "set":
       s.flags[e.k] = e.v;
       remember(st?.flags, e.k);
@@ -218,8 +242,39 @@ function settle(course: Course, s: WorldState): void {
   }
 }
 
+/**
+ * Ett utforskande omspel är klart: det som hände sparas som en jämförelse, och resten av tillståndet blir som
+ * före omspelet. Förtroende, minnen, bedömning och medaljer är oförändrade.
+ */
+function avslutaUtforskning(course: Course, s: WorldState): void {
+  const u = s.utforskar;
+  if (!u) return;
+  const f = u.fore;
+  const sammanfattning: Utforskning = {
+    case: u.case,
+    seq: s.seq,
+    observations: s.observations.slice(f.observations.length),
+    log: s.log.slice(f.log.length).filter((l) => l.kind === "val"),
+    trust: s.trustLog
+      .slice(f.trustLog.length)
+      .map((x) => ({ who: x.who, d: x.d, why: x.why, scene: x.scene })),
+  };
+  const behall = { seq: s.seq, opened: s.opened, retries: s.retries };
+  for (const k of Object.keys(s) as (keyof WorldState)[]) delete s[k];
+  Object.assign(s, f, behall);
+  s.utforskningar = [...(f.utforskningar ?? []), sammanfattning];
+  s.log.push({
+    seq: s.seq,
+    clock: s.clock,
+    scene: "knut",
+    kind: "folj",
+    text: `Du provade en annan väg i ${course.cases?.[u.case]?.title ?? u.case}. Det ändrade ingenting i spelet.`,
+  });
+}
+
 function enter(course: Course, s: WorldState, id: string): void {
   const scene = sceneOf(course, id);
+  if (scene.knot && s.utforskar) avslutaUtforskning(course, s);
   s.scene = id;
   if (scene.case !== "knut" && !(scene.case in s.caseLevel))
     s.caseLevel[scene.case] = svarighetFor(course, s);
@@ -313,7 +368,7 @@ function knotChoices(course: Course, s: WorldState): Choice[] {
     detail: q.why,
     resolve: () => ({ next: q.scene, log: `Du tog sidouppdraget: ${q.label}.` }),
   }));
-  return [...main, ...hoppa, ...tillbaka, ...side, ...retakeChoices(course, s)];
+  return [...main, ...hoppa, ...tillbaka, ...side, ...retakeChoices(course, s), ...exploreChoices(course, s)];
 }
 
 /** Fall som spelats klart och går att göra om, med startscen. Ett fall per id, i den ordning de spelades. */
@@ -349,10 +404,10 @@ function retakeChoices(course: Course, s: WorldState): Choice[] {
     const n = (s.attempts[r.case] ?? 1) + 1;
     return {
       id: `om-${r.case}`,
-      label: `Gör om: ${r.title}`,
+      label: `Ersätt mitt försök: ${r.title}`,
       detail: prov
-        ? `Försök ${n}. Du känner redan fallet, så det räknas som övning. Ett prov räknas bara första gången.`
-        : `Försök ${n}. Det senaste försöket är det som räknas för fallet.`,
+        ? `Försök ${n}. Du känner redan fallet, så det räknas som övning. Ett prov räknas bara första gången. Relationer och minnen från förra försöket ersätts.`
+        : `Försök ${n}. Det nya försöket ersätter det förra, också om det går sämre: din status kan sjunka. Relationer och minnen från förra försöket ersätts.`,
       resolve: () => ({
         effects: [{ t: "restart", case: r.case }],
         next: r.scene,
@@ -360,6 +415,21 @@ function retakeChoices(course: Course, s: WorldState): Choice[] {
       }),
     };
   });
+}
+
+/** Utforskande omspel: samma fall, en annan väg, utan att något i spelet ändras. Valen börjar med "utforska-". */
+function exploreChoices(course: Course, s: WorldState): Choice[] {
+  return retakeable(course, s).map((r): Choice => ({
+    id: `utforska-${r.case}`,
+    label: `Prova en annan väg: ${r.title}`,
+    detail:
+      "Räknas inte och ändrar inga relationer, minnen eller medaljer. Efteråt ser du vägen bredvid ditt bedömda försök.",
+    resolve: () => ({
+      effects: [{ t: "utforska", case: r.case }],
+      next: r.scene,
+      log: `Du provade en annan väg i ${r.title}.`,
+    }),
+  }));
 }
 
 export function availableChoices(course: Course, s: WorldState): Choice[] {

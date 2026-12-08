@@ -1,6 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { bidrag, preview, summarize, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
-import { course, tips } from "@ledarskapsspelet/content";
+import {
+  bidrag,
+  jamforelse,
+  medals,
+  preview,
+  summarize,
+  view,
+  type EventInput,
+  type Game,
+} from "@ledarskapsspelet/engine";
+import { course, tips, vardagsfraga } from "@ledarskapsspelet/content";
 import { Composer } from "./Composer.tsx";
 import { Besked } from "./Panels.tsx";
 import { KortLista } from "./Kort.tsx";
@@ -54,7 +63,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
     setError(e);
   };
 
-  const huvud = v.choices.filter((c) => !/^(sq|om|hoppa|ateruppta)-/.test(c.id));
+  const huvud = v.choices.filter((c) => !/^(sq|om|utforska|hoppa|ateruppta)-/.test(c.id));
   const uppskjutna = v.choices.filter((c) => c.id.startsWith("ateruppta-"));
   const renderVal = (c: (typeof v.choices)[number], rek: boolean) => (
     <li key={c.id} className={v.knot ? (rek ? "med-hoppa rekommenderad" : "med-hoppa") : undefined}>
@@ -82,6 +91,31 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
     </li>
   );
 
+  const berattelse = (
+    <div className="story" aria-live="polite" ref={story}>
+      {v.paragraphs.map((p, i) =>
+        p.who ? (
+          <p key={i} className="line" tabIndex={-1}>
+            <span className="who">{p.name}</span>
+            <span className="said">{p.text}</span>
+          </p>
+        ) : p.kind === "notis" ? (
+          <p key={i} className="notis" tabIndex={-1}>
+            {p.text}
+          </p>
+        ) : p.kind === "tanke" ? (
+          <p key={i} className="tanke" tabIndex={-1}>
+            {p.text}
+          </p>
+        ) : (
+          <p key={i} className="narr" tabIndex={-1}>
+            {p.text}
+          </p>
+        ),
+      )}
+    </div>
+  );
+
   return (
     <article className="scene" aria-labelledby="scene-title">
       <header className="scene-head">
@@ -100,7 +134,8 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
               <Term>Delat problem</Term>
             </span>
           )}
-          {v.attempt > 1 && <span className="badge attempt">Försök {v.attempt}</span>}
+          {v.attempt > 1 && !v.utforskar && <span className="badge attempt">Försök {v.attempt}</span>}
+          {v.utforskar && <span className="badge attempt">Annan väg · räknas inte</span>}
         </div>
         {course.cases?.[v.caseId]?.uppdrag && <p className="uppdrag">{course.cases[v.caseId]!.uppdrag}</p>}
         {!v.knot && !v.finished && (
@@ -117,6 +152,12 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
             Gå till valen ↓
           </a>
         )}
+        {v.utforskar && (
+          <p className="utforskar" role="status">
+            Du provar en annan väg i {v.utforskar}. Det här räknas inte och ändrar inga relationer, minnen
+            eller medaljer. När du är tillbaka vid knutpunkten ser du vägen bredvid ditt bedömda försök.
+          </p>
+        )}
         {v.perspective && (
           <p className="perspektiv">
             Ur {v.perspective}s perspektiv. Den här scenen visar en följd av dina val och bedöms inte.
@@ -127,28 +168,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
         </h2>
       </header>
 
-      <div className="story" aria-live="polite" ref={story}>
-        {v.paragraphs.map((p, i) =>
-          p.who ? (
-            <p key={i} className="line" tabIndex={-1}>
-              <span className="who">{p.name}</span>
-              <span className="said">{p.text}</span>
-            </p>
-          ) : p.kind === "notis" ? (
-            <p key={i} className="notis" tabIndex={-1}>
-              {p.text}
-            </p>
-          ) : p.kind === "tanke" ? (
-            <p key={i} className="tanke" tabIndex={-1}>
-              {p.text}
-            </p>
-          ) : (
-            <p key={i} className="narr" tabIndex={-1}>
-              {p.text}
-            </p>
-          ),
-        )}
-      </div>
+      {!v.knot && berattelse}
 
       {v.hint && (
         <aside className="hint" aria-label="Ledtråd">
@@ -157,7 +177,18 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
         </aside>
       )}
 
-      {v.knot && <SenasteFallet game={game} dispatch={dispatch} />}
+      {v.knot && <Resultat game={game} />}
+      {v.knot && !v.finished && huvud.length > 0 && (
+        <section className="nasta-steg" aria-labelledby="nasta-titel">
+          <h3 id="nasta-titel" className="actions-title">
+            Det här ska du pröva nu
+          </h3>
+          <HoppNotis game={game} busy={busy} send={send} choices={v.choices} />
+          <ul className="choices knot">{renderVal(huvud[0]!, true)}</ul>
+        </section>
+      )}
+      {v.knot && berattelse}
+      {v.knot && <SenasteEfterarbete game={game} dispatch={dispatch} />}
       {v.knot && (
         <div className="knot-status">
           <Besked game={game} kort />
@@ -181,7 +212,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
       {!v.finished && (
         <section className="actions" aria-label={v.knot ? "Nästa steg" : "Vad gör du?"}>
           <h3 className="actions-title" id="valen" tabIndex={-1}>
-            {v.knot ? "Förslag på nästa steg" : "Vad gör du?"}
+            {v.knot ? "Fler vägar" : "Vad gör du?"}
           </h3>
 
           {v.reflect && (
@@ -201,8 +232,9 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
             </label>
           )}
 
-          {v.knot && <HoppNotis game={game} busy={busy} send={send} choices={v.choices} />}
-          {v.knot && huvud.length > 0 && <ul className="choices knot">{renderVal(huvud[0]!, true)}</ul>}
+          {v.knot && huvud.length === 0 && (
+            <HoppNotis game={game} busy={busy} send={send} choices={v.choices} />
+          )}
           {v.knot && huvud.length > 1 && (
             <details className="andra-vagar">
               <summary>Andra vägar ({huvud.length - 1})</summary>
@@ -277,28 +309,53 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
             </>
           )}
 
-          {v.knot && v.choices.some((c) => c.id.startsWith("om-")) && (
+          {v.knot && v.choices.some((c) => /^(om|utforska)-/.test(c.id)) && (
             <details className="omtag">
-              <summary>Gör om ett fall</summary>
+              <summary>Spela ett fall igen</summary>
               <p className="small">
-                Alla fall går att göra om hur många gånger som helst. Det senaste försöket räknas, och
-                profilen visar hur du utvecklats. Ett prov räknas som prov bara första gången.
+                Två sätt. <strong>Prova en annan väg</strong> räknas inte och ändrar ingenting: du ser bara
+                vägen bredvid ditt bedömda försök. <strong>Ersätt mitt försök</strong> gör om fallet på
+                riktigt: det nya försöket räknas, också om det går sämre, och relationer och minnen från det
+                förra ersätts. Ett prov räknas som prov bara första gången.
               </p>
-              <ul className="choices knot side">
-                {v.choices
-                  .filter((c) => c.id.startsWith("om-"))
-                  .map((c) => (
-                    <li key={c.id}>
-                      <button
-                        className="choice"
-                        disabled={busy}
-                        onClick={() => send({ kind: "choose", choice: c.id })}
-                      >
-                        <span className="choice-label">{c.label.replace(/^Gör om: /, "")}</span>
-                        {c.detail && <span className="choice-detail">{c.detail}</span>}
-                      </button>
+              <ul className="omspel">
+                {[
+                  ...new Set(
+                    v.choices
+                      .filter((c) => /^(om|utforska)-/.test(c.id))
+                      .map((c) => c.id.replace(/^\w+-/, "")),
+                  ),
+                ].map((fall) => {
+                  const ut = v.choices.find((c) => c.id === `utforska-${fall}`);
+                  const om = v.choices.find((c) => c.id === `om-${fall}`);
+                  return (
+                    <li key={fall}>
+                      <span className="omspel-titel">{course.cases?.[fall]?.title ?? fall}</span>
+                      {ut && (
+                        <button
+                          className="btn ghost small"
+                          disabled={busy}
+                          title={ut.detail}
+                          aria-label={ut.label}
+                          onClick={() => send({ kind: "choose", choice: ut.id })}
+                        >
+                          Prova en annan väg
+                        </button>
+                      )}
+                      {om && (
+                        <button
+                          className="btn ghost small"
+                          disabled={busy}
+                          title={om.detail}
+                          aria-label={om.label}
+                          onClick={() => send({ kind: "choose", choice: om.id })}
+                        >
+                          {om.label.startsWith("Ny variant") ? om.label : "Ersätt mitt försök"}
+                        </button>
+                      )}
                     </li>
-                  ))}
+                  );
+                })}
               </ul>
             </details>
           )}
@@ -364,19 +421,45 @@ function Smakprov({ offerId, game }: { offerId: string; game: Game }) {
  * Besked direkt efter ett fall: vad som visades i det senaste fallet, om det var ett prov, och om en färdighet
  * nu är godkänd. Så behöver spelaren inte gå till profilen för att se vad som hände.
  */
-function SenasteFallet({
-  game,
-  dispatch,
-}: {
-  game: Game;
-  dispatch: (ev: EventInput) => Promise<string | null>;
-}) {
+/** Det senaste bedömda försöket i ett fall: fall, försök och observationer. */
+function senaste(game: Game) {
   const obs = game.state.observations;
   const sista = obs[obs.length - 1];
   if (!sista) return null;
   const caseId = sista.case;
   const forsok = Math.max(...obs.filter((o) => o.case === caseId).map((o) => o.attempt ?? 1));
   const iFallet = obs.filter((o) => o.case === caseId && (o.attempt ?? 1) === forsok);
+  return { sista, caseId, forsok, iFallet };
+}
+
+/**
+ * Överst vid knutpunkten: vad som hände i det senaste fallet, nya intyg och medaljer. Efter en utforskad väg
+ * visas den i stället, bredvid det bedömda försöket.
+ */
+function Resultat({ game }: { game: Game }) {
+  const j = jamforelse(course, game);
+  const s = senaste(game);
+  const sistaUtforskning = game.state.utforskningar?.[game.state.utforskningar.length - 1];
+  if (j && sistaUtforskning && (!s || sistaUtforskning.seq > s.sista.seq)) return <Jamforelse game={game} />;
+  // Det senast spelade fallet kan sakna bedömning, t.ex. ett perspektiv eller ett förebyggande sidouppdrag.
+  const sistaVal = [...game.state.log]
+    .reverse()
+    .find((l) => l.kind === "val" && course.scenes[l.scene]?.case !== "knut");
+  const sistaFall = sistaVal ? course.scenes[sistaVal.scene]?.case : undefined;
+  if (sistaFall && (!s || (sistaFall !== s.caseId && sistaVal!.seq > s.sista.seq)))
+    return (
+      <section className="senaste" aria-label="Det senaste fallet">
+        <h3>{course.cases?.[sistaFall]?.title ?? sistaFall}</h3>
+        <p className="small">
+          {course.scenes[sistaVal!.scene]?.perspective
+            ? "Ett perspektiv: följder av dina val, ur någon annans ögon. Det bedöms inte."
+            : "Det här fallet bedöms inte. Det du gjorde syns i relationerna och i återblicken."}
+        </p>
+        <NyaMedaljer game={game} />
+      </section>
+    );
+  if (!s) return null;
+  const { sista, caseId, forsok, iFallet } = s;
   const rank = { ej: 0, delvis: 1, visat: 2 } as const;
   const perKrit = new Map<string, (typeof iFallet)[number]>();
   for (const o of iFallet) {
@@ -385,14 +468,24 @@ function SenasteFallet({
     if (!p || rank[o.level] < rank[p.level]) perKrit.set(k, o);
   }
   const prov = sista.mode === "prov" && forsok === 1;
-  const sums = summarize(course, game.state);
-  const intyg = sums.filter((s) => s.status === "godkand" && iFallet.some((o) => o.skill === s.skill.id));
+  // Ett intyg visas här bara om det blev klart sedan förra besöket vid knutpunkten. Äldre intyg finns i profilen.
+  const fore = forraKnuten(game);
+  const godkandFore = new Set(
+    summarize(course, fore)
+      .filter((x) => x.status === "godkand")
+      .map((x) => x.skill.id),
+  );
+  const nyaIntyg = summarize(course, game.state).filter(
+    (x) =>
+      x.status === "godkand" && !godkandFore.has(x.skill.id) && iFallet.some((o) => o.skill === x.skill.id),
+  );
   const ord = { visat: "visad", delvis: "delvis visad", ej: "inte visad än" } as const;
   return (
     <section className="senaste" aria-label="Det senaste fallet">
       <h3>
         {course.cases?.[caseId]?.title ?? caseId}
         {prov ? " · prov" : " · övning"}
+        {forsok > 1 ? ` · försök ${forsok}` : ""}
       </h3>
       <ul>
         {[...perKrit.values()].map((o) => {
@@ -400,24 +493,116 @@ function SenasteFallet({
           return (
             <li key={`${o.skill}.${o.crit}`} className={`lv-${o.level}`}>
               <span aria-hidden="true">{o.level === "visat" ? "✓" : o.level === "delvis" ? "◐" : "○"} </span>
-              {crit?.label} {ord[o.level]}
+              <Term>{crit?.label ?? o.crit}</Term> {ord[o.level]}
               {prov && o.level === "visat" && !o.supported ? " i prov" : ""}
               {o.supported ? " med stöd" : ""}
+              {vardagsfraga[`${o.skill}.${o.crit}`] && (
+                <span className="vardag"> · {vardagsfraga[`${o.skill}.${o.crit}`]}</span>
+              )}
             </li>
           );
         })}
       </ul>
-      <Efterarbete
-        game={game}
-        caseId={caseId}
-        skills={[...new Set(iFallet.map((o) => `${o.skill}.${o.crit}`))]}
-        dispatch={dispatch}
-      />
-      {intyg.map((s) => (
-        <p key={s.skill.id} className="intyg-besked">
-          ✓ {s.skill.label}: godkänd · internt intyg utfärdat
+      {nyaIntyg.map((x) => (
+        <p key={x.skill.id} className="intyg-besked">
+          ✓ {x.skill.label}: godkänd · internt intyg utfärdat nu
         </p>
       ))}
+      <NyaMedaljer game={game} />
+    </section>
+  );
+}
+
+/** Läget förra gången spelaren stod vid knutpunkten, eller vid starten. */
+function forraKnuten(game: Game) {
+  return [...game.stack].reverse().find((st) => st.scene === "knut") ?? game.stack[0] ?? game.state;
+}
+
+/** Medaljer som togs sedan förra besöket vid knutpunkten, visade där handlingen skedde. */
+function NyaMedaljer({ game }: { game: Game }) {
+  const hade = new Set(medals(course, forraKnuten(game)).map((m) => m.id));
+  const nya = medals(course, game.state).filter((m) => !hade.has(m.id));
+  if (nya.length === 0) return null;
+  return (
+    <div className="nya-medaljer" role="status">
+      {nya.map((m) => (
+        <p key={m.id} className="medalj-besked">
+          <span aria-hidden="true">🏅 </span>
+          Ny medalj: <strong>{m.label}</strong>. {m.text}
+        </p>
+      ))}
+      <p className="small">
+        Medaljer uppmärksammar sätt att använda spelet. De räknas inte mot intyg eller diplom.
+      </p>
+    </div>
+  );
+}
+
+/** Efterarbetet till det senaste fallet, under nästa steg så att det inte skymmer vägen vidare. */
+function SenasteEfterarbete({
+  game,
+  dispatch,
+}: {
+  game: Game;
+  dispatch: (ev: EventInput) => Promise<string | null>;
+}) {
+  const s = senaste(game);
+  if (!s) return null;
+  return (
+    <Efterarbete
+      game={game}
+      caseId={s.caseId}
+      skills={[...new Set(s.iFallet.map((o) => `${o.skill}.${o.crit}`))]}
+      dispatch={dispatch}
+    />
+  );
+}
+
+/** Den utforskade vägen bredvid det bedömda försöket. Ingenting här räknas. */
+function Jamforelse({ game }: { game: Game }) {
+  const j = jamforelse(course, game);
+  if (!j) return null;
+  const ord = { visat: "visad", delvis: "delvis visad", ej: "inte visad" } as const;
+  const kol = (rubrik: string, rader: typeof j.bedomt) => (
+    <div className="jamf-kol">
+      <h4>{rubrik}</h4>
+      <ol>
+        {rader.map((r, i) => (
+          <li key={i}>
+            {r.text}
+            {r.feedback.map((o, k) => {
+              const crit = course.skills[o.skill]?.criteria.find((c) => c.id === o.crit);
+              return (
+                <span key={k} className={`jamf-fb lv-${o.level}`}>
+                  {" "}
+                  {crit?.label ?? o.crit} {ord[o.level]}.
+                </span>
+              );
+            })}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+  return (
+    <section className="senaste jamforelse" aria-label="Jämförelse mellan två vägar">
+      <h3>{j.title} · två vägar</h3>
+      <p className="small">
+        Den andra vägen räknades inte. Ditt bedömda försök, dina relationer och dina medaljer är som förut.
+      </p>
+      <div className="jamf">
+        {kol("Ditt bedömda försök", j.bedomt)}
+        {kol("Vägen du provade", j.utforskat)}
+      </div>
+      {j.trust.length > 0 && (
+        <p className="small">
+          På den andra vägen hade{" "}
+          {j.trust
+            .map((t) => `${t.name.split(" ")[0]} ${t.d > 0 ? "fått mer" : "fått mindre"} förtroende`)
+            .join(", ")}
+          . Det räknades inte.
+        </p>
+      )}
     </section>
   );
 }

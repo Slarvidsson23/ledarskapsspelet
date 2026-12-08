@@ -35,8 +35,9 @@ export interface PersonHistorik {
 /** Hur en person har utvecklats i relation till spelaren, och var den tog en tydlig vändning. */
 export function personHistorik(course: Course, s: WorldState, who: string): PersonHistorik {
   let total = 0;
+  // Ersatta försök räknas inte: det nya försöket ersatte dem också i berättelsen.
   const punkter = s.trustLog
-    .filter((x) => x.who === who)
+    .filter((x) => x.who === who && !x.ersatt)
     .map((x): PersonPunkt => {
       const fore = total;
       total += x.d;
@@ -86,7 +87,7 @@ export function paverkan(s: WorldState): Paverkan[] {
     p.antal += 1;
     out.set(k, p);
   };
-  for (const x of s.trustLog) {
+  for (const x of s.trustLog.filter((t) => !t.ersatt)) {
     add("du", x.who, x.d, "direkt");
     for (const p of x.present) if (p !== "du") add(p, x.who, x.d, "narvaro");
   }

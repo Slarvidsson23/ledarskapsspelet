@@ -13,6 +13,8 @@ import {
   seeded,
   step,
   view,
+  jamforelse,
+  retrospect,
   type Game,
 } from "@ledarskapsspelet/engine";
 import { arenor, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
@@ -726,5 +728,59 @@ describe("kärnan det brutna löftet", () => {
       expect(r3(spela(id, ["namnge", "fraga", "direkt", "hall_direkt"]), id), id).toEqual(["visat"]);
       expect(r3(spela(id, ["namnge", "fraga", "direkt", "senare"]), id), id).toEqual(["ej"]);
     }
+  });
+});
+
+describe("omspel: utforska en annan väg eller ersätta försöket", () => {
+  const knut = vidKnuten.find((g) => val(g).includes("sq-SQ1"))!;
+  const spela = (g: Game, drag: string[]) => drag.reduce((x, c) => valj(x, c), g);
+  const sq1 = (forslag: string) => ["prata", "namnge", "fraga", forslag, "hall", "tillbaka"];
+  const efterSq1 = spela(knut, ["sq-SQ1", ...sq1("sjalv")]);
+  const samira = (g: Game) => personHistorik(course, g.state, "samira");
+  const fall = (g: Game) => g.state.observations.filter((o) => o.case === "SQ1");
+
+  it("reparationsuppdraget gick att spela, och båda omspelen erbjuds vid knutpunkten", () => {
+    expect(efterSq1.state.scene).toBe("knut");
+    expect(val(efterSq1)).toEqual(expect.arrayContaining(["om-SQ1", "utforska-SQ1"]));
+  });
+
+  it("att prova en annan väg ändrar varken förtroende, minnen, bedömning eller medaljer", () => {
+    const g = spela(efterSq1, ["utforska-SQ1", ...sq1("via_dig")]);
+    expect(g.state.scene).toBe("knut");
+    expect(view(course, g).utforskar).toBeUndefined();
+    expect(g.state.trust).toEqual(efterSq1.state.trust);
+    expect(samira(g).punkter).toEqual(samira(efterSq1).punkter);
+    expect(g.state.observations).toEqual(efterSq1.state.observations);
+    expect(medals(course, g.state).map((m) => m.id)).toEqual(medals(course, efterSq1.state).map((m) => m.id));
+    expect(g.state.attempts).toEqual(efterSq1.state.attempts);
+    const j = jamforelse(course, g)!;
+    expect(j.case).toBe("SQ1");
+    expect(j.utforskat.some((x) => /skickar|dig först|via/i.test(x.text))).toBe(true);
+    expect(j.bedomt.length).toBeGreaterThan(0);
+  });
+
+  it("under den andra vägen syns det att ingenting räknas", () => {
+    const g = spela(efterSq1, ["utforska-SQ1"]);
+    expect(view(course, g).utforskar).toBe(course.cases?.SQ1?.title);
+  });
+
+  it("att ersätta försöket räknar förtroendet från det nya försöket, inte från båda", () => {
+    const g = spela(efterSq1, ["om-SQ1", ...sq1("via_dig")]);
+    const fore = knut.state.trust.samira ?? 0;
+    const nytt = samira(g)
+      .punkter.filter((p) => p.case === "SQ1")
+      .reduce((a, p) => a + p.d, 0);
+    expect(g.state.trust.samira).toBe(fore + nytt);
+    // Varje scen i uppdraget ger högst en punkt i Samiras historik: det ersatta försöket syns inte.
+    const scener = samira(g)
+      .punkter.filter((p) => p.case === "SQ1")
+      .map((p) => p.seq);
+    expect(new Set(scener).size).toBe(scener.length);
+    expect(samira(g).punkter.filter((p) => p.case === "SQ1").length).toBe(
+      samira(efterSq1).punkter.filter((p) => p.case === "SQ1").length,
+    );
+    // Det gamla försöket finns kvar i återblicken, märkt som ersatt.
+    expect(retrospect(course, g, "SQ1").some((e) => e.ersatt)).toBe(true);
+    expect(fall(g).length).toBeGreaterThan(fall(efterSq1).length);
   });
 });

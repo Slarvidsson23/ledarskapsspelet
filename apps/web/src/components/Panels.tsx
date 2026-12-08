@@ -17,7 +17,7 @@ import {
 import { useEffect, useState } from "react";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
-import { castOrder, course, evidence, tips } from "@ledarskapsspelet/content";
+import { castOrder, course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
   visat: "Visat",
@@ -168,8 +168,11 @@ export function Retro({
             {entries
               .filter((e) => course.scenes[e.scene]?.case === c)
               .map((e, i) => (
-                <li key={i} className={`t-${e.kind}`}>
-                  <span className="t-time">{e.clock}</span>
+                <li key={i} className={e.ersatt ? `t-${e.kind} ersatt` : `t-${e.kind}`}>
+                  <span className="t-time">
+                    {e.clock}
+                    {e.ersatt && <span className="ersatt-tagg">Ersatt försök</span>}
+                  </span>
                   <div className="t-body">
                     <p>
                       {e.text}{" "}
@@ -197,6 +200,9 @@ export function Retro({
                           <strong>
                             <Term>{crit?.label ?? o.crit}</Term>
                           </strong>{" "}
+                          {vardagsfraga[`${o.skill}.${o.crit}`] && (
+                            <span className="vardag">{vardagsfraga[`${o.skill}.${o.crit}`]} </span>
+                          )}
                           {o.why}
                           {o.supported && (
                             <span className="small">
@@ -516,6 +522,14 @@ function Relationer({ game }: { game: Game }) {
   );
 }
 
+const MEDALJSLAG: [string, string][] = [
+  ["utforskande", "Att pröva nya arenor och sammanhang."],
+  ["fordjupning", "Att läsa vad forskningen säger bakom valen."],
+  ["relation", "Att ta tag i relationer, både för att laga och för att bygga i förväg."],
+  ["reflektion", "Att stanna upp och skriva vad du lärde dig."],
+  ["uthallighet", "Att komma tillbaka och öva vidare."],
+];
+
 function Medaljer({ game }: { game: Game }) {
   const ms = medals(course, game.state);
   return (
@@ -535,6 +549,21 @@ function Medaljer({ game }: { game: Game }) {
           ))}
         </ul>
       )}
+      <h4>Vad spelet uppmärksammar</h4>
+      <ul className="medalj-slag">
+        {MEDALJSLAG.map(([kind, text]) => {
+          const alla = (course.medals ?? []).filter((m) => m.kind === kind);
+          const tagna = alla.filter((m) => ms.some((x) => x.id === m.id)).length;
+          return alla.length === 0 ? null : (
+            <li key={kind}>
+              {text}{" "}
+              <span className="small">
+                {tagna} av {alla.length}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

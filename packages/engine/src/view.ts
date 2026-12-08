@@ -33,6 +33,8 @@ export interface SceneView {
   reflect?: string;
   canUndo: boolean;
   knot: boolean;
+  /** Spelaren utforskar en annan väg i det här fallet. Ingenting räknas eller ändras. */
+  utforskar?: string;
   promises: { id: string; what: string; due: string; to: string; overdueSoon: boolean }[];
 }
 
@@ -68,6 +70,7 @@ export function view(course: Course, game: Game): SceneView {
     caseId: scene.case,
     title: scene.title,
     perspective: scene.perspective ? name(scene.perspective) : undefined,
+    utforskar: s.utforskar ? (course.cases?.[s.utforskar.case]?.title ?? s.utforskar.case) : undefined,
     attempt: s.attempts[scene.case] ?? 1,
     svarighet: c.svarighet(),
     svarighetText: SVARIGHET_TEXT[c.svarighet()],
@@ -133,6 +136,43 @@ export interface RetroEntry {
   text: string;
   knew: string[];
   feedback: Observation[];
+  /** Försöket ersattes av ett senare försök i samma fall. */
+  ersatt?: boolean;
+}
+
+export interface Jamforelse {
+  case: string;
+  title: string;
+  /** Valen i det bedömda försöket och i den utforskade vägen. */
+  bedomt: { text: string; feedback: Observation[] }[];
+  utforskat: { text: string; feedback: Observation[] }[];
+  /** Förtroendeförändringar som den utforskade vägen hade gett. Räknades inte. */
+  trust: { who: string; name: string; d: number; why?: string }[];
+}
+
+/** Den senaste utforskade vägen bredvid det bedömda försöket i samma fall. */
+export function jamforelse(course: Course, game: Game): Jamforelse | null {
+  const s = game.state;
+  const u = s.utforskningar?.[s.utforskningar.length - 1];
+  if (!u) return null;
+  const iFallet = (scene: string) => course.scenes[scene]?.case === u.case;
+  const sista = Math.max(0, ...s.observations.filter((o) => o.case === u.case).map((o) => o.attempt ?? 1));
+  const bedomt = s.log
+    .filter((l) => l.kind === "val" && !l.ersatt && iFallet(l.scene))
+    .map((l) => ({
+      text: l.text,
+      feedback: s.observations.filter((o) => o.seq === l.seq && (o.attempt ?? 1) === sista),
+    }));
+  const utforskat = u.log
+    .filter((l) => iFallet(l.scene))
+    .map((l) => ({ text: l.text, feedback: u.observations.filter((o) => o.seq === l.seq) }));
+  return {
+    case: u.case,
+    title: course.cases?.[u.case]?.title ?? u.case,
+    bedomt,
+    utforskat,
+    trust: u.trust.map((t) => ({ ...t, name: course.characters[t.who]?.name ?? t.who })),
+  };
 }
 
 /**
@@ -159,6 +199,7 @@ export function retrospect(course: Course, game: Game, caseId?: string): RetroEn
               .filter((x): x is string => Boolean(x))
           : [],
       feedback: e.kind === "val" ? s.observations.filter((o) => o.seq === e.seq) : [],
+      ersatt: e.ersatt,
     }));
 }
 

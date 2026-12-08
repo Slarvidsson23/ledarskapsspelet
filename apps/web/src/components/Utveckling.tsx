@@ -118,7 +118,7 @@ function KategoriStaplar({ game }: { game: Game }) {
 }
 
 function Relationskurva({ game }: { game: Game }) {
-  const log = game.state.trustLog;
+  const log = game.state.trustLog.filter((x) => !x.ersatt);
   const [hover, setHover] = useState<number | null>(null);
   if (log.length === 0) return null;
   const personer: string[] = [];

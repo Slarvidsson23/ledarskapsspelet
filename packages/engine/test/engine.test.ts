@@ -264,7 +264,7 @@ describe("anpassning", () => {
     expect(
       view(course, done)
         .choices.map((c) => c.id)
-        .filter((x: string) => !x.startsWith("om-")),
+        .filter((x: string) => !/^(om|utforska)-/.test(x)),
     ).toEqual(["avsluta"]);
   });
 });
@@ -507,7 +507,8 @@ describe("omtag och utveckling", () => {
     expect(summarize(meta, g.state)[0]?.status).toBe("pagar");
   });
 
-  it("ett omtag tar bort det fallet ändrat, men förtroendet och läsningen ligger kvar", () => {
+  it("ett omtag ersätter fallet, också förtroendet det ändrade, men läsningen ligger kvar", () => {
+    const fore = replay(meta, [choose(0, "lova"), choose(1, "ignorera")]).state.trust.lin ?? 0;
     let g = replay(meta, [choose(0, "lova"), choose(1, "ignorera"), choose(2, "sq-lin"), choose(3, "be")]);
     g = efter(g, "tillbaka");
     expect(g.state.flags.bad).toBe(true);
@@ -517,9 +518,34 @@ describe("omtag och utveckling", () => {
     expect(g.state.flags.bad).toBeUndefined();
     expect(g.state.visited).not.toContain("sqslut");
     expect(g.state.attempts.Q1).toBe(2);
-    expect(g.state.trust.lin).toBe(1);
+    expect(g.state.trust.lin ?? 0).toBe(fore);
+    expect(g.state.trustLog.filter((x) => x.ersatt).length).toBeGreaterThan(0);
     // Faktan lärdes redan i S1. Att den nämns igen i Q1 gör inte att den glöms när Q1 görs om.
     expect(g.state.known.du ?? []).toContain("fel");
+  });
+});
+
+describe("utforskande omspel", () => {
+  const efter = (g: ReturnType<typeof replay>, ...val: string[]) => {
+    for (const v of val) g = step(meta, g, choose(g.state.seq, v));
+    return g;
+  };
+  it("en annan väg i ett spelat fall återställer allt vid knutpunkten och sparas som jämförelse", () => {
+    let g = replay(meta, [choose(0, "lova"), choose(1, "ignorera"), choose(2, "sq-lin"), choose(3, "be")]);
+    g = efter(g, "tillbaka");
+    const fore = g.state;
+    g = efter(g, "utforska-Q1");
+    expect(g.state.utforskar?.case).toBe("Q1");
+    expect(g.state.flags.bad).toBeUndefined();
+    while (g.state.scene !== "knut") g = efter(g, view(meta, g).choices[0]!.id);
+    expect(g.state.utforskar).toBeUndefined();
+    expect(g.state.trust).toEqual(fore.trust);
+    expect(g.state.trustLog).toEqual(fore.trustLog);
+    expect(g.state.observations).toEqual(fore.observations);
+    expect(g.state.flags).toEqual(fore.flags);
+    expect(g.state.attempts).toEqual(fore.attempts);
+    expect(g.state.utforskningar?.map((u) => u.case)).toEqual(["Q1"]);
+    expect(g.state.seq).toBeGreaterThan(fore.seq);
   });
 });
 

@@ -8,7 +8,7 @@ import { characters, clockLabel, facts, skills, T, TOR } from "./ram.ts";
 
 export { characters, evidence, facts, skills, clockLabel, type EvidenceCard } from "./ram.ts";
 export { cards } from "./kort.ts";
-export { ordlista } from "./ordlista.ts";
+export { ordlista, vardagsfraga } from "./ordlista.ts";
 export { tips, type Tips } from "./tips.ts";
 export { arenas, diplomas, medals } from "./struktur.ts";
 
@@ -16,7 +16,7 @@ export { arenas, diplomas, medals } from "./struktur.ts";
  * Innehållets version. Höj den när en scen, ett villkor eller en bedömning ändras: pågående omgångar hör till
  * versionen de startades med, och servern vägrar spela en omgång mot en annan version.
  */
-export const CONTENT_VERSION = "2026-12-08.19";
+export const CONTENT_VERSION = "2026-12-08.20";
 
 const scenes: Record<string, Scene> = {};
 for (const s of [...kapitel1, ...fall, ...filer.flatMap((f) => f.scenes)]) {
