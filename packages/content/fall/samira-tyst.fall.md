@@ -117,6 +117,12 @@ bedöm: F2.R2 ej: Förklaringen tog samtalet tillbaka till dig. Samira fick inge
 logg: Du förklarade hur pressad du var i torsdags.
 nästa: SQ1.forslag
 
+### val gissa: Säg att du förstår om hon känt sig utpekad, och fråga om det stämmer
+tid: 5
+bedöm: F2.R2 delvis: Du öppnade för henne, men med en färdig tolkning. Samira höll med om att det var obehagligt, men berättade inte vad hon gjort sedan dess.
+logg: Du sa att du förstod om hon känt sig utpekad.
+nästa: SQ1.forslag
+
 ## SQ1.forslag: Hur det blir nästa gång
 läge: övning
 kort: malkonflikt_skydda_synas
@@ -173,6 +179,12 @@ nästa: SQ1.slut
 förtroende: samira -1
 bedöm: F2.R3 ej: Överenskommelsen gällde precis det här tillfället. Att skjuta upp utan tid gör den till ett löfte som inte hölls.
 logg: Du skrev att ni tar det när det lugnat sig.
+nästa: SQ1.slut
+
+### val kvall: Svara att du läser underlaget i kväll efter offerten och återkommer i morgon
+tid: 3
+bedöm: F2.R3 delvis: Du svarade samma dag och tog hennes fynd på allvar. Men överenskommelsen var en kvart före måndagsmötet, och den bokade du inte. Samira vet inte om det gäller längre.
+logg: Du skrev att du läser underlaget i kväll.
 nästa: SQ1.slut
 
 ## SQ1.slut: Efteråt

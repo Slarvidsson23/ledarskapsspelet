@@ -233,6 +233,24 @@ export const fall_samira_tyst: FallFil = {
             log: "Du förklarade hur pressad du var i torsdags.",
           }),
         },
+        {
+          id: "gissa",
+          label: "Säg att du förstår om hon känt sig utpekad, och fråga om det stämmer",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "delvis",
+                why: "Du öppnade för henne, men med en färdig tolkning. Samira höll med om att det var obehagligt, men berättade inte vad hon gjort sedan dess.",
+              },
+            ],
+            next: "SQ1.forslag",
+            log: "Du sa att du förstod om hon känt sig utpekad.",
+          }),
+        },
       ],
     },
     {
@@ -377,6 +395,24 @@ export const fall_samira_tyst: FallFil = {
             ],
             next: "SQ1.slut",
             log: "Du skrev att ni tar det när det lugnat sig.",
+          }),
+        },
+        {
+          id: "kvall",
+          label: "Svara att du läser underlaget i kväll efter offerten och återkommer i morgon",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "delvis",
+                why: "Du svarade samma dag och tog hennes fynd på allvar. Men överenskommelsen var en kvart före måndagsmötet, och den bokade du inte. Samira vet inte om det gäller längre.",
+              },
+            ],
+            next: "SQ1.slut",
+            log: "Du skrev att du läser underlaget i kväll.",
           }),
         },
       ],

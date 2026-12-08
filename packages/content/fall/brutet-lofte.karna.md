@@ -76,6 +76,12 @@ bedöm: F2.R2 ej: Löftet kommer innan du vet vad det förra kostade. {{p_fornam
 logg: Du sa att det inte ska hända igen.
 nästa: {{id}}.forslag
 
+### val gissa: Säg att du förstår att väntan ställde till det, och fråga om det stämmer
+tid: 3
+bedöm: F2.R2 delvis: Du öppnade för henne, men med en färdig tolkning. {{p_fornamn}} höll med om att det var besvärligt, men sa inte vad hon behövde.
+logg: Du sa att du förstod att väntan ställde till det.
+nästa: {{id}}.forslag
+
 ## {{id}}.forslag: Hur det blir nu
 läge: prov
 

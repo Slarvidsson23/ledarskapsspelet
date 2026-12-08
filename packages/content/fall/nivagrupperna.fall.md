@@ -177,6 +177,13 @@ bedöm: F2.R2 delvis: Beskedet var det Mira behövde, men hon fick inte berätta
 logg: Du sa direkt att Alva får vara med.
 nästa: I1.mira3
 
+### val nar: Fråga när hon behöver beskedet senast, och säg att du ordnar det
+tid: 3
+lär: du: i1_mira_chef
+bedöm: F2.R2 delvis: Du frågade efter det praktiska och fick veta tidsgränsen. Men inte vad väntan har kostat henne, och det var det hon behövde få säga.
+logg: Du frågade när Mira behöver beskedet.
+nästa: I1.mira3
+
 ## I1.mira3: Vad som händer nu
 läge: övning
 kort: kalla_konkreta_planer

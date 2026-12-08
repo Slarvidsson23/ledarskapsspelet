@@ -204,6 +204,12 @@ bedöm: F2.R2 delvis: Planen behövs, men Anna fick inte berätta vad de senaste
 logg: Du gick direkt till planen för torsdag.
 nästa: H1.anna3
 
+### val avlasta: Erbjud dig att ta kvällarna hos pappa resten av veckan
+tid: 5
+bedöm: F2.R2 delvis: Avlastningen är konkret och kan vara precis rätt. Men du bestämde vad hon behöver innan hon fick berätta hur hon har det.
+logg: Du erbjöd dig att ta kvällarna hos pappa.
+nästa: H1.anna3
+
 ## H1.anna3: Vad du gör nu
 läge: övning
 kort: kalla_konkreta_planer

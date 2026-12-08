@@ -175,6 +175,24 @@ export const fall_traningsplanen_variant_md: FallFil = {
             log: "Du tackade Frida för arbetet.",
           }),
         },
+        {
+          id: "gissa",
+          label: "Säg att du förstår om det kändes orättvist, och fråga om det stämmer",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "delvis",
+                why: "Du gav henne en väg in, men med dina ord. Den som får en färdig tolkning håller ofta med i stället för att berätta, och Frida sa inget om vad hon egentligen vill.",
+              },
+            ],
+            next: "V6.forslag",
+            log: "Du sa att du förstod om det kändes orättvist.",
+          }),
+        },
       ],
     },
     {

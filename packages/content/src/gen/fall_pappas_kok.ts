@@ -514,6 +514,24 @@ export const fall_pappas_kok: FallFil = {
             log: "Du gick direkt till planen för torsdag.",
           }),
         },
+        {
+          id: "avlasta",
+          label: "Erbjud dig att ta kvällarna hos pappa resten av veckan",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "delvis",
+                why: "Avlastningen är konkret och kan vara precis rätt. Men du bestämde vad hon behöver innan hon fick berätta hur hon har det.",
+              },
+            ],
+            next: "H1.anna3",
+            log: "Du erbjöd dig att ta kvällarna hos pappa.",
+          }),
+        },
       ],
     },
     {

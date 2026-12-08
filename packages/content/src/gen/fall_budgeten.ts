@@ -181,6 +181,24 @@ export const fall_budgeten: FallFil = {
             log: "Du tackade Ines för budgeten.",
           }),
         },
+        {
+          id: "gissa",
+          label: "Säg att du förstår om det kändes orättvist, och fråga om det stämmer",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "delvis",
+                why: "Du gav henne en väg in, men med dina ord. Den som får en färdig tolkning håller ofta med i stället för att berätta, och Ines sa inget om vad hon egentligen vill.",
+              },
+            ],
+            next: "X2.forslag",
+            log: "Du sa att du förstod om det kändes orättvist.",
+          }),
+        },
       ],
     },
     {

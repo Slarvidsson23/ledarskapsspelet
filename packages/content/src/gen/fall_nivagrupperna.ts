@@ -332,6 +332,25 @@ export const fall_nivagrupperna: FallFil = {
             log: "Du sa direkt att Alva får vara med.",
           }),
         },
+        {
+          id: "nar",
+          label: "Fråga när hon behöver beskedet senast, och säg att du ordnar det",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            effects: [{ t: "learn", who: ["du"], fact: "i1_mira_chef" }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "delvis",
+                why: "Du frågade efter det praktiska och fick veta tidsgränsen. Men inte vad väntan har kostat henne, och det var det hon behövde få säga.",
+              },
+            ],
+            next: "I1.mira3",
+            log: "Du frågade när Mira behöver beskedet.",
+          }),
+        },
       ],
     },
     {

@@ -74,6 +74,12 @@ bedöm: F2.R2 ej: Tacket är förtjänt, men det ersätter samtalet om vad som h
 logg: Du tackade Ines för budgeten.
 nästa: X2.forslag
 
+### val gissa: Säg att du förstår om det kändes orättvist, och fråga om det stämmer
+tid: 3
+bedöm: F2.R2 delvis: Du gav henne en väg in, men med dina ord. Den som får en färdig tolkning håller ofta med i stället för att berätta, och Ines sa inget om vad hon egentligen vill.
+logg: Du sa att du förstod om det kändes orättvist.
+nästa: X2.forslag
+
 ## X2.forslag: Hur det blir nu
 läge: prov
 

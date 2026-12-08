@@ -184,6 +184,24 @@ export const fall_aterringningen_variant_md: FallFil = {
             log: "Du sa att det inte ska hända igen.",
           }),
         },
+        {
+          id: "gissa",
+          label: "Säg att du förstår att väntan ställde till det, och fråga om det stämmer",
+          minutes: 3,
+          resolve: () => ({
+            minutes: 3,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R2",
+                level: "delvis",
+                why: "Du öppnade för henne, men med en färdig tolkning. Fatima höll med om att det var besvärligt, men sa inte vad hon behövde.",
+              },
+            ],
+            next: "V15.forslag",
+            log: "Du sa att du förstod att väntan ställde till det.",
+          }),
+        },
       ],
     },
     {

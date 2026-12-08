@@ -1,4 +1,5 @@
 // Tester för spelets struktur: sidouppdrag, fördjupningskort, medaljer, arenor, diplom och skrivformatet.
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   diplomas,
@@ -782,5 +783,26 @@ describe("omspel: utforska en annan väg eller ersätta försöket", () => {
     // Det gamla försöket finns kvar i återblicken, märkt som ersatt.
     expect(retrospect(course, g, "SQ1").some((e) => e.ersatt)).toBe(true);
     expect(fall(g).length).toBeGreaterThan(fall(efterSq1).length);
+  });
+});
+
+describe("avgörande val", () => {
+  // Fas 3j: i de val som bedöms ska det finnas minst tre trovärdiga vägar. Två räcker bara där en följd ska
+  // landa efter att något redan gått fel (en sen gren).
+  const undantag = new Set(["M1.sent"]);
+  const dir = new URL("../fall/", import.meta.url);
+  const filer = readdirSync(dir).filter((f) => /\.(fall|variant)\.md$/.test(f));
+  const las = (f: string) => readFileSync(new URL(f, dir), "utf8");
+
+  it("varje scen med bedömda val har minst tre alternativ", () => {
+    const fa: string[] = [];
+    for (const f of filer) {
+      const text = f.endsWith(".variant.md") ? fyllMall(las(f), f, (k) => las(`${k}.karna.md`)) : las(f);
+      const fall = parse(text, f);
+      for (const s of fall.scener)
+        if (s.val.some((v) => v.bedom.length > 0) && s.val.length < 3 && !undantag.has(s.id))
+          fa.push(`${f} ${s.id}`);
+    }
+    expect(fa).toEqual([]);
   });
 });
