@@ -70,7 +70,8 @@ export const cards: Record<string, Card> = {
     kind: "metod",
     title: "Varför fallet kommer före teorin",
     text: [
-      "Spelet låter dig välja innan du får förklaringen. Det är medvetet. Den som först försöker lösa ett problem och sedan får undervisning förstår begreppen bättre än den som får teorin först.",
+      "Spelet låter dig välja innan du får förklaringen. Det är medvetet. I en metaanalys av 53 studier gav problemlösning före undervisning i genomsnitt en måttligt bättre begreppsförståelse än teorin först, särskilt när upplägget var noga utformat.",
+      "Stödet har gränser. Studierna gäller mest skolämnen, och för yngre elever och för allmänna färdigheter pekade resultaten åt andra hållet. Att det fungerar för ledarskap är en rimlig tillämpning, inte ett belagt resultat.",
       "Därför är ett misslyckande i en övning inte ett misslyckande i spelet. Det är en del av hur du lär dig.",
     ],
     refs: ["T06"],

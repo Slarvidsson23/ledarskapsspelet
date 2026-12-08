@@ -611,7 +611,7 @@ const tillagg: Tillagg[] = [
     "Sinha och Kapur (2021)",
     "Lärande och bedömning",
     "A",
-    "Metaanalys: att först pröva ett problem och sedan få undervisning ger bättre begreppsförståelse. Stöd för teori efter scen.",
+    "Metaanalys (53 studier): problemlösning före undervisning gav i genomsnitt måttligt bättre begreppsförståelse, starkare vid noggrant upplägg. Omvänt för yngre elever och allmänna färdigheter. Villkorat stöd för teori efter scen.",
     true,
   ],
   [

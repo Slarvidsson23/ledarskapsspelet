@@ -3,6 +3,90 @@
 Senast ändrad 2026-12-08. Här samlas idéer och önskemål, var de passar in i ramverket och när de byggs. Det som
 redan finns i spelet står under ”Gjort”.
 
+## Vision: en skönlitterär och pedagogisk resa
+
+Ledarskapslyftet ska vara en resa för en nyfiken person som vill bli en bra ledare och fortsätta utvecklas.
+Berättelsen bär resan: karaktärer med egna viljor, minnen, mål och relationer, som läsaren vill investera i.
+Fallen ligger nära verkligheten, är komplexa och innehåller målkonflikter som behöver hanteras ödmjukt.
+Gränssnitt, grafik och navigation ska göra det lätt att lära sig lite till, hela tiden.
+
+Plattformen vilar på sju delar:
+
+| Del | Vad den ska vara | Läge |
+| --- | --- | --- |
+| Berättelsen | Karaktärer med vilja, behov, lögn, sår, manér, relationer och bågar som bär mellan kapitel. Prosa av skönlitterär kvalitet. | Påbörjad (3f, 3f+) |
+| Kursbanken | En bank med kurser, övningar, test och prov, ordnad efter färdighet, nivå, arena och roll. | Delvis: fall, kärnor och varianter finns, men ingen kursvy |
+| Evidensbanken | Forskning, evidens och teorier ur flera närliggande vetenskapsområden, med källor och referenser som ger sajten förtroende. | Delvis: forskningsregistret och evidenskorten |
+| Statistiken | Utveckling över tid som går att vända på, sortera och filtrera, kopplad till vetenskap och vidare läsning. | Delvis: matris, kategoristaplar, relationskurva |
+| Diplomen | Bara för bevisade och avklarade moment som vetenskapen stödjer. | Finns, validering återstår (fas 5) |
+| Medaljerna | För framgångar på sajten, frikopplade från diplomen, för att uppmuntra till att lära mer. | Finns, behöver synas när de tas |
+| Mobilen | Hela resan ska fungera på telefon och med hjälpmedel. | Första version, riktiga telefoner och skärmläsare återstår |
+
+### Ledarfrågorna
+
+Resan börjar och återkommer till fyra frågor som spelaren själv svarar på och kan ändra över tid:
+
+1. Vilken ledare vill du vara?
+2. Vad driver dig i ditt ledarskap?
+3. Vad behöver du utveckla?
+4. Hur jobbar du med den utvecklingen?
+
+Svaren blir en egen sida i profilen (ett ledarsyfte). Knutpunkten och återblicken knyter förslag och
+efterarbete till det spelaren själv har sagt, och spelaren ser över tid hur svaren och det visade har ändrats.
+Svaren bedöms aldrig och påverkar inga intyg.
+
+### Evidenskorten i tre storlekar
+
+| Storlek | Innehåll | Var det används |
+| --- | --- | --- |
+| Litet | En liten rektangel med nyckelinformation: påstående, stödets styrka, en rad om begränsningen. | Vid återkopplingen i återblicken, i knutpunkten, i listor |
+| Mellan | Information, källa, kategori, taggar och länk till sidan. | Fördjupning, Om spelet, evidensbanken |
+| Sida | En egen webbsida med gedigen information, visualisering, exempel ur spelet, källa, närliggande och relaterade kort, ämne, kategori och taggar. | Evidensbanken, delbar länk |
+
+Alla tre bygger på samma post i forskningsregistret, så att påståendet och dess begränsning alltid är desamma.
+
+## Från omspelstestet (version 2026-12-08.18)
+
+En granskare spelade elva fallpass, varav tre omspel, och loggade 74 tillfällen att välja. Två interna intyg,
+diplomet Relationer och förtroende och två medaljer. Rekommenderar en modererad pilot för nya projektledare,
+samordnare utan personalansvar, föreningsledare och blivande chefer. Starkast när ett val ändrar vad en
+kollega gör senare. Energin sjunker mellan fallen och när nästa handling ligger långt ned.
+
+### Prioriteringar med acceptanstest
+
+| Prio | Vad | Klart när |
+| --- | --- | --- |
+| 1 | **Omspel som jämförelse eller som nytt bedömt försök.** Ett omspel av Samiras reparationsuppdrag skapade samma minne två gånger och höjde förtroendet till +3. Skilj på *Prova en annan väg* (utforskande: visar en jämförelse, lägger inte till minnen och ändrar inte relationer) och *Ersätt mitt bedömda försök* (visar före valet att det nya försöket kan sänka aktuell status). | Två omspel av Samiras reparationsfall: minne, relation, färdighetsprofil och medalj är oförändrade efter ett utforskande omspel och begripliga efter ett ersättande. |
+| 2 | **Nästa handling vid resultatet.** Efter idrottskapitlet låg nästa rekommendation cirka 1 450 px ned i en 936 px hög vy. Utfall, kort motivering och en primär knapp ska ligga tillsammans överst. *Intyg utfärdat* visas bara när något faktiskt blir klart; äldre intyg ligger i profilen. Knutpunkten börjar med *det här visade du, det här ska du pröva nu*. | En ny deltagare kan peka ut vad som hände och vad den kan göra härnäst utan handledning. Nästa handling syns utan att rulla på 936 px höjd. |
+| 3 | **Tre trovärdiga alternativ i de avgörande valen.** 23 av 74 tillfällen hade ett alternativ, 21 hade två. Sikta på tre rimliga vägar i val som bär kapitlet, jämnlånga och med legitima avsikter, där mandat, tid eller vad en karaktär behöver avgör vilket som passar. Behåll två när motsättningen är poängen, och ett när en följd ska landa. Slå ihop övergångar där inget nytt händer. | Vid högt tänkande förklarar deltagare inte sina val med *snällast*, *längst* eller *mest detaljerad*. |
+| 4 | **Forskningen nära händelsen.** En liten evidensnot i återblicken, med begränsningen, där forskningen förklarar vad spelaren just såg. | Deltagaren kan återberätta principen och använda den i ett ändrat fall. |
+| 5 | **Medaljer när de tas.** Visa medaljen vid handlingen som gav den, och vilka slags beteenden spelet uppmärksammar (utan att avslöja hur de tas). | Spelaren kan säga vilket beteende medaljen gällde. |
+| 6 | **Begrepp i vardagsspråk.** *Exponering* och *underlag* förklaras första gången, till exempel ”Hur involverar du den som sa ifrån?”. | Inga frågor om begreppen i nästa test. |
+
+### Rättat direkt
+
+- Evidenskortet *Varför fallet kommer före teorin* (T06, Sinha och Kapur 2021) sa att den som försöker först
+  alltid förstår bättre. Metaanalysen visar en måttlig genomsnittlig effekt, starkare vid noggrant upplägg, och
+  omvänt för yngre elever och allmänna färdigheter. Kortet och registret säger nu det, och att tillämpningen på
+  ledarskap är en rimlig tolkning, inte ett belagt resultat.
+
+### Mätpunkter för en liten deltagarpilot
+
+Tid till första val och till nästa aktivitet, var deltagaren slutar, om teorin öppnas, omspel, och förmågan att
+förklara ett val före och efter övningen. Ett osett uppföljningsfall. Vad deltagaren lärde sig, om den vill
+fortsätta och till vem den skulle rekommendera spelet. Både ovana och erfarna, och några på mobil eller med
+hjälpmedel. Granskaren föreslår också grupper som spelar samma fall och jämför sina beslut.
+
+### Föreslagen ordning
+
+| Fas | Innehåll |
+| --- | --- |
+| 3g | Prio 1–2 och 5–6: omspel som jämförelse eller nytt försök, nästa handling vid resultatet, medaljer när de tas, begrepp i vardagsspråk |
+| 3h | Ledarfrågorna och ledarsyftet i profilen; evidenskorten i tre storlekar med en egen sida per kort och en sökbar evidensbank (prio 4) |
+| 3i | Statistiken: utveckling över tid som går att filtrera, sortera och vända på, med länkar till evidensbanken; en kursvy över banken med fall och prov |
+| 3j | Prio 3: genomgång av de avgörande valen mot tre trovärdiga alternativ, med högt tänkande |
+| 3e (rest) | Fler kärnor för F1, F3 och F4, flera fall samtidigt över knutpunkten, senare familje- och idrottskapitel |
+
 ## Faser
 
 | Fas | Innehåll | Läge |
