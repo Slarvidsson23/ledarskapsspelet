@@ -113,6 +113,18 @@ importers:
         specifier: ^3.0.5
         version: 3.2.7(@types/node@22.20.7)(jsdom@25.0.1)
 
+  packages/ramverk:
+    devDependencies:
+      '@types/node':
+        specifier: ^22.20.7
+        version: 22.20.7
+      typescript:
+        specifier: ~5.7.2
+        version: 5.7.3
+      vitest:
+        specifier: ^3.0.5
+        version: 3.2.7(@types/node@22.20.7)(jsdom@25.0.1)
+
 packages:
 
   '@adobe/css-tools@4.5.0':

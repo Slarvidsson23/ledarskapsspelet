@@ -1,0 +1,20 @@
+{
+  "name": "@ledarskapsspelet/ramverk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Grundramverket: kompetensmodellen (16 nivåer), evidensgraderingen och berättelsebibeln som data. Allt innehåll kopplas hit.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "markdown": "node --experimental-strip-types scripts/markdown.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "~5.7.2",
+    "vitest": "^3.0.5"
+  }
+}

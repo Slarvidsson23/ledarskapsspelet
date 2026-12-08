@@ -36,6 +36,7 @@ dokumenten skiljer sig är dokumenten källan, och skillnaden ska rapporteras.
 apps/web                 Webbklienten (React, Vite). Fungerar helt lokalt utan Supabase.
 packages/engine          Spelmotorn: rena funktioner utan databas, nätverk eller klocka
 packages/content         Kapitlet, provfallen, personerna, kriterierna och evidenskorten
+packages/ramverk         Grundramverket: kompetensmodellen (16 nivåer), evidensgraderingen och berättelsebibeln
 supabase/migrations      Databasschemat med RLS
 supabase/functions       Spelservern (Edge Functions, Deno): play, rate, health
 supabase/tests/database  pgTAP-tester för synlighet, händelseloggen och den blinda bedömningen
