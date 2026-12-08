@@ -763,3 +763,15 @@ describe("uppskjutna uppgifter", () => {
     expect(view(meta, ater).choices.map((c) => c.id)).not.toContain(`ateruppta-${forst}`);
   });
 });
+
+describe("ledarfrågorna", () => {
+  it("sparas som versioner, kortas och kräver minst ett svar", () => {
+    let g = replay(meta, []);
+    g = step(meta, g, { kind: "ledarsyfte", seq: 0, vara: "  En som lyssnar  ", utveckla: "x".repeat(1200) });
+    g = step(meta, g, { kind: "ledarsyfte", seq: 1, vara: "En som säger ifrån" });
+    expect(g.state.ledarsyfte?.map((l) => l.vara)).toEqual(["En som lyssnar", "En som säger ifrån"]);
+    expect(g.state.ledarsyfte?.[0]?.utveckla?.length).toBe(1000);
+    expect(g.state.observations).toEqual([]);
+    expect(() => step(meta, g, { kind: "ledarsyfte", seq: 2, vara: "   " })).toThrow();
+  });
+});

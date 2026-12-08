@@ -148,3 +148,12 @@ Deno.test("en utforskad väg ger inget bedömarunderlag", () => {
   }
   ok(utan > 1);
 });
+
+Deno.test("ledarfrågorna tas emot med kortad fritext men inte tomma eller med fel typer", () => {
+  const ok1 = sanitize({ kind: "ledarsyfte", seq: 3, vara: "En som lyssnar", annat: "x" });
+  assertEquals(ok1, { kind: "ledarsyfte", seq: 3, vara: "En som lyssnar" });
+  assertEquals(sanitize({ kind: "ledarsyfte", seq: 3 }), null);
+  assertEquals(sanitize({ kind: "ledarsyfte", seq: 3, vara: 5 }), null);
+  const lang = sanitize({ kind: "ledarsyfte", seq: 3, hur: "y".repeat(5000) }) as { hur: string };
+  assertEquals(lang.hur.length, 1000);
+});

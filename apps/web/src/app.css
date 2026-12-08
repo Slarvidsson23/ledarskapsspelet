@@ -1617,3 +1617,304 @@ button.segment.vald {
     border-left-color: #d9a441;
   }
 }
+
+/* Fas 3h: ledarfrågorna */
+.ledarsyfte label {
+  display: block;
+  margin: 0.75rem 0;
+}
+.ledarsyfte .fraga {
+  display: block;
+  font-weight: 600;
+}
+.ledarsyfte textarea {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.ledarsvar dt {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.ledarsvar dd {
+  margin: 0.15rem 0 0;
+}
+.ledar-koppling {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0.4rem 0 0;
+}
+.ledar-historik li {
+  margin: 0.5rem 0;
+}
+
+/* Fas 3h: evidensbanken */
+.klass {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.05rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+}
+.klass-A {
+  color: #14532d;
+}
+.klass-B {
+  color: #1e4d7a;
+}
+.klass-C {
+  color: #5b3e8a;
+}
+.klass-D {
+  color: #6b4a12;
+}
+.klass-V {
+  color: #8a1c2b;
+}
+.evidens-liten {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.3rem 0.5rem;
+  margin: 0.15rem 0.25rem 0.15rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  background: var(--card, #fff);
+}
+.evidens-liten:hover,
+.evidens-liten:focus-visible {
+  border-color: var(--accent);
+}
+.evidens-namn {
+  font-weight: 600;
+}
+.evidens-not {
+  display: block;
+  margin-top: 0.3rem;
+}
+.evidens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+.evidens-mellan {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+  background: var(--card, #fff);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.evidens-mellan header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.evidens-mellan h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+.evidens-mellan p {
+  margin: 0;
+}
+.taggar-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.klass-skala {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+}
+.klass-steg {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  opacity: 0.6;
+}
+.klass-steg.on {
+  opacity: 1;
+  border-width: 2px;
+  border-color: currentColor;
+}
+@media (max-width: 640px) {
+  .klass-skala {
+    grid-template-columns: 1fr;
+  }
+}
+.evidens-pastaende {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.75rem;
+  margin: 0.75rem 0;
+}
+.evidens-rad {
+  display: flex;
+  flex-wrap: wrap;
+}
+.klass-fordelning ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.3rem 0;
+}
+.klass-stapel {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0.15rem 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+.klass-stapel .stapel {
+  display: block;
+  height: 0.8rem;
+  border-radius: 3px;
+  background: currentColor;
+}
+.klass-stapel.on {
+  font-weight: 700;
+}
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  margin: 0.75rem 0;
+}
+.filter label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.9rem;
+}
+.filter label.check {
+  flex-direction: row;
+  align-items: center;
+}
+.varning-not {
+  margin-top: 1.5rem;
+}
+
+/* Fas 3i: kursbanken */
+.kurs-grupp h3 {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.kurs-lista {
+  list-style: none;
+  padding: 0;
+}
+.kurs-lista li {
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 0;
+}
+.kurs-lista li.spelad strong::after {
+  content: "";
+}
+.kurs-rad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+.kurs-lista p {
+  margin: 0.2rem 0 0;
+}
+
+/* Fas 3i: statistik */
+.andel {
+  list-style: none;
+  padding: 0;
+}
+.andel li {
+  display: grid;
+  grid-template-columns: 10rem 1fr 4rem;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.2rem 0;
+}
+.andel-stapel {
+  height: 0.7rem;
+  background: var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.andel-stapel span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.utvecklingsomrade {
+  border-left: 3px solid var(--accent);
+  padding-left: 0.75rem;
+  margin: 0.75rem 0;
+}
+.tabell-wrap {
+  overflow-x: auto;
+}
+.stat-tabell {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+.stat-tabell th,
+.stat-tabell td {
+  text-align: left;
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.stat-tabell td.lv-visat {
+  color: #1d6b55;
+}
+.stat-tabell td.lv-delvis {
+  color: #6b4a12;
+}
+.stat-tabell td.lv-ej {
+  color: #8a1c2b;
+}
+.sortera {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  color: inherit;
+}
+.kurva svg {
+  width: 100%;
+  height: auto;
+}
+.kurva .grid {
+  stroke: var(--line);
+}
+.kurva .axis {
+  font-size: 11px;
+  fill: var(--muted);
+}
+@media (max-width: 560px) {
+  .andel li {
+    grid-template-columns: 7rem 1fr 3.5rem;
+  }
+}

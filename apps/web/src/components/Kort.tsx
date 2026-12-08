@@ -75,7 +75,8 @@ export function KortLista({
                 return (
                   <li key={r}>
                     {p ? `${p.namn} (${p.upphov}).` : r}{" "}
-                    {p && <span className="small">Evidens: {klasser[p.klass].namn.toLowerCase()}.</span>}
+                    {p && <span className="small">Evidens: {klasser[p.klass].namn.toLowerCase()}.</span>}{" "}
+                    {p && <a href={`#evidens-${r}`}>Läs mer</a>}
                   </li>
                 );
               })}

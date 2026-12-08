@@ -8,16 +8,20 @@ import { About, Profile, Retro, Sidebar } from "./components/Panels.tsx";
 import { MinneVy } from "./components/Minne.tsx";
 import { UtvecklingVy } from "./components/Utveckling.tsx";
 import { Rating } from "./components/Rating.tsx";
+import { EvidensBank, EvidensSida } from "./components/Evidens.tsx";
+import { Kurser } from "./components/Kurser.tsx";
 
-type Tab = "spela" | "aterblick" | "utveckling" | "profil" | "om" | "bedom" | "minne";
+type Tab = "spela" | "aterblick" | "utveckling" | "profil" | "kurser" | "evidens" | "om" | "bedom" | "minne";
 
-const TABS: Tab[] = ["spela", "aterblick", "utveckling", "profil", "om", "bedom"];
+const TABS: Tab[] = ["spela", "aterblick", "utveckling", "profil", "kurser", "evidens", "om", "bedom"];
 
 /** Vyn står i adressens #, så att webbläsarens fram och tillbaka fungerar och ett minne går att länka till. */
-function lasRoute(): { tab: Tab; seq?: number } {
+function lasRoute(): { tab: Tab; seq?: number; post?: string } {
   const h = typeof location === "undefined" ? "" : location.hash.slice(1);
   const m = /^minne-(\d+)$/.exec(h);
   if (m) return { tab: "minne", seq: Number(m[1]) };
+  const e = /^evidens-([A-Za-z0-9]+)$/.exec(h);
+  if (e) return { tab: "evidens", post: e[1] };
   return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela" };
 }
 
@@ -62,6 +66,8 @@ export function App({ backend: injected }: { backend?: Backend }) {
     ["aterblick", "Återblick"],
     ["utveckling", "Utveckling"],
     ["profil", "Profil"],
+    ["kurser", "Kurser"],
+    ["evidens", "Evidens"],
     ["om", "Om spelet"],
   ];
 
@@ -95,7 +101,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
               </button>
             )}
             {tabs
-              .filter(([t]) => playing || t === "spela" || t === "om")
+              .filter(([t]) => playing || t === "spela" || t === "om" || t === "kurser" || t === "evidens")
               .map(([t, l]) => (
                 <button
                   key={t}
@@ -113,8 +119,13 @@ export function App({ backend: injected }: { backend?: Backend }) {
       <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main with-side" : "main"}>
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         {tab === "om" && <About mode={backend.kind} />}
+        {tab === "evidens" &&
+          (route.post ? <EvidensSida id={route.post} goto={goto} /> : <EvidensBank goto={goto} />)}
+        {tab === "kurser" && (
+          <Kurser game={status.kind === "playing" ? status.game : undefined} goto={goto} />
+        )}
 
-        {tab !== "om" && tab !== "bedom" && (
+        {tab !== "om" && tab !== "bedom" && tab !== "evidens" && tab !== "kurser" && (
           <>
             {status.kind === "loading" && <p className="center">Laddar …</p>}
             {status.kind === "error" && (

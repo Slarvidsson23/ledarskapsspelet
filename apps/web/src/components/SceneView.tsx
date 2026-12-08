@@ -14,6 +14,7 @@ import { Composer } from "./Composer.tsx";
 import { Besked } from "./Panels.tsx";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
+import { senasteLedarsyfte } from "./Ledarsyfte.tsx";
 
 interface Props {
   game: Game;
@@ -185,6 +186,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
           </h3>
           <HoppNotis game={game} busy={busy} send={send} choices={v.choices} />
           <ul className="choices knot">{renderVal(huvud[0]!, true)}</ul>
+          <LedarKoppling game={game} onProfile={onProfile} />
         </section>
       )}
       {v.knot && berattelse}
@@ -421,6 +423,29 @@ function Smakprov({ offerId, game }: { offerId: string; game: Game }) {
  * Besked direkt efter ett fall: vad som visades i det senaste fallet, om det var ett prov, och om en färdighet
  * nu är godkänd. Så behöver spelaren inte gå till profilen för att se vad som hände.
  */
+/** Knyter nästa steg till det spelaren själv skrivit om sitt ledarskap, eller bjuder in till frågorna. */
+function LedarKoppling({ game, onProfile }: { game: Game; onProfile: () => void }) {
+  const l = senasteLedarsyfte(game);
+  if (l?.utveckla)
+    return (
+      <p className="ledar-koppling">
+        Du skrev att du vill utveckla: <q>{l.utveckla}</q>{" "}
+        <button className="btn link small" onClick={onProfile}>
+          Ändra
+        </button>
+      </p>
+    );
+  if (l) return null;
+  return (
+    <p className="ledar-koppling">
+      Vilken ledare vill du vara? Fyra frågor, bara för dig.{" "}
+      <button className="btn link small" onClick={onProfile}>
+        Svara i profilen
+      </button>
+    </p>
+  );
+}
+
 /** Det senaste bedömda försöket i ett fall: fall, försök och observationer. */
 function senaste(game: Game) {
   const obs = game.state.observations;

@@ -101,3 +101,36 @@ describe("en genomspelning i webbläsaren", () => {
     expect(location.hash).toBe("#spela");
   });
 });
+
+describe("fas 3h och 3i", () => {
+  it("ledarfrågorna sparas i profilen och kan skrivas om", async () => {
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    await user.click(await screen.findByRole("button", { name: "Börja" }));
+    await user.click(await screen.findByRole("button", { name: "Profil" }));
+    await user.type(screen.getByLabelText(/Vilken ledare vill du vara/), "En som lyssnar först");
+    await user.type(screen.getByLabelText(/Vad behöver du utveckla/), "Att säga ifrån i tid");
+    await user.click(screen.getByRole("button", { name: "Spara" }));
+    expect(await screen.findByText("En som lyssnar först")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Skriv om svaren" }));
+    expect(screen.getByLabelText(/Vad behöver du utveckla/)).toHaveValue("Att säga ifrån i tid");
+  });
+
+  it("evidensbanken går att söka i och en post har en egen sida", async () => {
+    const user = userEvent.setup();
+    history.replaceState(null, "", "/#evidens");
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: "Evidensbanken" })).toBeInTheDocument();
+    await user.type(screen.getByRole("searchbox"), "trygghet");
+    const lank = screen.getAllByRole("link", { name: /Läs mer om/ })[0]!;
+    await user.click(lank);
+    expect(await screen.findByRole("heading", { name: "Hur starkt är stödet?" })).toBeInTheDocument();
+  });
+
+  it("kursbanken visar fallen per färdighet också före första omgången", async () => {
+    history.replaceState(null, "", "/#kurser");
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: "Kurser och fall" })).toBeInTheDocument();
+    expect(screen.getAllByText("Två saker på en gång").length).toBeGreaterThan(0);
+  });
+});

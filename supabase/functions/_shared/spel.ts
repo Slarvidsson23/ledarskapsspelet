@@ -35,6 +35,17 @@ export function sanitize(raw: unknown): GameEvent | null {
     }
     return out as GameEvent;
   }
+  if (e.kind === "ledarsyfte") {
+    const out: Record<string, unknown> = { kind: "ledarsyfte", seq: e.seq };
+    for (const k of ["vara", "driver", "utveckla", "hur"] as const) {
+      const v = e[k];
+      if (v === undefined) continue;
+      if (typeof v !== "string") return null;
+      const r = v.trim().slice(0, 1000);
+      if (r) out[k] = r;
+    }
+    return Object.keys(out).length > 2 ? (out as GameEvent) : null;
+  }
   if (e.kind === "read")
     return typeof e.card === "string" && ID.test(e.card) ? { kind: "read", seq: e.seq, card: e.card } : null;
   if (e.kind !== "choose" || typeof e.choice !== "string" || !ID.test(e.choice)) return null;

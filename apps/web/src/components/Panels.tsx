@@ -18,6 +18,8 @@ import { useEffect, useState } from "react";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
 import { castOrder, course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
+import { Ledarsyfte } from "./Ledarsyfte.tsx";
+import { EvidensLiten, posterFor } from "./Evidens.tsx";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
   visat: "Visat",
@@ -204,6 +206,14 @@ export function Retro({
                             <span className="vardag">{vardagsfraga[`${o.skill}.${o.crit}`]} </span>
                           )}
                           {o.why}
+                          {posterFor(`${o.skill}.${o.crit}`).length > 0 && (
+                            <span className="evidens-not">
+                              <span className="small">Forskningen bakom: </span>
+                              {posterFor(`${o.skill}.${o.crit}`).map((id) => (
+                                <EvidensLiten key={id} id={id} goto={goto} />
+                              ))}
+                            </span>
+                          )}
                           {o.supported && (
                             <span className="small">
                               {" "}
@@ -249,90 +259,100 @@ export function Profile({
   // En tom profil ska leda till spelet, inte rekommendera prov innan spelaren sett första scenen.
   if (game.state.observations.length === 0)
     return (
-      <section className="panel" aria-labelledby="profile-title">
-        <h2 id="profile-title">Din profil</h2>
-        <p className="lead">Här syns det du visar i fallen. Du har inte gjort några bedömda val än.</p>
-        <button className="btn primary" onClick={() => goto("spela")}>
-          {game.state.visited.length <= 1 ? "Börja kapitlet" : "Fortsätt spela"}
-        </button>
-      </section>
+      <>
+        <section className="panel" aria-labelledby="profile-title">
+          <h2 id="profile-title">Din profil</h2>
+          <p className="lead">Här syns det du visar i fallen. Du har inte gjort några bedömda val än.</p>
+          <button className="btn primary" onClick={() => goto("spela")}>
+            {game.state.visited.length <= 1 ? "Börja kapitlet" : "Fortsätt spela"}
+          </button>
+        </section>
+        <Ledarsyfte game={game} dispatch={dispatch} />
+      </>
     );
   return (
-    <section className="panel" aria-labelledby="profile-title">
-      <h2 id="profile-title">Din profil</h2>
-      <p className="lead">
-        Pilotregel: ett kriterium räknas som visat när du har visat det självständigt i två olika fall, varav
-        ett prov. Gör du om ett fall räknas det senaste försöket, och ett prov räknas som prov bara första
-        gången. Reglerna ska kalibreras med målgruppen.
-      </p>
-      {sums.map((s) => (
-        <div key={s.skill.id} className="skill">
-          <div className="skill-head">
-            <h3>{s.skill.label}</h3>
-            <span className={`badge st-${s.status}`}>
-              {s.status === "godkand" ? "Godkänd" : s.status === "pagar" ? "Pågår" : "Otillräckligt underlag"}
-            </span>
-          </div>
-          <p className="small">{s.skill.goal}</p>
-          <Besked game={game} skill={s.skill.id} />
-          <Matris game={game} skill={s.skill.id} />
-          <Vardag game={game} skillId={s.skill.id} dispatch={dispatch} />
-          <table className="crits">
-            <thead>
-              <tr>
-                <th scope="col">Kriterium</th>
-                <th scope="col">Senaste fallet</th>
-                <th scope="col">Självständigt visat</th>
-              </tr>
-            </thead>
-            <tbody>
-              {s.crits.map((c) => (
-                <tr key={c.crit.id}>
-                  <th scope="row">
-                    {c.crit.label}
-                    <span className="small">{c.crit.lookFor}</span>
-                  </th>
-                  <td>
-                    <span className={`level lv-${c.status}`}>{LEVEL[c.status]}</span>
-                    {c.supported && <span className="small"> med stöd</span>}
-                  </td>
-                  <td>
-                    {c.cases.length >= s.skill.requiredCases
-                      ? `Krav uppfyllt · visat i ${c.cases.length} fall`
-                      : `${c.cases.length} av ${s.skill.requiredCases} fall`}
-                    {c.cases.length > 0 && (
-                      <span className="small">{c.cases.map((x) => CASE_NAME[x] ?? x).join(", ")}</span>
-                    )}
-                    <span className="small">{c.provShown ? "Visat i prov" : "Inte i prov än"}</span>
-                  </td>
+    <>
+      <Ledarsyfte game={game} dispatch={dispatch} />
+      <section className="panel" aria-labelledby="profile-title">
+        <h2 id="profile-title">Din profil</h2>
+        <p className="lead">
+          Pilotregel: ett kriterium räknas som visat när du har visat det självständigt i två olika fall,
+          varav ett prov. Gör du om ett fall räknas det senaste försöket, och ett prov räknas som prov bara
+          första gången. Reglerna ska kalibreras med målgruppen.
+        </p>
+        {sums.map((s) => (
+          <div key={s.skill.id} className="skill">
+            <div className="skill-head">
+              <h3>{s.skill.label}</h3>
+              <span className={`badge st-${s.status}`}>
+                {s.status === "godkand"
+                  ? "Godkänd"
+                  : s.status === "pagar"
+                    ? "Pågår"
+                    : "Otillräckligt underlag"}
+              </span>
+            </div>
+            <p className="small">{s.skill.goal}</p>
+            <Besked game={game} skill={s.skill.id} />
+            <Matris game={game} skill={s.skill.id} />
+            <Vardag game={game} skillId={s.skill.id} dispatch={dispatch} />
+            <table className="crits">
+              <thead>
+                <tr>
+                  <th scope="col">Kriterium</th>
+                  <th scope="col">Senaste fallet</th>
+                  <th scope="col">Självständigt visat</th>
                 </tr>
+              </thead>
+              <tbody>
+                {s.crits.map((c) => (
+                  <tr key={c.crit.id}>
+                    <th scope="row">
+                      {c.crit.label}
+                      <span className="small">{c.crit.lookFor}</span>
+                    </th>
+                    <td>
+                      <span className={`level lv-${c.status}`}>{LEVEL[c.status]}</span>
+                      {c.supported && <span className="small"> med stöd</span>}
+                    </td>
+                    <td>
+                      {c.cases.length >= s.skill.requiredCases
+                        ? `Krav uppfyllt · visat i ${c.cases.length} fall`
+                        : `${c.cases.length} av ${s.skill.requiredCases} fall`}
+                      {c.cases.length > 0 && (
+                        <span className="small">{c.cases.map((x) => CASE_NAME[x] ?? x).join(", ")}</span>
+                      )}
+                      <span className="small">{c.provShown ? "Visat i prov" : "Inte i prov än"}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+        <Atagaden game={game} />
+        <Diplom game={game} />
+        <Relationer game={game} />
+        <Medaljer game={game} />
+        {certs.map((c) => (
+          <div key={c.skill} className="cert">
+            <h3>Internt intyg: {c.label}</h3>
+            <p>{c.goal}</p>
+            <ul>
+              {c.criteria.map((k) => (
+                <li key={k.id}>
+                  {k.label}: visat i {k.cases.map((x) => CASE_NAME[x] ?? x).join(" och ")}
+                </li>
               ))}
-            </tbody>
-          </table>
-        </div>
-      ))}
-      <Atagaden game={game} />
-      <Diplom game={game} />
-      <Relationer game={game} />
-      <Medaljer game={game} />
-      {certs.map((c) => (
-        <div key={c.skill} className="cert">
-          <h3>Internt intyg: {c.label}</h3>
-          <p>{c.goal}</p>
-          <ul>
-            {c.criteria.map((k) => (
-              <li key={k.id}>
-                {k.label}: visat i {k.cases.map((x) => CASE_NAME[x] ?? x).join(" och ")}
-              </li>
-            ))}
-          </ul>
-          <p className="small">
-            Prövningsform: övning och självständigt prov i webbformat. Innehåll {c.version}, regler {c.rules}.
-            Intyget gäller utbildning och utveckling, inte urval eller personalbeslut.
-          </p>
-        </div>
-      ))}
-    </section>
+            </ul>
+            <p className="small">
+              Prövningsform: övning och självständigt prov i webbformat. Innehåll {c.version}, regler{" "}
+              {c.rules}. Intyget gäller utbildning och utveckling, inte urval eller personalbeslut.
+            </p>
+          </div>
+        ))}
+      </section>
+    </>
   );
 }
 

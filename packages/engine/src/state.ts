@@ -543,6 +543,21 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
     return { state: s, stack: game.stack };
   }
 
+  if (ev.kind === "ledarsyfte") {
+    const kort = (x?: string) => (x && x.trim() ? x.trim().slice(0, 1000) : undefined);
+    const svar = {
+      vara: kort(ev.vara),
+      driver: kort(ev.driver),
+      utveckla: kort(ev.utveckla),
+      hur: kort(ev.hur),
+    };
+    if (!Object.values(svar).some(Boolean))
+      throw new EngineError("INVALID", "Skriv något i minst en av frågorna.");
+    s.ledarsyfte = [...(s.ledarsyfte ?? []), { ...svar, seq: s.seq }];
+    s.seq += 1;
+    return { state: s, stack: game.stack };
+  }
+
   if (ev.kind === "read") {
     if (!course.cards?.[ev.card]) throw new EngineError("INVALID", `Kortet ${ev.card} finns inte.`);
     if (!s.opened.includes(ev.card)) s.opened.push(ev.card);

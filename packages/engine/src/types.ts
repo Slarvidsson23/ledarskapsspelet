@@ -335,6 +335,14 @@ export interface LogEntry {
   ersatt?: boolean;
 }
 
+/** Svaren på ledarfrågorna. */
+export interface LedarsyfteSvar {
+  vara?: string;
+  driver?: string;
+  utveckla?: string;
+  hur?: string;
+}
+
 /** Ett utforskande omspel: vad som hände på den andra vägen. Ändrar ingenting i spelet. */
 export interface Utforskning {
   case: string;
@@ -382,6 +390,8 @@ export interface WorldState {
   }[];
   /** Pågående utforskande omspel, med tillståndet som ska återställas. */
   utforskar?: { case: string; fore: WorldState };
+  /** Ledarfrågorna, varje version spelaren sparat. Saknas i omgångar från före fas 3h. */
+  ledarsyfte?: (LedarsyfteSvar & { seq: number })[];
   /** Avslutade utforskande omspel. Saknas i omgångar från före fas 3g. */
   utforskningar?: Utforskning[];
   /** Efterarbete per fall. */
@@ -448,6 +458,11 @@ export type GameEvent =
     }
   /** Spelaren öppnade ett fördjupningskort. Påverkar varken berättelsen eller bedömningen. */
   | { kind: "read"; seq: number; card: string }
+  /**
+   * Ledarfrågorna: vilken ledare spelaren vill vara, vad som driver, vad som behöver utvecklas och hur. Kan
+   * skrivas om när som helst. Bedöms aldrig och påverkar inga intyg.
+   */
+  | ({ kind: "ledarsyfte"; seq: number } & LedarsyfteSvar)
   | { kind: "undo"; seq: number };
 
 /** En händelse innan den fått sitt nummer. */

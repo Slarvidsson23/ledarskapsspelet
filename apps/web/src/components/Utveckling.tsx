@@ -2,6 +2,7 @@ import { useState } from "react";
 import { paverkan, personHistorik, relations, summarize, type Game } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
 import { diplomniva, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
+import { Statistik } from "./Statistik.tsx";
 import { Term } from "./Term.tsx";
 
 // Kategorisk palett i fast ordning (validerad mot ljus yta: CVD och normalseende godkända; kontrasten kräver
@@ -25,6 +26,7 @@ export function UtvecklingVy({ game, goto }: { game: Game; goto: (hash: string) 
         vändningar. Klicka på ett val för att öppna minnet.
       </p>
       <KategoriStaplar game={game} />
+      <Statistik game={game} goto={goto} />
       <Relationskurva game={game} />
       <Personer game={game} goto={goto} />
     </section>

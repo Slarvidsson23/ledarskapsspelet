@@ -47,7 +47,7 @@ async def main():
         # 2. Kapitlet till knutpunkten, vyer
         for n in KAPITEL: await click(pg, n)
         await axe(pg, "Knutpunkten")
-        for vy in ["Återblick","Utveckling","Profil","Om spelet"]:
+        for vy in ["Återblick","Utveckling","Profil","Kurser","Evidens","Om spelet"]:
             await click(pg, vy); await axe(pg, vy)
         await pg.go_back(); await pg.wait_for_timeout(300)
         akt = await pg.evaluate("document.activeElement.tagName + ' ' + document.activeElement.textContent.slice(0,40)")
@@ -79,7 +79,7 @@ async def main():
             await click(pg, "Tillbaka")
             for n in KAPITEL: await click(pg, n)
             await overflow(pg, "Knutpunkten", w); 
-            for vy in ["Återblick","Utveckling","Profil"]:
+            for vy in ["Återblick","Utveckling","Profil","Kurser","Evidens"]:
                 await click(pg, vy); await overflow(pg, vy, w)
             await ctx.close()
 
