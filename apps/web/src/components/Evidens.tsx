@@ -4,9 +4,9 @@
 import { useMemo, useState } from "react";
 import { begrepp, tips, vardagsfraga } from "@ledarskapsspelet/content";
 import { GRANSKNINGSMETOD, granskning, klasser, poster, type Klass } from "@ledarskapsspelet/ramverk";
-import { evidensText } from "@ledarskapsspelet/ramverk/evidenstext";
+import { evidensText, fordjupning } from "@ledarskapsspelet/ramverk/evidenstext";
 import { EvidensLiten, kopplingar, kritNamn } from "./EvidensLiten.tsx";
-import { AktivaFilter, KLASSFARG, Tagg, omradeFarg } from "./Tagg.tsx";
+import { AktivaFilter, KLASSFARG, Tagg, omradeFarg, registerLank } from "./Tagg.tsx";
 
 const KLASSER: Klass[] = ["A", "B", "C", "D", "V"];
 
@@ -110,8 +110,19 @@ export function EvidensSida({ id, goto }: { id: string; goto: (hash: string) => 
       </p>
       <h2 id="ev-sida-titel">{p.namn}</h2>
       <p className="small ev-upphov">
-        {p.upphov} · <Tagg farg={omradeFarg(p.omrade)}>{p.omrade}</Tagg>{" "}
-        <Tagg farg={KLASSFARG[p.klass]}>
+        {p.upphov} ·{" "}
+        <Tagg
+          farg={omradeFarg(p.omrade)}
+          href={registerLank("omrade", p.omrade)}
+          title="All forskning i området"
+        >
+          {p.omrade}
+        </Tagg>{" "}
+        <Tagg
+          farg={KLASSFARG[p.klass]}
+          href={registerLank("klass", p.klass)}
+          title="All forskning med samma stöd"
+        >
           {p.klass} · {klasser[p.klass].namn}
         </Tagg>
       </p>
@@ -127,6 +138,17 @@ export function EvidensSida({ id, goto }: { id: string; goto: (hash: string) => 
               <h3 id="ev-ex">I vardagen</h3>
               <p>{t.exempel}</p>
             </section>
+            {fordjupning[p.id] && (
+              <section className="g-kort fordjupning" aria-labelledby="ev-fordj">
+                <h3 id="ev-fordj">Fördjupning</h3>
+                <h4>Så har det undersökts</h4>
+                <p>{fordjupning[p.id]!.studier}</p>
+                <h4>I praktiken</h4>
+                <p>{fordjupning[p.id]!.praktik}</p>
+                <h4>Var gränserna går</h4>
+                <p>{fordjupning[p.id]!.granser}</p>
+              </section>
+            )}
             {t.missforstand && (
               <section className="g-kort varning-kort" aria-labelledby="ev-miss">
                 <h3 id="ev-miss">Vanligt missförstånd</h3>

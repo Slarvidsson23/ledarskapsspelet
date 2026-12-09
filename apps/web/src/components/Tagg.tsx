@@ -51,14 +51,23 @@ export function Tagg({
   vald,
   onClick,
   title,
+  href,
 }: {
   farg: string;
   children: React.ReactNode;
   vald?: boolean;
   onClick?: () => void;
   title?: string;
+  /** En tagg med href är en länk, till exempel till registret filtrerat på taggen. */
+  href?: string;
 }) {
   const stil = { "--k": farg } as CSSProperties;
+  if (href)
+    return (
+      <a className="tg tg-lank" style={stil} title={title} href={href}>
+        {children}
+      </a>
+    );
   if (!onClick)
     return (
       <span className="tg" style={stil} title={title}>
@@ -111,3 +120,9 @@ export function AktivaFilter({
     </div>
   );
 }
+
+/** Länk till registret filtrerat på en tagg, till exempel arena, forskningsområde eller begreppskategori. */
+export const registerLank = (dim: string, varde: string) => `#register-${dim}-${encodeURIComponent(varde)}`;
+/** Länk till kurserna filtrerade på färdighet, arena, typ eller roll. */
+export const kursLank = (dim: "fardighet" | "arena" | "typ" | "roll", varde: string) =>
+  `#kurser-${dim}-${encodeURIComponent(varde)}`;

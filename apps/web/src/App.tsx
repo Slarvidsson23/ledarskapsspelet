@@ -8,6 +8,8 @@ import { klickMal, skapaSparare, skarmklass } from "./lib/spar.ts";
 import { lasTema } from "./lib/tema.ts";
 import { KontoKort, SamtyckeFraga } from "./components/Konto.tsx";
 import { PoangKort } from "./components/Poang.tsx";
+import { MedaljPopup } from "./components/MedaljPopup.tsx";
+import { DiplomSida, DiplomenSida, MedaljSida, MedaljerSida } from "./components/Utmarkelser.tsx";
 import { SceneView } from "./components/SceneView.tsx";
 import { About, Retro, Sidebar } from "./components/Panels.tsx";
 import { MinneVy } from "./components/Minne.tsx";
@@ -45,6 +47,8 @@ type Tab =
   | "losblad"
   | "allaval"
   | "begrepp"
+  | "medaljer"
+  | "diplom"
   | "admin";
 
 const TABS: Tab[] = [
@@ -62,6 +66,8 @@ const TABS: Tab[] = [
   "losblad",
   "allaval",
   "begrepp",
+  "medaljer",
+  "diplom",
   "admin",
 ];
 
@@ -83,7 +89,7 @@ const RUM: { id: Rum; namn: string; tabs: Tab[]; ikon: string }[] = [
   {
     id: "resan",
     namn: "Resan",
-    tabs: ["utveckling", "aterblick", "allaval", "minne", "labb"],
+    tabs: ["utveckling", "aterblick", "allaval", "minne", "labb", "medaljer", "diplom"],
     ikon: "M4 17 L9 11 L12 14 L18 6",
   },
   {
@@ -95,10 +101,18 @@ const RUM: { id: Rum; namn: string; tabs: Tab[]; ikon: string }[] = [
 ];
 
 /** Vyer som man når inifrån ett rum. Där visas Tillbaka. */
-const DJUPA: Tab[] = ["person", "minne", "labb", "om", "kurser", "evidens", "begrepp"];
+const DJUPA: Tab[] = ["person", "minne", "labb", "om", "kurser", "evidens", "begrepp", "medaljer", "diplom"];
 
 /** Vyn står i adressens #, så att webbläsarens fram och tillbaka fungerar och ett minne går att länka till. */
-function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean } {
+function safeDecode(x: string): string {
+  try {
+    return decodeURIComponent(x);
+  } catch {
+    return x;
+  }
+}
+
+function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean; filter?: string } {
   const h = typeof location === "undefined" ? "" : location.hash.slice(1);
   const m = /^minne-(\d+)$/.exec(h);
   if (m) return { tab: "minne", seq: Number(m[1]) };
@@ -108,6 +122,14 @@ function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean } {
   if (k) return { tab: "kurser", post: k[1] };
   const b = /^begrepp-([a-z0-9-]+)$/.exec(h);
   if (b) return { tab: "begrepp", post: b[1] };
+  const rf = /^register-(slag|arena|typ|fardighet|omrade|klass|kategori)-(.+)$/.exec(h);
+  if (rf) return { tab: "register", post: `${rf[1]}:${safeDecode(rf[2]!)}` };
+  const kf = /^kurser-(fardighet|arena|typ|roll)-(.+)$/.exec(h);
+  if (kf) return { tab: "kurser", filter: `${kf[1]}:${safeDecode(kf[2]!)}` };
+  const md = /^medalj-([a-z0-9_]+)$/.exec(h);
+  if (md) return { tab: "medaljer", post: md[1] };
+  const dp = /^diplom-([A-Za-z0-9-]+)$/.exec(h);
+  if (dp) return { tab: "diplom", post: dp[1] };
   const p = /^person-([a-z0-9_]+)$/.exec(h);
   if (p) return { tab: "person", post: p[1] };
   return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela", tom: h === "" };
@@ -327,6 +349,7 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
           </button>
         </p>
       )}
+      <MedaljPopup game={status.kind === "playing" ? status.game : undefined} />
       <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main i-boken" : "main"}>
         {djup && (
           <button className="tillbaka" onClick={tillbaka} aria-label="Tillbaka till föregående vy">
@@ -335,7 +358,7 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
         )}
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         <Suspense fallback={<p className="center">Laddar …</p>}>
-          {tab === "register" && <Register />}
+          {tab === "register" && <Register key={route.post ?? ""} start={route.post} />}
           {tab === "admin" && <Admin konto={konto} lage={lage} />}
           {tab === "begrepp" && (route.post ? <BegreppSida id={route.post} goto={goto} /> : <BegreppBank />)}
           {tab === "evidens" &&
@@ -349,6 +372,18 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
           />
         )}
         {tab === "om" && <About mode={backend.kind} />}
+        {tab === "medaljer" &&
+          (route.post ? (
+            <MedaljSida id={route.post} game={status.kind === "playing" ? status.game : undefined} />
+          ) : (
+            <MedaljerSida game={status.kind === "playing" ? status.game : undefined} />
+          ))}
+        {tab === "diplom" &&
+          (route.post ? (
+            <DiplomSida id={route.post} game={status.kind === "playing" ? status.game : undefined} />
+          ) : (
+            <DiplomenSida game={status.kind === "playing" ? status.game : undefined} />
+          ))}
         {tab === "person" && route.post && (
           <PersonSida
             id={route.post}
@@ -370,6 +405,8 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
             />
           ) : (
             <Kurser
+              key={route.filter ?? ""}
+              start={route.filter}
               game={status.kind === "playing" ? status.game : undefined}
               goto={goto}
               dispatch={dispatch}
@@ -386,7 +423,9 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
           tab !== "register" &&
           tab !== "losblad" &&
           tab !== "admin" &&
-          tab !== "begrepp" && (
+          tab !== "begrepp" &&
+          tab !== "medaljer" &&
+          tab !== "diplom" && (
             <>
               {status.kind === "loading" && <p className="center">Laddar …</p>}
               {status.kind === "error" && (

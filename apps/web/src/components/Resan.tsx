@@ -28,6 +28,8 @@ export function ResanHuvud({ aktiv }: { aktiv: ResanFlik | null }) {
             {namn}
           </a>
         ))}
+        <a href="#medaljer">Medaljer</a>
+        <a href="#diplom">Diplom</a>
       </nav>
     </div>
   );

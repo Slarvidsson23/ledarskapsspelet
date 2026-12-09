@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { granskade, granskning, poster } from "../src/index.ts";
-import { evidensText } from "../src/evidenstext/index.ts";
+import { evidensText, fordjupning } from "../src/evidenstext/index.ts";
 
 describe("evidenstexterna", () => {
   it("finns för varje post, och bara för poster som finns", () => {
@@ -17,6 +17,17 @@ describe("evidenstexterna", () => {
       expect(t.fraga.endsWith("?"), id).toBe(true);
       expect(t.prova.length, id).toBeGreaterThan(20);
       expect(t.referenser.length, id).toBeGreaterThan(0);
+    }
+  });
+
+  it("fördjupningen gäller poster som finns och har alla tre delarna", () => {
+    for (const p of poster) expect(fordjupning[p.id], p.id).toBeDefined();
+    for (const [id, f] of Object.entries(fordjupning)) {
+      expect(evidensText[id], id).toBeDefined();
+      expect(f.studier.length, id).toBeGreaterThan(100);
+      expect(f.praktik.length, id).toBeGreaterThan(100);
+      expect(f.granser.length, id).toBeGreaterThan(80);
+      expect(JSON.stringify(f).includes('\\"'), id).toBe(false);
     }
   });
 

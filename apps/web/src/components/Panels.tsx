@@ -171,8 +171,12 @@ export function Retro({
       {cases.map((c) => (
         <div key={c} className="retro-case">
           <h3>
-            {CASE_NAME[c] ?? c}
-            {arenaOf(c) && <span className="arena">{arenaOf(c)!.label}</span>}
+            {course.cases?.[c] ? <a href={`#kurs-${c}`}>{CASE_NAME[c] ?? c}</a> : (CASE_NAME[c] ?? c)}
+            {arenaOf(c) && (
+              <a className="arena" href={`#kurser-arena-${course.cases?.[c]?.arena ?? ""}`}>
+                {arenaOf(c)!.label}
+              </a>
+            )}
           </h3>
           <ol className="timeline">
             {entries
@@ -275,7 +279,9 @@ export function Fardigheter({
       {sums.map((s) => (
         <details key={s.skill.id} className="skill">
           <summary className="skill-head">
-            <span className="skill-namn">{s.skill.label}</span>
+            <a className="skill-namn" href={`#kurser-fardighet-${s.skill.id}`}>
+              {s.skill.label}
+            </a>
             <span className={`badge st-${s.status}`}>
               {s.status === "godkand" ? "Godkänd" : s.status === "pagar" ? "Pågår" : "Otillräckligt underlag"}
             </span>
@@ -461,7 +467,10 @@ export function Atagaden({ game }: { game: Game }) {
       <ul>
         {rader.map(([c, e]) => (
           <li key={c}>
-            {tips[e.prova!]!.vardag} <span className="small">(efter {CASE_NAME[c] ?? c})</span>
+            {tips[e.prova!]!.vardag}{" "}
+            <span className="small">
+              (efter <a href={`#kurs-${c}`}>{CASE_NAME[c] ?? c}</a>)
+            </span>
           </li>
         ))}
       </ul>
@@ -474,7 +483,9 @@ export function Diplom({ game }: { game: Game }) {
   if (ds.length === 0) return null;
   return (
     <div className="skill">
-      <h3>Diplom</h3>
+      <h3>
+        <a href="#diplom">Diplom</a>
+      </h3>
       <p className="small">
         Ett diplom gäller en kategori på ett steg. Det kräver att färdigheterna är godkända och visade i flera
         arenor, eftersom det intygar att förmågan går att föra över. Familj, nära relationer och
@@ -483,7 +494,9 @@ export function Diplom({ game }: { game: Game }) {
       <ul className="diplom">
         {ds.map((d) => (
           <li key={d.diploma.id} className={`dipl-${d.status}`}>
-            <strong>{d.diploma.label}</strong>{" "}
+            <a href={`#diplom-${d.diploma.id}`}>
+              <strong>{d.diploma.label}</strong>
+            </a>{" "}
             <span className={`badge st-${d.status === "klart" ? "godkand" : "pagar"}`}>
               {d.status === "klart"
                 ? "Klart"
@@ -537,7 +550,7 @@ export function Relationer({ game }: { game: Game }) {
   );
 }
 
-const MEDALJSLAG: [string, string][] = [
+export const MEDALJSLAG: [string, string][] = [
   ["utforskande", "Att pröva nya arenor och sammanhang."],
   ["fordjupning", "Att läsa vad forskningen säger bakom valen."],
   ["relation", "Att ta tag i relationer, både för att laga och för att bygga i förväg."],
@@ -545,7 +558,7 @@ const MEDALJSLAG: [string, string][] = [
   ["uthallighet", "Att komma tillbaka och öva vidare."],
 ];
 
-const MEDALJNAMN: Record<string, string> = {
+export const MEDALJNAMN: Record<string, string> = {
   utforskande: "Utforskande",
   fordjupning: "Fördjupning",
   relation: "Relationer",
@@ -568,7 +581,7 @@ const MEDALJFORM: Record<string, { fa: string; d: string }> = {
 };
 
 /** En medaljs märke: formen visar slaget, färgen om den är tagen. Dekorativt. */
-function MedaljMarke({ kind, tagen }: { kind: string; tagen: boolean }) {
+export function MedaljMarke({ kind, tagen }: { kind: string; tagen: boolean }) {
   const f = MEDALJFORM[kind] ?? MEDALJFORM.utforskande!;
   return (
     <svg
@@ -623,7 +636,9 @@ export function Medaljer({ game }: { game: Game }) {
                   <li key={m.id} className={tagen ? "tagen" : "ej-tagen"}>
                     <MedaljMarke kind={m.kind} tagen={Boolean(tagen)} />
                     <span>
-                      <strong>{m.label}</strong>
+                      <a href={`#medalj-${m.id}`}>
+                        <strong>{m.label}</strong>
+                      </a>
                       {tagen && <span className="small">{tagen.text}</span>}
                     </span>
                     <span className="sr-only">{tagen ? "Tagen." : "Inte tagen än."}</span>

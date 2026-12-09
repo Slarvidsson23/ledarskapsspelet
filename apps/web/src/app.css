@@ -4433,3 +4433,253 @@ button.tg:hover {
   color: var(--muted);
   font-size: 1.2rem;
 }
+
+/* Medaljer och diplom */
+.utmarkelser .medalj-kort {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.6rem;
+}
+.utmarkelser .medalj-kort a {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+  height: 100%;
+}
+.utmarkelser .medalj-kort a:hover,
+.utmarkelser .medalj-kort a:focus-visible {
+  border-color: var(--accent);
+}
+.utmarkelser .medalj-kort a > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.utmarkelser .medalj-kort li.ej-tagen a {
+  opacity: 0.72;
+}
+.utmarkelser .medalj-kort .status {
+  font-style: italic;
+}
+.medalj-rubrik svg {
+  vertical-align: middle;
+}
+.steg-lista div {
+  margin-bottom: 0.5rem;
+}
+.steg-lista dt {
+  font-weight: 600;
+}
+.steg-lista dd {
+  margin: 0.1rem 0 0;
+}
+.diplomkarta th[scope="row"] .small {
+  display: block;
+  font-weight: normal;
+}
+.diplomkarta td.tom {
+  color: var(--muted);
+}
+.diplomkarta td.dipl-klart {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.lankar {
+  padding-left: 1.1rem;
+}
+.regler {
+  margin: 0.75rem 0;
+}
+
+/* Ny medalj */
+.medalj-popup {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 50;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  max-width: 22rem;
+  padding: 0.8rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  animation: medalj-in 0.35s ease-out;
+}
+.medalj-popup p {
+  margin: 0.1rem 0;
+}
+@keyframes medalj-in {
+  from {
+    transform: translateY(1.5rem);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .medalj-popup {
+    animation: none;
+  }
+}
+@media (max-width: 600px) {
+  .medalj-popup {
+    left: 0.75rem;
+    right: 0.75rem;
+    max-width: none;
+  }
+}
+
+/* Dialogen: talaren med porträtt och repliken i en egen ruta */
+.story .line {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: 0.2rem 0.75rem;
+  align-items: start;
+  margin: 0 0 1.1rem;
+}
+.story .line .who {
+  display: contents;
+  text-align: left;
+  padding: 0;
+}
+.story .line .who > :first-child {
+  grid-row: 1 / span 2;
+  margin-top: 0.15rem;
+}
+.story .line .who-namn {
+  grid-column: 2;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.story .line .said {
+  grid-column: 2;
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 10px;
+  font-family: var(--serif);
+}
+.story .line[data-who="du"] .said {
+  border-left-color: var(--bokm, var(--muted));
+  background: transparent;
+}
+@media (max-width: 560px) {
+  .story .line,
+  .sida .story .line {
+    grid-template-columns: 2.2rem 1fr;
+  }
+}
+.sida .story .line {
+  grid-template-columns: 2.6rem 1fr;
+}
+
+/* Det nya efter ett val */
+.ditt-val {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  margin: 1.4rem 0 1rem;
+  padding: 0.5rem 0.8rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--accent-soft);
+  scroll-margin-top: 5rem;
+}
+.ditt-val.forra {
+  margin-top: 0;
+}
+.ditt-val .kicker {
+  margin-right: 0.4rem;
+}
+.story .ny,
+.story.ny-scen > * {
+  animation: ny-text 1.2s ease-out;
+}
+.story .ny {
+  position: relative;
+}
+.story .ny::before {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: 0.55;
+}
+#scene-top {
+  scroll-margin-top: 4.5rem;
+}
+@keyframes ny-text {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story .ny,
+  .story.ny-scen > * {
+    animation: none;
+  }
+}
+
+.vidare-valen {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+/* Klickbara taggar */
+a.tagg,
+.tagg-knapp {
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  font: inherit;
+}
+a.tagg:hover,
+.tagg-knapp:hover,
+a.tg-lank:hover {
+  border-color: var(--accent);
+  text-decoration: underline;
+}
+a.tg-lank {
+  text-decoration: none;
+  color: inherit;
+}
+.rubrik-lank {
+  font: inherit;
+  padding: 0;
+  color: inherit;
+}
+
+.fordjupning h4 {
+  margin: 0.9rem 0 0.2rem;
+  font-size: 0.95rem;
+}
+.fordjupning h4:first-of-type {
+  margin-top: 0.3rem;
+}

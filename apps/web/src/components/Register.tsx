@@ -56,6 +56,8 @@ const SIDOR: Post[] = [
   ["Evidensbanken", "Forskningen bakom valen, och hur starkt stödet är", "#evidens"],
   ["Begreppen", "Orden spelet använder, med exempel och forskning", "#begrepp"],
   ["Laboratoriet", "Samma dilemma med ett faktum ändrat", "#labb"],
+  ["Medaljerna", "Alla medaljer, vad de uppmärksammar och vilka du tagit", "#medaljer"],
+  ["Diplomen", "Kategorier, steg och vad som krävs för ett diplom", "#diplom"],
   ["Om spelet", "Hur bedömningen fungerar och vad som sparas", "#om"],
 ].map(([namn, under, href]) => ({
   slag: "sida" as const,
@@ -71,6 +73,16 @@ function allaPoster(): Post[] {
     if (c.id === "du") continue;
     ut.push({ slag: "person", namn: c.name, under: c.role, href: `#person-${c.id}`, taggar: [] });
   }
+  for (const m of course.medals ?? [])
+    ut.push({ slag: "sida", namn: `Medalj: ${m.label}`, under: m.text, href: `#medalj-${m.id}`, taggar: [] });
+  for (const d of course.diplomas ?? [])
+    ut.push({
+      slag: "sida",
+      namn: `Diplom: ${d.label}`,
+      under: "Vad diplomet kräver och vilka fall som räknas",
+      href: `#diplom-${d.id}`,
+      taggar: [],
+    });
   const fallRader = rader();
   for (const c of Object.values(course.cases ?? {})) {
     if (c.id === "knut") continue;
@@ -119,10 +131,20 @@ function allaPoster(): Post[] {
 type Sortering = "az" | "slag" | "styrka";
 const KLASSORDNING: Klass[] = ["A", "B", "C", "D", "V"];
 
-export function Register() {
+/** start: ett filter från adressen, "dim:värde", till exempel "omrade:Motivation". */
+export function Register({ start }: { start?: string } = {}) {
   const alla = useMemo(allaPoster, []);
   const [q, setQ] = useState("");
-  const [filter, setFilter] = useState<Etikett[]>([]);
+  const [filter, setFilter] = useState<Etikett[]>(() => {
+    if (!start) return [];
+    const i = start.indexOf(":");
+    const dim = start.slice(0, i) as Dim;
+    const varde = start.slice(i + 1);
+    if (dim === "slag")
+      return varde in SLAG ? [{ dim, varde, text: SLAG[varde as Slag], farg: SLAGFARG[varde] ?? GRAA }] : [];
+    const t = alla.flatMap((p) => p.taggar).find((x) => x.dim === dim && x.varde === varde);
+    return t ? [t] : [];
+  });
   const [sort, setSort] = useState<Sortering>("az");
   const fraga = q.trim().toLocaleLowerCase("sv");
   const slagFilter = filter.find((f) => f.dim === "slag")?.varde;

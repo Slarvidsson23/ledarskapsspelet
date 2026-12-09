@@ -6,6 +6,7 @@ import { course, vardagsfraga } from "@ledarskapsspelet/content";
 import { nivaer } from "@ledarskapsspelet/ramverk";
 import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
 import { ArenaEmblem } from "./Bild.tsx";
+import { kursLank } from "./Tagg.tsx";
 
 export const TYP: Record<Offer["kind"] | "sidouppdrag", string> = {
   ovning: "Övning",
@@ -122,16 +123,22 @@ export function Kurser({
   game,
   goto,
   dispatch,
+  start,
 }: {
   game?: Game;
   goto: (hash: string) => void;
   dispatch?: (ev: EventInput) => Promise<string | null>;
+  /** Ett filter från adressen, "dim:värde", till exempel "fardighet:F1". */
+  start?: string;
 }) {
   const alla = useMemo(rader, []);
-  const [skill, setSkill] = useState("");
-  const [arena, setArena] = useState("");
-  const [typ, setTyp] = useState("");
-  const [roll, setRoll] = useState("");
+  const [dim, varde] = start
+    ? [start.slice(0, start.indexOf(":")), start.slice(start.indexOf(":") + 1)]
+    : ["", ""];
+  const [skill, setSkill] = useState(dim === "fardighet" ? varde : "");
+  const [arena, setArena] = useState(dim === "arena" ? varde : "");
+  const [typ, setTyp] = useState(dim === "typ" ? varde : "");
+  const [roll, setRoll] = useState(dim === "roll" ? varde : "");
   const [visa, setVisa] = useState<"alla" | "ospelade" | "spelade">("alla");
   const spelat = (caseId: string) => fallStatus(game, caseId) !== "ej";
   const sums = game ? summarize(course, game.state) : [];
@@ -222,7 +229,13 @@ export function Kurser({
         return (
           <div key={g || "ovrigt"} className="kurs-grupp">
             <h3>
-              {s ? s.label : "Utan bedömning: kapitel, perspektiv och sidouppdrag"}
+              {s ? (
+                <button type="button" className="btn link rubrik-lank" onClick={() => setSkill(s.id)}>
+                  {s.label}
+                </button>
+              ) : (
+                "Utan bedömning: kapitel, perspektiv och sidouppdrag"
+              )}
               {sum && (
                 <span className={`badge st-${sum.status}`}>
                   {sum.status === "godkand" ? "Godkänd" : sum.status === "pagar" ? "Pågår" : "Inte påbörjad"}
@@ -248,9 +261,34 @@ export function Kurser({
                     >
                       <strong>{r.title}</strong>
                     </a>
-                    <span className={`tagg typ-${r.typ}`}>{TYP[r.typ]}</span>
-                    {r.arena && <span className="tagg">{course.arenas?.[r.arena]?.label ?? r.arena}</span>}
-                    {r.ansvar && <span className="tagg">{ANSVAR[r.ansvar] ?? r.ansvar}</span>}
+                    <button
+                      type="button"
+                      className={`tagg typ-${r.typ} tagg-knapp`}
+                      onClick={() => setTyp(r.typ)}
+                      title="Visa bara den här typen"
+                    >
+                      {TYP[r.typ]}
+                    </button>
+                    {r.arena && (
+                      <button
+                        type="button"
+                        className="tagg tagg-knapp"
+                        onClick={() => setArena(r.arena)}
+                        title="Visa bara den här arenan"
+                      >
+                        {course.arenas?.[r.arena]?.label ?? r.arena}
+                      </button>
+                    )}
+                    {r.ansvar && (
+                      <button
+                        type="button"
+                        className="tagg tagg-knapp"
+                        onClick={() => setRoll(r.ansvar!)}
+                        title="Visa bara den här rollen"
+                      >
+                        {ANSVAR[r.ansvar] ?? r.ansvar}
+                      </button>
+                    )}
                     {r.karna && <span className="tagg">Variant</span>}
                     {game && <span className="small">{STATUS[fallStatus(game, r.caseId)]}</span>}
                     <StartKnapp game={game} rad={r} goto={goto} dispatch={dispatch} kompakt />
@@ -367,16 +405,26 @@ export function KursSida({
         >
           Kurser och fall
         </a>{" "}
-        · {s?.label ?? "Utan bedömning"}
+        · {rad.skill && s ? <a href={kursLank("fardighet", rad.skill)}>{s.label}</a> : "Utan bedömning"}
       </p>
       <div className="person-huvud">
         {rad.arena && <ArenaEmblem arena={rad.arena} storlek={56} />}
         <h2 id="kurs-titel">{rad.title}</h2>
       </div>
       <div className="kurs-rad">
-        <span className={`tagg typ-${rad.typ}`}>{TYP[rad.typ]}</span>
-        {rad.arena && <span className="tagg">{course.arenas?.[rad.arena]?.label ?? rad.arena}</span>}
-        {rad.ansvar && <span className="tagg">{ANSVAR[rad.ansvar] ?? rad.ansvar}</span>}
+        <a className={`tagg typ-${rad.typ}`} href={kursLank("typ", rad.typ)}>
+          {TYP[rad.typ]}
+        </a>
+        {rad.arena && (
+          <a className="tagg" href={kursLank("arena", rad.arena)}>
+            {course.arenas?.[rad.arena]?.label ?? rad.arena}
+          </a>
+        )}
+        {rad.ansvar && (
+          <a className="tagg" href={kursLank("roll", rad.ansvar)}>
+            {ANSVAR[rad.ansvar] ?? rad.ansvar}
+          </a>
+        )}
         <span className="tagg">Cirka {minuter} minuter</span>
         {game && <span className="small">{STATUS[fallStatus(game, id)]}</span>}
       </div>
@@ -400,9 +448,12 @@ export function KursSida({
           <h3>Svårighet och förkunskaper</h3>
           <p>
             {niva ? `Nivå ${niva.nr} i kompetensmodellen: ${niva.namn}. ` : ""}
-            {efter
-              ? `Bygger på ${course.cases?.[efter]?.title ?? efter}, som behöver vara spelat först.`
-              : ""}
+            {efter && (
+              <>
+                Bygger på <a href={`#kurs-${efter}`}>{course.cases?.[efter]?.title ?? efter}</a>, som behöver
+                vara spelat först.
+              </>
+            )}
             {rad.typ === "prov" ? " Ett prov räknas som prov första gången du spelar det." : ""}
           </p>
         </>

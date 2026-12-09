@@ -62,7 +62,10 @@ export function KategoriStaplar({ game }: { game: Game }) {
             <span aria-hidden="true" className="ikon">
               {ikon[s.status]}
             </span>{" "}
-            <strong>{s.skill.label}</strong> · {STATUS[s.status].label}
+            <a href={`#kurser-fardighet-${s.skill.id}`}>
+              <strong>{s.skill.label}</strong>
+            </a>{" "}
+            · {STATUS[s.status].label}
             {s.skill.niva && (
               <span className="small">
                 {" "}

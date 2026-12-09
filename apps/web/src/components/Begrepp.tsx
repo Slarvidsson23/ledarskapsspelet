@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { BEGREPP_KATEGORIER, begrepp, begreppMedId } from "@ledarskapsspelet/content";
 import { EvidensLiten } from "./EvidensLiten.tsx";
-import { AktivaFilter, Tagg, kategoriFarg } from "./Tagg.tsx";
+import { AktivaFilter, Tagg, kategoriFarg, registerLank } from "./Tagg.tsx";
 
 export function BegreppBank() {
   const [q, setQ] = useState("");
@@ -88,7 +88,14 @@ export function BegreppSida({ id, goto }: { id: string; goto: (hash: string) => 
   return (
     <article className="rum begrepp-sida" aria-labelledby="begrepp-sida-titel">
       <p className="small">
-        <a href="#begrepp">Begreppen</a> · <Tagg farg={kategoriFarg(b.kategori)}>{b.kategori}</Tagg>
+        <a href="#begrepp">Begreppen</a> ·{" "}
+        <Tagg
+          farg={kategoriFarg(b.kategori)}
+          href={registerLank("kategori", b.kategori)}
+          title="Alla begrepp i kategorin"
+        >
+          {b.kategori}
+        </Tagg>
       </p>
       <h1 id="begrepp-sida-titel">{b.term}</h1>
       <p className="lead">{b.kort}</p>

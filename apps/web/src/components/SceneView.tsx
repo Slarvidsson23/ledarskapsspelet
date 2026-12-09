@@ -14,6 +14,7 @@ import {
 import { course, tips, vardagsfraga } from "@ledarskapsspelet/content";
 import { Composer } from "./Composer.tsx";
 import { Besked } from "./Panels.tsx";
+import { Portratt } from "./Bild.tsx";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
 import { senasteLedarsyfte } from "./Ledarsyfte.tsx";
@@ -46,6 +47,10 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
   const story = useRef<HTMLDivElement>(null);
   const [sakerhet, setSakerhet] = useState<number | undefined>(undefined);
   const seen = useRef<{ scene: string; count: number }>({ scene: "", count: 0 });
+  // Var den nya texten börjar efter ett val i samma scen, så att den kan märkas ut. Null: ingen ny text i scenen.
+  const [nyFran, setNyFran] = useState<number | null>(null);
+  const [nyScen, setNyScen] = useState(false);
+  const valMarke = useRef<HTMLParagraphElement>(null);
   // På smal skärm visas en sida i taget: texten först, sedan läget och valen. Bladet vänds med en knapp.
   const [sida, setSida] = useState<"v" | "h">("v");
   const sidaRef = useRef<"v" | "h">("v");
@@ -87,13 +92,21 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
     setError(null);
     const prev = seen.current;
     const count = v.paragraphs.length;
+    const sammaScen = prev.scene === v.sceneId && count > prev.count;
+    setNyFran(sammaScen ? prev.count : null);
+    // En ny scen efter ett val i spelet (inte första gången sidan visas) märks ut med valet överst.
+    setNyScen(!sammaScen && prev.scene !== "" && prev.scene !== v.sceneId);
     const fokus = () => {
-      if (prev.scene === v.sceneId && count > prev.count) {
-        const el = story.current?.children.item(prev.count) as HTMLElement | null;
-        el?.focus();
-        el?.scrollIntoView?.({ block: "center" });
+      if (sammaScen) {
+        // Märket med valet står före den nya texten. Läsaren hamnar där, med valet överst i bild.
+        const el = (valMarke.current ?? story.current?.children.item(prev.count)) as HTMLElement | null;
+        el?.scrollIntoView?.({ block: "start", behavior: "smooth" });
+        el?.focus({ preventScroll: true });
       } else {
-        heading.current?.focus();
+        // Ny scen: till början av sidan, också på bred skärm där valen står längst ner.
+        const topp = document.getElementById("scene-top") ?? heading.current;
+        topp?.scrollIntoView?.({ block: "start" });
+        heading.current?.focus({ preventScroll: true });
       }
     };
     // Efter ett val visas texten igen. Var valsidan uppe väntar fokus tills texten syns.
@@ -221,30 +234,53 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
   const antalVagar = huvud.length + v.compose.length;
   const uppslag = !v.knot && !v.finished;
 
+  const senasteVal = [...game.state.log].reverse().find((l) => l.kind === "val" && !l.ersatt);
+  const ny = (i: number) => (nyFran !== null && i >= nyFran ? " ny" : "");
   const berattelse = (
-    <div className="story" aria-live="polite" ref={story}>
-      {v.paragraphs.map((p, i) =>
-        p.who ? (
-          <p key={i} className="line" tabIndex={-1}>
-            <span className="who">
-              {p.name}
-              {fotnot(p.who)}
-            </span>
-            <span className="said">{p.text}</span>
+    <div className={nyScen ? "story ny-scen" : "story"} aria-live="polite" ref={story}>
+      {v.paragraphs.map((p, i) => [
+        nyFran !== null && i === nyFran && senasteVal ? (
+          <p key={`val-${i}`} className="ditt-val" ref={valMarke} tabIndex={-1}>
+            <span className="kicker">Ditt val</span> {senasteVal.text}
           </p>
+        ) : null,
+        p.who ? (
+          <div key={i} className={`line${ny(i)}`} tabIndex={-1} data-who={p.who}>
+            <span className="who">
+              <Portratt id={p.who} namn={p.name ?? ""} storlek={34} />
+              <span className="who-namn">
+                {p.name}
+                {fotnot(p.who)}
+              </span>
+            </span>
+            <p className="said">{p.text}</p>
+          </div>
         ) : p.kind === "notis" ? (
-          <p key={i} className="notis" tabIndex={-1}>
+          <p key={i} className={`notis${ny(i)}`} tabIndex={-1}>
             {p.text}
           </p>
         ) : p.kind === "tanke" ? (
-          <p key={i} className="tanke" tabIndex={-1}>
+          <p key={i} className={`tanke${ny(i)}`} tabIndex={-1}>
             {p.text}
           </p>
         ) : (
-          <p key={i} className="narr" tabIndex={-1}>
+          <p key={i} className={`narr${ny(i)}`} tabIndex={-1}>
             {uppslag ? medFotnoter(p.text) : p.text}
           </p>
         ),
+      ])}
+      {nyFran !== null && !v.knot && !v.finished && (
+        <p className="vidare-valen">
+          <a
+            href="#valen"
+            onClick={(e) => {
+              e.preventDefault();
+              tillValen();
+            }}
+          >
+            Vidare till valen →
+          </a>
+        </p>
       )}
     </div>
   );
@@ -492,10 +528,15 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
             <a href="#begrepp">Begreppen</a>
           </nav>
         )}
-        <header className="scene-head">
+        <header className="scene-head" id="scene-top">
           <div className="scene-meta">
             {uppslag && course.cases?.[v.caseId] && (
-              <span className="fall-namn">{course.cases[v.caseId]!.title} ·</span>
+              <span className="fall-namn">
+                <a href={`#kurs-${v.caseId}`} title="Om fallet">
+                  {course.cases[v.caseId]!.title}
+                </a>{" "}
+                ·
+              </span>
             )}
             <span className="clock">{v.clock}</span>
             <span className={`badge mode-${v.mode === "prov" && v.attempt > 1 ? "ovning" : v.mode}`}>
@@ -551,6 +592,11 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
           </h2>
         </header>
 
+        {!v.knot && nyScen && senasteVal && senasteVal.scene !== v.sceneId && (
+          <p className="ditt-val forra">
+            <span className="kicker">Ditt val</span> {senasteVal.text}
+          </p>
+        )}
         {!v.knot && berattelse}
 
         {v.hint && (
@@ -848,7 +894,11 @@ function NyaMedaljer({ game }: { game: Game }) {
       {nya.map((m) => (
         <p key={m.id} className="medalj-besked">
           <span aria-hidden="true">🏅 </span>
-          Ny medalj: <strong>{m.label}</strong>. {m.text}
+          Ny medalj:{" "}
+          <a href={`#medalj-${m.id}`}>
+            <strong>{m.label}</strong>
+          </a>
+          . {m.text}
         </p>
       ))}
       <p className="small">

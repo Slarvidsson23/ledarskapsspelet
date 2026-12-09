@@ -22,3 +22,13 @@ export interface EvidensText {
   /** De viktigaste referenserna. */
   referenser: string[];
 }
+
+/** Fördjupning: mer om hur forskningen gjorts, hur det kan se ut i praktiken och var gränserna går. */
+export interface Fordjupning {
+  /** Hur forskningen har gjorts: vilka slags studier, och vad det betyder för hur säkert det är. */
+  studier: string;
+  /** Hur det kan se ut i praktiken, mer utförligt än exemplet. */
+  praktik: string;
+  /** Var gränserna går: när det inte gäller, och vad det inte säger. */
+  granser: string;
+}
