@@ -1,0 +1,185 @@
+// Poäng och topplista i Ex libris. Poängen ger en graderad bild av framgång: valen ger 3, 1 eller 0 per
+// kriterium, engagemang ger tillägg. Spelaren ser sina egna poäng direkt (samma motor som servern). I molnläget
+// kan hon välja att synas på topplistan med ett alias; listan rangordnar utveckling, inte nivå.
+import { useCallback, useEffect, useState } from "react";
+import { poang, POANGREGLER, type Game } from "@ledarskapsspelet/engine";
+import { course } from "@ledarskapsspelet/content";
+import { poangregler } from "@ledarskapsspelet/ramverk";
+import type { Konto, KontoLage, Profil, Topplista } from "../lib/konto.ts";
+
+const tecken = (n: number) => (n > 0 ? `+${n.toLocaleString("sv-SE")}` : n.toLocaleString("sv-SE"));
+
+export function PoangKort({
+  game,
+  konto,
+  lage,
+  sattProfil,
+}: {
+  game: Game;
+  konto: Konto;
+  lage: KontoLage;
+  sattProfil: (p: Profil) => void;
+}) {
+  const p = poang(course, game.state);
+  const max = POANGREGLER.niva.visat;
+  return (
+    <section className="g-kort poang" aria-labelledby="poang-titel">
+      <h2 id="poang-titel">Poäng</h2>
+      <p className="poang-total">
+        <strong>{p.total}</strong> poäng
+        <span className="small">
+          {" "}
+          · {p.val} för valen, {p.engagemang} för engagemanget · {p.fall} fall
+        </span>
+      </p>
+      <p className="small">
+        Poängen räknas ur hur du läste läget i valen, aldrig ur hur berättelsen slutade. Varje fall räknas en
+        gång, med ditt senaste försök. Poängen påverkar inte intyg eller diplom.
+      </p>
+      {p.kurva.length > 0 && (
+        <>
+          <h3>Försök för försök</h3>
+          <p className="small">
+            Snittet per kriterium i varje försök, från 0 till {max}.{" "}
+            {p.utveckling === null
+              ? `Utvecklingen räknas från ${POANGREGLER.utvecklingMin} försök.`
+              : `Din utveckling: ${tecken(p.utveckling)} (de tre senaste mot de tre första).`}
+          </p>
+          <ol className="poang-kurva">
+            {p.kurva.map((k) => (
+              <li key={`${k.case}-${k.attempt}-${k.seq}`}>
+                <span className="namn">
+                  {course.cases?.[k.case]?.title ?? k.case}
+                  {k.attempt > 1 && <span className="small"> · omtag {k.attempt - 1}</span>}
+                </span>
+                <span className="stapel-bakgrund" aria-hidden="true">
+                  <span className="stapel" style={{ width: `${(k.snitt / max) * 100}%` }} />
+                </span>
+                <span className="varde">{k.snitt.toLocaleString("sv-SE", { maximumFractionDigits: 1 })}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+      <details>
+        <summary>Så räknas poängen</summary>
+        <ul className="small">
+          {poangregler.map((r) => (
+            <li key={r}>{r}</li>
+          ))}
+        </ul>
+      </details>
+      {lage.kind === "moln" ? (
+        <ToppListan konto={konto} profil={lage.profil} sattProfil={sattProfil} />
+      ) : (
+        lage.kind === "lokal" && (
+          <p className="small">Topplistan finns i molnläget. Här ser du bara dina egna poäng.</p>
+        )
+      )}
+    </section>
+  );
+}
+
+function ToppListan({
+  konto,
+  profil,
+  sattProfil,
+}: {
+  konto: Konto;
+  profil: Profil | null;
+  sattProfil: (p: Profil) => void;
+}) {
+  const [alias, setAlias] = useState(profil?.alias ?? "");
+  const [lista, setLista] = useState<Topplista | null>(null);
+  const [besked, setBesked] = useState<{ text: string; fel: boolean } | null>(null);
+  const med = Boolean(profil?.topplista);
+  useEffect(() => setAlias(profil?.alias ?? ""), [profil?.alias]);
+
+  const hamta = useCallback(async () => {
+    try {
+      // Servern räknar om poängen ur loggen innan listan läses.
+      await konto.anropa("konto/poang", {});
+      setLista(await konto.anropa<Topplista>("konto/topplista", {}));
+    } catch (e) {
+      setBesked({ text: e instanceof Error ? e.message : String(e), fel: true });
+    }
+  }, [konto]);
+  useEffect(() => void hamta(), [hamta]);
+
+  const spara = async (andring: Parameters<Konto["sparaProfil"]>[0], ok: string) => {
+    try {
+      sattProfil(await konto.sparaProfil(andring));
+      setBesked({ text: ok, fel: false });
+      await hamta();
+    } catch (e) {
+      setBesked({ text: e instanceof Error ? e.message : String(e), fel: true });
+    }
+  };
+
+  return (
+    <div className="topplista">
+      <h3>Topplistan</h3>
+      <p className="small">
+        Frivillig. Listan rangordnar utveckling, alltså hur mycket du förbättrat dig, inte hur högt du ligger.
+        Där syns bara ditt alias och dina poäng, inte namn, e-post eller grupp.
+      </p>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void spara(
+            med ? { topplista: false } : { alias, topplista: true },
+            med ? "Du syns inte längre på topplistan." : "Du syns nu på topplistan.",
+          );
+        }}
+      >
+        <label className="falt">
+          <span>Alias (2–24 tecken)</span>
+          <input
+            value={alias}
+            maxLength={24}
+            disabled={med}
+            onChange={(e) => setAlias(e.target.value)}
+            autoComplete="off"
+          />
+        </label>
+        <button className="btn ghost small" disabled={!med && alias.trim().length < 2}>
+          {med ? "Sluta synas" : "Synas på topplistan"}
+        </button>
+      </form>
+      {besked && <p role={besked.fel ? "alert" : "status"}>{besked.text}</p>}
+      {lista && lista.rader.length > 0 ? (
+        <table className="topplista-tabell">
+          <caption className="small">
+            {lista.antal} spelare på listan
+            {lista.din_plats ? ` · du är nummer ${lista.din_plats}` : ""}
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Plats</th>
+              <th scope="col">Alias</th>
+              <th scope="col">Utveckling</th>
+              <th scope="col">Poäng</th>
+              <th scope="col">Fall</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lista.rader.map((r) => (
+              <tr key={r.plats} className={r.du ? "du" : undefined} aria-current={r.du ? "true" : undefined}>
+                <td>{r.plats}</td>
+                <td>
+                  {r.alias}
+                  {r.du && <span className="small"> (du)</span>}
+                </td>
+                <td>{r.utveckling === null ? "–" : tecken(Number(r.utveckling))}</td>
+                <td>{r.total}</td>
+                <td>{r.fall}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        lista && <p className="small">Ingen har valt att synas på listan än.</p>
+      )}
+    </div>
+  );
+}

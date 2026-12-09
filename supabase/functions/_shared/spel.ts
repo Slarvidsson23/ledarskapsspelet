@@ -2,6 +2,7 @@
 // Samma motor och samma innehåll som i webbläsaren. Testas med deno test.
 import {
   EngineError,
+  poang,
   replay,
   sceneOf,
   step,
@@ -205,4 +206,17 @@ export function ratingItem(
     criteria: keys.map((key) => ({ key, label: crit(key)?.label ?? key, lookFor: crit(key)?.lookFor ?? "" })),
     engine_levels: engine,
   };
+}
+
+/** Poängen ur spelarens egen logg, räknade av servern. Null om loggen inte går att spela om. */
+export function poangForLogg(
+  course: Course,
+  events: GameEvent[],
+): { val: number; engagemang: number; total: number; utveckling: number | null; fall: number } | null {
+  try {
+    const p = poang(course, replay(course, events).state);
+    return { val: p.val, engagemang: p.engagemang, total: p.total, utveckling: p.utveckling, fall: p.fall };
+  } catch {
+    return null;
+  }
 }

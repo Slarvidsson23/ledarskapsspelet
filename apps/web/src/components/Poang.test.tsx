@@ -1,0 +1,52 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { replay } from "@ledarskapsspelet/engine";
+import { course } from "@ledarskapsspelet/content";
+import { PoangKort } from "./Poang.tsx";
+import { lokaltKonto, type Konto, type KontoLage, type Profil } from "../lib/konto.ts";
+
+afterEach(cleanup);
+
+const game = replay(course, []);
+const profil: Profil = { visningsnamn: null, samtycke: null, grupp: null, alias: null, topplista: false };
+const moln: KontoLage = {
+  kind: "moln",
+  userId: "u1",
+  email: null,
+  vantar: null,
+  anonym: true,
+  profil,
+  admin: false,
+};
+
+describe("poängen", () => {
+  it("i lokalt läge visas bara de egna poängen", () => {
+    render(<PoangKort game={game} konto={lokaltKonto} lage={{ kind: "lokal" }} sattProfil={() => {}} />);
+    expect(screen.getByRole("heading", { name: "Poäng" })).toBeTruthy();
+    expect(screen.getByText(/aldrig ur hur berättelsen slutade/)).toBeTruthy();
+    expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  it("i molnläget väljer spelaren att synas med ett alias och ser sin rad", async () => {
+    const user = userEvent.setup();
+    const anropa = vi.fn(async (path: string) =>
+      path === "konto/topplista"
+        ? {
+            rader: [{ plats: 1, alias: "Älgen", utveckling: 0.5, total: 30, fall: 5, du: true }],
+            antal: 1,
+            din_plats: 1,
+          }
+        : { poang: null },
+    );
+    const sparaProfil = vi.fn(async (a: Record<string, unknown>) => ({ ...profil, ...a }) as Profil);
+    const konto: Konto = { ...lokaltKonto, kind: "moln", anropa: anropa as Konto["anropa"], sparaProfil };
+    render(<PoangKort game={game} konto={konto} lage={moln} sattProfil={() => {}} />);
+    await user.type(screen.getByLabelText(/Alias/), "Älgen");
+    await user.click(screen.getByRole("button", { name: "Synas på topplistan" }));
+    expect(sparaProfil).toHaveBeenCalledWith({ alias: "Älgen", topplista: true });
+    expect(anropa).toHaveBeenCalledWith("konto/poang", {});
+    expect(await screen.findByText("(du)")).toBeTruthy();
+    expect(screen.getByText(/du är nummer 1/)).toBeTruthy();
+  });
+});

@@ -6,7 +6,7 @@ function assert(v: unknown): asserts v {
 }
 import { course } from "@ledarskapsspelet/content";
 import { type GameEvent, replay, view } from "@ledarskapsspelet/engine";
-import { kanFlyttas, sanitize, tryStep } from "./spel.ts";
+import { kanFlyttas, poangForLogg, sanitize, tryStep } from "./spel.ts";
 
 Deno.test("sanitize tar bort okända fält och avvisar konstiga värden", () => {
   assertEquals(sanitize({ kind: "choose", seq: 0, choice: "fraga", extra: "x" }), {
@@ -179,4 +179,12 @@ Deno.test("säkerhet och experiment tas emot inom gränserna", () => {
     klar: true,
   });
   assertEquals(sanitize({ kind: "experiment", seq: 2, id: "x-r2", steg: ["ja"] }), null);
+});
+
+Deno.test("servern räknar poängen ur loggen och avvisar en logg som inte går att spela om", () => {
+  const tom = poangForLogg(course, []);
+  ok(tom);
+  assertEquals(tom.total, tom.val + tom.engagemang);
+  assertEquals(tom.utveckling, null);
+  assertEquals(poangForLogg(course, [{ kind: "choose", seq: 7, choice: "finns-inte" } as GameEvent]), null);
 });

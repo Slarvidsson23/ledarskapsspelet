@@ -7,6 +7,7 @@ import { lokaltKonto, molnKonto, useKonto, type Konto } from "./lib/konto.ts";
 import { klickMal, skapaSparare, skarmklass } from "./lib/spar.ts";
 import { lasTema } from "./lib/tema.ts";
 import { KontoKort, SamtyckeFraga } from "./components/Konto.tsx";
+import { PoangKort } from "./components/Poang.tsx";
 import { SceneView } from "./components/SceneView.tsx";
 import { About, Retro, Sidebar } from "./components/Panels.tsx";
 import { MinneVy } from "./components/Minne.tsx";
@@ -482,7 +483,10 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
                   dispatch={dispatch}
                   goto={goto}
                   konto={
-                    <KontoKort konto={konto} lage={lage} uppdatera={uppdatera} sattProfil={sattProfil} />
+                    <>
+                      <PoangKort game={status.game} konto={konto} lage={lage} sattProfil={sattProfil} />
+                      <KontoKort konto={konto} lage={lage} uppdatera={uppdatera} sattProfil={sattProfil} />
+                    </>
                   }
                   omgangen={
                     <div className="row">

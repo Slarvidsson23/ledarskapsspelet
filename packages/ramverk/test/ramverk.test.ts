@@ -139,6 +139,13 @@ describe("spelstrukturen", () => {
     expect(post("T05")).toBeDefined();
     expect(post("T28")?.klass).toBe("V");
   });
+
+  it("poängreglerna stämmer med motorns regler och säger att utfall inte ger poäng", async () => {
+    const { poangregler, medaljregler } = await import("../src/spelstruktur.ts");
+    expect(poangregler.some((r) => r.includes("aldrig ur utfallet"))).toBe(true);
+    expect(poangregler.some((r) => r.includes("diplom"))).toBe(true);
+    expect(medaljregler.some((r) => r.includes("Topplistan är frivillig"))).toBe(true);
+  });
 });
 
 describe("karaktärsdjup", () => {

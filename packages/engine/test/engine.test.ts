@@ -16,6 +16,8 @@ import {
   medalFacts,
   minne,
   paverkan,
+  poang,
+  POANGREGLER,
   personHistorik,
   svarighetFor,
   bidrag,
@@ -836,5 +838,42 @@ describe("vägkartan", () => {
       ["hall", "okand"],
       ["dröj", "din"],
     ]);
+  });
+});
+
+describe("poäng", () => {
+  const efter = (g: ReturnType<typeof replay>, ...val: string[]) => {
+    for (const v of val) g = step(meta, g, choose(g.state.seq, v));
+    return g;
+  };
+
+  it("valen ger graderade poäng, och totalen är valen plus engagemanget", () => {
+    const p = poang(meta, replay(meta, godkandVag).state);
+    expect(p.val).toBeGreaterThan(0);
+    expect(p.total).toBe(p.val + p.engagemang);
+    expect(p.fall).toBeGreaterThanOrEqual(2);
+    const sämre = poang(meta, replay(meta, [...godkandVag.slice(0, 5), choose(5, "daligt")]).state);
+    expect(sämre.val).toBeLessThan(p.val);
+  });
+
+  it("ett omtag ger inga nya poäng för valen: det senaste försöket räknas, också när det gick sämre", () => {
+    const g = replay(meta, godkandVag);
+    const fore = poang(meta, g.state).val;
+    expect(poang(meta, efter(g, "om-P1", "ok").state).val).toBe(fore);
+    expect(poang(meta, efter(g, "om-P1", "daligt").state).val).toBeLessThan(fore);
+  });
+
+  it("utvecklingen kräver tillräckligt många försök och jämför början med slutet", () => {
+    const g = replay(meta, godkandVag);
+    expect(poang(meta, g.state).utveckling).toBeNull();
+    const kurva = poang(meta, efter(g, "om-P1", "daligt", "om-P1", "ok").state).kurva;
+    expect(kurva.length).toBeGreaterThanOrEqual(3);
+    expect(kurva.every((k) => k.snitt >= 0 && k.snitt <= POANGREGLER.niva.visat)).toBe(true);
+  });
+
+  it("poängen bygger bara på valen och på vad spelaren gjort, inte på förtroende eller flaggor", () => {
+    const a = replay(meta, godkandVag).state;
+    const b = { ...a, trust: { lin: -5 }, flags: { ...a.flags, nagot: true } };
+    expect(poang(meta, b)).toEqual(poang(meta, a));
   });
 });

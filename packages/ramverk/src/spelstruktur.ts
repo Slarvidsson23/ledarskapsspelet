@@ -200,9 +200,24 @@ export const medaljsorter: Record<MedaljSort, string> = {
 export const medaljregler = [
   "En medalj ges för något spelaren gjorde, aldrig för hur berättelsen slutade eller hur ett val bedömdes.",
   "Medaljer räknas inte mot diplom, och diplom delas inte ut som medaljer.",
-  "Inga topplistor eller jämförelser med andra spelare.",
+  "Topplistan är frivillig och visar bara ett alias som spelaren valt. Den rangordnar utveckling, inte nivå.",
   "Medaljen beskrivs i efterhand som en iakttagelse (”Du läste tre källor”), inte som ett mål att jaga.",
   "Ett sidouppdrag ger medaljen när det är genomfört, oavsett om relationen blev bättre.",
+];
+
+/**
+ * Poängen ger en graderad bild av framgång i stället för godkänt eller inte. De räknas ur valen (hur väl
+ * spelaren läste läget, inte hur berättelsen slutade) och ur engagemang. Topplistan jämför utveckling, så att
+ * den som börjar svagt kan ligga först. Grund: T27 (väntade belöningar för prestation kan tränga undan den
+ * inre motivationen) och T05 (spelifiering verkar bäst när tävling kombineras med samarbete och berättelse).
+ */
+export const poangregler = [
+  "Ett val ger 3 poäng per kriterium när det visar förmågan, 1 när det visar den delvis och 0 annars. Ett val med ledtråd ger en poäng mindre.",
+  "Poängen läses ur valet, aldrig ur utfallet. Ett lyckligt slut ger inga poäng.",
+  "Varje fall räknas en gång: det senaste försöket gäller. Ett omtag kan höja eller sänka poängen men aldrig ge dubbelt.",
+  "Engagemang ger poäng: en reflektion 1, en ny arena 2, ett läst kort 1 (högst 20), ett genomfört sidouppdrag 2.",
+  "Utvecklingen är snittet i de tre senaste försöken minus snittet i de tre första, och räknas från fyra försök.",
+  "Poängen räknas av spelservern ur spelarens egen logg. De påverkar inte intyg eller diplom.",
 ];
 
 // ———————————————————————————————————————————— Kunskapslagret

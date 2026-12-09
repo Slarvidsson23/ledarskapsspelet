@@ -4254,3 +4254,53 @@ button.tg:hover {
 .referenser a {
   word-break: break-all;
 }
+
+/* Poäng och topplista */
+.poang-total strong {
+  font-size: 1.8rem;
+}
+.poang-kurva {
+  list-style: none;
+  margin: 0.5rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.poang-kurva li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(6rem, 14rem) 2.5rem;
+  gap: 0.6rem;
+  align-items: center;
+}
+.poang-kurva .stapel-bakgrund {
+  height: 0.6rem;
+  background: var(--none-soft);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.poang-kurva .stapel {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 4px;
+}
+.poang-kurva .varde {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.topplista-tabell {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+.topplista-tabell th,
+.topplista-tabell td {
+  text-align: left;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.1));
+}
+.topplista-tabell tr.du {
+  font-weight: 600;
+  background: var(--accent-soft, rgba(0, 0, 0, 0.04));
+}

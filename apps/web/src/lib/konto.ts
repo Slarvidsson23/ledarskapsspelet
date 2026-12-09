@@ -8,6 +8,31 @@ export interface Profil {
   visningsnamn: string | null;
   samtycke: boolean | null;
   grupp: { namn: string; kod: string } | null;
+  /** Alias på topplistan. Inget annat om spelaren visas där. */
+  alias?: string | null;
+  topplista?: boolean;
+}
+
+/** Poängen som spelservern räknat ur spelarens logg. */
+export interface ServerPoang {
+  val: number;
+  engagemang: number;
+  total: number;
+  utveckling: number | null;
+  fall: number;
+}
+
+export interface Topplista {
+  rader: {
+    plats: number;
+    alias: string;
+    utveckling: number | null;
+    total: number;
+    fall: number;
+    du: boolean;
+  }[];
+  antal: number;
+  din_plats: number | null;
 }
 
 export type KontoLage =
@@ -28,7 +53,13 @@ export interface Konto {
   readonly kind: "lokal" | "moln";
   lage(): Promise<KontoLage>;
   sparaProfil(
-    andring: Partial<{ visningsnamn: string; gruppkod: string; samtycke: boolean }>,
+    andring: Partial<{
+      visningsnamn: string;
+      gruppkod: string;
+      samtycke: boolean;
+      alias: string;
+      topplista: boolean;
+    }>,
   ): Promise<Profil>;
   /** Gäst: koppla e-post till gästkontot. Ett mejl med kod och länk skickas. */
   kopplaEpost(email: string): Promise<"skickat" | "finns">;

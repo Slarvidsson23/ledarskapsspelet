@@ -2,11 +2,17 @@
 // sparar sin profil med e-post.
 //   POST /konto/profil        {}                                        → { profil }
 //   POST /konto/profil/spara  { visningsnamn?, gruppkod?, samtycke? }   → { profil }
+//   POST /konto/profil/spara  { alias?, topplista? }                    → { profil }
+//   POST /konto/poang         {}   → { poang }  räknas ur spelarens senaste omgång och sparas
+//   POST /konto/topplista     {}   → { rader: [{ plats, alias, utveckling, total, fall, du }], antal, din_plats }
 //   POST /konto/spar          { session, rader: [{ kind, target?, scene?, ms?, at? }] } → { sparade }
 import { corsHeaders, json, problem, readJson, subpath } from "../_shared/http.ts";
 import { dbError, requireUser, serviceClient } from "../_shared/supabase.ts";
+import { poangForLogg } from "../_shared/spel.ts";
+import { CONTENT_VERSION, course } from "@ledarskapsspelet/content";
+import type { GameEvent } from "@ledarskapsspelet/engine";
 
-const FALT = ["visningsnamn", "gruppkod", "samtycke"] as const;
+const FALT = ["visningsnamn", "gruppkod", "samtycke", "alias", "topplista"] as const;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -37,13 +43,62 @@ Deno.serve(async (req) => {
       return problem("BAD_REQUEST", "Ogiltig gruppkod.");
     if ("samtycke" in andring && typeof andring.samtycke !== "boolean")
       return problem("BAD_REQUEST", "Samtycket är ja eller nej.");
+    if ("alias" in andring && andring.alias !== null && typeof andring.alias !== "string")
+      return problem("BAD_REQUEST", "Ogiltigt alias.");
+    if ("topplista" in andring && typeof andring.topplista !== "boolean")
+      return problem("BAD_REQUEST", "Topplistan är ja eller nej.");
     const { data, error } = await db.rpc("spara_profil", { p_user: user, p_andring: andring });
     if (error) {
       if ((error.message ?? "").includes("NOT_FOUND"))
         return problem("NOT_FOUND", "Gruppkoden finns inte. Kontrollera stavningen.");
+      if ((error.message ?? "").includes("ALIAS_TAKEN"))
+        return problem("CONFLICT", "Aliaset är upptaget. Välj ett annat.");
+      if ((error.message ?? "").includes("ALIAS_REQUIRED"))
+        return problem("BAD_REQUEST", "Välj ett alias först.");
+      if ((error.message ?? "").includes("INVALID"))
+        return problem(
+          "BAD_REQUEST",
+          "Aliaset får vara 2–24 tecken: bokstäver, siffror, mellanslag och bindestreck.",
+        );
       return dbError(error);
     }
     return json({ profil: data });
+  }
+
+  if (path === "/poang") {
+    // Poängen räknas här, ur händelserna i databasen. Klienten skickar inga poäng.
+    const { data: pt, error: e0 } = await db
+      .from("playthrough")
+      .select("id")
+      .eq("user_id", user)
+      .eq("course_id", course.id)
+      .eq("content_version", CONTENT_VERSION)
+      .neq("status", "abandoned")
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (e0) return dbError(e0);
+    if (!pt) return json({ poang: null });
+    const { data: rows, error: e1 } = await db
+      .from("playthrough_event")
+      .select("seq, event")
+      .eq("playthrough_id", pt.id)
+      .order("seq");
+    if (e1) return dbError(e1);
+    const p = poangForLogg(
+      course,
+      (rows ?? []).map((r) => r.event as GameEvent),
+    );
+    if (!p) return problem("CONFLICT", "Omgången gick inte att räkna.");
+    const { error: e2 } = await db.rpc("spara_poang", { p_user: user, p_poang: p });
+    if (e2) return dbError(e2);
+    return json({ poang: p });
+  }
+
+  if (path === "/topplista") {
+    const { data, error } = await db.rpc("las_topplista", { p_user: user });
+    if (error) return dbError(error);
+    return json(data);
   }
 
   if (path === "/spar") {

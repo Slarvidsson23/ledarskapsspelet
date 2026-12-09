@@ -19,6 +19,8 @@ Läs README.md först. Designdokumenten är källan när koden och dokumenten sk
   `src/gen` för hand.
 - **Medaljer får aldrig bero på utfall** och räknas inte mot diplom. Kort hänvisar till forskningsregistret, och
   citat visas bara när de är kontrollerade mot primärkällan.
+- **Poäng räknas ur valen och engagemanget, aldrig ur utfall**, och bara av spelservern ur loggen. Topplistan är
+  frivillig, visar bara alias och rangordnar utveckling (`poangregler` i `packages/ramverk`).
 - **Svenska** i allt spelaren ser. Repliker med citattecken ” ”. Inga verkliga personer i fallen.
 - Inga hemligheter i repot. Bara `.env.example` checkas in.
 
