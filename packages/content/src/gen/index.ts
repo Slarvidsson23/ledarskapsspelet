@@ -49,6 +49,7 @@ import { fall_tom_lista_kvarnbacka } from "./fall_tom_lista_kvarnbacka.ts";
 import { fall_traningsplanen_variant_md } from "./fall_traningsplanen_variant_md.ts";
 import { fall_truckarna_igen_variant_md } from "./fall_truckarna_igen_variant_md.ts";
 import { fall_tva_saker } from "./fall_tva_saker.ts";
+import { fall_tva_tider } from "./fall_tva_tider.ts";
 import { fall_utskicken } from "./fall_utskicken.ts";
 import { fall_varen } from "./fall_varen.ts";
 import { fall_veras_manad } from "./fall_veras_manad.ts";
@@ -104,6 +105,7 @@ export const filer: FallFil[] = [
   fall_traningsplanen_variant_md,
   fall_truckarna_igen_variant_md,
   fall_tva_saker,
+  fall_tva_tider,
   fall_utskicken,
   fall_varen,
   fall_veras_manad,
