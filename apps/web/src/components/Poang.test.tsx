@@ -49,4 +49,19 @@ describe("poängen", () => {
     expect(await screen.findByText("(du)")).toBeTruthy();
     expect(screen.getByText(/du är nummer 1/)).toBeTruthy();
   });
+
+  it("den som är med i en testgrupp kan byta till gruppens lista", async () => {
+    const user = userEvent.setup();
+    const anropa = vi.fn(async (path: string, body: Record<string, unknown>) =>
+      path === "konto/topplista"
+        ? { rader: [], antal: 0, din_plats: null, grupp: body.grupp ? "Pilot höst" : null }
+        : { poang: null },
+    );
+    const konto: Konto = { ...lokaltKonto, kind: "moln", anropa: anropa as Konto["anropa"] };
+    const iGrupp: KontoLage = { ...moln, profil: { ...profil, grupp: { namn: "Pilot höst", kod: "HOST1" } } };
+    render(<PoangKort game={game} konto={konto} lage={iGrupp} sattProfil={() => {}} />);
+    await user.click(screen.getByRole("button", { name: "Pilot höst" }));
+    expect(anropa).toHaveBeenCalledWith("konto/topplista", { grupp: true });
+    expect(await screen.findByText("Ingen i Pilot höst har valt att synas på listan än.")).toBeTruthy();
+  });
 });

@@ -218,6 +218,7 @@ export const poangregler = [
   "Engagemang ger poäng: en reflektion 1, en ny arena 2, ett läst kort 1 (högst 20), ett genomfört sidouppdrag 2.",
   "Utvecklingen är snittet i de tre senaste försöken minus snittet i de tre första, och räknas från fyra försök.",
   "Poängen räknas av spelservern ur spelarens egen logg. De påverkar inte intyg eller diplom.",
+  "Den som är med i en testgrupp kan också se gruppens lista, med samma regler och bara alias.",
 ];
 
 // ———————————————————————————————————————————— Kunskapslagret

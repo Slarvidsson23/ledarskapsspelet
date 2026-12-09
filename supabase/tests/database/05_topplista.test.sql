@@ -1,6 +1,6 @@
 -- Poäng och topplistan: bara frivilliga syns, bara med alias, och bara spelservern når läsvägen.
 begin;
-select plan(15);
+select plan(20);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000000a1', 'a@exempel.se'),
@@ -85,6 +85,39 @@ select is(
   (select topplista from public.profil where user_id = '00000000-0000-0000-0000-0000000000a1'),
   false,
   'utan alias försvinner spelaren från topplistan'
+);
+
+-- ——— Per grupp
+
+insert into public.grupp (namn, kod) values ('Pilot höst', 'HOST1'), ('Pilot vinter', 'VINTER1');
+do $$ begin
+  perform public.spara_profil('00000000-0000-0000-0000-0000000000b1', '{"gruppkod":"HOST1","topplista":true}');
+  perform public.spara_profil('00000000-0000-0000-0000-0000000000e1', '{"gruppkod":"VINTER1"}');
+end $$;
+select is(
+  jsonb_array_length(public.las_topplista('00000000-0000-0000-0000-0000000000b1', true) -> 'rader'),
+  1,
+  'grupplistan visar bara spelare i den egna gruppen'
+);
+select is(
+  public.las_topplista('00000000-0000-0000-0000-0000000000b1', true) ->> 'grupp',
+  'Pilot höst',
+  'grupplistan säger vilken grupp den gäller'
+);
+select is(
+  jsonb_array_length(public.las_topplista('00000000-0000-0000-0000-0000000000b1') -> 'rader'),
+  2,
+  'den gemensamma listan visar alla som valt att synas'
+);
+select is(
+  jsonb_array_length(public.las_topplista('00000000-0000-0000-0000-0000000000a1', true) -> 'rader'),
+  0,
+  'den som inte är med i en grupp får en tom grupplista'
+);
+select is(
+  (select array_agg(k order by k) from jsonb_object_keys(public.las_topplista('00000000-0000-0000-0000-0000000000b1', true) #> '{rader,0}') k),
+  array['alias', 'du', 'fall', 'plats', 'total', 'utveckling'],
+  'grupplistans rader innehåller inte heller id, e-post eller grupp'
 );
 
 -- ——— Behörighet

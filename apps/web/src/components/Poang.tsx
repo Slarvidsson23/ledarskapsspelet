@@ -1,6 +1,7 @@
 // Poäng och topplista i Ex libris. Poängen ger en graderad bild av framgång: valen ger 3, 1 eller 0 per
 // kriterium, engagemang ger tillägg. Spelaren ser sina egna poäng direkt (samma motor som servern). I molnläget
-// kan hon välja att synas på topplistan med ett alias; listan rangordnar utveckling, inte nivå.
+// kan hon välja att synas på topplistan med ett alias; listan rangordnar utveckling, inte nivå. Den som är med
+// i en testgrupp kan också se gruppens lista.
 import { useCallback, useEffect, useState } from "react";
 import { poang, POANGREGLER, type Game } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
@@ -92,18 +93,20 @@ function ToppListan({
   const [alias, setAlias] = useState(profil?.alias ?? "");
   const [lista, setLista] = useState<Topplista | null>(null);
   const [besked, setBesked] = useState<{ text: string; fel: boolean } | null>(null);
+  const [grupp, setGrupp] = useState(false);
   const med = Boolean(profil?.topplista);
+  const harGrupp = Boolean(profil?.grupp);
   useEffect(() => setAlias(profil?.alias ?? ""), [profil?.alias]);
 
   const hamta = useCallback(async () => {
     try {
       // Servern räknar om poängen ur loggen innan listan läses.
       await konto.anropa("konto/poang", {});
-      setLista(await konto.anropa<Topplista>("konto/topplista", {}));
+      setLista(await konto.anropa<Topplista>("konto/topplista", { grupp: grupp && harGrupp }));
     } catch (e) {
       setBesked({ text: e instanceof Error ? e.message : String(e), fel: true });
     }
-  }, [konto]);
+  }, [konto, grupp, harGrupp]);
   useEffect(() => void hamta(), [hamta]);
 
   const spara = async (andring: Parameters<Konto["sparaProfil"]>[0], ok: string) => {
@@ -147,10 +150,28 @@ function ToppListan({
         </button>
       </form>
       {besked && <p role={besked.fel ? "alert" : "status"}>{besked.text}</p>}
+      {harGrupp && (
+        <div className="row" role="group" aria-label="Vilken lista">
+          <button
+            className={`btn small ${grupp ? "ghost" : ""}`}
+            aria-pressed={!grupp}
+            onClick={() => setGrupp(false)}
+          >
+            Alla
+          </button>
+          <button
+            className={`btn small ${grupp ? "" : "ghost"}`}
+            aria-pressed={grupp}
+            onClick={() => setGrupp(true)}
+          >
+            {profil?.grupp?.namn ?? "Min grupp"}
+          </button>
+        </div>
+      )}
       {lista && lista.rader.length > 0 ? (
         <table className="topplista-tabell">
           <caption className="small">
-            {lista.antal} spelare på listan
+            {lista.antal} spelare på listan{lista.grupp ? ` för ${lista.grupp}` : ""}
             {lista.din_plats ? ` · du är nummer ${lista.din_plats}` : ""}
           </caption>
           <thead>
@@ -178,7 +199,13 @@ function ToppListan({
           </tbody>
         </table>
       ) : (
-        lista && <p className="small">Ingen har valt att synas på listan än.</p>
+        lista && (
+          <p className="small">
+            {lista.grupp
+              ? `Ingen i ${lista.grupp} har valt att synas på listan än.`
+              : "Ingen har valt att synas på listan än."}
+          </p>
+        )
       )}
     </div>
   );

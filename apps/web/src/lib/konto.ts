@@ -33,6 +33,8 @@ export interface Topplista {
   }[];
   antal: number;
   din_plats: number | null;
+  /** Gruppens namn när listan gäller en testgrupp. */
+  grupp?: string | null;
 }
 
 export type KontoLage =

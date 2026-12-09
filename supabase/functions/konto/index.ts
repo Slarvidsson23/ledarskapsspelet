@@ -4,7 +4,7 @@
 //   POST /konto/profil/spara  { visningsnamn?, gruppkod?, samtycke? }   → { profil }
 //   POST /konto/profil/spara  { alias?, topplista? }                    → { profil }
 //   POST /konto/poang         {}   → { poang }  räknas ur spelarens senaste omgång och sparas
-//   POST /konto/topplista     {}   → { rader: [{ plats, alias, utveckling, total, fall, du }], antal, din_plats }
+//   POST /konto/topplista     { grupp? } → { rader: [{ plats, alias, utveckling, total, fall, du }], antal, din_plats }
 //   POST /konto/spar          { session, rader: [{ kind, target?, scene?, ms?, at? }] } → { sparade }
 import { corsHeaders, json, problem, readJson, subpath } from "../_shared/http.ts";
 import { dbError, requireUser, serviceClient } from "../_shared/supabase.ts";
@@ -96,7 +96,9 @@ Deno.serve(async (req) => {
   }
 
   if (path === "/topplista") {
-    const { data, error } = await db.rpc("las_topplista", { p_user: user });
+    if ("grupp" in body && typeof body.grupp !== "boolean")
+      return problem("BAD_REQUEST", "Gruppen är ja eller nej.");
+    const { data, error } = await db.rpc("las_topplista", { p_user: user, p_grupp: body.grupp === true });
     if (error) return dbError(error);
     return json(data);
   }
