@@ -1,4 +1,4 @@
-# Sex designriktningar för Ledarskapslyftet
+# Designriktningar för Ledarskapslyftet
 
 Underlag för att välja ny design. Skisserna finns på designytan *Ledarskapslyftet – designriktningar*
 (Claude-artifakt). A och B är ritade för dator först med en mobilvy var. C och D är ritade för mobilen först,
@@ -161,6 +161,37 @@ vägarna till höger.
 
 **Risk:** svep och sidor kräver bra stöd för tangentbord och skärmläsare, och sidbrytningar måste sättas av
 motorn, inte av skärmstorleken.
+
+## G · Romanen i fickan – Romanen och Pocketen sammanslagna
+
+Vald kombination att arbeta vidare med. Skissad i tre färgvarianter med hem, mobilsida och sidorna bakom.
+
+**Från Romanen:** innehållsförteckningen med kapitel i dimma, Människorna med vad var och en väntar på,
+marginalen (löften och ledtrådar), efterordet och vägkartan.
+
+**Från Pocketen:** bokmärket med sidor och minuter kvar, en sida per skärm på mobilen, lösblad, registret med
+sökning och fotnoter som leder till personerna.
+
+**Navigation.** *Läs*, *Lösblad*, *Resan* och *Register*. *Ex libris* (profilen) ligger bakom DU uppe till höger.
+
+**Sidorna bakom.**
+- *Resan* (tidigare Utveckling) med flikarna *Översikt*, *Återblick* och *Alla val*. Översikten har fyra
+  nyckeltal, kriteriekartan (fyra färdigheter × tre kriterier), andel visat över tid, ledarskapsspegeln,
+  säkerhet mot utfall i bedömningen och *Mest att vinna* med vardagsprov och forskning.
+- *Återblick* visar per fall vad du visste, vad du gjorde och bedömningen per kriterium, med ersatta försök
+  streckade. Bredvid finns vägkartan och tabellen över alla bedömda val.
+- *Ex libris* (tidigare Profil) har ledarfrågorna, diplom med arenor kvar, medaljer, relationerna över tid
+  som små linjer per person och vardagsprovet som pågår.
+
+**Data.** Nivåerna är en skala i en ton (visat mörkt, delvis ljust) och alltid med text. *Ännu ej visat* är
+streckat, inte en egen färg. Ingen statistik bredvid valen.
+
+**Färgvarianter** från samma tokens:
+- *Papper och bläck*: varm papperston och bläckgrönt, som Romanen.
+- *Nattblå pärm*: ljusare papper och nattblått, som Pocketen.
+- *Kvällsläsning*: mörk varm grund och salviagrönt.
+
+Alla tre har ett senapsgult bokmärke, och alla textpar har kontrast på minst 4,5:1.
 
 ## Jämförelse
 
