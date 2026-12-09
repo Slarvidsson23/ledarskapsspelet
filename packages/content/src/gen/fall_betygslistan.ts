@@ -60,7 +60,10 @@ export const fall_betygslistan: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "x1_dok" }],
       body: (c) => [
         {
-          text: "Du är förstelärare på en högstadieskola. Nora kommer in i arbetsrummet med datorn uppfälld på underarmen och stänger dörren efter sig.",
+          text: "Du är förstelärare på en högstadieskola. Arbetsrummet luktar whiteboardpennor och kaffe, och på bordet står en kartong med oinlämnade gympapåsar som ingen vet vems de är. Om tjugo minuter har du rastvakt.",
+        },
+        {
+          text: "Nora kommer in med datorn uppfälld på underarmen och stänger dörren efter sig. Hon är på sitt första år, och hon stänger aldrig dörren.",
         },
         {
           who: "nora",
@@ -94,7 +97,7 @@ export const fall_betygslistan: FallFil = {
         {
           id: "fraga",
           label: "Fråga Nora hur hon vill att det förs fram",
-          detail: "Två minuter. Betygen sätts på fredag.",
+          detail: "Två minuter, och du har rastvakt om tjugo. Hon har redan sagt det viktigaste.",
           minutes: 2,
           when: (c) => !c.is("x1_fragad"),
           resolve: () => ({
@@ -111,7 +114,8 @@ export const fall_betygslistan: FallFil = {
           id: "arbetslaget",
           label:
             "Mejla Maria i dag: ”Matteunderlaget ger F till elever som hade rätt att göra om provet. Vi vet inte än hur många det gäller. Kan fastställandet vänta tills vi kollat? Det har kommit fram i arbetslaget.”",
-          detail: "Skyddar Nora. Hon får inget erkännande nu.",
+          detail:
+            "Maria får sakfrågan, och ingen pekas ut. Det är vagt om var det kommer ifrån, och Maria kan fråga vem.",
           minutes: 10,
           when: (c) => c.is("x1_fragad"),
           resolve: () => ({
@@ -149,7 +153,8 @@ export const fall_betygslistan: FallFil = {
           id: "arbetslaget_ofragad",
           label:
             "Mejla Maria i dag: ”Matteunderlaget ger F till elever som hade rätt att göra om provet. Vi vet inte än hur många det gäller. Kan fastställandet vänta tills vi kollat? Det har kommit fram i arbetslaget.”",
-          detail: "Skyddar Nora. Hon får inget erkännande nu.",
+          detail:
+            "Maria får sakfrågan, och ingen pekas ut. Det är vagt om var det kommer ifrån, och Maria kan fråga vem.",
           minutes: 10,
           when: (c) => !c.is("x1_fragad"),
           resolve: () => ({
@@ -187,7 +192,7 @@ export const fall_betygslistan: FallFil = {
           id: "nora",
           label:
             "Mejla Maria i dag: ”Nora har hittat ett fel i Gunnars betygsunderlag. Elever som skulle göra om provet har fått F. Kan fastställandet vänta?”",
-          detail: "Ger Nora äran. Hennes namn står i mejlet.",
+          detail: "Ger Nora äran, och Maria vet vem som kan visa felet. Gunnars namn står också i mejlet.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -222,7 +227,8 @@ export const fall_betygslistan: FallFil = {
         {
           id: "vagt",
           label: "Mejla Maria: ”Något verkar fel i matteunderlaget. Kan du titta på det?”",
-          detail: "Kort, och ingen hamnar i skottlinjen.",
+          detail:
+            "Kort, och ingen hamnar i skottlinjen. Maria är noggrann och kommer att hitta det själv om det finns där.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -249,7 +255,8 @@ export const fall_betygslistan: FallFil = {
         {
           id: "gunnar",
           label: "Sms:a Gunnar på resan och be honom rätta formeln",
-          detail: "Han skrev formeln och kan rätta den på en minut.",
+          detail:
+            "Han skrev formeln och kan rätta den på en minut. Det är hans underlag, och det är honom det angår först.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -276,7 +283,8 @@ export const fall_betygslistan: FallFil = {
         {
           id: "mandag",
           label: "Ta upp det på arbetslagsmötet på måndag",
-          detail: "Hela arbetslaget är där, och ni hinner titta mer.",
+          detail:
+            "Hela arbetslaget är där, Gunnar också, och ni hinner titta igenom fler klasser. Ingen behöver gå bakom någon.",
           resolve: () => ({
             effects: [{ t: "set", k: "x1_vag", v: "mandag" }],
             observe: [

@@ -42,13 +42,16 @@ export const fall_samira_tyst: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "sq1_dok" }],
       body: (c) => [
         {
-          text: "Måndagsmötet är slut. Erik gick igenom veckans leveranser i tjugo minuter. Samira satt längst bort, med anteckningsblocket uppslaget på en tom sida.",
+          text: "Måndagsmötet är slut. Erik gick igenom veckans leveranser i tjugo minuter, med samma bilder som förra veckan och ett nytt diagram som ingen frågade om. Någon skämtade om julfesten och alla skrattade, lite för länge.",
+        },
+        {
+          text: "Samira satt längst bort, vid fönstret, med anteckningsblocket uppslaget på en tom sida. Hon höll pennan som hon brukar, men skrev ingenting. När Erik frågade om någon hade något mer tittade hon ut genom fönstret.",
         },
         {
           kind: "tanke" as const,
           text: "Förra månaden var det hon som hittade felen i kundregistret. I dag frågade ingen henne, och hon sa inget själv.",
         },
-        { text: "Hon tar sin laptop och går mot dörren." },
+        { text: "Hon tar sin laptop och går mot dörren. Hon är först ut, vilket hon aldrig brukar vara." },
         ...(c.flag("ps1_beslut") === "tystnaden"
           ? [{ text: "Innan hon fäller ihop locket stänger hon ett dokument som du inte hinner se." }]
           : []),
@@ -57,7 +60,8 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "prata",
           label: "Be om tio minuter på tu man hand",
-          detail: "Tio minuter i en vecka som redan är full. Hon kan uppfatta det som allvarligt.",
+          detail:
+            "Tio minuter i en vecka som redan är full. En inbjudan till ett litet rum kan låta som att hon har gjort något fel.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -69,7 +73,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "chatt",
           label: "Skriv i chatten: ”Allt bra? Du var tyst i dag.”",
-          detail: "Två minuter och lågmält. Hon kan svara när hon vill.",
+          detail: "Två minuter och lågmält. Hon kan svara när hon vill, och ingen ser att du frågar.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -83,8 +87,9 @@ export const fall_samira_tyst: FallFil = {
         },
         {
           id: "vanta",
-          label: "Låt det vara. Det brukar gå över.",
-          detail: "Det brukar gå över, och hon har inte sagt något.",
+          label: "Låt det vara den här veckan och se om det går över",
+          detail:
+            "Folk har tysta veckor, och hon har inte sagt att något är fel. Att göra en sak av det kan göra det större.",
           resolve: () => ({ next: "SQ1.slut", log: "Du lät det vara." }),
         },
       ],
@@ -95,7 +100,9 @@ export const fall_samira_tyst: FallFil = {
       title: "Japp, allt bra",
       mode: "ovning",
       body: () => [
+        { text: "Svaret kommer efter en kvart, när du redan har slutat titta efter det." },
         { who: "samira", text: "”Japp, allt bra.”" },
+        { text: "Inget utropstecken. Hon brukar skriva med utropstecken." },
         {
           kind: "tanke" as const,
           text: "Svaret säger inget. Frågan gjorde det lätt för henne att inte säga något.",
@@ -105,7 +112,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "prata",
           label: "Gå bort till henne och be om tio minuter ändå",
-          detail: "Hon har sagt att allt är bra. Du går dit ändå.",
+          detail: "Hon har sagt att allt är bra. Om du går dit ändå säger du att du inte tror henne.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -116,7 +123,8 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "lat",
           label: "Ta svaret för vad det är",
-          detail: "Hon har svarat. Du respekterar det.",
+          detail:
+            "Hon har svarat, och hon är vuxen. Det finns en gräns för hur mycket man ska gräva i andras humör.",
           resolve: () => ({ next: "SQ1.slut", log: "Du tog svaret för vad det var." }),
         },
       ],
@@ -129,7 +137,7 @@ export const fall_samira_tyst: FallFil = {
       cards: ["myt_7_38_55"],
       body: () => [
         {
-          text: "Ni sätter er i det lilla mötesrummet. Samira lägger händerna platt på bordet, som inför ett besked.",
+          text: "Ni sätter er i det lilla mötesrummet, det utan fönster där luften alltid står still. Någon har glömt en halv kopp kaffe på bordet. Samira skjuter den åt sidan och lägger händerna platt på bordet, som inför ett besked.",
         },
         { who: "samira", text: "”Vad gäller det?”" },
       ],
@@ -138,7 +146,8 @@ export const fall_samira_tyst: FallFil = {
           id: "namnge",
           label:
             "”I torsdags lät jag Erik ta upp ditt fynd inför alla innan du hunnit kontrollera det. Det borde jag ha stoppat.”",
-          detail: "Obekvämt. Du säger vad du själv lät hända.",
+          detail:
+            "Obekvämt, och det kan låta som att du skyller på Erik och dig själv samtidigt. Hon har inte sagt att det var torsdagen.",
           resolve: () => ({
             effects: [
               { t: "set", k: "sq1_namngav", v: true },
@@ -159,7 +168,8 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "ledsen",
           label: "”Jag är ledsen om torsdagen blev jobbig för dig.”",
-          detail: "Varmt, och du slipper gå in på detaljerna.",
+          detail:
+            "Varmt, och hon slipper gå igenom torsdagen igen i detalj. Det öppnar utan att kräva något av henne.",
           resolve: () => ({
             observe: [
               {
@@ -176,7 +186,8 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "erik",
           label: "”Erik borde inte ha tagit upp det där inför alla.”",
-          detail: "Sant. Det var Erik som sa det.",
+          detail:
+            "Sant. Det var Erik som sa det inför alla, och det kan vara skönt för henne att höra att någon ser det.",
           resolve: () => ({
             effects: [{ t: "trust", who: "samira", d: -1 }],
             observe: [
@@ -206,7 +217,8 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad torsdagen har betytt för henne sedan dess, och vänta på svaret",
-          detail: "Tio minuter, och du kan få höra något du inte vill.",
+          detail:
+            "Tio minuter, kanske mer, och du kan få höra något du inte vill. Tystnaden kan också bli lång och pinsam.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -230,7 +242,8 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "forklara",
           label: "Förklara hur pressad du var i torsdags, så att hon förstår",
-          detail: "Hon får veta att det inte var personligt.",
+          detail:
+            "Hon får veta att det inte var personligt, och att det fanns en klocka som tickade. Det kan lätta på något hon burit.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -249,7 +262,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår om hon känt sig utpekad, och fråga om det stämmer",
-          detail: "Visar att du har förstått, utan att hon måste säga det själv.",
+          detail: "Visar att du har förstått, och hon slipper hitta orden själv.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -296,7 +309,8 @@ export const fall_samira_tyst: FallFil = {
           id: "sjalv",
           label:
             "Föreslå att hon tar upp nästa avvikelse själv på måndagsmötet, och att ni går igenom den en kvart innan",
-          detail: "Hon får synas med det hon ser. Det kräver en kvart varje gång.",
+          detail:
+            "Hon får synas med det hon ser, men hon står själv inför gruppen igen. Det kräver en kvart av dig varje gång.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -312,7 +326,7 @@ export const fall_samira_tyst: FallFil = {
           id: "via_dig",
           label:
             "Föreslå att hon skickar avvikelser till dig först, så tar du upp dem och säger att de är hennes",
-          detail: "Tryggt för henne. Allt går genom dig.",
+          detail: "Tryggt för henne, och du kan sålla innan något kommer upp. Allt går genom dig.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -327,7 +341,8 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "inget",
           label: "”Säg till om det är något, så löser vi det.”",
-          detail: "Öppet och utan krav på henne.",
+          detail:
+            "Öppet och utan krav på henne. Hon får själv välja hur och när, och hon slipper en ny rutin för sin skull.",
           resolve: () => ({
             observe: [
               {
@@ -371,14 +386,15 @@ export const fall_samira_tyst: FallFil = {
             ]
           : []),
         {
-          text: "Du har två timmars arbete kvar innan helgen, och offerten till Hallbergs måste ut i kväll.",
+          text: "Du har två timmars arbete kvar innan helgen, och offerten till Hallbergs måste ut i kväll. Den ligger uppe på skärmen med tre gula markeringar där siffrorna inte går ihop. Landskapet börjar tömmas; någon säger trevlig helg på väg ut, fast det är torsdag.",
         },
       ],
       choices: [
         {
           id: "hall",
           label: "Svara att det blir som ni sa, och boka kvarten på måndag nu",
-          detail: "Tre minuter nu, mitt i offerten.",
+          detail:
+            "Tre minuter nu, mitt i offerten, och du binder upp en kvart på måndag morgon innan du vet hur veckan ser ut.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -401,7 +417,8 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "senare",
           label: "Svara ”Bra! Vi tar det när det lugnat sig.”",
-          detail: "Offerten brinner. Hon förstår.",
+          detail:
+            "Offerten brinner, och tre kunder med fel moms brinner inte. Hon vet hur det är i slutet av en vecka.",
           resolve: () => ({
             effects: [{ t: "trust", who: "samira", d: -1 }],
             observe: [
@@ -419,7 +436,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "kvall",
           label: "Svara att du läser underlaget i kväll efter offerten och återkommer i morgon",
-          detail: "Du hinner läsa ordentligt. Kvällen är redan full.",
+          detail: "Du hinner läsa ordentligt och har något att säga i morgon. Kvällen är redan full.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,

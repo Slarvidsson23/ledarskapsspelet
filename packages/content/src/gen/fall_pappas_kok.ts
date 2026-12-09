@@ -73,26 +73,39 @@ export const fall_pappas_kok: FallFil = {
       hint: "Vems liv är det som ska bestämmas om?",
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "h1_dok" }],
       body: (c) => [
-        { text: "Det luktar bränt i köket. En kastrull står i diskhon, svart i botten." },
+        {
+          text: "Det luktar bränt redan i hallen. Pappas skor står prydligt på hyllan, som alltid, och hans keps hänger på samma krok som den hängt på i fyrtio år. Mammas jacka hänger kvar bredvid den. Ingen har tagit bort den.",
+        },
+        {
+          text: "I köket står en kastrull i diskhon, svart i botten, med vatten i som om han tänkt att den skulle lösas upp av sig själv. Fönstret står på glänt fast det är november.",
+        },
+        {
+          text: "Pappa sitter vid köksbordet med korsordet. Han har pennan bakom örat och glasögonen uppskjutna i pannan, och han tittar inte upp när du kommer in. Det gör han annars alltid.",
+        },
         ...(c.svarighet() === "stod"
           ? [
               {
                 kind: "tanke" as const,
-                text: "På kylskåpet sitter två lappar med pappas handstil: ”SPISEN!”. Han vet om det själv.",
+                text: "På kylskåpet sitter två lappar med pappas handstil, ”SPISEN!”, den ena understruken två gånger. Han vet om det själv.",
               },
             ]
           : []),
-        { who: "bengt", text: "”Det var bara gröten. Det är ingen fara.”" },
+        {
+          who: "bengt",
+          text: "”Det var bara gröten.” Han fyller i en ruta. ”Det är ingen fara. Man glömmer saker. Du glömmer också saker.”",
+        },
+        { who: "bengt", text: "”Vill du ha kaffe? Bryggaren fungerar i alla fall.”" },
         {
           kind: "tanke" as const,
-          text: "Anna skrev i chatten förra veckan att det hänt två gånger. Du svarade att hon alltid överdriver.",
+          text: "Anna skrev i chatten förra veckan att det hänt två gånger. Du svarade att hon alltid överdriver. Det meddelandet ligger kvar, längst ner, med en tumme upp från Viktor.",
         },
       ],
       choices: [
         {
           id: "fraga",
           label: "Sätt dig vid köksbordet och fråga hur han har det, innan du säger något om spisen",
-          detail: "Tar tid, och spisen står där bredvid er.",
+          detail:
+            "Det tar kvällen, och spisen står där bredvid er hela tiden. Han kan prata om allt annat och låta det svåra ligga.",
           minutes: 20,
           resolve: () => ({
             minutes: 20,
@@ -114,8 +127,9 @@ export const fall_pappas_kok: FallFil = {
         },
         {
           id: "direkt",
-          label: "Säg rakt ut att det här inte går längre",
-          detail: "Ärligt. Han kan sluta lyssna.",
+          label: "Säg rakt ut att du är orolig och att det här inte kan fortsätta",
+          detail:
+            "Ärligt och tydligt. Han har rätt att få veta vad du tänker, och det kan vara skönt för honom att någon säger det. Han kan också sluta lyssna.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -163,6 +177,9 @@ export const fall_pappas_kok: FallFil = {
           kind: "notis" as const,
           text: "Kommunen, i går: ”Välkomna till mötet om hjälp i hemmet, torsdag kl 10.00, med Lena Öberg.”",
         },
+        {
+          text: "Du läser dem i sängen innan du har tänt lampan. Anna har inte skrivit något mer. Hennes status står på ”aktiv”.",
+        },
         ...(c.knows("du", "h1_pappa_vill")
           ? [
               {
@@ -180,7 +197,8 @@ export const fall_pappas_kok: FallFil = {
           id: "fraga_pappa",
           label:
             "Ring pappa i kväll och fråga om du får berätta vad han sa, eller om han vill säga det själv. Skriv sedan till syskonen att visningen bör vänta till efter torsdagens möte.",
-          detail: "Ett samtal till i kväll. Visningen kan hinna bokas.",
+          detail:
+            "Ett samtal till i kväll, och Viktor väntar hela dagen på ett svar. Han kan uppfatta det som att du går bakom hans rygg.",
           minutes: 15,
           when: (c) => c.knows("du", "h1_pappa_vill"),
           resolve: () => ({
@@ -224,7 +242,8 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "beratta",
           label: "Skriv i chatten: ”Pappa vill inte flytta, han sa det till mig. Avboka visningen.”",
-          detail: "Två minuter, och visningen avbokas. Pappa vet inte att du berättade.",
+          detail:
+            "Två minuter, och visningen avbokas innan pappa behöver sitta i en bil utanför ett äldreboende. Han sa det till dig, men det gäller ju alla.",
           minutes: 2,
           when: (c) => c.knows("du", "h1_pappa_vill"),
           resolve: () => ({
@@ -274,7 +293,8 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "vanta_visning",
           label: "Skriv: ”Kan visningen vänta? Vi borde fråga pappa först, och vi ses ju på torsdag.”",
-          detail: "Snabbt, och ingen avbokas förrän ni vet.",
+          detail:
+            "Två minuter. Ingen behöver bestämma något i dag, och du för inte vidare något pappa sagt. Viktor kan läsa det som att du bara vill skjuta upp.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -310,7 +330,8 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "ring_forst",
           label: "Ring pappa innan du säger något till syskonen, och fråga vad han själv vill",
-          detail: "Syskonen får vänta på svar medan du ringer.",
+          detail:
+            "En kvart, och syskonen får vänta på svar. Pappa kan bli orolig av att få frågan per telefon klockan sju på morgonen.",
           minutes: 15,
           when: (c) => !c.knows("du", "h1_pappa_vill"),
           resolve: () => ({
@@ -348,8 +369,9 @@ export const fall_pappas_kok: FallFil = {
         },
         {
           id: "torsdag",
-          label: "Låt det vara till torsdag. Då ses alla ändå.",
-          detail: "Ni ses ändå, och det är lättare att prata då.",
+          label: "Låt chatten vara och ta det på torsdag, när alla ses",
+          detail:
+            "Ni ses ändå om två dagar, och i en chatt blir allt hårdare än det är. Anna har sagt att hon inte orkar bråka.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "h1_boende" },
@@ -391,7 +413,13 @@ export const fall_pappas_kok: FallFil = {
       cards: ["kalla_reparation"],
       hint: "Vad skrev du förra veckan? Börja där.",
       body: (c) => [
+        {
+          text: "Du ringer från bilen på parkeringen utanför jobbet, med motorn avstängd och en smörgås i knät som du inte har öppnat.",
+        },
         { who: "anna", text: "”Ja?”" },
+        {
+          text: "Bara det. Inget hej. I bakgrunden hörs radion och något som fräser i en stekpanna; hon äter lunch hemma, vilket hon aldrig brukade göra.",
+        },
         ...(c.svarighet() === "stod"
           ? [
               {
@@ -406,7 +434,8 @@ export const fall_pappas_kok: FallFil = {
           id: "namnge",
           label:
             "”Förra veckan skrev jag att du alltid överdriver. Det var orättvist, och du hade rätt om spisen.”",
-          detail: "Det du skrev står kvar i chatten. Nu säger du det högt.",
+          detail:
+            "Det du skrev står kvar i chatten. Att säga det högt gör det större, och hon kan använda det mot dig nästa gång ni bråkar.",
           resolve: () => ({
             effects: [
               {
@@ -433,7 +462,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "menade",
           label: "”Jag menade inget illa med det där i chatten.”",
-          detail: "Sant. Du var trött och arg, inte elak.",
+          detail: "Sant. Du var trött och arg, inte elak, och det är bra att hon vet det.",
           resolve: () => ({
             observe: [
               {
@@ -450,7 +479,8 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "stress",
           label: "”Vi har ju alla varit stressade.”",
-          detail: "Sant för er alla, och det lättar trycket.",
+          detail:
+            "Sant för er alla. Det lättar trycket och ger er båda en väg ut ur det som hände i chatten.",
           resolve: () => ({
             effects: [
               {
@@ -481,7 +511,9 @@ export const fall_pappas_kok: FallFil = {
       title: "Hur Anna har det",
       mode: "ovning",
       body: (c) => [
-        ...(c.is("h1_namngav") ? [{ text: "Det blir tyst en stund." }] : []),
+        ...(c.is("h1_namngav")
+          ? [{ text: "Det blir tyst en stund. Stekpannan slutar fräsa; hon har stängt av plattan." }]
+          : []),
         ...(!c.is("h1_namngav")
           ? [{ text: "Anna säger ”okej”, på det sätt som betyder att samtalet är slut." }]
           : []),
@@ -490,7 +522,8 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "fraga",
           label: "Fråga hur hon själv har det, och låt henne prata klart",
-          detail: "Femton minuter av lunchen, och hon kan ha mycket att säga.",
+          detail:
+            "Femton minuter av lunchen, kanske mer. Det kan bli ett samtal om allt som varit fel i flera år, och du har ett möte halv ett.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -513,7 +546,8 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "planen",
           label: "Gå direkt till vad ni ska säga på torsdag",
-          detail: "Torsdag är snart. Det behövs en plan.",
+          detail:
+            "Torsdag är snart och ingen har förberett något. En plan är det mest konkreta du kan ge henne.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -532,7 +566,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "avlasta",
           label: "Erbjud dig att ta kvällarna hos pappa resten av veckan",
-          detail: "Konkret hjälp. Det tar dina kvällar resten av veckan.",
+          detail: "Konkret hjälp, precis det hon behöver. Det tar dina kvällar resten av veckan.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -568,7 +602,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "tva_kvallar",
           label: "Säg att du tar onsdag och fredag kväll hos pappa den här veckan",
-          detail: "Två kvällar den här veckan. Du har redan mycket.",
+          detail: "Två kvällar den här veckan, och du vet redan nu att fredagen blir svår.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -580,7 +614,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "motet_vet",
           label: "Säg att ni får fördela kvällarna på mötet på torsdag",
-          detail: "Rättvist, alla fyra syskon får säga sitt.",
+          detail: "Rättvist. Alla syskon får säga sitt, och Viktor kan inte smita.",
           when: (c) => c.knows("du", "h1_anna_trott"),
           resolve: () => ({
             observe: [
@@ -598,7 +632,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "motet",
           label: "Säg att ni får fördela kvällarna på mötet på torsdag",
-          detail: "Rättvist, alla fyra syskon får säga sitt.",
+          detail: "Rättvist. Alla syskon får säga sitt, och Viktor kan inte smita.",
           when: (c) => !c.knows("du", "h1_anna_trott"),
           resolve: () => ({
             observe: [
@@ -664,7 +698,12 @@ export const fall_pappas_kok: FallFil = {
       pausable: true,
       perspective: "bengt",
       body: (c) => [
-        { text: "Bengt sitter i köket med tidningen. Klockan på väggen visar två." },
+        {
+          text: "Bengt sitter i köket med tidningen. Han har läst samma sida tre gånger. Klockan på väggen visar två; den har gått fem minuter fel sedan sommartiden, och han har inte brytt sig om att ställa den.",
+        },
+        {
+          text: "På spisen står ingenting. Han har ätit en smörgås till lunch, stående, för att slippa sätta på plattan.",
+        },
         ...(c.flag("h1_vag") === "fragat"
           ? [
               {
@@ -725,8 +764,9 @@ export const fall_pappas_kok: FallFil = {
       pausable: true,
       body: () => [
         {
-          text: "Lena Öberg har en mapp och en kopp te. Pappa, Anna och du sitter runt köksbordet. Viktor är med i telefonen.",
+          text: "Lena Öberg har en mapp och en kopp te som pappa har kokat. Han har tagit fram mammas finkoppar, de med guldkant, och det har han inte gjort på flera år. Pappa, Anna och du sitter runt köksbordet. Viktor är med i telefonen, som ligger mitt på bordet bredvid sockerskålen.",
         },
+        { text: "Pappa har ett kuvert framför sig. Han har inte vänt på det." },
         { who: "lena", text: "”Jag vill börja med att höra vad Bengt själv tänker.”" },
         {
           kind: "tanke" as const,
@@ -738,7 +778,8 @@ export const fall_pappas_kok: FallFil = {
           id: "pappa_forst",
           label:
             "Säg ingenting förrän pappa har pratat klart. Säg sedan vad du oroar dig för, som din oro och inte som ett beslut.",
-          detail: "Långsamt, och det kan sluta utan ett beslut.",
+          detail:
+            "Långsamt. Ni har en timme, Viktor är i telefonen och det kan sluta utan beslut. Pappa kan säga saker som gör det svårare.",
           minutes: 45,
           resolve: () => ({
             minutes: 45,
@@ -754,7 +795,8 @@ export const fall_pappas_kok: FallFil = {
           id: "plan",
           label:
             "Lägg fram planen ni syskon har kommit fram till: spisvakt, hemtjänst på kvällen och en provperiod",
-          detail: "Ni har en plan, och tiden på mötet räcker till den.",
+          detail:
+            "Ni har en plan som tar hänsyn till både säkerheten och att han får bo kvar. Lena får något konkret att ta ställning till, och mötet blir kort.",
           minutes: 45,
           resolve: () => ({
             minutes: 45,
@@ -765,8 +807,9 @@ export const fall_pappas_kok: FallFil = {
         },
         {
           id: "handlaggaren",
-          label: "Låt handläggaren leda helt. Det är hennes jobb.",
-          detail: "Hon kan det här. Det är svårt att vara både son och part.",
+          label: "Låt handläggaren leda helt, det är hennes jobb",
+          detail:
+            "Hon kan det här och har gjort det hundra gånger. Det är svårt att vara både barn och part, och ingen kan säga att ni syskon tog över.",
           minutes: 45,
           resolve: () => ({
             minutes: 45,
@@ -805,7 +848,9 @@ export const fall_pappas_kok: FallFil = {
               },
             ]
           : []),
-        { text: "Klockan är halv nio. Du har ätit middag stående vid diskbänken tre kvällar i rad." },
+        {
+          text: "Klockan är halv nio. Du har ätit middag stående vid diskbänken tre kvällar i rad, och i kväll är det knäckebröd med ost. Soffan ser ut som det enda i världen som inte vill något av dig.",
+        },
         ...(c.is("h1_lofte")
           ? [{ kind: "tanke" as const, text: "Du lovade Anna att ta i kväll hos pappa." }]
           : []),
@@ -814,7 +859,8 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "aka",
           label: "Åk till pappa som du lovade",
-          detail: "Två timmar. Det har varit en lång vecka.",
+          detail:
+            "Två timmar, plus bilen. Det har varit en lång vecka och du är inte säker på att du är bra sällskap.",
           minutes: 120,
           when: (c) => c.is("h1_lofte"),
           resolve: () => ({
@@ -844,7 +890,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "skriv",
           label: "Skriv till Anna att du inte hinner i kväll",
-          detail: "Ärligt om att du inte orkar. Anna får ta det.",
+          detail: "Ärligt om att du inte orkar. Hellre ett ärligt nej än att komma dit och vara sur.",
           when: (c) => c.is("h1_lofte"),
           resolve: () => ({
             effects: [{ t: "trust", who: "anna", d: -1, why: "Hon hade räknat med kvällen." }],

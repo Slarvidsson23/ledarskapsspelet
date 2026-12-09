@@ -44,11 +44,18 @@ export const fall_julen: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "h2_dok" }],
       body: (c) => [
         {
+          text: "Du står i kön på Systembolaget med en flaska glögg och en julklapp till kollegan du dragit i lotten, när telefonen vibrerar i fickan. Kön är lång och luktar blöta ullrockar. Någon har tagit med sig en hund som inte vill stå still.",
+        },
+        {
           kind: "notis" as const,
           text: "Anna, 17.52: ”Ringde hemtjänsten. Julafton är full. Du skulle boka i november.”",
         },
+        { text: "Inget hej, ingen emoji. Hon brukar skriva med emojis, åtminstone en." },
         {
-          text: "Kalendern på kylskåpet hemma hos pappa har en ring runt den tjugofjärde. Du ser den framför dig.",
+          text: "Kalendern på kylskåpet hemma hos pappa har en ring runt den tjugofjärde. Du ser den framför dig: hans handstil, en penna som börjar ta slut, och under ringen ett litet frågetecken som han har suddat ut men som fortfarande syns.",
+        },
+        {
+          text: "Du minns samtalet i november. Du sa att du skulle ringa kommunen veckan efter. Sedan kom bokslutet.",
         },
         ...(c.flag("pb1_beslut") === "vardighet"
           ? [
@@ -80,7 +87,8 @@ export const fall_julen: FallFil = {
           id: "namnge",
           label:
             "Ring Anna: ”Jag lovade att boka hemtjänsten i november, och det gjorde jag inte. Det var mitt ansvar.”",
-          detail: "Tio minuter, och Anna är redan arg.",
+          detail:
+            "Tio minuter, mitt i kön. Anna är redan arg, och det du säger kan hon påminna dig om nästa gång.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -109,7 +117,8 @@ export const fall_julen: FallFil = {
         {
           id: "miss",
           label: "Skriv i syskonchatten: ”Det blev visst fel med julen. Vi löser det.”",
-          detail: "Två minuter. Alla syskon ser det samtidigt.",
+          detail:
+            "Två minuter. Alla syskon ser det samtidigt, och det är fokus på lösningen i stället för på vem som gjorde vad. Ingen behöver bli uthängd.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -129,7 +138,8 @@ export const fall_julen: FallFil = {
         {
           id: "jobbet",
           label: "Ring Anna: ”Det har varit bokslut i tre veckor. Jag hann inte.”",
-          detail: "Sant. Bokslutet har tagit alla kvällar.",
+          detail:
+            "Sant. Bokslutet har tagit alla kvällar i tre veckor, och Anna vet hur ditt jobb är i december. Det är bättre att hon förstår varför.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -160,6 +170,9 @@ export const fall_julen: FallFil = {
       setClock: 509440,
       reflect: "Vem påverkades av att du inte bokade, och vem frågade du?",
       body: (c) => [
+        {
+          text: "Du har kommit ut på parkeringen. Det snöar blött, och flaskan i påsen slår mot knät när du går.",
+        },
         ...(c.knows("du", "h2_anna_ringt")
           ? [
               {
@@ -168,12 +181,20 @@ export const fall_julen: FallFil = {
               },
             ]
           : []),
+        ...(c.knows("du", "h2_anna_ringt")
+          ? [
+              {
+                text: "Det låter som om hon står i ett kök. En kastrull skramlar. Någon i bakgrunden frågar om något, och hon säger ”sen” utan att täcka luren.",
+              },
+            ]
+          : []),
       ],
       choices: [
         {
           id: "fraga_pappa",
           label: "Ring pappa och fråga vad han själv vill med julafton, och vänta på svaret",
-          detail: "Tjugo minuter, och han säger kanske att det inte spelar någon roll.",
+          detail:
+            "Tjugo minuter, och han säger kanske bara att det inte spelar någon roll. Anna väntar på att få veta vad du tänker göra.",
           minutes: 20,
           resolve: () => ({
             minutes: 20,
@@ -196,7 +217,7 @@ export const fall_julen: FallFil = {
         {
           id: "fraga_anna",
           label: "Fråga Anna vad det har ställt till med för henne",
-          detail: "Hon har burit det här i en månad.",
+          detail: "Tio minuter. Hon har burit det här i en månad, och det är henne du har svikit närmast.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -223,7 +244,8 @@ export const fall_julen: FallFil = {
         {
           id: "losa",
           label: "Säg att du ringer runt till privata hemtjänstföretag i kväll",
-          detail: "Handling direkt. Det kostar en kväll med telefonen.",
+          detail:
+            "Handling direkt, och Anna slipper tänka på det mer. Det kostar en kväll med telefonen och en del pengar.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -251,6 +273,13 @@ export const fall_julen: FallFil = {
         ...(c.knows("du", "h2_pappa_vill")
           ? [
               {
+                text: "Pappa tänker länge innan han svarar. Du hör radion i bakgrunden, ett julprogram med körsång, och hur han sänker volymen.",
+              },
+            ]
+          : []),
+        ...(c.knows("du", "h2_pappa_vill")
+          ? [
+              {
                 who: "bengt",
                 text: "”Jag vill inte ha någon främmande här på julafton. Jag vill äta med en av er. Det behöver inte vara Anna, hon har gjort nog.”",
               },
@@ -267,7 +296,8 @@ export const fall_julen: FallFil = {
         {
           id: "du_ater",
           label: "Säg att du äter julmiddag hos pappa, och att du kommer klockan fyra",
-          detail: "Din egen julafton flyttar. Pappa vet vem som kommer och när.",
+          detail:
+            "Din egen julafton flyttar, och någon i din familj kommer att bli besviken. Pappa vet vem som kommer och när.",
           minutes: 5,
           when: (c) => c.knows("du", "h2_pappa_vill"),
           resolve: () => ({
@@ -291,7 +321,8 @@ export const fall_julen: FallFil = {
         {
           id: "du_ater_ovet",
           label: "Säg att du äter julmiddag hos pappa, och att du kommer klockan fyra",
-          detail: "Din egen julafton flyttar. Pappa vet vem som kommer och när.",
+          detail:
+            "Din egen julafton flyttar, och någon i din familj kommer att bli besviken. Pappa vet vem som kommer och när.",
           minutes: 5,
           when: (c) => !c.knows("du", "h2_pappa_vill"),
           resolve: () => ({
@@ -312,7 +343,8 @@ export const fall_julen: FallFil = {
         {
           id: "privat",
           label: "Boka ett privat hemtjänstföretag för julaftons kväll",
-          detail: "Löser kvällen, och kostar en hel del.",
+          detail:
+            "Löser kvällen med folk som kan det här, och ingen syskons jul behöver ändras. Det kostar en hel del, och du betalar.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -332,7 +364,8 @@ export const fall_julen: FallFil = {
         {
           id: "viktor",
           label: "Föreslå att Viktor kommer upp från Göteborg och tar julafton",
-          detail: "Han är också pappas barn. Det är långt från Göteborg, och han vet ingenting än.",
+          detail:
+            "Han är också pappas barn och har inte gjort mycket i höstas. Det är långt från Göteborg, och han vet ingenting än.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,

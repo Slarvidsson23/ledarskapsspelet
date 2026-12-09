@@ -42,7 +42,9 @@ klocka: onsdag 15.40
 nytt fall: ja
 underlag: x1_dok
 
-Du är förstelärare på en högstadieskola. Nora kommer in i arbetsrummet med datorn uppfälld på underarmen och stänger dörren efter sig.
+Du är förstelärare på en högstadieskola. Arbetsrummet luktar whiteboardpennor och kaffe, och på bordet står en kartong med oinlämnade gympapåsar som ingen vet vems de är. Om tjugo minuter har du rastvakt.
+
+Nora kommer in med datorn uppfälld på underarmen och stänger dörren efter sig. Hon är på sitt första år, och hon stänger aldrig dörren.
 
 nora: ”Titta här. Alla som var sjuka på provet och skulle göra om det har fått F i underlaget. Formeln räknar en tom ruta som noll.”
 
@@ -55,7 +57,7 @@ tanke: Maria fastställer betygen på fredag klockan tolv. Gunnar byggde underla
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val fraga: Fråga Nora hur hon vill att det förs fram
-detalj: Två minuter. Betygen sätts på fredag.
+detalj: Två minuter, och du har rastvakt om tjugo. Hon har redan sagt det viktigaste.
 om: inte x1_fragad
 tid: 2
 sätt: x1_fragad
@@ -64,7 +66,7 @@ logg: Du frågade Nora hur hon vill att det förs fram.
 nästa: X1.start
 
 ### val arbetslaget: Mejla Maria i dag: ”Matteunderlaget ger F till elever som hade rätt att göra om provet. Vi vet inte än hur många det gäller. Kan fastställandet vänta tills vi kollat? Det har kommit fram i arbetslaget.”
-detalj: Skyddar Nora. Hon får inget erkännande nu.
+detalj: Maria får sakfrågan, och ingen pekas ut. Det är vagt om var det kommer ifrån, och Maria kan fråga vem.
 om: x1_fragad
 tid: 10
 lär: du: x1_felet
@@ -77,7 +79,7 @@ logg: Du mejlade Maria om felet, sa vad ni inte vet och bad henne vänta. Du skr
 nästa: X1.slut
 
 ### val arbetslaget_ofragad: Mejla Maria i dag: ”Matteunderlaget ger F till elever som hade rätt att göra om provet. Vi vet inte än hur många det gäller. Kan fastställandet vänta tills vi kollat? Det har kommit fram i arbetslaget.”
-detalj: Skyddar Nora. Hon får inget erkännande nu.
+detalj: Maria får sakfrågan, och ingen pekas ut. Det är vagt om var det kommer ifrån, och Maria kan fråga vem.
 om: inte x1_fragad
 tid: 10
 lär: du: x1_felet
@@ -90,7 +92,7 @@ logg: Du mejlade Maria om felet, sa vad ni inte vet och bad henne vänta. Du skr
 nästa: X1.slut
 
 ### val nora: Mejla Maria i dag: ”Nora har hittat ett fel i Gunnars betygsunderlag. Elever som skulle göra om provet har fått F. Kan fastställandet vänta?”
-detalj: Ger Nora äran. Hennes namn står i mejlet.
+detalj: Ger Nora äran, och Maria vet vem som kan visa felet. Gunnars namn står också i mejlet.
 tid: 10
 lär: du: x1_felet
 sätt: x1_vag = nora
@@ -101,7 +103,7 @@ logg: Du mejlade Maria att Nora hittat ett fel i Gunnars underlag.
 nästa: X1.slut
 
 ### val vagt: Mejla Maria: ”Något verkar fel i matteunderlaget. Kan du titta på det?”
-detalj: Kort, och ingen hamnar i skottlinjen.
+detalj: Kort, och ingen hamnar i skottlinjen. Maria är noggrann och kommer att hitta det själv om det finns där.
 tid: 3
 sätt: x1_vag = vagt
 bedöm: F1.K1 visat: Maria är rätt mottagare.
@@ -111,7 +113,7 @@ logg: Du skrev till Maria att något verkar fel i underlaget.
 nästa: X1.slut
 
 ### val gunnar: Sms:a Gunnar på resan och be honom rätta formeln
-detalj: Han skrev formeln och kan rätta den på en minut.
+detalj: Han skrev formeln och kan rätta den på en minut. Det är hans underlag, och det är honom det angår först.
 tid: 3
 sätt: x1_vag = gunnar
 bedöm: F1.K1 delvis: Gunnar kan rätta formeln, men han kan inte stoppa fastställandet, och han är svår att nå.
@@ -121,7 +123,7 @@ logg: Du sms:ade Gunnar om formeln.
 nästa: X1.slut
 
 ### val mandag: Ta upp det på arbetslagsmötet på måndag
-detalj: Hela arbetslaget är där, och ni hinner titta mer.
+detalj: Hela arbetslaget är där, Gunnar också, och ni hinner titta igenom fler klasser. Ingen behöver gå bakom någon.
 sätt: x1_vag = mandag
 bedöm: F1.K1 delvis: Arbetslaget kan se felet, men inte ändra betygen.
 bedöm: F1.K2 ej: Betygen fastställs på fredag. På måndag är de redan satta.

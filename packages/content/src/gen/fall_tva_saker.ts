@@ -66,7 +66,12 @@ export const fall_tva_saker: FallFil = {
         {
           text: "Väggskärmen ovanför kundtjänsten lyser gul: fjorton kunder väntar. Någon har ställt en burk med kanelbullar bredvid skrivaren, och ingen hinner ta.",
         },
-        { text: "Dalia kommer fram med headsetet runt halsen." },
+        {
+          text: "Du har ätit lunch vid skrivbordet, en matlåda som var godare i går. Runt omkring dig pratar sex personer samtidigt i sina headset, med den lugna, lite för vänliga rösten man har när kunden är arg.",
+        },
+        {
+          text: "Dalia kommer fram med headsetet runt halsen. Hon ställer sig snett bakom dig, så att hon inte syns från kön.",
+        },
         {
           who: "dalia",
           text: "”Prisutskicket som går 13.20. Det står 1,89 kronor per kilowattimme. Jag tror att det nya priset är 1,98.”",
@@ -81,7 +86,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "fraga",
           label: "Fråga Dalia hur säker hon är, och hur hon vill att det förs fram",
-          detail: "Två minuter. Klockan är tio i ett.",
+          detail:
+            "Två minuter, och Dalia står utanför kön medan fjorton kunder väntar. Klockan är tio i ett, och Oskar är redan på väg till mötesrummet.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -100,7 +106,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "direkt",
           label: "Tacka Dalia och ta det därifrån",
-          detail: "Dalia kan gå tillbaka till kön. Du vet inte hur säker hon är.",
+          detail:
+            "Dalia kan gå tillbaka till kön direkt, och det är du som får ta det vidare. Hon behöver inte stå och förklara sig.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "m1_sms" },
@@ -140,7 +147,9 @@ export const fall_tva_saker: FallFil = {
       setClock: 5100,
       reflect: "Vilken av sakerna kunde vänta, och vad behövde den som väntade för att kunna göra det?",
       body: (c) => [
-        { text: "Väggskärmen ovanför kundtjänsten räknar kön." },
+        {
+          text: "Väggskärmen ovanför kundtjänsten räknar kön i stora siffror. Någon har satt upp en lapp under den med texten ”Andas”, och någon annan har ritat en smiley.",
+        },
         ...(c.is("m1_ko") ? [{ kind: "notis" as const, text: "Kön: sex väntande." }] : []),
         ...(!c.is("m1_ko") ? [{ kind: "notis" as const, text: "Kön: fjorton väntande." }] : []),
         ...(c.is("m1_chef") && c.is("m1_sent") && !c.is("m1_oskar")
@@ -182,7 +191,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "chef",
           label: "Gå till Ulrika nu. Utskicket går 13.20.",
-          detail: "Utskicket går 13.20. Oskar har väntat på dig sedan i morse.",
+          detail:
+            "Utskicket går 13.20, och Ulrika är den enda som kan stoppa det. Oskar sitter i mötesrummet och vet inte var du är.",
           minutes: 5,
           when: (c) => !c.is("m1_chef") && !c.is("m1_oskar"),
           resolve: () => ({ minutes: 5, next: "M1.ulrika" }),
@@ -190,7 +200,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "besked",
           label: "Skicka Oskar ett kort besked först: ”Ett utskick måste stoppas. Jag kommer 13.30.”",
-          detail: "Kostar en minut. Oskar får vänta en halvtimme till.",
+          detail:
+            "En minut. Oskar får vänta en halvtimme till, för andra gången den här veckan, och utskicket kommer en minut närmare.",
           minutes: 1,
           when: (c) => !c.is("m1_besked") && !c.is("m1_oskar"),
           resolve: () => ({
@@ -211,7 +222,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "oskar_forst",
           label: "Sätt dig med Oskar som du lovat. Utskicket får vänta.",
-          detail: "Kostar en halvtimme. Du håller löftet till Oskar.",
+          detail:
+            "En halvtimme. Du håller löftet till Oskar, som har förberett sig och som du redan svikit en gång. Dalia var inte säker.",
           minutes: 30,
           when: (c) => !c.is("m1_oskar") && !c.is("m1_chef"),
           resolve: () => ({
@@ -236,7 +248,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "ko",
           label: "Gå in i kön en kvart. Fjorton kunder väntar.",
-          detail: "Kostar en kvart. Kön syns och hörs.",
+          detail:
+            "En kvart. Fjorton kunder väntar, och alla i rummet ser att du hjälper till där det märks mest.",
           minutes: 15,
           when: (c) => !c.is("m1_ko") && !c.is("m1_chef"),
           resolve: () => ({
@@ -249,7 +262,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "chef_sent",
           label: "Gå till Ulrika, fast utskicket redan har gått",
-          detail: "Utskicket har gått. Det kan fortfarande gå att rätta.",
+          detail:
+            "Utskicket har gått till två tusen kunder. Det kan fortfarande gå att rätta, men då måste någon erkänna att det var fel.",
           minutes: 5,
           when: (c) => !c.is("m1_chef") && c.is("m1_oskar"),
           resolve: () => ({ minutes: 5, next: "M1.sent" }),
@@ -257,7 +271,7 @@ export const fall_tva_saker: FallFil = {
         {
           id: "oskar",
           label: "Sätt dig med Oskar",
-          detail: "Du lovade honom genomgången i dag.",
+          detail: "Du lovade honom genomgången i dag, och han har förberett sig.",
           minutes: 30,
           when: (c) => !c.is("m1_oskar") && c.is("m1_chef"),
           resolve: () => ({ minutes: 30, effects: [{ t: "set", k: "m1_oskar", v: true }], next: "M1.oskar" }),
@@ -265,7 +279,7 @@ export const fall_tva_saker: FallFil = {
         {
           id: "ko_efter",
           label: "Gå in i kön en kvart",
-          detail: "Fjorton kunder väntar fortfarande.",
+          detail: "Kön står still, och dina medarbetare har inte haft paus sedan elva.",
           minutes: 15,
           when: (c) => !c.is("m1_ko") && c.is("m1_chef"),
           resolve: () => ({
@@ -278,7 +292,7 @@ export const fall_tva_saker: FallFil = {
         {
           id: "klar",
           label: "Det som återstår kan vänta till i morgon",
-          detail: "Du har gjort det som brann. Resten väntar.",
+          detail: "Du har gjort det som brann, och resten är inte akut. Det har varit en lång dag redan.",
           when: (c) => c.is("m1_chef") && c.is("m1_oskar"),
           resolve: () => ({ next: "M1.slut" }),
         },
@@ -293,7 +307,7 @@ export const fall_tva_saker: FallFil = {
       hint: "Vad vet ni, och vad vet ni inte än?",
       body: (c) => [
         {
-          text: "Ulrika äter en sallad framför skärmen. Utskicket ligger uppe i ett fönster med en grön knapp som det står ”Schemalagd” på.",
+          text: "Ulrika äter en sallad framför skärmen med gaffeln i vänster hand och musen i höger. Hennes dörr står på glänt, och på den sitter en lapp: ”Knacka om det brinner”. Utskicket ligger uppe i ett fönster med en grön knapp som det står ”Schemalagd” på.",
         },
         ...(c.is("m1_ko") ? [{ kind: "tanke" as const, text: "Det är fem minuter kvar." }] : []),
         { who: "ulrika", text: "”Ja?”" },
@@ -303,7 +317,8 @@ export const fall_tva_saker: FallFil = {
           id: "saklig",
           label:
             "”Utskicket kan ha fel pris: 1,89 i stället för 1,98. Vi har inte jämfört med prislistan. Kan du pausa det tills vi har gjort det?”",
-          detail: "Säger både det ni vet och det ni inte vet.",
+          detail:
+            "Säger både det ni vet och det ni inte vet. Det tar längre tid att säga, och Ulrika har en gaffel i handen.",
           when: (c) => c.is("m1_fragat") && !c.is("m1_ko"),
           resolve: () => ({
             effects: [
@@ -344,7 +359,8 @@ export const fall_tva_saker: FallFil = {
           id: "saklig_ofragad",
           label:
             "”Utskicket kan ha fel pris: 1,89 i stället för 1,98. Vi har inte jämfört med prislistan. Kan du pausa det tills vi har gjort det?”",
-          detail: "Säger både det ni vet och det ni inte vet.",
+          detail:
+            "Säger både det ni vet och det ni inte vet. Det tar längre tid att säga, och Ulrika har en gaffel i handen.",
           when: (c) => !c.is("m1_fragat") && !c.is("m1_ko"),
           resolve: () => ({
             effects: [
@@ -379,7 +395,8 @@ export const fall_tva_saker: FallFil = {
           id: "saklig_ko",
           label:
             "”Utskicket kan ha fel pris: 1,89 i stället för 1,98. Vi har inte jämfört med prislistan. Kan du pausa det tills vi har gjort det?”",
-          detail: "Säger både det ni vet och det ni inte vet.",
+          detail:
+            "Säger både det ni vet och det ni inte vet. Det tar längre tid att säga, och Ulrika har en gaffel i handen.",
           when: (c) => c.is("m1_fragat") && c.is("m1_ko"),
           resolve: () => ({
             effects: [
@@ -414,7 +431,8 @@ export const fall_tva_saker: FallFil = {
           id: "saklig_ko_ofragad",
           label:
             "”Utskicket kan ha fel pris: 1,89 i stället för 1,98. Vi har inte jämfört med prislistan. Kan du pausa det tills vi har gjort det?”",
-          detail: "Säger både det ni vet och det ni inte vet.",
+          detail:
+            "Säger både det ni vet och det ni inte vet. Det tar längre tid att säga, och Ulrika har en gaffel i handen.",
           when: (c) => !c.is("m1_fragat") && c.is("m1_ko"),
           resolve: () => ({
             effects: [
@@ -442,7 +460,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "namn",
           label: "”Dalia säger att priset är fel. Du måste stoppa utskicket.”",
-          detail: "Dalia får äran, och det går fort.",
+          detail:
+            "Kort och tydligt, och Ulrika vet vem hon kan fråga om detaljerna. Dalia får äran för det hon såg.",
           resolve: () => ({
             effects: [
               { t: "set", k: "m1_chef", v: true },
@@ -472,7 +491,8 @@ export const fall_tva_saker: FallFil = {
           id: "tona",
           label:
             "”Det kanske är något med priset i utskicket, men det är säkert inget. Vill du titta efter lunch?”",
-          detail: "Ulrika slipper avbryta lunchen för något som kanske är inget.",
+          detail:
+            "Ulrika slipper avbryta lunchen för något som kanske är inget, och du har inte skrämt upp någon i onödan.",
           resolve: () => ({
             effects: [
               { t: "set", k: "m1_chef", v: true },
@@ -499,7 +519,9 @@ export const fall_tva_saker: FallFil = {
       mode: "ovning",
       setClock: 5135,
       body: () => [
-        { text: "Fönstret på Ulrikas skärm är grått nu. Det står ”Skickat 13.20. 2 014 mottagare.”" },
+        {
+          text: "Salladen är uppäten, och kartongen ligger i papperskorgen. Fönstret på Ulrikas skärm är grått nu. Det står ”Skickat 13.20. 2 014 mottagare.”",
+        },
         { who: "ulrika", text: "”Ja?”" },
       ],
       choices: [
@@ -507,7 +529,8 @@ export const fall_tva_saker: FallFil = {
           id: "saklig_sent",
           label:
             "”Utskicket kan ha haft fel pris. Vi har inte kontrollerat det än. Kan vi jämföra med prislistan nu, och förbereda en rättelse om det behövs?”",
-          detail: "Ärligt om läget, och ett förslag på nästa steg.",
+          detail:
+            "Ärligt om läget, och ett förslag på nästa steg. Ulrika får veta att du visste om det före 13.20.",
           resolve: () => ({
             effects: [
               { t: "set", k: "m1_chef", v: true },
@@ -533,7 +556,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "namn_sent",
           label: "”Dalia säger att priset var fel. Det har redan gått ut.”",
-          detail: "Kort, och Ulrika vet vem hon kan fråga.",
+          detail:
+            "Kort, och Ulrika vet vem hon kan fråga. Det var Dalias upptäckt, och det är bra att den syns.",
           resolve: () => ({
             effects: [
               { t: "set", k: "m1_chef", v: true },
@@ -555,7 +579,8 @@ export const fall_tva_saker: FallFil = {
         {
           id: "forsiktigt_sent",
           label: "”Har du prislistan nära? Jag vill dubbelkolla ett pris i utskicket med dig.”",
-          detail: "Försiktigt, och ingen pekas ut. Ulrika vet inte varför, eller att det kan brådska.",
+          detail:
+            "Försiktigt, och ingen pekas ut innan ni vet. Om priset är rätt har ni inte gjort någon stor sak av det.",
           resolve: () => ({
             effects: [{ t: "set", k: "m1_chef", v: true }],
             observe: [

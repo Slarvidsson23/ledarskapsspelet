@@ -53,7 +53,10 @@ export const fall_testdagen: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "i2_dok" }],
       body: (c) => [
         {
-          text: "Samar står vid staketet med Noors vattenflaska i handen, fast Noor inte har druckit något på hela träningen.",
+          text: "Kvällssolen ligger lågt över konstgräset, och det har blivit kallt så fort den försvann bakom klubbstugan. Någon har redan tänt strålkastarna, fast de inte behövs än. Barnen springer till omklädningsrummet med väskorna i ett enda virrvarr.",
+        },
+        {
+          text: "Samar står vid staketet med Noors vattenflaska i handen, fast Noor inte har druckit något på hela träningen. Hon vänder och vrider på den, som om hon letade efter något på etiketten.",
         },
         {
           who: "samar",
@@ -80,13 +83,17 @@ export const fall_testdagen: FallFil = {
               },
             ]
           : []),
+        {
+          text: "Noor kommer ut sist, med jackan öppen och mössan i handen. Hon går förbi sin mamma utan att titta upp och sätter sig i bilen.",
+        },
         { kind: "tanke" as const, text: "Schemat går ut till föräldrarna på torsdag kväll." },
       ],
       choices: [
         {
           id: "fraga",
           label: "Fråga Samar hur hon vill att det här förs fram, och vem som vet",
-          detail: "Tre minuter. Samar kanske inte vill att Noor nämns alls.",
+          detail:
+            "Tre minuter, och Noor sitter i bilen och väntar. Samar har redan sagt det hon kom för att säga.",
           minutes: 3,
           when: (c) => !c.is("i2_fragad"),
           resolve: () => ({
@@ -103,7 +110,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "kolla_mandat",
           label: "Fråga Jonna vem som bestämmer tiderna för testdagen",
-          detail: "Jonna vet hur det fungerar. Hon är också ny i rollen.",
+          detail:
+            "Jonna står tio meter bort med västarna. Hon vet hur det fungerar, men hon är också ny i rollen och kanske inte vill bli osäker inför dig.",
           minutes: 3,
           when: (c) => !c.is("i2_kollat"),
           resolve: () => ({
@@ -116,7 +124,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "vidare",
           label: "Säg till Samar att du tar det vidare",
-          detail: "Samar slipper bära det. Du vet inte vem du ska gå till.",
+          detail:
+            "Samar slipper bära det, och hon åker hem med ett besked. Det är ditt lag, och du får ta reda på resten.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -143,7 +152,9 @@ export const fall_testdagen: FallFil = {
         ...(!(c.flag("pj1_beslut") === "vuxen")
           ? [{ who: "jonna", text: "”Henrik bestämmer tiderna. Jag gör stationerna.”" }]
           : []),
-        ...(!(c.flag("pj1_beslut") === "vuxen") ? [{ text: "Hon tittar ner på clipboarden." }] : []),
+        ...(!(c.flag("pj1_beslut") === "vuxen")
+          ? [{ text: "Hon tittar ner på clipboarden, där testdagens stationer är ritade med linjal." }]
+          : []),
       ],
       choices: [
         {
@@ -175,6 +186,7 @@ export const fall_testdagen: FallFil = {
         ...(c.is("i2_kollat") && !(c.flag("pj1_beslut") === "vuxen")
           ? [{ kind: "tanke" as const, text: "Henrik bestämmer tiderna. Jonna planerar stationerna." }]
           : []),
+        { text: "Det är onsdag kväll. Du sitter i soffan med telefonen och en halväten macka på armstödet." },
         { kind: "tanke" as const, text: "Schemat går ut i morgon kväll." },
       ],
       choices: [
@@ -182,7 +194,7 @@ export const fall_testdagen: FallFil = {
           id: "ratt",
           label:
             "Skriv till den som bestämmer tiderna: ”Några barn kan ha svårt att testa klockan 14 under ramadan. Vi vet inte hur många. Kan testdagen delas, med ett pass på förmiddagen?”",
-          detail: "Till den som bestämmer. Du får leta reda på vem det är.",
+          detail: "Till den som bestämmer, vem det nu är. Om du har fel person går en kväll förlorad.",
           minutes: 10,
           when: (c) => c.is("i2_kollat"),
           resolve: () => ({
@@ -213,7 +225,8 @@ export const fall_testdagen: FallFil = {
           id: "jonna",
           label:
             "Skriv till Jonna: ”Några barn kan ha svårt att testa klockan 14 under ramadan. Vi vet inte hur många. Kan testdagen delas, med ett pass på förmiddagen?”",
-          detail: "Jonna är den du känner. Hon kanske inte kan ändra tiderna.",
+          detail:
+            "Jonna är den du känner, och hon gör stationerna. Det är lättare att fråga henne än att gå över huvudet på någon.",
           minutes: 10,
           when: (c) => !c.is("i2_kollat") && c.flag("pj1_beslut") === "vuxen",
           resolve: () => ({
@@ -244,7 +257,8 @@ export const fall_testdagen: FallFil = {
           id: "jonna_x",
           label:
             "Skriv till Jonna: ”Några barn kan ha svårt att testa klockan 14 under ramadan. Vi vet inte hur många. Kan testdagen delas, med ett pass på förmiddagen?”",
-          detail: "Jonna är den du känner. Hon kanske inte kan ändra tiderna.",
+          detail:
+            "Jonna är den du känner, och hon gör stationerna. Det är lättare att fråga henne än att gå över huvudet på någon.",
           minutes: 10,
           when: (c) => !c.is("i2_kollat") && !(c.flag("pj1_beslut") === "vuxen"),
           resolve: () => ({
@@ -275,7 +289,7 @@ export const fall_testdagen: FallFil = {
           id: "henrik",
           label:
             "Skriv till Henrik: ”Några barn kan ha svårt att testa klockan 14 under ramadan. Vi vet inte hur många. Kan testdagen delas, med ett pass på förmiddagen?”",
-          detail: "Henrik har huvudansvaret och är van att bestämma.",
+          detail: "Henrik har huvudansvaret och är van att bestämma. Om han säger ja så blir det så.",
           minutes: 10,
           when: (c) => !c.is("i2_kollat") && c.flag("pj1_beslut") === "tacksam",
           resolve: () => ({
@@ -306,7 +320,7 @@ export const fall_testdagen: FallFil = {
           id: "henrik_v",
           label:
             "Skriv till Henrik: ”Några barn kan ha svårt att testa klockan 14 under ramadan. Vi vet inte hur många. Kan testdagen delas, med ett pass på förmiddagen?”",
-          detail: "Henrik har huvudansvaret och är van att bestämma.",
+          detail: "Henrik har huvudansvaret och är van att bestämma. Om han säger ja så blir det så.",
           minutes: 10,
           when: (c) => !c.is("i2_kollat") && c.flag("pj1_beslut") === "vuxen",
           resolve: () => ({
@@ -337,7 +351,7 @@ export const fall_testdagen: FallFil = {
           id: "henrik_x",
           label:
             "Skriv till Henrik: ”Några barn kan ha svårt att testa klockan 14 under ramadan. Vi vet inte hur många. Kan testdagen delas, med ett pass på förmiddagen?”",
-          detail: "Henrik har huvudansvaret och är van att bestämma.",
+          detail: "Henrik har huvudansvaret och är van att bestämma. Om han säger ja så blir det så.",
           minutes: 10,
           when: (c) =>
             !c.is("i2_kollat") &&
@@ -370,7 +384,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "noor",
           label: "Skriv i ledarchatten att Noor fastar och att testdagen behöver flyttas",
-          detail: "Alla ledare ser det på en gång. Noors namn står i chatten.",
+          detail:
+            "Alla ledare ser det på en gång, och ingen kan säga att de inte fick veta. Det blir tydligt vem det gäller.",
           minutes: 3,
           when: (c) => c.is("i2_fragad"),
           resolve: () => ({
@@ -403,7 +418,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "noor_of",
           label: "Skriv i ledarchatten att Noor fastar och att testdagen behöver flyttas",
-          detail: "Alla ledare ser det på en gång. Noors namn står i chatten.",
+          detail:
+            "Alla ledare ser det på en gång, och ingen kan säga att de inte fick veta. Det blir tydligt vem det gäller.",
           minutes: 3,
           when: (c) => !c.is("i2_fragad"),
           resolve: () => ({
@@ -436,7 +452,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "lordag",
           label: "Ta det med Jonna på plats på lördag",
-          detail: "Ansikte mot ansikte är lättare. Testdagen är på torsdag.",
+          detail:
+            "Ansikte mot ansikte är lättare, och ni har tid före passen. Schemat har då redan gått ut på torsdag kväll.",
           resolve: () => ({
             effects: [{ t: "set", k: "i2_vag", v: "lordag" }],
             observe: [
@@ -512,7 +529,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "utan_namn",
           label: "Svara att du inte vet än, och föreslå att föräldrarna själva får välja pass i utskicket",
-          detail: "Ingen pekas ut. Några föräldrar kan undra varför.",
+          detail:
+            "Ingen pekas ut, men den som frågar får inget svar. Utskicket blir krångligare, och några föräldrar kommer att undra varför.",
           minutes: 3,
           when: (c) => c.is("i2_fragad"),
           resolve: () => ({
@@ -532,7 +550,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "utan_namn_of",
           label: "Svara att du inte vet än, och föreslå att föräldrarna själva får välja pass i utskicket",
-          detail: "Ingen pekas ut. Några föräldrar kan undra varför.",
+          detail:
+            "Ingen pekas ut, men den som frågar får inget svar. Utskicket blir krångligare, och några föräldrar kommer att undra varför.",
           minutes: 3,
           when: (c) => !c.is("i2_fragad"),
           resolve: () => ({
@@ -552,7 +571,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "namn",
           label: "Svara att det gäller Noor, och kanske fler",
-          detail: "Rakt svar på frågan, så att de kan planera.",
+          detail:
+            "Rakt svar på frågan, så att de kan planera. Det är en vanlig sak, ramadan, och inget att hemlighålla.",
           minutes: 1,
           when: (c) => c.is("i2_fragad"),
           resolve: () => ({
@@ -573,7 +593,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "namn_of",
           label: "Svara att det gäller Noor, och kanske fler",
-          detail: "Rakt svar på frågan, så att de kan planera.",
+          detail:
+            "Rakt svar på frågan, så att de kan planera. Det är en vanlig sak, ramadan, och inget att hemlighålla.",
           minutes: 1,
           when: (c) => !c.is("i2_fragad"),
           resolve: () => ({
@@ -594,7 +615,7 @@ export const fall_testdagen: FallFil = {
         {
           id: "fraga_samar",
           label: "Svara att du hör av dig i kväll, och fråga Samar först om du får nämna Noor",
-          detail: "Svaret dröjer till i kväll. Samar får bestämma.",
+          detail: "Svaret dröjer till i kväll, och schemat går ut i morgon. Samar får bestämma.",
           minutes: 10,
           when: (c) => !c.is("i2_fragad"),
           resolve: () => ({
@@ -615,7 +636,8 @@ export const fall_testdagen: FallFil = {
         {
           id: "samar_sjalv",
           label: "Svara att du hör av dig i kväll, och fråga Samar om hon själv vill säga något",
-          detail: "Svaret dröjer till i kväll. Samar får välja om hon vill säga något.",
+          detail:
+            "Svaret dröjer till i kväll. Samar får välja om hon vill säga något, och hon kan välja att inte göra det.",
           minutes: 10,
           when: (c) => c.is("i2_fragad"),
           resolve: () => ({

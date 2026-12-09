@@ -48,7 +48,13 @@ export const fall_budgeten: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "x2_dok" }],
       body: (c) => [
         {
-          text: "Du är ordförande i bostadsrättsföreningen. I går presenterade du budgeten på årsmötet. Den var Ines arbete, men du sa ”styrelsen”. Flera medlemmar tackade dig efteråt.",
+          text: "Du är ordförande i bostadsrättsföreningen. I går presenterade du budgeten på årsmötet i kvarterslokalen, med kaffe i pumptermosar och en projektor som först inte ville hitta datorn. Budgeten var Ines arbete: varje rad, varje avskrivning, den nya planen för stambytet som gör att avgiften bara höjs med två procent i stället för sju.",
+        },
+        {
+          text: "Du sa ”styrelsen har tagit fram”. Det var inte planerat. Det bara blev så. Flera medlemmar tackade dig efteråt, och en äldre man i trapphus B skakade din hand länge och sa att det var första gången han förstod en budget.",
+        },
+        {
+          text: "Nu står Ines i din dörr. Hon har kommit direkt från jobbet och har fortfarande passerkortet i ett band runt halsen.",
         },
         { who: "ines", text: "”Har du en kvart? Jag vill prata om i går.”" },
         ...(c.attempt() > 1
@@ -68,7 +74,8 @@ export const fall_budgeten: FallFil = {
           id: "namnge",
           label:
             "”I går presenterade jag din budget som styrelsens och nämnde inte dig. Det var fel av mig.”",
-          detail: "Kort och obekvämt. Du står för det inför henne.",
+          detail:
+            "Kort och obekvämt, och hon har inte sagt vad hon vill prata om. Det kanske inte ens är det.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "x2_arsmotet" },
@@ -95,7 +102,8 @@ export const fall_budgeten: FallFil = {
         {
           id: "miss",
           label: "”Det blev visst lite fel i går.”",
-          detail: "Mjukare. Ni kan gå vidare utan att älta.",
+          detail:
+            "Mjukare. Det erkänner att något hände, och ni kan gå vidare utan att det blir ett stort samtal i en trappuppgång.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "x2_arsmotet" }],
             observe: [
@@ -113,7 +121,8 @@ export const fall_budgeten: FallFil = {
         {
           id: "vet",
           label: "”Alla vet ju att budgeten är ditt jobb.”",
-          detail: "Stämmer troligen, och lugnar stämningen.",
+          detail:
+            "Stämmer troligen, alla i styrelsen vet det. Det lugnar stämningen och ger henne erkännande direkt.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "x2_arsmotet" },
@@ -146,14 +155,14 @@ export const fall_budgeten: FallFil = {
       mode: "prov",
       body: () => [
         {
-          text: "Ines har sitt kollegieblock med sig men öppnar det inte. Hon tittar på dig en stund innan hon säger något.",
+          text: "Ni har satt er vid köksbordet. Ines har sitt kollegieblock med sig, det rutiga med föreningens logga som hon använder till allt, men hon öppnar det inte. Hon tittar på dig en stund innan hon säger något.",
         },
       ],
       choices: [
         {
           id: "fraga",
           label: "Fråga vad det betydde för henne, och vänta på svaret",
-          detail: "Kan ta tid, och du vet inte vad som kommer.",
+          detail: "Kan ta tid, och du vet inte vad som kommer. Hon kan säga att hon tänker lämna styrelsen.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -173,7 +182,8 @@ export const fall_budgeten: FallFil = {
         {
           id: "tack",
           label: "Tacka henne för budgeten",
-          detail: "Hon har gjort ett bra jobb, och det säger du gärna.",
+          detail:
+            "Hon har gjort ett lysande jobb, och det har hon inte fått höra. Det säger du gärna, och du menar det.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -192,7 +202,8 @@ export const fall_budgeten: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår om det kändes orättvist, och fråga om det stämmer",
-          detail: "Visar att du har tänkt på det, utan att hon behöver förklara.",
+          detail:
+            "Visar att du har tänkt på det, och hon slipper förklara något som är pinsamt att säga högt.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -231,7 +242,8 @@ export const fall_budgeten: FallFil = {
         {
           id: "ratta",
           label: "Föreslå att du skriver i nyhetsbrevet att budgeten var Ines arbete, före nästa stopptid",
-          detail: "Snabbt, och det står kvar i skrift.",
+          detail:
+            "Snabbt, och det står kvar i skrift för alla medlemmar. Det kan också se ut som en tillrättavisning av dig själv i ett brev till hundra hushåll.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -244,7 +256,8 @@ export const fall_budgeten: FallFil = {
           id: "presentera",
           label:
             "Föreslå att Ines presenterar budgetuppföljningen på medlemsmötet i juni, och att du sätter upp det på dagordningen",
-          detail: "Synligt för alla medlemmar, men först i juni.",
+          detail:
+            "Synligt för alla som kommer, men först i juni, och hon måste stå framför medlemmarna. Det vet du inte om hon vill.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -278,13 +291,15 @@ export const fall_budgeten: FallFil = {
               },
             ]
           : []),
-        { text: "Du har ont i huvudet och en tvättid klockan 19." },
+        {
+          text: "Du har ont i huvudet och en tvättid klockan 19. I trapphuset luktar det någons middag, något med lök. På hallgolvet ligger en hög med reklam som du inte har orkat bära ner till återvinningen.",
+        },
       ],
       choices: [
         {
           id: "hall_ratta",
           label: "Skriv de tre meningarna till nyhetsbrevet nu",
-          detail: "Tar en kvart nu, när annat också väntar.",
+          detail: "En kvart nu, när huvudet värker och tvätten väntar.",
           minutes: 15,
           when: (c) => c.flag("x2_forslag") === "ratta" && c.knows("du", "x2_vill_presentera"),
           resolve: () => ({
@@ -305,7 +320,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "hall_ratta_ovetande",
           label: "Skriv de tre meningarna till nyhetsbrevet nu",
-          detail: "Tar en kvart nu, när annat också väntar.",
+          detail: "En kvart nu, när huvudet värker och tvätten väntar.",
           minutes: 15,
           when: (c) => c.flag("x2_forslag") === "ratta" && !c.knows("du", "x2_vill_presentera"),
           resolve: () => ({
@@ -329,7 +344,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "hall_presentera",
           label: "Sätt upp Ines som föredragande på dagordningen nu",
-          detail: "Fem minuter. Sedan är det hennes punkt.",
+          detail: "Fem minuter, och sedan är det hennes punkt inför alla. Hon har inte påmint dig om det.",
           minutes: 5,
           when: (c) => c.flag("x2_forslag") === "presentera",
           resolve: () => ({
@@ -357,8 +372,9 @@ export const fall_budgeten: FallFil = {
         },
         {
           id: "senare",
-          label: "Det får bli nästa gång. Det har lagt sig nu.",
-          detail: "Stämningen i föreningen är god igen. Varför riva upp det?",
+          label: "Låt det vila, det har lagt sig nu",
+          detail:
+            "Stämningen i föreningen är god igen, och Ines har inte tagit upp det på två veckor. Att riva upp det kan göra det större.",
           resolve: () => ({
             effects: [
               { t: "trust", who: "ines", d: -1, why: "Det andra löftet om samma sak hölls inte heller." },
