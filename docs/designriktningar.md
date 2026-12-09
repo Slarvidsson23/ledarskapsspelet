@@ -1,8 +1,9 @@
-# Fyra designriktningar för Ledarskapslyftet
+# Sex designriktningar för Ledarskapslyftet
 
 Underlag för att välja ny design. Skisserna finns på designytan *Ledarskapslyftet – designriktningar*
 (Claude-artifakt). A och B är ritade för dator först med en mobilvy var. C och D är ritade för mobilen först,
-med tre mobilvyer och en datorvy var.
+med tre mobilvyer och en datorvy var. E och F bygger vidare på Romanen och är gjorda för att möta dess
+risk: att den känns långsam och att statistik och kurser blir svåra att hitta.
 
 ## Varför ny design
 
@@ -125,17 +126,53 @@ gå tillbaka till en plats är att spela om.
 **Risk:** kartan kan bli dekoration om platserna inte skiljer sig åt i innehåll; repliker i bubblor får inte
 ersätta prosan.
 
+## E · Novellsamlingen – Romanen i korta noveller
+
+**Tema.** Samma papper, bläck och Newsreader som Romanen, men boken är en samling noveller. Varje fall är en
+novell med lästid utsatt.
+
+**Tempo.** Varje scen finns i två lägen: *Hela texten* och *Kort version* med läget i tre rader, den viktigaste
+repliken, ditt löfte och valen. Samma fakta, samma val och samma bedömning; man kan byta mitt i en scen.
+*Har du fem minuter?* på hemmet visar övningar, repetition och andra röster med tid utsatt.
+
+**Hittbarhet.** Fyra bokmärken alltid synliga, överst på dator och nederst på mobil: *Läs*, *Öva*, *Resan* och
+*Biblioteket*. Hemmet visar läget (7 av 12, fokus) och biblioteket (kurser, forskning, laboratoriet) direkt.
+
+**Kräver** en kort version per scen i skrivformatet, och ett innehållstest som kontrollerar att den korta
+versionen innehåller allt som scenens observationer räknar med att spelaren vet. Annars bedöms valet på olika
+underlag beroende på läsläge.
+
+**Risk:** två versioner av varje scen är mer att skriva och granska.
+
+## F · Pocketen – en bok i fickan, med register längst bak
+
+**Tema.** Romanen som pocketbok i telefonen. Literata (skriven för läsning på skärm) och Inter, nattblå pärm
+och ett senapsgult bokmärke.
+
+**Tempo.** Läsningen blir inte kortare men delas i sidor som ryms på en skärm; man sveper för att bläddra.
+Bokmärket säger hur många sidor och minuter som är kvar. *Lösblad* är en sida med ett val, 90 sekunder till tre
+minuter. Valen visar sin kostnad (tid och vem som berörs) direkt från fallets text.
+
+**Hittbarhet.** *Registret* längst bak, med sökning över personer, begrepp, forskning, kurser och din
+statistik. Namn i texten är fotnoter som leder till personen. På dator ett uppslag med text till vänster och
+vägarna till höger.
+
+**Regel.** Ingen statistik bredvid valen, så att den inte styr valet.
+
+**Risk:** svep och sidor kräver bra stöd för tangentbord och skärmläsare, och sidbrytningar måste sättas av
+motorn, inte av skärmstorleken.
+
 ## Jämförelse
 
-| | A · Romanen | B · Studion | C · Spåret | D · Platserna |
-| --- | --- | --- | --- | --- |
-| Känsla | Litterär, lugn, inlevelse | Modern, aktiv, överblick | Mörk, fokuserad, app | Ljus, lekfull, värld |
-| Navigation | Fyra rum i toppmeny | Fem rum, vänsterlist och flikar nederst | Tre flikar, smal list på dator | Tre flikar, flikrad på dator |
-| Hem | Innehållsförteckning och ensemble | Idag: inkorg, pågående, fokus | Ett Fortsätt-kort och spåret | Karta med platser |
-| Scen | Boksida med marginal | Arbetsfönster med docka | Stor text, valen i nederblad | Repliker i bubblor, val som piller |
-| Omspel | Grenkarta efter varje kapitel | Vägträd och Vad om? | Vägkarusell efter kapitlet | Det som hänt här, per plats |
-| Mobil | Läsning först, valen i ett blad | Flikar och kort | Byggd för tummen först | Byggd för tummen först |
-| Bäst för | Visionen om skönlitteratur | Vana, korta pass, workshop | Korta pass i telefonen | Utforska och följa personer |
+| | A · Romanen | B · Studion | C · Spåret | D · Platserna | E · Novellsamlingen | F · Pocketen |
+| --- | --- | --- | --- | --- | --- | --- |
+| Känsla | Litterär, lugn, inlevelse | Modern, aktiv, överblick | Mörk, fokuserad, app | Ljus, lekfull, värld | Litterär, med två tempon | Litterär, i fickan |
+| Navigation | Fyra rum i toppmeny | Fem rum, vänsterlist och flikar nederst | Tre flikar, smal list på dator | Tre flikar, flikrad på dator | Fyra bokmärken | Fyra flikar och sökning |
+| Hem | Innehållsförteckning och ensemble | Idag: inkorg, pågående, fokus | Ett Fortsätt-kort och spåret | Karta med platser | Fortsätt, fem minuter, läget | Bokmärket, lösblad, registret |
+| Scen | Boksida med marginal | Arbetsfönster med docka | Stor text, valen i nederblad | Repliker i bubblor, val som piller | Hela texten eller kort version | En sida per skärm, vägar med kostnad |
+| Omspel | Grenkarta efter varje kapitel | Vägträd och Vad om? | Vägkarusell efter kapitlet | Det som hänt här, per plats | Vägar kvar per novell | Vägar kvar i registret |
+| Mobil | Läsning först, valen i ett blad | Flikar och kort | Byggd för tummen först | Byggd för tummen först | Bokmärken nederst | Byggd för tummen först |
+| Bäst för | Visionen om skönlitteratur | Vana, korta pass, workshop | Korta pass i telefonen | Utforska och följa personer | Både läsare och den som vill öva snabbt | Läsning i telefonen, snabbt att hitta |
 
 Riktningarna går att kombinera. Två par ligger nära: Romanens scen och efterord i Spårets skal ger läsningen i
 mobilen, och Platsernas karta som ingång till Studions arbetsdag ger både värld och överblick.
