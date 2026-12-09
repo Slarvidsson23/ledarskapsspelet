@@ -1,7 +1,8 @@
-# Två designriktningar för Ledarskapslyftet
+# Fyra designriktningar för Ledarskapslyftet
 
-Underlag för att välja ny design. Skisserna finns på designytan *Ledarskapslyftet – två designriktningar*
-(Claude-artifakt), med hem, scen, efter fallet och mobil för båda riktningarna.
+Underlag för att välja ny design. Skisserna finns på designytan *Ledarskapslyftet – designriktningar*
+(Claude-artifakt). A och B är ritade för dator först med en mobilvy var. C och D är ritade för mobilen först,
+med tre mobilvyer och en datorvy var.
 
 ## Varför ny design
 
@@ -20,7 +21,7 @@ personsidor och omspel. Det syns:
 - **Omspelbarheten syns dåligt.** Vägar man inte gått, perspektiv och jämförelser ligger gömda i
   utfällbara listor.
 
-## Gemensamt för båda riktningarna
+## Gemensamt för alla riktningar
 
 - **Fem rum i stället för nio menyposter.** Allt hamnar i ett av fem rum; resten nås inifrån dem.
 - **En sak, ett ställe.** Resan (färdigheter, diplom, medaljer, spegel, statistik) samlas i ett rum. Profilen
@@ -80,20 +81,64 @@ till laboratoriet. Ledarskapsspegeln bredvid.
 **Risk:** kan kännas som ett verktyg mer än en berättelse; prosan måste få plats och inte bli chattbubblor rakt
 av.
 
+## C · Spåret – mobil först, en berättelse i ditt flöde
+
+**Tema.** Mörkt, lugnt och modernt som en bra ljudboks- eller träningsapp. Sora för rubriker, Inter för text.
+Nästan svart grund, en korallfärg för det du ska göra nu och mint för det som är klart.
+
+**Navigation.** Tre flikar nederst på mobilen: *Spåret*, *Resan* och *Biblioteket*. På datorn blir de en smal
+list till vänster. Allt annat nås inifrån de tre rummen.
+
+**Hierarki.** Hemmet är ett enda stort kort: *Fortsätt* med kapitel och scen. Under det ligger spåret som en
+vertikal linje med klara, pågående och kommande kapitel, och sidouppdragen från personerna. Scenen är byggd för
+en tumme: förloppet överst som i stories, prosan i stor text och valen i ett nederblad med säkerhetsfrågan
+först.
+
+**Nyfikenhet och engagemang.** Kommande kapitel visas streckade med titel men utan innehåll. Sidouppdrag
+dyker upp som korta inbjudningar (”Samira vill prata”). Ett pass ryms i en paus på fem till tio minuter.
+
+**Omspel.** Efter varje kapitel: *Det här visade du*, och en vågrät karusell med vägarna i kapitlet: din väg,
+de du provat och de som är okända. *Prova en annan väg* ligger bredvid *Nästa*.
+
+**Passar** den som spelar i telefonen i korta pass. Starkast för vana och fokus.
+**Risk:** mörkt tema och få rum kan dölja bredden (biblioteket, statistiken); kräver ett ljust läge också.
+
+## D · Platserna – en värld att röra sig i
+
+**Tema.** Arenorna som platser på en stiliserad karta: Kontoret, Klubbstugan, Pappas kök och Boendet. Plus
+Jakarta Sans. Ljus kall grund, en egen färg per plats och rundade, mjuka former.
+
+**Navigation.** Tre flikar nederst på mobilen: *Karta*, *Människor* och *Resan*. På datorn en flikrad överst
+med *Biblioteket* som fjärde. Man går till en plats och ser vad som händer där.
+
+**Hierarki.** Kartan visar var något väntar (”2 väntar”) och vilka platser som är låsta. Ett nederblad säger
+var du senast var och tar dig dit. Platssidan har personerna, det som pågår och det som hänt där med vägar
+kvar. Scenen har repliker i bubblor med avatar, ett aktivt löfte som påminnelse och stora val som piller.
+
+**Nyfikenhet och engagemang.** Platser som öppnas senare, nya röster (perspektiv) som märks på platsen, och
+personer som återkommer mellan fallen. Världen känns befolkad.
+
+**Omspel.** *Det som hänt här* på varje plats listar tidigare fall med antal vägar kvar och nya röster. Att
+gå tillbaka till en plats är att spela om.
+
+**Passar** den som vill utforska och följa personerna. Starkast för nyfikenhet och sammanhang.
+**Risk:** kartan kan bli dekoration om platserna inte skiljer sig åt i innehåll; repliker i bubblor får inte
+ersätta prosan.
+
 ## Jämförelse
 
-| | A · Romanen | B · Studion |
-| --- | --- | --- |
-| Känsla | Litterär, lugn, inlevelse | Modern, aktiv, överblick |
-| Navigation | Fyra rum i toppmeny | Fem rum, vänsterlist och flikar nederst |
-| Hem | Innehållsförteckning och ensemble | Idag: inkorg, pågående, fokus |
-| Scen | Boksida med marginal | Arbetsfönster med docka |
-| Omspel | Grenkarta efter varje kapitel | Vägträd och Vad om? |
-| Mobil | Läsning först, valen i ett blad | Flikar och kort |
-| Bäst för | Visionen om skönlitteratur | Vana, korta pass, workshop |
+| | A · Romanen | B · Studion | C · Spåret | D · Platserna |
+| --- | --- | --- | --- | --- |
+| Känsla | Litterär, lugn, inlevelse | Modern, aktiv, överblick | Mörk, fokuserad, app | Ljus, lekfull, värld |
+| Navigation | Fyra rum i toppmeny | Fem rum, vänsterlist och flikar nederst | Tre flikar, smal list på dator | Tre flikar, flikrad på dator |
+| Hem | Innehållsförteckning och ensemble | Idag: inkorg, pågående, fokus | Ett Fortsätt-kort och spåret | Karta med platser |
+| Scen | Boksida med marginal | Arbetsfönster med docka | Stor text, valen i nederblad | Repliker i bubblor, val som piller |
+| Omspel | Grenkarta efter varje kapitel | Vägträd och Vad om? | Vägkarusell efter kapitlet | Det som hänt här, per plats |
+| Mobil | Läsning först, valen i ett blad | Flikar och kort | Byggd för tummen först | Byggd för tummen först |
+| Bäst för | Visionen om skönlitteratur | Vana, korta pass, workshop | Korta pass i telefonen | Utforska och följa personer |
 
-Båda går att kombinera: Romanens scen och efterord i Studions skal är en tredje väg som behåller läsningen och
-ger överblicken.
+Riktningarna går att kombinera. Två par ligger nära: Romanens scen och efterord i Spårets skal ger läsningen i
+mobilen, och Platsernas karta som ingång till Studions arbetsdag ger både värld och överblick.
 
 ## Genomförande, oavsett riktning
 
