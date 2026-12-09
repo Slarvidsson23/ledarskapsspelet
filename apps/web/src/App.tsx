@@ -16,6 +16,7 @@ import { AllaVal, ResanHuvud, ResanOversikt } from "./components/Resan.tsx";
 import { ExLibris } from "./components/ExLibris.tsx";
 import { Register } from "./components/Register.tsx";
 import { Losblad } from "./components/Losblad.tsx";
+import { BegreppBank, BegreppSida } from "./components/Begrepp.tsx";
 
 type Tab =
   | "hem"
@@ -32,7 +33,8 @@ type Tab =
   | "minne"
   | "register"
   | "losblad"
-  | "allaval";
+  | "allaval"
+  | "begrepp";
 
 const TABS: Tab[] = [
   "hem",
@@ -48,6 +50,7 @@ const TABS: Tab[] = [
   "register",
   "losblad",
   "allaval",
+  "begrepp",
 ];
 
 /** De fyra rummen i menyn. Varje vy hör till ett rum, så att menyn visar var man är. */
@@ -74,13 +77,13 @@ const RUM: { id: Rum; namn: string; tabs: Tab[]; ikon: string }[] = [
   {
     id: "register",
     namn: "Register",
-    tabs: ["register", "evidens", "kurser", "om"],
+    tabs: ["register", "evidens", "kurser", "om", "begrepp"],
     ikon: "M5 4 L17 4 L17 18 L5 18 Z M8 8 L14 8 M8 11 L14 11 M8 14 L12 14",
   },
 ];
 
 /** Vyer som man når inifrån ett rum. Där visas Tillbaka. */
-const DJUPA: Tab[] = ["person", "minne", "labb", "om", "kurser", "evidens"];
+const DJUPA: Tab[] = ["person", "minne", "labb", "om", "kurser", "evidens", "begrepp"];
 
 /** Vyn står i adressens #, så att webbläsarens fram och tillbaka fungerar och ett minne går att länka till. */
 function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean } {
@@ -91,6 +94,8 @@ function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean } {
   if (e) return { tab: "evidens", post: e[1] };
   const k = /^kurs-([A-Za-z0-9]+)$/.exec(h);
   if (k) return { tab: "kurser", post: k[1] };
+  const b = /^begrepp-([a-z0-9-]+)$/.exec(h);
+  if (b) return { tab: "begrepp", post: b[1] };
   const p = /^person-([a-z0-9_]+)$/.exec(h);
   if (p) return { tab: "person", post: p[1] };
   return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela", tom: h === "" };
@@ -209,7 +214,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
           </button>
         </p>
       )}
-      <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main with-side" : "main"}>
+      <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main i-boken" : "main"}>
         {djup && (
           <button className="tillbaka" onClick={tillbaka} aria-label="Tillbaka till föregående vy">
             ‹ Tillbaka
@@ -217,6 +222,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
         )}
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         {tab === "register" && <Register />}
+        {tab === "begrepp" && (route.post ? <BegreppSida id={route.post} goto={goto} /> : <BegreppBank />)}
         {tab === "losblad" && (
           <Losblad
             game={status.kind === "playing" ? status.game : undefined}
@@ -262,7 +268,8 @@ export function App({ backend: injected }: { backend?: Backend }) {
           tab !== "labb" &&
           tab !== "person" &&
           tab !== "register" &&
-          tab !== "losblad" && (
+          tab !== "losblad" &&
+          tab !== "begrepp" && (
             <>
               {status.kind === "loading" && <p className="center">Laddar …</p>}
               {status.kind === "error" && (
@@ -320,8 +327,8 @@ export function App({ backend: injected }: { backend?: Backend }) {
                     onRetro={() => setTab("aterblick")}
                     onProfile={() => setTab("profil")}
                     onResan={() => setTab("utveckling")}
+                    marginal={<Sidebar game={status.game} />}
                   />
-                  <Sidebar game={status.game} />
                 </>
               )}
               {status.kind === "playing" && tab === "aterblick" && (

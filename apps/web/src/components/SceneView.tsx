@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   bidrag,
   jamforelse,
@@ -24,6 +24,8 @@ interface Props {
   onProfile: () => void;
   /** Till Resan: det du visat. */
   onResan: () => void;
+  /** Marginalen: det du redan vet, dina löften och personerna. Står ovanför valen i högerspalten. */
+  marginal?: ReactNode;
 }
 
 function minutes(m?: number): string | null {
@@ -31,7 +33,7 @@ function minutes(m?: number): string | null {
   return m >= 60 ? `${Math.round(m / 60)} tim` : `${m} min`;
 }
 
-export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan }: Props) {
+export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, marginal }: Props) {
   const v = view(course, game);
   const heading = useRef<HTMLHeadingElement>(null);
   const [open, setOpen] = useState<string | null>(null);
@@ -130,121 +132,8 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan }:
     </div>
   );
 
-  return (
-    <article className="scene" aria-labelledby="scene-title">
-      <header className="scene-head">
-        <div className="scene-meta">
-          <span className="clock">{v.clock}</span>
-          <span className={`badge mode-${v.mode === "prov" && v.attempt > 1 ? "ovning" : v.mode}`}>
-            {v.mode === "prov" ? (v.attempt > 1 ? "Omspel · övning" : "Prov") : "Övning"}
-          </span>
-          {v.svarighet !== "normal" && course.cases?.[v.caseId]?.anpassad && (
-            <span className={`badge svar-${v.svarighet}`} title={v.svarighetText}>
-              <Term>{v.svarighet === "stod" ? "Stöd" : "Utmaning"}</Term>
-            </span>
-          )}
-          {course.cases?.[v.caseId]?.typ === "delat" && (
-            <span className="badge delat">
-              <Term>Delat problem</Term>
-            </span>
-          )}
-          {v.attempt > 1 && !v.utforskar && <span className="badge attempt">Försök {v.attempt}</span>}
-          {v.utforskar && <span className="badge attempt">Annan väg · räknas inte</span>}
-        </div>
-        {course.cases?.[v.caseId]?.uppdrag && <p className="uppdrag">{course.cases[v.caseId]!.uppdrag}</p>}
-        {!v.knot && !v.finished && (
-          <a
-            className="ga-till-valen"
-            href="#valen"
-            onClick={(e) => {
-              e.preventDefault();
-              const h = document.getElementById("valen");
-              h?.scrollIntoView({ block: "start" });
-              h?.focus();
-            }}
-          >
-            Gå till valen ↓
-          </a>
-        )}
-        {v.utforskar && (
-          <p className="utforskar" role="status">
-            Du provar en annan väg i {v.utforskar}. Det här räknas inte och ändrar inga relationer, minnen
-            eller medaljer. När du är tillbaka vid knutpunkten ser du vägen bredvid ditt bedömda försök.
-          </p>
-        )}
-        {v.perspective && (
-          <p className="perspektiv">
-            Ur {v.perspective}s perspektiv. Den här scenen visar en följd av dina val och bedöms inte.
-          </p>
-        )}
-        <h2 id="scene-title" ref={heading} tabIndex={-1}>
-          {v.title}
-        </h2>
-      </header>
-
-      {!v.knot && berattelse}
-
-      {v.hint && (
-        <aside className="hint" aria-label="Ledtråd">
-          <strong>Ledtråd.</strong> {v.hint}
-          <span className="small"> Att du tog ledtråden registreras som stöd i bedömningen.</span>
-        </aside>
-      )}
-
-      {v.knot && <Resultat game={game} />}
-      {v.knot && !v.finished && pagaende.length > 0 && (
-        <section className="pagaende" aria-labelledby="pagaende-titel">
-          <h3 id="pagaende-titel" className="actions-title">
-            Pågående fall
-          </h3>
-          <ul className="choices knot">
-            {pagaende.map((c) => (
-              <li key={c.id}>
-                <button
-                  className="choice"
-                  disabled={busy}
-                  onClick={() => send({ kind: "choose", choice: c.id })}
-                >
-                  <span className="choice-label">{c.label}</span>
-                  {c.detail && <span className="choice-detail">{c.detail}</span>}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {v.knot && !v.finished && huvud.length > 0 && (
-        <section className="nasta-steg" aria-labelledby="nasta-titel">
-          <h3 id="nasta-titel" className="actions-title">
-            Det här ska du pröva nu
-          </h3>
-          <HoppNotis game={game} busy={busy} send={send} choices={v.choices} />
-          <ul className="choices knot">{renderVal(huvud[0]!, true)}</ul>
-          <LedarKoppling game={game} onProfile={onProfile} />
-        </section>
-      )}
-      {v.knot && berattelse}
-      {v.knot && <SenasteEfterarbete game={game} dispatch={dispatch} />}
-      {v.knot && (
-        <div className="knot-status">
-          <Besked game={game} kort />
-        </div>
-      )}
-      {/* Teorin kommer efter valen: kort visas i scenen bara där inget bedöms. Övriga finns i återblicken. */}
-      {(v.knot || v.finished) && (
-        <KortLista ids={course.scenes[v.sceneId]?.cards ?? []} game={game} dispatch={dispatch} />
-      )}
-      {v.knot && (
-        <div className="knot-links">
-          <button className="btn ghost" onClick={onRetro}>
-            Öppna återblicken
-          </button>
-          <button className="btn ghost" onClick={onResan}>
-            Se din resa
-          </button>
-        </div>
-      )}
-
+  const valen = (
+    <>
       {!v.finished && (
         <section className="actions" aria-label={v.knot ? "Nästa steg" : "Vad gör du?"}>
           <h3 className="actions-title" id="valen" tabIndex={-1}>
@@ -454,18 +343,142 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan }:
           )}
         </section>
       )}
+    </>
+  );
 
-      {v.finished && (
-        <div className="knot-links">
-          <button className="btn primary" onClick={onResan}>
-            Se din resa
-          </button>
-          <button className="btn ghost" onClick={onRetro}>
-            Öppna återblicken
-          </button>
-        </div>
-      )}
-    </article>
+  return (
+    <div className={v.knot || v.finished ? "bok knut" : "bok"}>
+      <article className="scene" aria-labelledby="scene-title">
+        <header className="scene-head">
+          <div className="scene-meta">
+            <span className="clock">{v.clock}</span>
+            <span className={`badge mode-${v.mode === "prov" && v.attempt > 1 ? "ovning" : v.mode}`}>
+              {v.mode === "prov" ? (v.attempt > 1 ? "Omspel · övning" : "Prov") : "Övning"}
+            </span>
+            {v.svarighet !== "normal" && course.cases?.[v.caseId]?.anpassad && (
+              <span className={`badge svar-${v.svarighet}`} title={v.svarighetText}>
+                <Term>{v.svarighet === "stod" ? "Stöd" : "Utmaning"}</Term>
+              </span>
+            )}
+            {course.cases?.[v.caseId]?.typ === "delat" && (
+              <span className="badge delat">
+                <Term>Delat problem</Term>
+              </span>
+            )}
+            {v.attempt > 1 && !v.utforskar && <span className="badge attempt">Försök {v.attempt}</span>}
+            {v.utforskar && <span className="badge attempt">Annan väg · räknas inte</span>}
+          </div>
+          {course.cases?.[v.caseId]?.uppdrag && <p className="uppdrag">{course.cases[v.caseId]!.uppdrag}</p>}
+          {!v.knot && !v.finished && (
+            <a
+              className="ga-till-valen"
+              href="#valen"
+              onClick={(e) => {
+                e.preventDefault();
+                const h = document.getElementById("valen");
+                h?.scrollIntoView({ block: "start" });
+                h?.focus();
+              }}
+            >
+              Gå till valen ↓
+            </a>
+          )}
+          {v.utforskar && (
+            <p className="utforskar" role="status">
+              Du provar en annan väg i {v.utforskar}. Det här räknas inte och ändrar inga relationer, minnen
+              eller medaljer. När du är tillbaka vid knutpunkten ser du vägen bredvid ditt bedömda försök.
+            </p>
+          )}
+          {v.perspective && (
+            <p className="perspektiv">
+              Ur {v.perspective}s perspektiv. Den här scenen visar en följd av dina val och bedöms inte.
+            </p>
+          )}
+          <h2 id="scene-title" ref={heading} tabIndex={-1}>
+            {v.title}
+          </h2>
+        </header>
+
+        {!v.knot && berattelse}
+
+        {v.hint && (
+          <aside className="hint" aria-label="Ledtråd">
+            <strong>Ledtråd.</strong> {v.hint}
+            <span className="small"> Att du tog ledtråden registreras som stöd i bedömningen.</span>
+          </aside>
+        )}
+
+        {v.knot && <Resultat game={game} />}
+        {v.knot && !v.finished && pagaende.length > 0 && (
+          <section className="pagaende" aria-labelledby="pagaende-titel">
+            <h3 id="pagaende-titel" className="actions-title">
+              Pågående fall
+            </h3>
+            <ul className="choices knot">
+              {pagaende.map((c) => (
+                <li key={c.id}>
+                  <button
+                    className="choice"
+                    disabled={busy}
+                    onClick={() => send({ kind: "choose", choice: c.id })}
+                  >
+                    <span className="choice-label">{c.label}</span>
+                    {c.detail && <span className="choice-detail">{c.detail}</span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {v.knot && !v.finished && huvud.length > 0 && (
+          <section className="nasta-steg" aria-labelledby="nasta-titel">
+            <h3 id="nasta-titel" className="actions-title">
+              Det här ska du pröva nu
+            </h3>
+            <HoppNotis game={game} busy={busy} send={send} choices={v.choices} />
+            <ul className="choices knot">{renderVal(huvud[0]!, true)}</ul>
+            <LedarKoppling game={game} onProfile={onProfile} />
+          </section>
+        )}
+        {v.knot && berattelse}
+        {v.knot && <SenasteEfterarbete game={game} dispatch={dispatch} />}
+        {v.knot && (
+          <div className="knot-status">
+            <Besked game={game} kort />
+          </div>
+        )}
+        {/* Teorin kommer efter valen: kort visas i scenen bara där inget bedöms. Övriga finns i återblicken. */}
+        {(v.knot || v.finished) && (
+          <KortLista ids={course.scenes[v.sceneId]?.cards ?? []} game={game} dispatch={dispatch} />
+        )}
+        {v.knot && (
+          <div className="knot-links">
+            <button className="btn ghost" onClick={onRetro}>
+              Öppna återblicken
+            </button>
+            <button className="btn ghost" onClick={onResan}>
+              Se din resa
+            </button>
+          </div>
+        )}
+
+        {v.finished && (
+          <div className="knot-links">
+            <button className="btn primary" onClick={onResan}>
+              Se din resa
+            </button>
+            <button className="btn ghost" onClick={onRetro}>
+              Öppna återblicken
+            </button>
+          </div>
+        )}
+        {(v.knot || v.finished) && valen}
+      </article>
+      <div className="bok-hoger">
+        {marginal}
+        {!v.knot && !v.finished && valen}
+      </div>
+    </div>
   );
 }
 

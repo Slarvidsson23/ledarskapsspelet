@@ -9,6 +9,7 @@ import { characters, clockLabel, facts, skills, T, TOR } from "./ram.ts";
 export { characters, evidence, facts, skills, clockLabel, type EvidenceCard } from "./ram.ts";
 export { cards } from "./kort.ts";
 export { ordlista, vardagsfraga } from "./ordlista.ts";
+export { begrepp, begreppMedId, BEGREPP_KATEGORIER, type Begrepp, type BegreppKategori } from "./begrepp.ts";
 export { experiment, type Experiment } from "./experiment.ts";
 export { kontrafakta, type Kontrafakta } from "./kontrafakta.ts";
 export { tips, type Tips } from "./tips.ts";

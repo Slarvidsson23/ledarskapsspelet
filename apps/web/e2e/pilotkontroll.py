@@ -25,7 +25,7 @@ async def overflow(pg, namn, w):
         el = await pg.evaluate(f"[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > {w}+1).slice(0,3).map(e => e.tagName + '.' + e.className).join(', ')")
         f("bredd", f"{namn} vid {w}px: scrollWidth {sw}. Bredast: {el}")
 
-VYER = ["hem", "aterblick", "utveckling", "allaval", "profil", "register", "losblad", "kurser", "evidens", "om"]
+VYER = ["hem", "aterblick", "utveckling", "allaval", "profil", "register", "losblad", "kurser", "evidens", "evidens-22", "begrepp", "begrepp-mandat", "om"]
 TEMAN = ["papper", "nattbla", "kvall"]
 
 async def vy(pg, h):

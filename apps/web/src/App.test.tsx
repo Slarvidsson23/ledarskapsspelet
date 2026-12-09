@@ -256,3 +256,33 @@ describe("design G: rummen", () => {
     expect(document.documentElement).not.toHaveAttribute("data-tema");
   });
 });
+
+describe("register, begrepp och evidens", () => {
+  it("en tagg i registret filtrerar och kan tas bort", async () => {
+    history.replaceState(null, "", "/#register");
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    await screen.findByRole("heading", { name: "Registret" });
+    await user.click(screen.getAllByRole("button", { name: /^Begrepp/ })[0]!);
+    expect(screen.queryByRole("link", { name: /Samira Haddad/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Psykologisk trygghet/ })).toHaveAttribute(
+      "href",
+      "#begrepp-psykologisk-trygghet",
+    );
+    await user.click(screen.getByRole("button", { name: "Ta bort filtret Begrepp" }));
+    expect(screen.getByRole("link", { name: /Samira Haddad/ })).toBeInTheDocument();
+  });
+
+  it("ett begrepp har förklaring, exempel och forskning, och en evidenspost har text och referenser", async () => {
+    history.replaceState(null, "", "/#begrepp-mandat");
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: "Mandat" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Exempel ur spelet" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Forskningen bakom" })).toBeInTheDocument();
+    history.replaceState(null, "", "/#evidens-22");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(await screen.findByRole("heading", { name: "Vad det handlar om" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Referenser" })).toBeInTheDocument();
+    expect(screen.getByText(/Edmondson, A\. \(1999\)/)).toBeInTheDocument();
+  });
+});
