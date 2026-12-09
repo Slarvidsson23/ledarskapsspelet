@@ -164,7 +164,14 @@ motorn, inte av skärmstorleken.
 
 ## G · Romanen i fickan – Romanen och Pocketen sammanslagna
 
-Vald kombination att arbeta vidare med. Skissad i tre färgvarianter med hem, mobilsida och sidorna bakom.
+Vald riktning, införd i webbappen i december 2026. Skissad i tre färgvarianter med hem, mobilsida och sidorna
+bakom.
+
+**I koden.** Tokens och de tre temana ligger överst i `apps/web/src/app.css`; temat väljs i Ex libris
+(`lib/tema.ts`) och följer annars systemets läge. Rummen är `Hem.tsx` (Läs), `Losblad.tsx`, `Resan.tsx` och
+`Register.tsx`, och profilen är `ExLibris.tsx`. Gamla adresser (`#utveckling`, `#profil`, `#aterblick`, `#kurser`,
+`#evidens`) fungerar och hör till sina rum. Typsnitten Literata och Inter är självvärdade, inte hämtade från
+Google.
 
 **Från Romanen:** innehållsförteckningen med kapitel i dimma, Människorna med vad var och en väntar på,
 marginalen (löften och ledtrådar), efterordet och vägkartan.

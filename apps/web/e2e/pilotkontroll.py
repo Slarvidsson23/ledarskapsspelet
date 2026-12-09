@@ -25,6 +25,12 @@ async def overflow(pg, namn, w):
         el = await pg.evaluate(f"[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > {w}+1).slice(0,3).map(e => e.tagName + '.' + e.className).join(', ')")
         f("bredd", f"{namn} vid {w}px: scrollWidth {sw}. Bredast: {el}")
 
+VYER = ["hem", "aterblick", "utveckling", "allaval", "profil", "register", "losblad", "kurser", "evidens", "om"]
+TEMAN = ["papper", "nattbla", "kvall"]
+
+async def vy(pg, h):
+    await pg.evaluate(f"location.hash = '{h}'"); await pg.wait_for_timeout(300)
+
 async def click(pg, name):
     await pg.get_by_role("button", name=name).first.click(); await pg.wait_for_timeout(200)
 
@@ -47,11 +53,17 @@ async def main():
         # 2. Kapitlet till knutpunkten, vyer
         for n in KAPITEL: await click(pg, n)
         await axe(pg, "Knutpunkten")
-        for vy in ["Hem","Återblick","Utveckling","Profil","Kurser","Evidens","Om spelet"]:
-            await click(pg, vy); await axe(pg, vy)
+        # Design G: varje vy i alla tre färgteman.
+        for tema in TEMAN:
+            await pg.evaluate(f"document.documentElement.setAttribute('data-tema', '{tema}')")
+            for h in VYER:
+                await vy(pg, h); await axe(pg, f"{h} ({tema})")
+            await vy(pg, "spela"); await axe(pg, f"Knutpunkten ({tema})")
+        await pg.evaluate("document.documentElement.removeAttribute('data-tema')")
         for adr in ["labb", "person-samira", "kurs-G1", "evidens-22"]:
             await pg.goto(URL + "#" + adr); await pg.wait_for_timeout(400); await axe(pg, adr)
-        await click(pg, "Om spelet")
+        await pg.get_by_role("link", name="Register").first.click(); await pg.wait_for_timeout(300)
+        await pg.get_by_role("link", name="Om spelet").first.click(); await pg.wait_for_timeout(300)
         await pg.go_back(); await pg.wait_for_timeout(300)
         akt = await pg.evaluate("document.activeElement.tagName + ' ' + document.activeElement.textContent.slice(0,40)")
         if not akt.startswith("H"): f("fokus", f"Efter bakåt hamnar fokus på {akt}")
@@ -82,8 +94,8 @@ async def main():
             await click(pg, "Tillbaka")
             for n in KAPITEL: await click(pg, n)
             await overflow(pg, "Knutpunkten", w); 
-            for vy in ["Återblick","Utveckling","Profil","Kurser","Evidens"]:
-                await click(pg, vy); await overflow(pg, vy, w)
+            for h in VYER:
+                await vy(pg, h); await overflow(pg, h, w)
             await ctx.close()
 
         # 5. Bara tangentbord

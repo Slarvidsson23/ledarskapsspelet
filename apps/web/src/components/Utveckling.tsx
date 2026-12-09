@@ -36,7 +36,7 @@ export function UtvecklingVy({ game, goto }: { game: Game; goto: (hash: string) 
   );
 }
 
-function KategoriStaplar({ game }: { game: Game }) {
+export function KategoriStaplar({ game }: { game: Game }) {
   const sums = summarize(course, game.state);
   // Nivån som valts med klick, tangentbord eller beröring. Namnet visas under kartan, inte bara vid muspekaren.
   const [vald, setVald] = useState<string | null>(null);
@@ -122,7 +122,7 @@ function KategoriStaplar({ game }: { game: Game }) {
   );
 }
 
-function Relationskurva({ game }: { game: Game }) {
+export function Relationskurva({ game }: { game: Game }) {
   const log = game.state.trustLog.filter((x) => !x.ersatt);
   const [hover, setHover] = useState<number | null>(null);
   if (log.length === 0) return null;
@@ -247,7 +247,7 @@ function Relationskurva({ game }: { game: Game }) {
 
 const RELATION = { anstrangd: "Ansträngd", stabil: "Stabil", stark: "Stark" };
 
-function Personer({ game, goto }: { game: Game; goto: (hash: string) => void }) {
+export function Personer({ game, goto }: { game: Game; goto: (hash: string) => void }) {
   const rs = relations(course, game.state);
   const p = paverkan(game.state);
   if (rs.length === 0) return null;

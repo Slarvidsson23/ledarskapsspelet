@@ -1,12 +1,15 @@
-// Hemvyn: platsen att återvända till. Var berättelsen står, pågående fall, ditt fokus, nytt i berättelsen och
-// läget i korthet. Allt här finns också på andra ställen; hemvyn ordnar det.
-import { medals, summarize, valbara, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
-import { course, vardagsfraga } from "@ledarskapsspelet/content";
-import { senasteLedarsyfte } from "./Ledarsyfte.tsx";
-import { posterFor, EvidensLiten } from "./Evidens.tsx";
-import { ExperimentKort } from "./Experiment.tsx";
-import { oppnaLabb } from "./Labb.tsx";
-import { ArenaEmblem } from "./Bild.tsx";
+// Läs: platsen att återvända till. Bokmärket (var berättelsen står), innehållet (fallen du läst och det som går
+// att läsa nu), människorna och lösbladen. Allt här finns också på andra ställen; hemmet ordnar det.
+import { relations, valbara, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
+import { castOrder, course } from "@ledarskapsspelet/content";
+import { fallStatus } from "./Kurser.tsx";
+import { Portratt } from "./Bild.tsx";
+
+const RELATION: Record<string, string> = {
+  anstrangd: "Ansträngt förtroende",
+  stabil: "Stabilt",
+  stark: "Starkt förtroende",
+};
 
 export function Hem({
   game,
@@ -20,171 +23,205 @@ export function Hem({
   const s = game.state;
   const v = view(course, game);
   const scen = course.scenes[s.scene];
-  const fallTitel = scen ? (course.cases?.[scen.case]?.title ?? course.title) : course.title;
+  const fall = scen ? course.cases?.[scen.case] : undefined;
   const forslag = v.knot
     ? v.choices.find((c) => !/^(sq|om|utforska|hoppa|ateruppta|fortsatt|valj)-|^pausa$/.test(c.id))
     : undefined;
-  const sums = summarize(course, s);
-  const intyg = sums.filter((x) => x.status === "godkand").length;
-  // Kriterier som visats på egen hand i det försök som räknas.
-  const senaste = new Map<string, number>();
-  for (const o of s.observations) senaste.set(o.case, Math.max(senaste.get(o.case) ?? 1, o.attempt ?? 1));
-  const visade = new Set(
-    s.observations
-      .filter((o) => o.level === "visat" && !o.supported && (o.attempt ?? 1) === senaste.get(o.case))
-      .map((o) => `${o.skill}.${o.crit}`),
-  );
-  const allaKrit = Object.values(course.skills).flatMap((k) => k.criteria.map((c) => `${k.id}.${c.id}`));
-  const fokusKrit = allaKrit.find(
-    (k) => !visade.has(k) && s.observations.some((o) => `${o.skill}.${o.crit}` === k),
-  );
-  const ls = senasteLedarsyfte(game);
-  const nytt = [
-    ...v.choices
-      .filter((c) => c.id.startsWith("sq-"))
-      .map((c) => ({ id: c.id, label: c.label, typ: "Sidouppdrag" })),
-    ...valbara(course, s)
-      .filter((o) => o.kind === "perspektiv" || o.kind === "kapitel")
-      .map((o) => ({
-        id: `valj-${o.id}`,
-        label: o.label.replace(/^[^:]+: /, ""),
-        typ: o.kind === "perspektiv" ? "Perspektiv" : "Kapitel",
-      })),
-  ].filter((x) => v.choices.some((c) => c.id === x.id));
-  const pagaende = (s.pausade ?? []).map((p) => ({
-    id: `fortsatt-${p.case}`,
-    title: course.cases?.[p.case]?.title ?? p.case,
-  }));
+  const ids = new Set(v.choices.map((c) => c.id));
   const valj = (id: string) => void dispatch({ kind: "choose", choice: id }).then((e) => !e && goto("spela"));
 
+  // Sidan i det pågående fallet: hur många av fallets scener spelaren läst. Fallen grenar sig, så antalet
+  // sidor kvar går inte att säga.
+  const lasta = fall ? new Set(s.visited.filter((id) => course.scenes[id]?.case === fall.id)).size : 0;
+
+  // Innehållet: fallen i den ordning de lästes, och sedan det som går att läsa nu.
+  const lasta_fall: string[] = [];
+  for (const id of s.visited) {
+    const c = course.scenes[id]?.case;
+    if (c && c !== "knut" && course.cases?.[c] && !lasta_fall.includes(c)) lasta_fall.push(c);
+  }
+  const oppna = valbara(course, s).filter(
+    (o) => (o.kind === "kapitel" || o.kind === "perspektiv") && ids.has(`valj-${o.id}`),
+  );
+  const pausade = s.pausade ?? [];
+  const nyttFranPersoner = v.choices.filter((c) => c.id.startsWith("sq-"));
+
+  // Människorna: de som påverkats, annars huvudpersonerna i första kapitlet.
+  const rs = relations(course, s);
+  const personer = [...new Set([...rs.map((r) => r.who), ...castOrder.filter((x) => x !== "du")])].slice(
+    0,
+    6,
+  );
+  const losblad = valbara(course, s)
+    .filter((o) => (o.kind === "ovning" || o.kind === "repetition") && ids.has(`valj-${o.id}`))
+    .slice(0, 3);
+
   return (
-    <section className="panel hem" aria-labelledby="hem-titel">
-      <h2 id="hem-titel">Din ledarskapsresa</h2>
+    <section className="rum las" aria-labelledby="hem-titel">
+      <h1 id="hem-titel" className="sr-only">
+        Din ledarskapsresa
+      </h1>
+      <div className="g-rad">
+        <div className="g-kolumn bred">
+          <a
+            className="bokmarket"
+            href="#spela"
+            onClick={(e) => {
+              e.preventDefault();
+              goto("spela");
+            }}
+          >
+            <span className="bokmarke-band" aria-hidden="true" />
+            <span className="kicker">
+              {v.knot
+                ? "Bokmärket · mellan kapitlen"
+                : `Bokmärket · ${scen?.title ?? ""}${lasta > 0 ? ` · sidan ${lasta}` : ""}`}
+            </span>
+            <span className="bokmarke-titel">
+              {v.knot
+                ? (forslag?.label.replace(/^[^:]+: /, "") ?? "Se din profil")
+                : (fall?.title ?? course.title)}
+            </span>
+            {!v.knot && fall?.uppdrag && <span className="bokmarke-citat">{fall.uppdrag}</span>}
+            {v.knot && forslag?.detail && <span className="bokmarke-citat">{forslag.detail}</span>}
+            <span className="bokmarke-fot">
+              <span className="bokmarke-knapp">{v.knot ? "Till nästa kapitel" : "Öppna vid bokmärket"}</span>
+              <span>{v.clock}</span>
+            </span>
+          </a>
 
-      <div className="hem-kort fortsatt">
-        <p className="kicker">{v.knot ? "Nästa steg" : "Fortsätt berättelsen"}</p>
-        <h3>
-          {scen && !v.knot && course.cases?.[scen.case]?.arena && (
-            <ArenaEmblem arena={course.cases[scen.case]!.arena} storlek={36} />
+          {(pausade.length > 0 || nyttFranPersoner.length > 0) && (
+            <section className="g-kort" aria-labelledby="vantar-titel">
+              <h2 id="vantar-titel">Väntar på dig</h2>
+              <ul className="g-lista">
+                {pausade.map((p) => (
+                  <li key={p.case}>
+                    <span className="g-lista-text">
+                      <strong>{course.cases?.[p.case]?.title ?? p.case}</strong>
+                      <span className="small">Pausat</span>
+                    </span>
+                    {ids.has(`fortsatt-${p.case}`) && (
+                      <button className="btn ghost small" onClick={() => valj(`fortsatt-${p.case}`)}>
+                        Fortsätt
+                      </button>
+                    )}
+                  </li>
+                ))}
+                {nyttFranPersoner.map((c) => (
+                  <li key={c.id}>
+                    <span className="g-lista-text">
+                      <strong>{c.label.replace(/^Sidouppdrag: /, "")}</strong>
+                      <span className="small">{c.detail ?? "Sidouppdrag"}</span>
+                    </span>
+                    <button className="btn ghost small" onClick={() => valj(c.id)}>
+                      Öppna
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
-          {v.knot ? (forslag?.label.replace(/^[^:]+: /, "") ?? "Se din profil") : fallTitel}
-        </h3>
-        <p className="small">{v.knot ? (forslag?.detail ?? "") : `${scen?.title ?? ""} · ${v.clock}`}</p>
-        <button className="btn primary" onClick={() => goto("spela")}>
-          {v.knot ? "Till knutpunkten" : "Fortsätt"}
-        </button>
-      </div>
 
-      {pagaende.length > 0 && v.knot && (
-        <div className="hem-kort">
-          <p className="kicker">Pågående fall</p>
-          <ul className="hem-lista">
-            {pagaende.map((p) => (
-              <li key={p.id}>
-                {p.title}{" "}
-                <button className="btn ghost small" onClick={() => valj(p.id)}>
-                  Fortsätt
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <ul className="hem-siffror" aria-label="Läget i korthet">
-        <li>
-          <strong>
-            {visade.size}/{allaKrit.length}
-          </strong>
-          <span>kriterier visade på egen hand</span>
-        </li>
-        <li>
-          <strong>{(s.klara ?? []).length}</strong>
-          <span>fall spelade klart</span>
-        </li>
-        <li>
-          <strong>
-            {intyg}/{sums.length}
-          </strong>
-          <span>interna intyg</span>
-        </li>
-        <li>
-          <strong>{medals(course, s).length}</strong>
-          <span>medaljer</span>
-        </li>
-      </ul>
-
-      <div className="hem-kort">
-        <p className="kicker">Ditt fokus</p>
-        {ls?.utveckla && (
-          <p>
-            Du skrev att du vill utveckla: <q>{ls.utveckla}</q>
-          </p>
-        )}
-        {fokusKrit ? (
-          <>
-            <p>
-              <strong>
-                {
-                  course.skills[fokusKrit.split(".")[0]!]?.criteria.find(
-                    (c) => `${fokusKrit.split(".")[0]}.${c.id}` === fokusKrit,
-                  )?.label
-                }
-                .
-              </strong>{" "}
-              {vardagsfraga[fokusKrit]} Det har du ännu inte visat på egen hand.
+          <section className="innehall" aria-labelledby="innehall-titel">
+            <h2 id="innehall-titel">Innehåll</h2>
+            <ol className="innehall-lista">
+              {lasta_fall.map((c, i) => {
+                const st = fallStatus(game, c);
+                const nu = !v.knot && fall?.id === c;
+                return (
+                  <li key={c} className={nu ? "nu" : undefined}>
+                    <span className="innehall-nr">{i + 1}</span>
+                    <a className="innehall-titel" href={`#kurs-${c}`}>
+                      {course.cases?.[c]?.title ?? c}
+                    </a>
+                    <span className="innehall-status">
+                      {nu ? "Du är här" : st === "klar" ? "Läst" : st === "pausad" ? "Pausat" : "Påbörjat"}
+                    </span>
+                  </li>
+                );
+              })}
+              {oppna.map((o) => {
+                const c = course.scenes[o.scene]?.case ?? o.id;
+                return (
+                  <li key={o.id} className="kan-lasas">
+                    <span className="innehall-nr" aria-hidden="true">
+                      ·
+                    </span>
+                    <span className="innehall-titel">
+                      {course.cases?.[c]?.title ?? o.label.replace(/^[^:]+: /, "")}
+                    </span>
+                    <span className="innehall-status">
+                      {o.kind === "perspektiv" ? "Andra röster · " : ""}
+                      {v.knot ? (
+                        <button className="btn link small" onClick={() => valj(`valj-${o.id}`)}>
+                          Läs nu
+                        </button>
+                      ) : (
+                        "Kan läsas efter det här fallet"
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="small">
+              <a href="#kurser">Alla fall och kurser</a> finns i registret.
             </p>
-            <div className="evidens-rad">
-              {posterFor(fokusKrit).map((id) => (
-                <EvidensLiten key={id} id={id} goto={goto} />
-              ))}
-            </div>
-          </>
-        ) : (
-          <p className="small">Spela några fall, så visar spelet var du har mest att vinna.</p>
-        )}
-        {!ls && (
-          <button className="btn link small" onClick={() => goto("profil")}>
-            Svara på ledarfrågorna
-          </button>
-        )}
+          </section>
+        </div>
+
+        <aside className="g-kolumn" aria-label="Människorna och lösbladen">
+          <section className="g-kort" aria-labelledby="mann-titel">
+            <h2 id="mann-titel">Människorna</h2>
+            <ul className="personer-lista">
+              {personer.map((who) => {
+                const c = course.characters[who];
+                if (!c) return null;
+                const r = rs.find((x) => x.who === who);
+                const q = (course.quests ?? []).some((qq) => qq.who === who && ids.has(`sq-${qq.id}`));
+                return (
+                  <li key={who}>
+                    <a href={`#person-${who}`}>
+                      <Portratt id={who} namn={c.name} storlek={38} />
+                      <span>
+                        <strong>{c.name}</strong>
+                        <span className="small">
+                          {q ? "Vill prata med dig" : r ? RELATION[r.label] : c.role}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+          <section className="g-kort" aria-labelledby="los-titel">
+            <h2 id="los-titel">Lösblad, en sida var</h2>
+            {losblad.length > 0 ? (
+              <ul className="g-lista">
+                {losblad.map((o) => (
+                  <li key={o.id}>
+                    <span className="g-lista-text">
+                      <strong>{o.label.replace(/^[^:]+: /, "")}</strong>
+                      <span className="small">{o.kind === "repetition" ? "Repetition" : "Övning"}</span>
+                    </span>
+                    {v.knot && (
+                      <button className="btn ghost small" onClick={() => valj(`valj-${o.id}`)}>
+                        Öppna
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="small">Övningar och repetitioner dyker upp här när du läst fler kapitel.</p>
+            )}
+            <a className="btn link small" href="#losblad">
+              Alla lösblad
+            </a>
+          </section>
+        </aside>
       </div>
-
-      <ExperimentKort game={game} krit={fokusKrit} dispatch={dispatch} goto={goto} />
-
-      {oppnaLabb(game).length > 0 && (
-        <div className="hem-kort">
-          <p className="kicker">Vad hade ändrat ditt beslut?</p>
-          <p>
-            Samma dilemma med ett faktum ändrat. {oppnaLabb(game).length}{" "}
-            {oppnaLabb(game).length === 1 ? "jämförelse är öppen" : "jämförelser är öppna"}.
-          </p>
-          <button className="btn ghost small" onClick={() => goto("labb")}>
-            Öppna laboratoriet
-          </button>
-        </div>
-      )}
-
-      {nytt.length > 0 && (
-        <div className="hem-kort">
-          <p className="kicker">Nytt i berättelsen</p>
-          <ul className="hem-lista">
-            {nytt.map((n) => (
-              <li key={n.id}>
-                <span className="tagg">{n.typ}</span> {n.label.replace(/^[^:]+: /, "")}{" "}
-                <button className="btn ghost small" onClick={() => valj(n.id)}>
-                  Öppna
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <p className="hem-lankar">
-        <a href="#kurser">Kurser och fall</a> · <a href="#evidens">Evidensbanken</a> ·{" "}
-        <a href="#utveckling">Din utveckling</a> · <a href="#aterblick">Återblick</a>
-      </p>
     </section>
   );
 }

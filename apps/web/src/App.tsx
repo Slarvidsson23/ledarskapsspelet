@@ -4,15 +4,18 @@ import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
 import { supabase } from "./lib/supabase.ts";
 import { useGame } from "./lib/useGame.ts";
 import { SceneView } from "./components/SceneView.tsx";
-import { About, Profile, Retro, Sidebar } from "./components/Panels.tsx";
+import { About, Retro, Sidebar } from "./components/Panels.tsx";
 import { MinneVy } from "./components/Minne.tsx";
-import { UtvecklingVy } from "./components/Utveckling.tsx";
 import { Rating } from "./components/Rating.tsx";
 import { EvidensBank, EvidensSida } from "./components/Evidens.tsx";
 import { KursSida, Kurser } from "./components/Kurser.tsx";
 import { Hem } from "./components/Hem.tsx";
 import { Labb } from "./components/Labb.tsx";
 import { PersonSida } from "./components/PersonSida.tsx";
+import { AllaVal, ResanHuvud, ResanOversikt } from "./components/Resan.tsx";
+import { ExLibris } from "./components/ExLibris.tsx";
+import { Register } from "./components/Register.tsx";
+import { Losblad } from "./components/Losblad.tsx";
 
 type Tab =
   | "hem"
@@ -26,7 +29,10 @@ type Tab =
   | "evidens"
   | "om"
   | "bedom"
-  | "minne";
+  | "minne"
+  | "register"
+  | "losblad"
+  | "allaval";
 
 const TABS: Tab[] = [
   "hem",
@@ -39,7 +45,42 @@ const TABS: Tab[] = [
   "evidens",
   "om",
   "bedom",
+  "register",
+  "losblad",
+  "allaval",
 ];
+
+/** De fyra rummen i menyn. Varje vy hör till ett rum, så att menyn visar var man är. */
+type Rum = "las" | "losblad" | "resan" | "register";
+const RUM: { id: Rum; namn: string; tabs: Tab[]; ikon: string }[] = [
+  {
+    id: "las",
+    namn: "Läs",
+    tabs: ["hem", "spela", "person"],
+    ikon: "M3 5 C6 4 9 4 11 6 C13 4 16 4 19 5 L19 18 C16 17 13 17 11 19 C9 17 6 17 3 18 Z M11 6 L11 19",
+  },
+  {
+    id: "losblad",
+    namn: "Lösblad",
+    tabs: ["losblad"],
+    ikon: "M6 3 L15 3 L18 6 L18 19 L6 19 Z M15 3 L15 6 L18 6",
+  },
+  {
+    id: "resan",
+    namn: "Resan",
+    tabs: ["utveckling", "aterblick", "allaval", "minne", "labb"],
+    ikon: "M4 17 L9 11 L12 14 L18 6",
+  },
+  {
+    id: "register",
+    namn: "Register",
+    tabs: ["register", "evidens", "kurser", "om"],
+    ikon: "M5 4 L17 4 L17 18 L5 18 Z M8 8 L14 8 M8 11 L14 11 M8 14 L12 14",
+  },
+];
+
+/** Vyer som man når inifrån ett rum. Där visas Tillbaka. */
+const DJUPA: Tab[] = ["person", "minne", "labb", "om", "kurser", "evidens"];
 
 /** Vyn står i adressens #, så att webbläsarens fram och tillbaka fungerar och ett minne går att länka till. */
 function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean } {
@@ -96,20 +137,18 @@ export function App({ backend: injected }: { backend?: Backend }) {
     }
   }, [route]);
   const playing = status.kind === "playing";
-
-  const tabs: [Tab, string][] = [
-    ["hem", "Hem"],
-    ["spela", "Spela"],
-    ["aterblick", "Återblick"],
-    ["utveckling", "Utveckling"],
-    ["profil", "Profil"],
-    ["kurser", "Kurser"],
-    ["evidens", "Evidens"],
-    ["om", "Om spelet"],
-  ];
+  const rum = RUM.find((r) => r.tabs.includes(tab))?.id;
+  const djup = DJUPA.includes(tab);
+  const tillbaka = () => {
+    if (inne.current > 0) {
+      // Bakåt ger ett nytt vybyte; räkna bort både det och det vi går tillbaka från.
+      inne.current -= 2;
+      history.back();
+    } else goto(playing ? "hem" : "register");
+  };
 
   return (
-    <div className="app">
+    <div className={playing && tab === "spela" ? "app i-scen" : "app"}>
       <a
         className="skip"
         href="#main"
@@ -122,41 +161,37 @@ export function App({ backend: injected }: { backend?: Backend }) {
         Hoppa till innehållet
       </a>
       <header className="top">
-        <div className="brand">
-          <span className="kicker">Ledarskapslyftet</span>
-          <span className="title">{course.title}</span>
-        </div>
-        {(playing || tab !== "spela") && (
-          <nav aria-label="Vyer">
-            {tab !== "spela" && (
-              <button
-                className="tab tillbaka"
-                onClick={() => {
-                  if (inne.current > 0) {
-                    // Bakåt ger ett nytt vybyte; räkna bort både det och det vi går tillbaka från.
-                    inne.current -= 2;
-                    history.back();
-                  } else goto("spela");
-                }}
-                aria-label="Tillbaka till föregående vy"
-              >
-                ← Tillbaka
-              </button>
-            )}
-            {tabs
-              .filter(([t]) => playing || t === "spela" || t === "om" || t === "kurser" || t === "evidens")
-              .map(([t, l]) => (
-                <button
-                  key={t}
-                  className={tab === t || (t === "aterblick" && tab === "minne") ? "tab on" : "tab"}
-                  aria-current={tab === t}
-                  onClick={() => setTab(t)}
-                >
-                  {l}
-                </button>
-              ))}
-          </nav>
-        )}
+        <a className="brand" href={playing ? "#hem" : "#spela"}>
+          Ledarskapslyftet
+        </a>
+        <nav className="rum-nav" aria-label="Huvudmeny">
+          {RUM.map((r) => {
+            const href = r.id === "las" ? (playing ? "hem" : "spela") : r.tabs[0]!;
+            return (
+              <a key={r.id} href={`#${href}`} aria-current={rum === r.id ? "page" : undefined}>
+                <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                  <path d={r.ikon} />
+                </svg>
+                <span>{r.namn}</span>
+              </a>
+            );
+          })}
+        </nav>
+        <a className="sok-lank" href="#register">
+          <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" />
+            <path d="M14 14 L18 18" />
+          </svg>
+          Sök i registret
+        </a>
+        <a
+          className="exlibris-knapp"
+          href="#profil"
+          aria-label="Ex libris, din profil"
+          aria-current={tab === "profil" ? "page" : undefined}
+        >
+          DU
+        </a>
       </header>
 
       {sparfel && (
@@ -175,7 +210,20 @@ export function App({ backend: injected }: { backend?: Backend }) {
         </p>
       )}
       <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main with-side" : "main"}>
+        {djup && (
+          <button className="tillbaka" onClick={tillbaka} aria-label="Tillbaka till föregående vy">
+            ‹ Tillbaka
+          </button>
+        )}
         {tab === "bedom" && supabase && <Rating client={supabase} />}
+        {tab === "register" && <Register />}
+        {tab === "losblad" && (
+          <Losblad
+            game={status.kind === "playing" ? status.game : undefined}
+            goto={goto}
+            dispatch={dispatch}
+          />
+        )}
         {tab === "om" && <About mode={backend.kind} />}
         {tab === "person" && route.post && (
           <PersonSida
@@ -212,7 +260,9 @@ export function App({ backend: injected }: { backend?: Backend }) {
           tab !== "kurser" &&
           tab !== "hem" &&
           tab !== "labb" &&
-          tab !== "person" && (
+          tab !== "person" &&
+          tab !== "register" &&
+          tab !== "losblad" && (
             <>
               {status.kind === "loading" && <p className="center">Laddar …</p>}
               {status.kind === "error" && (
@@ -269,12 +319,16 @@ export function App({ backend: injected }: { backend?: Backend }) {
                     dispatch={dispatch}
                     onRetro={() => setTab("aterblick")}
                     onProfile={() => setTab("profil")}
+                    onResan={() => setTab("utveckling")}
                   />
                   <Sidebar game={status.game} />
                 </>
               )}
               {status.kind === "playing" && tab === "aterblick" && (
-                <Retro game={status.game} dispatch={dispatch} goto={goto} />
+                <section className="rum resan">
+                  <ResanHuvud aktiv="aterblick" />
+                  <Retro game={status.game} dispatch={dispatch} goto={goto} />
+                </section>
               )}
               {status.kind === "playing" && tab === "minne" && route.seq !== undefined && (
                 <MinneVy
@@ -286,13 +340,15 @@ export function App({ backend: injected }: { backend?: Backend }) {
                 />
               )}
               {status.kind === "playing" && tab === "utveckling" && (
-                <UtvecklingVy game={status.game} goto={goto} />
+                <ResanOversikt game={status.game} goto={goto} dispatch={dispatch} />
               )}
+              {status.kind === "playing" && tab === "allaval" && <AllaVal game={status.game} goto={goto} />}
               {status.kind === "playing" && tab === "profil" && (
-                <>
-                  <Profile game={status.game} dispatch={dispatch} goto={goto} />
-                  <div className="panel quiet">
-                    <h3>Omgången</h3>
+                <ExLibris
+                  game={status.game}
+                  dispatch={dispatch}
+                  goto={goto}
+                  omgangen={
                     <div className="row">
                       <Confirm
                         label="Börja om"
@@ -306,8 +362,8 @@ export function App({ backend: injected }: { backend?: Backend }) {
                         onConfirm={() => void deleteAll()}
                       />
                     </div>
-                  </div>
-                </>
+                  }
+                />
               )}
             </>
           )}

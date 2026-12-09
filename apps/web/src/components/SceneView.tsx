@@ -22,6 +22,8 @@ interface Props {
   dispatch: (ev: EventInput) => Promise<string | null>;
   onRetro: () => void;
   onProfile: () => void;
+  /** Till Resan: det du visat. */
+  onResan: () => void;
 }
 
 function minutes(m?: number): string | null {
@@ -29,7 +31,7 @@ function minutes(m?: number): string | null {
   return m >= 60 ? `${Math.round(m / 60)} tim` : `${m} min`;
 }
 
-export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
+export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan }: Props) {
   const v = view(course, game);
   const heading = useRef<HTMLHeadingElement>(null);
   const [open, setOpen] = useState<string | null>(null);
@@ -237,8 +239,8 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
           <button className="btn ghost" onClick={onRetro}>
             Öppna återblicken
           </button>
-          <button className="btn ghost" onClick={onProfile}>
-            Se din profil
+          <button className="btn ghost" onClick={onResan}>
+            Se din resa
           </button>
         </div>
       )}
@@ -455,8 +457,8 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile }: Props) {
 
       {v.finished && (
         <div className="knot-links">
-          <button className="btn primary" onClick={onProfile}>
-            Se din profil
+          <button className="btn primary" onClick={onResan}>
+            Se din resa
           </button>
           <button className="btn ghost" onClick={onRetro}>
             Öppna återblicken

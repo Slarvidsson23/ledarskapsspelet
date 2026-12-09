@@ -45,10 +45,12 @@ describe("en genomspelning i webbläsaren", () => {
     render(<App backend={localBackend()} />);
     await user.click(await screen.findByRole("button", { name: "Börja" }));
     await user.click(await screen.findByRole("button", { name: /Be Erik ta upp Samiras fynd/ }));
-    await user.click(screen.getByRole("button", { name: "Återblick" }));
+    await user.click(screen.getByRole("link", { name: "Resan" }));
+    await user.click(await screen.findByRole("link", { name: "Återblick" }));
     expect(await screen.findByText(/Du bad Erik ta upp Samiras fynd/)).toBeInTheDocument();
     expect(screen.getAllByText("Ännu ej visat").length).toBeGreaterThan(0);
-    await user.click(screen.getByRole("button", { name: "Profil" }));
+    await user.click(screen.getByRole("link", { name: "Översikt" }));
+    await screen.findByRole("heading", { name: "Kriteriekartan" });
     expect(screen.getAllByText("Otillräckligt underlag").length).toBeGreaterThan(0);
   });
 
@@ -68,7 +70,8 @@ describe("en genomspelning i webbläsaren", () => {
     render(<App backend={localBackend()} />);
     await user.click(await screen.findByRole("button", { name: "Börja" }));
     await user.click(await screen.findByRole("button", { name: /Be Erik ta upp Samiras fynd/ }));
-    await user.click(screen.getByRole("button", { name: "Återblick" }));
+    await user.click(screen.getByRole("link", { name: "Resan" }));
+    await user.click(await screen.findByRole("link", { name: "Återblick" }));
     await user.click(await screen.findByRole("button", { name: "Öppna minnet" }));
     expect(await screen.findByRole("heading", { name: "Rapporten till Hallbergs" })).toBeInTheDocument();
     expect(screen.getByText("Det här gjorde du")).toBeInTheDocument();
@@ -82,7 +85,7 @@ describe("en genomspelning i webbläsaren", () => {
     render(<App backend={localBackend()} />);
     await user.click(await screen.findByRole("button", { name: "Börja" }));
     await screen.findByRole("button", { name: /Be Erik ta upp Samiras fynd/ });
-    await user.click(screen.getByRole("button", { name: "Profil" }));
+    await user.click(screen.getByRole("link", { name: "Ex libris, din profil" }));
     expect(await screen.findByRole("heading", { name: "Din profil" })).toHaveFocus();
     // En tom profil leder till spelet, inte till ett prov.
     expect(screen.getByRole("button", { name: /Börja kapitlet|Fortsätt spela/ })).toBeInTheDocument();
@@ -108,7 +111,7 @@ describe("fas 3h och 3i", () => {
     const user = userEvent.setup();
     render(<App backend={localBackend()} />);
     await user.click(await screen.findByRole("button", { name: "Börja" }));
-    await user.click(await screen.findByRole("button", { name: "Profil" }));
+    await user.click(await screen.findByRole("link", { name: "Ex libris, din profil" }));
     await user.type(screen.getByLabelText(/Vilken ledare vill du vara/), "En som lyssnar först");
     await user.type(screen.getByLabelText(/Vad behöver du utveckla/), "Att säga ifrån i tid");
     await user.click(screen.getByRole("button", { name: "Spara" }));
@@ -195,8 +198,9 @@ describe("startsida och hemvy", () => {
     history.replaceState(null, "", "/");
     render(<App backend={localBackend()} />);
     expect(await screen.findByRole("heading", { name: "Din ledarskapsresa" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Fortsätt" }));
+    await user.click(screen.getByRole("link", { name: /Öppna vid bokmärket/ }));
     expect(await screen.findByRole("heading", { level: 2 })).toBeInTheDocument();
+    expect(location.hash).toBe("#spela");
   });
 });
 
@@ -213,5 +217,42 @@ describe("känsla och lärande", () => {
     render(<App backend={localBackend()} />);
     expect(await screen.findByRole("heading", { name: "Vad hade ändrat ditt beslut?" })).toBeInTheDocument();
     expect(screen.getByText(/öppnas när du spelat ett av fallen/)).toBeInTheDocument();
+  });
+});
+
+describe("design G: rummen", () => {
+  it("menyn har fyra rum och visar var man är; registret går att söka i", async () => {
+    history.replaceState(null, "", "/#register");
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: "Registret" })).toBeInTheDocument();
+    const meny = screen.getByRole("navigation", { name: "Huvudmeny" });
+    expect(
+      within(meny)
+        .getAllByRole("link")
+        .map((a) => a.textContent),
+    ).toEqual(["Läs", "Lösblad", "Resan", "Register"]);
+    expect(within(meny).getByRole("link", { name: "Register" })).toHaveAttribute("aria-current", "page");
+    await user.type(screen.getByRole("searchbox"), "Samira");
+    expect(await screen.findByRole("link", { name: /Samira Haddad/ })).toHaveAttribute(
+      "href",
+      "#person-samira",
+    );
+  });
+
+  it("lösbladen listar korta pass och färgtemat går att välja i Ex libris", async () => {
+    history.replaceState(null, "", "/#losblad");
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: "Korta pass, en sida var" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Alla lösblad" })).toBeInTheDocument();
+    history.replaceState(null, "", "/");
+    await user.click(screen.getByRole("link", { name: "Läs" }));
+    await user.click(await screen.findByRole("button", { name: "Börja" }));
+    await user.click(await screen.findByRole("link", { name: "Ex libris, din profil" }));
+    await user.click(await screen.findByRole("radio", { name: /^Kvällsläsning/ }));
+    expect(document.documentElement).toHaveAttribute("data-tema", "kvall");
+    await user.click(screen.getByRole("radio", { name: /^Automatiskt/ }));
+    expect(document.documentElement).not.toHaveAttribute("data-tema");
   });
 });

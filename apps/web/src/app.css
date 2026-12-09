@@ -1,53 +1,132 @@
-/* Lugn och läsbar: papper, bläck och en accent. Kontrast enligt WCAG 2.2 AA i båda färglägena. */
-:root {
-  --bg: #f6f3ee;
-  --surface: #fffdf9;
-  --sunk: #efeae2;
-  --ink: #1d2126;
-  --muted: #59626d;
-  --line: #e2dbd0;
-  --accent: #134e4a;
+/* Design G, Romanen i fickan: papper, bläck och ett bokmärke. Tre färgteman från samma tokens, valda i Ex
+   libris eller automatiskt efter systemets läge. Alla textpar har minst 4,5:1 i kontrast (WCAG 2.2 AA). */
+:root,
+:root[data-tema="papper"] {
+  --bg: #f4efe6;
+  --surface: #fbf8f2;
+  --sunk: #ece4d6;
+  --ink: #1f1b16;
+  --muted: #5e574d;
+  --line: #dcd3c4;
+  --accent: #1e4d4a;
   --accent-ink: #ffffff;
-  --accent-soft: #dcefeb;
-  --prov: #8a3b07;
-  --prov-soft: #fdecd3;
+  --accent-soft: #d5e3df;
+  --accent-muted: #cfe0db;
+  --bokm: #e3ae2b;
+  --bokm-ink: #1f1b16;
+  --visat: #1e4d4a;
+  --visat-ink: #ffffff;
+  --delvis: #8dbdb3;
+  --delvis-ink: #1f1b16;
+  --prov: #7a3b10;
+  --prov-soft: #f6e4cf;
   --focus: #b45309;
-  --ok: #14532d;
-  --ok-soft: #dcfce7;
-  --mid: #713f12;
-  --mid-soft: #fef3c7;
-  --bad: #9f1239;
-  --bad-soft: #ffe4e6;
-  --none: #475569;
-  --none-soft: #e2e8f0;
-  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ok: #1e4d4a;
+  --ok-soft: #d5e3df;
+  --mid: #6b4a12;
+  --mid-soft: #f4e6c4;
+  --bad: #8a2e2a;
+  --bad-soft: #f5dcd8;
+  --none: #5e574d;
+  --none-soft: #e6dfd2;
+  --serif: "Literata Variable", "Iowan Old Style", Charter, Georgia, serif;
+  --sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --radius: 10px;
-  color-scheme: light dark;
+  color-scheme: light;
+}
+
+:root[data-tema="nattbla"] {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --sunk: #ece8df;
+  --ink: #1a1f2b;
+  --muted: #555c6b;
+  --line: #ddd8cc;
+  --accent: #23426e;
+  --accent-ink: #ffffff;
+  --accent-soft: #dce4f0;
+  --accent-muted: #d6deea;
+  --bokm: #e3ae2b;
+  --bokm-ink: #1a1f2b;
+  --visat: #23426e;
+  --visat-ink: #ffffff;
+  --delvis: #9db3d6;
+  --delvis-ink: #1a1f2b;
+  --prov: #8a3b12;
+  --prov-soft: #f6e4d6;
+  --focus: #b45309;
+  --ok: #23426e;
+  --ok-soft: #dce4f0;
+  --mid: #6b4a12;
+  --mid-soft: #f4e6c4;
+  --bad: #a2462a;
+  --bad-soft: #f6dfd6;
+  --none: #555c6b;
+  --none-soft: #e4e1da;
+  color-scheme: light;
+}
+
+:root[data-tema="kvall"] {
+  --bg: #1a1916;
+  --surface: #24221e;
+  --sunk: #2e2b26;
+  --ink: #ede6d8;
+  --muted: #ada597;
+  --line: #3d3932;
+  --accent: #9cc7b4;
+  --accent-ink: #12201b;
+  --accent-soft: #2c3b35;
+  --accent-muted: #24382f;
+  --bokm: #e3ae2b;
+  --bokm-ink: #1a1916;
+  --visat: #9cc7b4;
+  --visat-ink: #12201b;
+  --delvis: #3f6457;
+  --delvis-ink: #ede6d8;
+  --prov: #f0b98a;
+  --prov-soft: #3b2a1c;
+  --focus: #fbbf24;
+  --ok: #9cc7b4;
+  --ok-soft: #2c3b35;
+  --mid: #f0d08a;
+  --mid-soft: #3a3020;
+  --bad: #e89a7c;
+  --bad-soft: #3d2620;
+  --none: #ada597;
+  --none-soft: #2e2b26;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15181b;
-    --surface: #1c2024;
-    --sunk: #23282d;
-    --ink: #ebe7e0;
-    --muted: #a3acb6;
-    --line: #333a41;
-    --accent: #5eead4;
-    --accent-ink: #0b2f2c;
-    --accent-soft: #123b37;
-    --prov: #fdba74;
-    --prov-soft: #3b2412;
+  :root:not([data-tema]) {
+    --bg: #1a1916;
+    --surface: #24221e;
+    --sunk: #2e2b26;
+    --ink: #ede6d8;
+    --muted: #ada597;
+    --line: #3d3932;
+    --accent: #9cc7b4;
+    --accent-ink: #12201b;
+    --accent-soft: #2c3b35;
+    --accent-muted: #24382f;
+    --bokm: #e3ae2b;
+    --bokm-ink: #1a1916;
+    --visat: #9cc7b4;
+    --visat-ink: #12201b;
+    --delvis: #3f6457;
+    --delvis-ink: #ede6d8;
+    --prov: #f0b98a;
+    --prov-soft: #3b2a1c;
     --focus: #fbbf24;
-    --ok: #86efac;
-    --ok-soft: #12321f;
-    --mid: #fde68a;
-    --mid-soft: #3a2f10;
-    --bad: #fda4af;
-    --bad-soft: #3b1520;
-    --none: #cbd5e1;
-    --none-soft: #2a3139;
+    --ok: #9cc7b4;
+    --ok-soft: #2c3b35;
+    --mid: #f0d08a;
+    --mid-soft: #3a3020;
+    --bad: #e89a7c;
+    --bad-soft: #3d2620;
+    --none: #ada597;
+    --none-soft: #2e2b26;
+    color-scheme: dark;
   }
 }
 
@@ -832,15 +911,15 @@ textarea {
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted, #555);
+  color: var(--muted);
   margin: 0 0 0.5rem;
 }
 .kort {
-  border: 1px solid var(--line, #ddd);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.6rem 0.9rem;
   margin-bottom: 0.5rem;
-  background: var(--card, #fffdf8);
+  background: var(--surface);
 }
 .kort summary {
   cursor: pointer;
@@ -856,15 +935,15 @@ textarea {
   margin-right: 0.35rem;
 }
 .kort-myt .kort-sort {
-  color: #8a3b12;
+  color: var(--prov);
 }
 .kort-malkonflikt .kort-sort {
-  color: #5b3e8a;
+  color: var(--accent);
 }
 .citat {
   margin: 0.6rem 0;
   padding-left: 0.8rem;
-  border-left: 3px solid var(--line, #ccc);
+  border-left: 3px solid var(--line);
   font-style: italic;
 }
 .citat-felattribuerat p {
@@ -885,7 +964,7 @@ textarea {
   margin-left: 0.6rem;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  background: var(--chip, #e6f1ee);
+  background: var(--accent-soft);
   vertical-align: middle;
 }
 .diplom,
@@ -898,17 +977,17 @@ textarea {
 .medaljer > li,
 .relationer > li {
   padding: 0.4rem 0;
-  border-bottom: 1px solid var(--line, #eee);
+  border-bottom: 1px solid var(--line);
 }
 .diplom ul {
   margin: 0.3rem 0 0;
   padding-left: 1.1rem;
 }
 .rel-anstrangd strong {
-  color: #8a3b12;
+  color: var(--prov);
 }
 .rel-stark strong {
-  color: #1d6b55;
+  color: var(--ok);
 }
 .choices.side .choice {
   border-style: dashed;
@@ -920,19 +999,19 @@ textarea {
   margin-top: 1.75rem;
 }
 .dipl-klart strong {
-  color: #1d6b55;
+  color: var(--ok);
 }
 
 /* Omtag, perspektiv och utvecklingsmatris */
 .badge.attempt {
-  background: #f3ead8;
-  color: #6b4a12;
+  background: var(--mid-soft);
+  color: var(--mid);
 }
 .perspektiv {
   margin: 0.5rem 0 0;
   padding: 0.5rem 0.75rem;
-  border-left: 3px solid #5b3e8a;
-  background: #f1ecf7;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
   font-size: 0.9rem;
 }
 .omtag {
@@ -974,22 +1053,22 @@ textarea {
   border-radius: 4px;
 }
 .matris td.lv-visat {
-  background: #cfeadf;
-  color: #1d6b55;
+  background: var(--ok-soft);
+  color: var(--ok);
 }
 .matris td.lv-delvis {
-  background: #f6e7b8;
-  color: #6b4a12;
+  background: var(--mid-soft);
+  color: var(--mid);
 }
 .matris td.lv-ej {
-  background: #f5d0d4;
-  color: #8a1c2b;
+  background: var(--bad-soft);
+  color: var(--bad);
 }
 .matris td.tom {
-  background: #f2f0ec;
+  background: var(--none-soft);
 }
 .matris td.stod {
-  outline: 2px dashed #888;
+  outline: 2px dashed var(--muted);
   outline-offset: -3px;
 }
 .sr-only {
@@ -1016,8 +1095,8 @@ textarea {
   width: 18rem;
   margin-top: 0.3rem;
   padding: 0.5rem 0.65rem;
-  background: #191919;
-  color: #efefef;
+  background: var(--ink);
+  color: var(--bg);
   font-size: 0.8rem;
   font-weight: 400;
   line-height: 1.35;
@@ -1038,7 +1117,7 @@ textarea {
   margin: 0.5rem 0 1rem;
 }
 .tagg {
-  border: 1px solid #c9c4b8;
+  border: 1px solid var(--line);
   background: transparent;
   border-radius: 999px;
   padding: 0.2rem 0.7rem;
@@ -1047,9 +1126,9 @@ textarea {
   cursor: pointer;
 }
 .tagg.on {
-  background: #1d6b55;
-  border-color: #1d6b55;
-  color: #fff;
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--accent-ink);
 }
 .btn.small {
   font-size: 0.85rem;
@@ -1063,7 +1142,7 @@ textarea {
   margin-bottom: 1rem;
 }
 .minne-story {
-  border-left: 3px solid #e2ddd2;
+  border-left: 3px solid var(--line);
   padding-left: 1rem;
 }
 .minne-del {
@@ -1073,13 +1152,13 @@ textarea {
   font-size: 0.8rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #666;
+  color: var(--muted);
 }
 .minne-val {
   font-weight: 600;
 }
 .evidens {
-  border-left: 3px solid #257de0;
+  border-left: 3px solid var(--accent);
   padding-left: 0.75rem;
   margin-bottom: 0.75rem;
 }
@@ -1096,7 +1175,7 @@ textarea {
   flex-wrap: wrap;
   gap: 0.9rem;
   font-size: 0.85rem;
-  color: #666;
+  color: var(--muted);
 }
 .swatch {
   display: inline-block;
@@ -1145,18 +1224,18 @@ textarea {
 }
 .kurva .axis {
   font-size: 11px;
-  fill: #666666;
+  fill: var(--muted);
 }
 .kurva .direkt {
   font-size: 12px;
-  fill: #191919;
+  fill: var(--ink);
 }
 .kurva-tip {
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  background: #fff;
-  border: 1px solid #e2ddd2;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 6px;
   padding: 0.35rem 0.6rem;
   font-size: 0.85rem;
@@ -1173,14 +1252,14 @@ textarea {
 .tabell td {
   text-align: left;
   padding: 0.25rem 0.6rem;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--line);
 }
 .person {
-  border: 1px solid #e2ddd2;
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.6rem 0.9rem;
   margin-bottom: 0.5rem;
-  background: #fffdf8;
+  background: var(--surface);
 }
 .person summary {
   cursor: pointer;
@@ -1195,11 +1274,11 @@ textarea {
   font-weight: 600;
 }
 .upp {
-  color: #1d6b55;
+  color: var(--ok);
   font-weight: 600;
 }
 .ner {
-  color: #8a1c2b;
+  color: var(--bad);
   font-weight: 600;
 }
 @media (max-width: 720px) {
@@ -1210,16 +1289,16 @@ textarea {
 
 /* Svårighet, delat problem, smakprov, tips och skäl */
 .badge.svar-stod {
-  background: #e3eefc;
-  color: #1757ac;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .badge.svar-utmaning {
-  background: #fde6d8;
-  color: #8a3b12;
+  background: var(--prov-soft);
+  color: var(--prov);
 }
 .badge.delat {
-  background: #ece6f7;
-  color: #5b3e8a;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .smakprov {
   display: flex;
@@ -1244,7 +1323,7 @@ textarea {
 .varfor {
   display: block;
   font-size: 0.85rem;
-  color: #444;
+  color: var(--muted);
   margin: 0.15rem 0 0.35rem;
 }
 .tab.tillbaka {
@@ -1268,8 +1347,8 @@ textarea {
   font-weight: 600;
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  background: #1d6b55;
-  color: #fff;
+  background: var(--ok);
+  color: var(--accent-ink);
 }
 .med-hoppa {
   position: relative;
@@ -1280,8 +1359,8 @@ textarea {
 
 /* Nästa steg, besked efter fall och tydligare karta */
 .senaste {
-  border: 1px solid #cfe3da;
-  background: #f3f9f6;
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
   border-radius: 8px;
   padding: 0.75rem 1rem;
   margin: 1rem 0;
@@ -1296,34 +1375,34 @@ textarea {
   margin: 0;
 }
 .senaste li.lv-visat {
-  color: #1d6b55;
+  color: var(--ok);
 }
 .senaste li.lv-delvis {
-  color: #6b4a12;
+  color: var(--mid);
 }
 .senaste li.lv-ej {
-  color: #8a1c2b;
+  color: var(--bad);
 }
 .intyg-besked {
   font-weight: 700;
-  color: #1d6b55;
+  color: var(--ok);
   margin: 0.5rem 0 0;
 }
 .rek-etikett {
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1d6b55;
+  color: var(--ok);
   margin: 0 0 0.3rem;
   font-weight: 700;
 }
 .rek-etikett.andra {
-  color: #666;
+  color: var(--muted);
   margin-top: 1rem;
 }
 .rekommenderad .choice {
   border-width: 2px;
-  border-color: #1d6b55;
+  border-color: var(--ok);
 }
 .grund {
   margin: 0.35rem 0 0;
@@ -1344,10 +1423,10 @@ textarea {
   font-weight: 700;
 }
 .spelbara li.st-godkand .ikon {
-  color: #1d6b55;
+  color: var(--ok);
 }
 .spelbara li.st-pagar .ikon {
-  color: #6b4a12;
+  color: var(--mid);
 }
 .segment {
   font-size: 0.9rem;
@@ -1357,14 +1436,14 @@ main:focus {
 }
 h2[tabindex="-1"]:focus,
 h1[tabindex="-1"]:focus {
-  outline: 2px solid #257de0;
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 .uppdrag {
   margin: 0.4rem 0 0;
   font-size: 0.9rem;
-  color: #444;
-  border-left: 3px solid #1d6b55;
+  color: var(--muted);
+  border-left: 3px solid var(--ok);
   padding-left: 0.6rem;
 }
 
@@ -1380,14 +1459,14 @@ h1[tabindex="-1"]:focus {
     padding: 0.6rem 0;
   }
   .side {
-    border-top: 1px solid #e2ddd2;
+    border-top: 1px solid var(--line);
   }
   .composer-foot {
     position: sticky;
     bottom: 0;
-    background: var(--bg, #f5f2ec);
+    background: var(--bg);
     padding: 0.5rem 0 0.75rem;
-    border-top: 1px solid #e2ddd2;
+    border-top: 1px solid var(--line);
     z-index: 3;
   }
   .composer-foot .bubble p {
@@ -1436,14 +1515,14 @@ h1[tabindex="-1"]:focus {
 .andra-vagar summary {
   cursor: pointer;
   font-weight: 600;
-  color: #444;
+  color: var(--muted);
   padding: 0.4rem 0;
 }
 .uppskjutna {
   padding-left: 1.1rem;
 }
 .hopp-notis {
-  background: #f3ead8;
+  background: var(--mid-soft);
   border-radius: 6px;
   padding: 0.5rem 0.75rem;
 }
@@ -1462,7 +1541,7 @@ button.segment {
   font-weight: 600;
 }
 button.segment.vald {
-  outline: 3px solid #191919;
+  outline: 3px solid var(--ink);
   outline-offset: 1px;
 }
 .vald-niva {
@@ -1528,8 +1607,8 @@ button.segment.vald {
 .utforskar {
   margin: 0.5rem 0 0;
   padding: 0.5rem 0.75rem;
-  border-left: 3px solid #8a5a12;
-  background: #fbf3e4;
+  border-left: 3px solid var(--bokm);
+  background: var(--mid-soft);
   font-size: 0.9rem;
 }
 .nasta-steg {
@@ -1562,13 +1641,13 @@ button.segment.vald {
   margin: 0.25rem 0;
 }
 .jamf-fb.lv-visat {
-  color: #1d6b55;
+  color: var(--ok);
 }
 .jamf-fb.lv-delvis {
-  color: #6b4a12;
+  color: var(--mid);
 }
 .jamf-fb.lv-ej {
-  color: #8a1c2b;
+  color: var(--bad);
 }
 @media (max-width: 560px) {
   .jamf {
@@ -1611,12 +1690,6 @@ button.segment.vald {
 .medalj-slag {
   padding-left: 1.1rem;
 }
-@media (prefers-color-scheme: dark) {
-  .utforskar {
-    background: #2b2416;
-    border-left-color: #d9a441;
-  }
-}
 
 /* Fas 3h: ledarfrågorna */
 .ledarsyfte label {
@@ -1657,19 +1730,19 @@ button.segment.vald {
   border: 1px solid currentColor;
 }
 .klass-A {
-  color: #14532d;
+  color: var(--ok);
 }
 .klass-B {
-  color: #1e4d7a;
+  color: var(--accent);
 }
 .klass-C {
-  color: #5b3e8a;
+  color: var(--accent);
 }
 .klass-D {
-  color: #6b4a12;
+  color: var(--mid);
 }
 .klass-V {
-  color: #8a1c2b;
+  color: var(--bad);
 }
 .evidens-liten {
   display: inline-flex;
@@ -1682,7 +1755,7 @@ button.segment.vald {
   border-radius: 6px;
   text-decoration: none;
   color: inherit;
-  background: var(--card, #fff);
+  background: var(--surface);
 }
 .evidens-liten:hover,
 .evidens-liten:focus-visible {
@@ -1704,7 +1777,7 @@ button.segment.vald {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.75rem;
-  background: var(--card, #fff);
+  background: var(--surface);
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -1886,13 +1959,13 @@ button.segment.vald {
   border-bottom: 1px solid var(--line);
 }
 .stat-tabell td.lv-visat {
-  color: #1d6b55;
+  color: var(--ok);
 }
 .stat-tabell td.lv-delvis {
-  color: #6b4a12;
+  color: var(--mid);
 }
 .stat-tabell td.lv-ej {
-  color: #8a1c2b;
+  color: var(--bad);
 }
 .sortera {
   background: none;
@@ -1934,11 +2007,11 @@ button.segment.vald {
   margin: 0.5rem auto;
   padding: 0.6rem 0.9rem;
   border-left: 4px solid var(--accent);
-  background: var(--card, #fff);
+  background: var(--surface);
   font-size: 0.92rem;
 }
 .banner.varning {
-  border-left-color: #8a1c2b;
+  border-left-color: var(--bad);
 }
 
 /* Startsidan */
@@ -1963,7 +2036,7 @@ button.segment.vald {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.75rem;
-  background: var(--card, #fff);
+  background: var(--surface);
 }
 .pelare strong {
   display: block;
@@ -1977,7 +2050,7 @@ button.segment.vald {
   border-radius: 10px;
   padding: 0.9rem 1rem;
   margin: 0.75rem 0;
-  background: var(--card, #fff);
+  background: var(--surface);
 }
 .hem-kort h3 {
   margin: 0.1rem 0 0.3rem;
@@ -2057,7 +2130,7 @@ button.segment.vald {
   border-radius: 10px;
   padding: 0.9rem 1rem;
   margin: 1rem 0;
-  background: var(--card, #fff);
+  background: var(--surface);
 }
 .labb-lagen {
   display: grid;
@@ -2082,11 +2155,11 @@ button.segment.vald {
   padding: 0.3rem 0;
 }
 .labb-lagen label.ratt {
-  color: #1d6b55;
+  color: var(--ok);
   font-weight: 600;
 }
 .labb-lagen label.fel {
-  color: #8a1c2b;
+  color: var(--bad);
 }
 .labb-svar {
   border-left: 3px solid var(--accent);
@@ -2181,4 +2254,905 @@ button.segment.vald {
 .kurs-grupp h3 .arena-emblem,
 .hem-kort .arena-emblem {
   margin-right: 0.4rem;
+}
+
+/* ================================================================================================
+   Design G · Romanen i fickan. Skal, rum, kort, scen och data. Läggs sist så att det gäller före äldre regler.
+   ================================================================================================ */
+
+html,
+body {
+  font-feature-settings: "kern", "liga";
+}
+h1,
+h2,
+.panel h2,
+.scene h2,
+.retro-case h3,
+.start h1 {
+  font-family: var(--serif);
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+.kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ——— Skalet: överst på dator, flikar nederst på mobil */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-wrap: nowrap;
+  gap: 1.25rem;
+  padding: 0.75rem clamp(1rem, 4vw, 2.5rem);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.top .brand {
+  flex-direction: row;
+  font-family: var(--serif);
+  font-weight: 650;
+  font-size: 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rum-nav {
+  display: flex;
+  gap: 0.2rem;
+  margin-right: auto;
+  flex-wrap: nowrap;
+}
+.rum-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.94rem;
+}
+.rum-nav a:hover {
+  background: var(--sunk);
+}
+.rum-nav a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.rum-nav svg {
+  display: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sok-lank {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  min-width: 13rem;
+  padding: 0 1rem;
+  border-radius: 999px;
+  background: var(--sunk);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.sok-lank svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.exlibris-knapp {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sunk);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.exlibris-knapp[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.tillbaka {
+  font: inherit;
+  font-size: 0.92rem;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0.4rem 0;
+  min-height: 44px;
+  margin-bottom: 0.5rem;
+}
+.main {
+  max-width: 1200px;
+}
+.foot {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .top {
+    padding: 0.5rem 1rem;
+    /* Ett filter här skulle bli ram för den fasta menyn nederst. */
+    backdrop-filter: none;
+    background: var(--bg);
+  }
+  .sok-lank {
+    display: none;
+  }
+  .rum-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 0.3rem 0.3rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+  .rum-nav a {
+    flex-direction: column;
+    gap: 0.15rem;
+    min-height: 54px;
+    padding: 0;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    justify-content: center;
+  }
+  .rum-nav a[aria-current="page"] {
+    background: none;
+    color: var(--accent);
+  }
+  .rum-nav svg {
+    display: block;
+  }
+  .top .brand {
+    margin-right: auto;
+  }
+  .app {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+  /* I scenen är det läsningen som gäller; menyn finns ett tryck bort via namnet överst. */
+  .app.i-scen .rum-nav {
+    display: none;
+  }
+  .app.i-scen {
+    padding-bottom: 0;
+  }
+  .foot {
+    font-size: 0.75rem;
+  }
+}
+
+/* ——— Rum, rader och kort */
+.rum {
+  max-width: 1120px;
+  margin: 0 auto 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.rum > h1 {
+  font-size: clamp(2rem, 4.5vw, 2.6rem);
+  margin: 0;
+}
+.rum .lead {
+  font-family: var(--serif);
+  color: var(--ink);
+  margin: 0;
+}
+.rum-huvud {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.flikar {
+  display: flex;
+  gap: 1.6rem;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.flikar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  font-size: 1rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.flikar a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+.g-rad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.g-rad > * {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.g-rad > .bred,
+.g-rad > .kriteriekarta {
+  flex: 999 1 520px;
+}
+.g-kolumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.g-kort {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(1rem, 2.5vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 0;
+}
+.g-kort > h2,
+.g-kort h3:first-child {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 650;
+  margin: 0;
+}
+.g-kort .chart,
+.g-kort .skill,
+.g-kort .panel {
+  margin: 0;
+  max-width: none;
+}
+.g-kort .btn {
+  align-self: flex-start;
+}
+.g-kort.bokmarkt {
+  border-left: 4px solid var(--bokm);
+}
+.g-kort.bokmarkt h2 {
+  font-size: 1.4rem;
+}
+.g-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.g-lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.g-lista li:last-child {
+  border-bottom: 0;
+}
+.g-lista-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.g-lista-text strong {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+.panel {
+  max-width: 1120px;
+}
+.rum .panel {
+  margin: 0;
+}
+
+/* ——— Knappar */
+.btn {
+  border-radius: 999px;
+  min-height: 44px;
+  padding: 0.55rem 1.3rem;
+}
+.btn.small {
+  min-height: 36px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.88rem;
+}
+.btn.link {
+  min-height: 0;
+  padding: 0.2rem 0;
+  border-radius: 0;
+}
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chip {
+  font: inherit;
+  font-size: 0.88rem;
+  min-height: 38px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--sunk);
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* ——— Läs: bokmärket, innehållet och människorna */
+.bokmarket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: clamp(1.4rem, 4vw, 2.2rem) clamp(1.3rem, 4vw, 2.4rem);
+  border-radius: 4px 16px 16px 4px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  box-shadow: inset 8px 0 0 rgba(0, 0, 0, 0.18);
+}
+.bokmarket .kicker {
+  color: var(--accent-muted);
+  padding-right: 3rem;
+}
+.bokmarke-band {
+  position: absolute;
+  top: 0;
+  right: clamp(1.2rem, 4vw, 2.5rem);
+  width: 26px;
+  height: 64px;
+  background: var(--bokm);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+.bokmarke-titel {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.1;
+  font-weight: 700;
+  max-width: 22ch;
+}
+.bokmarke-citat {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  max-width: 52ch;
+}
+.bokmarke-fot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  text-transform: capitalize;
+}
+.bokmarke-knapp {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  text-transform: none;
+}
+.bokmarket:hover .bokmarke-knapp {
+  background: var(--bg);
+}
+.innehall h2 {
+  font-size: 1.6rem;
+  margin: 0 0 0.25rem;
+}
+.innehall-lista {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+.innehall-lista li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-height: 48px;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.innehall-nr {
+  width: 1.5rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.innehall-titel {
+  flex: 1;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.innehall-titel:hover {
+  text-decoration: underline;
+}
+.innehall-lista li.nu .innehall-titel {
+  font-weight: 700;
+}
+.innehall-lista li.kan-lasas .innehall-titel {
+  font-style: italic;
+  color: var(--muted);
+}
+.innehall-status {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: right;
+}
+.innehall-lista li.nu .innehall-status {
+  color: var(--accent);
+  font-weight: 600;
+}
+.personer-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.personer-lista a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.personer-lista a > span {
+  display: flex;
+  flex-direction: column;
+}
+.personer-lista a:hover strong {
+  text-decoration: underline;
+}
+
+/* ——— Lösblad */
+.losblad-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.losblad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.losblad-text {
+  flex: 1 1 14rem;
+  display: flex;
+  flex-direction: column;
+}
+.losblad-titel {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+.losblad-titel:hover {
+  text-decoration: underline;
+}
+.losblad-tid {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ——— Registret */
+.register-sok input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 1.2rem;
+  font: inherit;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.register-sidor {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.75rem;
+}
+.register-sidor a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.register-sidor a .small {
+  color: var(--accent-muted);
+}
+.register-lista section {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.register-bokstav {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin: 0;
+}
+.register-lista ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.register-lista li > a,
+.register-lista li.begrepp {
+  display: flex;
+  flex-direction: column;
+  padding: 0.45rem 0;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.register-lista li > a:hover .register-namn {
+  text-decoration: underline;
+}
+.register-namn {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+.register-under {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ——— Resan: nyckeltal och kriteriekartan */
+.nyckeltal {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 40%), 1fr));
+  gap: 0.9rem;
+}
+.nyckeltal li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.nyckeltal strong {
+  font-family: var(--serif);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.kk {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.kk-rad {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.35rem;
+  align-items: stretch;
+}
+.kk-fardighet {
+  font-size: 0.88rem;
+  align-self: center;
+  padding-right: 0.5rem;
+}
+.kk-celler {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+.kk-cell {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.7rem;
+  border-radius: 6px;
+  min-width: 0;
+}
+.kk-namn {
+  font-size: 0.86rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.kk-niva {
+  font-size: 0.78rem;
+}
+.n-visat {
+  background: var(--visat);
+  color: var(--visat-ink);
+}
+.n-delvis {
+  background: var(--delvis);
+  color: var(--delvis-ink);
+}
+.n-ej {
+  background: transparent;
+  color: var(--ink);
+  outline: 1.5px dashed var(--muted);
+  outline-offset: -2px;
+}
+.n-inget {
+  background: var(--sunk);
+  color: var(--muted);
+}
+.kk-teckenforklaring {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.kk-teckenforklaring li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.kk-prov {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+@media (max-width: 560px) {
+  .kk-rad {
+    grid-template-columns: 1fr;
+  }
+  .kk-fardighet {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .kk-cell {
+    padding: 0.45rem 0.5rem;
+  }
+  .kk-namn {
+    font-size: 0.8rem;
+  }
+}
+
+/* Nivåer överallt: en ton för visat och delvis, streckat för ännu ej. Alltid med text. */
+.level.lv-visat,
+.matris td.lv-visat,
+.stat-tabell td.lv-visat {
+  background: var(--visat);
+  color: var(--visat-ink);
+}
+.level.lv-delvis,
+.matris td.lv-delvis,
+.stat-tabell td.lv-delvis {
+  background: var(--delvis);
+  color: var(--delvis-ink);
+}
+.level.lv-ej,
+.matris td.lv-ej,
+.stat-tabell td.lv-ej {
+  background: transparent;
+  color: var(--ink);
+  outline: 1.5px dashed var(--muted);
+  outline-offset: -2px;
+}
+
+/* ——— Ex libris */
+.exlibris-plat {
+  position: relative;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  background: var(--surface);
+}
+.exlibris-plat::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.exlibris-plat h1 {
+  margin: 0.1rem 0 0.2rem;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+.exlibris-plat .small {
+  margin: 0;
+}
+.tema-val {
+  border: 1px solid var(--line);
+}
+.tema-val legend {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 650;
+  padding: 0 0.3rem;
+}
+.tema-rad {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 52px;
+  cursor: pointer;
+}
+.tema-rad > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+.tema-prov {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #f4efe6 50%, #1e4d4a 50%);
+}
+.tema-nattbla .tema-prov {
+  background: linear-gradient(135deg, #f6f4ef 50%, #23426e 50%);
+}
+.tema-kvall .tema-prov {
+  background: linear-gradient(135deg, #1a1916 50%, #9cc7b4 50%);
+}
+.tema-auto .tema-prov {
+  background: linear-gradient(135deg, #f4efe6 50%, #1a1916 50%);
+}
+
+/* ——— Scenen: en boksida, marginalen bredvid */
+@media (min-width: 881px) {
+  .main.with-side {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+}
+.scene {
+  max-width: 66ch;
+}
+.scene h2 {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 700;
+}
+.narr,
+.line,
+.tanke {
+  font-size: 1.14rem;
+  line-height: 1.65;
+}
+.tanke {
+  font-style: italic;
+  color: var(--muted);
+  border-left-color: var(--bokm);
+}
+.choice {
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+}
+.choice-label {
+  font-weight: 500;
+}
+.choice:not(:disabled):hover {
+  background: var(--accent-soft);
+}
+.actions-title {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.side {
+  top: 5rem;
+}
+.side-panel {
+  border-left: 3px solid var(--bokm);
+  background: var(--surface);
+  padding: 0.9rem 1rem;
+  border-radius: 0 10px 10px 0;
+}
+.promises li {
+  border-left-color: var(--bokm);
+  background: var(--bg);
+}
+
+/* ——— Start */
+.start .hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+}
+
+/* Rubriker som får fokus vid vybyte ska inte få en ram; fokus syns genom att vyn byts. */
+h1[tabindex="-1"]:focus,
+h2[tabindex="-1"]:focus {
+  outline: none;
+}
+.ga-till-valen {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+@media (max-width: 560px) {
+  .nyckeltal li {
+    padding: 0.8rem 0.9rem;
+  }
+  .nyckeltal strong {
+    font-size: 1.5rem;
+  }
 }

@@ -24,7 +24,16 @@ interface Rad {
 const kritNamn = (o: Observation) =>
   course.skills[o.skill]?.criteria.find((c) => c.id === o.crit)?.label ?? `${o.skill}.${o.crit}`;
 
-export function Statistik({ game, goto }: { game: Game; goto: (hash: string) => void }) {
+export function Statistik({
+  game,
+  goto,
+  del = "allt",
+}: {
+  game: Game;
+  goto: (hash: string) => void;
+  /** Översikten i Resan visar kurvor och kalibrering; Alla val visar tabellen. */
+  del?: "allt" | "oversikt" | "tabell";
+}) {
   const obs = game.state.observations;
   const senastePerFall = useMemo(() => {
     const m = new Map<string, number>();
@@ -92,115 +101,122 @@ export function Statistik({ game, goto }: { game: Game; goto: (hash: string) => 
   if (obs.length === 0) return null;
   return (
     <div className="chart statistik">
-      <h3>Statistik över tid</h3>
-      <Kurva game={game} />
-      <h4>Andel självständigt visat per kriterium</h4>
-      <ul className="andel">
-        {[...perKrit.entries()].map(([k, p]) => (
-          <li key={k}>
-            <span className="andel-namn">{p.namn}</span>
-            <span className="andel-stapel" aria-hidden="true">
-              <span style={{ width: `${(p.visat / p.alla) * 100}%` }} />
-            </span>
-            <span className="small">
-              {p.visat} av {p.alla}
-            </span>
-          </li>
-        ))}
-      </ul>
-      {svagast && svagast[1].visat < svagast[1].alla && (
-        <div className="utvecklingsomrade">
-          <p>
-            <strong>Mest att vinna:</strong> {svagast[1].namn}. {vardagsfraga[svagast[0]] ?? ""}
-          </p>
-          {posterFor(svagast[0]).length > 0 && (
-            <p>
-              <span className="small">Läs vidare: </span>
-              {posterFor(svagast[0]).map((id) => (
-                <EvidensLiten key={id} id={id} goto={goto} />
-              ))}
-            </p>
+      {del !== "tabell" && (
+        <>
+          <h3>Statistik över tid</h3>
+          <Kurva game={game} />
+          <h4>Andel självständigt visat per kriterium</h4>
+          <ul className="andel">
+            {[...perKrit.entries()].map(([k, p]) => (
+              <li key={k}>
+                <span className="andel-namn">{p.namn}</span>
+                <span className="andel-stapel" aria-hidden="true">
+                  <span style={{ width: `${(p.visat / p.alla) * 100}%` }} />
+                </span>
+                <span className="small">
+                  {p.visat} av {p.alla}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {del === "allt" && svagast && svagast[1].visat < svagast[1].alla && (
+            <div className="utvecklingsomrade">
+              <p>
+                <strong>Mest att vinna:</strong> {svagast[1].namn}. {vardagsfraga[svagast[0]] ?? ""}
+              </p>
+              {posterFor(svagast[0]).length > 0 && (
+                <p>
+                  <span className="small">Läs vidare: </span>
+                  {posterFor(svagast[0]).map((id) => (
+                    <EvidensLiten key={id} id={id} goto={goto} />
+                  ))}
+                </p>
+              )}
+            </div>
           )}
-        </div>
+
+          <Kalibrering obs={alla.filter((r) => r.senaste).map((r) => r.o)} />
+        </>
       )}
-
-      <Kalibrering obs={alla.filter((r) => r.senaste).map((r) => r.o)} />
-
-      <h4>Alla bedömda val</h4>
-      <div className="filter" role="group" aria-label="Filtrera valen">
-        <label>
-          Färdighet
-          <select value={skill} onChange={(e) => setSkill(e.target.value)}>
-            <option value="">Alla</option>
-            {Object.values(course.skills).map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Nivå
-          <select value={niva} onChange={(e) => setNiva(e.target.value as Level | "")}>
-            <option value="">Alla</option>
-            <option value="visat">Visat</option>
-            <option value="delvis">Delvis</option>
-            <option value="ej">Inte visat</option>
-          </select>
-        </label>
-        <label>
-          Läge
-          <select value={lage} onChange={(e) => setLage(e.target.value as typeof lage)}>
-            <option value="">Alla</option>
-            <option value="prov">Prov</option>
-            <option value="ovning">Övning</option>
-          </select>
-        </label>
-        <label className="check">
-          <input type="checkbox" checked={bara} onChange={(e) => setBara(e.target.checked)} />
-          Bara försöken som räknas
-        </label>
-      </div>
-      <p className="small" role="status">
-        {lista.length} av {alla.length} bedömningar.
-      </p>
-      <div className="tabell-wrap">
-        <table className="stat-tabell">
-          <thead>
-            <tr>
-              {rubrik("tid", "Ordning")}
-              {rubrik("fall", "Fall")}
-              {rubrik("kriterium", "Kriterium")}
-              {rubrik("niva", "Nivå")}
-              {rubrik("lage", "Läge")}
-              <th scope="col">Minne</th>
-            </tr>
-          </thead>
-          <tbody>
-            {lista.map((r, i) => (
-              <tr key={i} className={r.senaste ? undefined : "ersatt"}>
-                <td>{r.o.seq}</td>
-                <td>
-                  {r.fall}
-                  {(r.o.attempt ?? 1) > 1 && <span className="small"> · försök {r.o.attempt}</span>}
-                  {r.arena && <span className="small"> · {r.arena}</span>}
-                </td>
-                <td>{r.kriterium}</td>
-                <td className={`lv-${r.o.level}`}>
-                  {NIVA[r.o.level]}
-                  {r.o.supported ? " med stöd" : ""}
-                </td>
-                <td>{r.o.mode === "prov" ? "Prov" : "Övning"}</td>
-                <td>
-                  <button className="btn link small" onClick={() => goto(`minne-${r.o.seq}`)}>
-                    Öppna
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {del !== "oversikt" && (
+        <>
+          {del === "tabell" ? <h3>Alla bedömda val</h3> : <h4>Alla bedömda val</h4>}
+          <div className="filter" role="group" aria-label="Filtrera valen">
+            <label>
+              Färdighet
+              <select value={skill} onChange={(e) => setSkill(e.target.value)}>
+                <option value="">Alla</option>
+                {Object.values(course.skills).map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Nivå
+              <select value={niva} onChange={(e) => setNiva(e.target.value as Level | "")}>
+                <option value="">Alla</option>
+                <option value="visat">Visat</option>
+                <option value="delvis">Delvis</option>
+                <option value="ej">Inte visat</option>
+              </select>
+            </label>
+            <label>
+              Läge
+              <select value={lage} onChange={(e) => setLage(e.target.value as typeof lage)}>
+                <option value="">Alla</option>
+                <option value="prov">Prov</option>
+                <option value="ovning">Övning</option>
+              </select>
+            </label>
+            <label className="check">
+              <input type="checkbox" checked={bara} onChange={(e) => setBara(e.target.checked)} />
+              Bara försöken som räknas
+            </label>
+          </div>
+          <p className="small" role="status">
+            {lista.length} av {alla.length} bedömningar.
+          </p>
+          <div className="tabell-wrap">
+            <table className="stat-tabell">
+              <thead>
+                <tr>
+                  {rubrik("tid", "Ordning")}
+                  {rubrik("fall", "Fall")}
+                  {rubrik("kriterium", "Kriterium")}
+                  {rubrik("niva", "Nivå")}
+                  {rubrik("lage", "Läge")}
+                  <th scope="col">Minne</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lista.map((r, i) => (
+                  <tr key={i} className={r.senaste ? undefined : "ersatt"}>
+                    <td>{r.o.seq}</td>
+                    <td>
+                      {r.fall}
+                      {(r.o.attempt ?? 1) > 1 && <span className="small"> · försök {r.o.attempt}</span>}
+                      {r.arena && <span className="small"> · {r.arena}</span>}
+                    </td>
+                    <td>{r.kriterium}</td>
+                    <td className={`lv-${r.o.level}`}>
+                      {NIVA[r.o.level]}
+                      {r.o.supported ? " med stöd" : ""}
+                    </td>
+                    <td>{r.o.mode === "prov" ? "Prov" : "Övning"}</td>
+                    <td>
+                      <button className="btn link small" onClick={() => goto(`minne-${r.o.seq}`)}>
+                        Öppna
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
     </div>
   );
 }

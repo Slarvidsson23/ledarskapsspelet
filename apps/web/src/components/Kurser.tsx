@@ -7,7 +7,7 @@ import { nivaer } from "@ledarskapsspelet/ramverk";
 import { EvidensLiten, posterFor } from "./Evidens.tsx";
 import { ArenaEmblem } from "./Bild.tsx";
 
-const TYP: Record<Offer["kind"] | "sidouppdrag", string> = {
+export const TYP: Record<Offer["kind"] | "sidouppdrag", string> = {
   ovning: "Övning",
   prov: "Prov",
   likvardig: "Likvärdig uppgift",
@@ -26,7 +26,7 @@ const ANSVAR: Record<string, string> = {
   informell: "Informell ledare",
 };
 
-interface Rad {
+export interface Rad {
   id: string;
   caseId: string;
   title: string;
@@ -39,7 +39,7 @@ interface Rad {
   uppdrag?: string;
 }
 
-function rader(): Rad[] {
+export function rader(): Rad[] {
   const ut: Rad[] = course.offers.map((o) => {
     const caseId = course.scenes[o.scene]?.case ?? o.id;
     const c = course.cases?.[caseId];
@@ -282,7 +282,7 @@ export function Kurser({
   );
 }
 
-function StartKnapp({
+export function StartKnapp({
   game,
   rad,
   goto,

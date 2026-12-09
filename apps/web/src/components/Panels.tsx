@@ -18,7 +18,6 @@ import { useEffect, useState } from "react";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
 import { castOrder, course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
-import { Ledarsyfte } from "./Ledarsyfte.tsx";
 import { EvidensLiten, posterFor } from "./Evidens.tsx";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
@@ -245,57 +244,37 @@ export function Retro({
   );
 }
 
-export function Profile({
+/** Färdigheterna i detalj: status, besked, matris, vardagsövningar och kriterierna. Visas i Resan. */
+export function Fardigheter({
   game,
   dispatch,
-  goto,
 }: {
   game: Game;
   dispatch: (ev: EventInput) => Promise<string | null>;
-  goto: (hash: string) => void;
 }) {
   const sums = summarize(course, game.state);
-  const certs = certificates(course, game.state);
-  // En tom profil ska leda till spelet, inte rekommendera prov innan spelaren sett första scenen.
-  if (game.state.observations.length === 0)
-    return (
-      <>
-        <section className="panel" aria-labelledby="profile-title">
-          <h2 id="profile-title">Din profil</h2>
-          <p className="lead">Här syns det du visar i fallen. Du har inte gjort några bedömda val än.</p>
-          <button className="btn primary" onClick={() => goto("spela")}>
-            {game.state.visited.length <= 1 ? "Börja kapitlet" : "Fortsätt spela"}
-          </button>
-        </section>
-        <Ledarsyfte game={game} dispatch={dispatch} />
-      </>
-    );
+  if (game.state.observations.length === 0) return null;
   return (
-    <>
-      <Ledarsyfte game={game} dispatch={dispatch} />
-      <section className="panel" aria-labelledby="profile-title">
-        <h2 id="profile-title">Din profil</h2>
-        <p className="lead">
-          Pilotregel: ett kriterium räknas som visat när du har visat det självständigt i två olika fall,
-          varav ett prov. Gör du om ett fall räknas det senaste försöket, och ett prov räknas som prov bara
-          första gången. Reglerna ska kalibreras med målgruppen.
-        </p>
-        {sums.map((s) => (
-          <div key={s.skill.id} className="skill">
-            <div className="skill-head">
-              <h3>{s.skill.label}</h3>
-              <span className={`badge st-${s.status}`}>
-                {s.status === "godkand"
-                  ? "Godkänd"
-                  : s.status === "pagar"
-                    ? "Pågår"
-                    : "Otillräckligt underlag"}
-              </span>
-            </div>
-            <p className="small">{s.skill.goal}</p>
-            <Besked game={game} skill={s.skill.id} />
-            <Matris game={game} skill={s.skill.id} />
-            <Vardag game={game} skillId={s.skill.id} dispatch={dispatch} />
+    <section className="chart fardigheter" aria-labelledby="fard-titel">
+      <h3 id="fard-titel">Färdigheterna i detalj</h3>
+      <p className="small">
+        Pilotregel: ett kriterium räknas som visat när du har visat det självständigt i två olika fall, varav
+        ett prov. Gör du om ett fall räknas det senaste försöket, och ett prov räknas som prov bara första
+        gången. Reglerna ska kalibreras med målgruppen.
+      </p>
+      {sums.map((s) => (
+        <details key={s.skill.id} className="skill">
+          <summary className="skill-head">
+            <span className="skill-namn">{s.skill.label}</span>
+            <span className={`badge st-${s.status}`}>
+              {s.status === "godkand" ? "Godkänd" : s.status === "pagar" ? "Pågår" : "Otillräckligt underlag"}
+            </span>
+          </summary>
+          <p className="small">{s.skill.goal}</p>
+          <Besked game={game} skill={s.skill.id} />
+          <Matris game={game} skill={s.skill.id} />
+          <Vardag game={game} skillId={s.skill.id} dispatch={dispatch} />
+          <div className="tabell-wrap">
             <table className="crits">
               <thead>
                 <tr>
@@ -329,29 +308,35 @@ export function Profile({
               </tbody>
             </table>
           </div>
-        ))}
-        <Atagaden game={game} />
-        <Diplom game={game} />
-        <Relationer game={game} />
-        <Medaljer game={game} />
-        {certs.map((c) => (
-          <div key={c.skill} className="cert">
-            <h3>Internt intyg: {c.label}</h3>
-            <p>{c.goal}</p>
-            <ul>
-              {c.criteria.map((k) => (
-                <li key={k.id}>
-                  {k.label}: visat i {k.cases.map((x) => CASE_NAME[x] ?? x).join(" och ")}
-                </li>
-              ))}
-            </ul>
-            <p className="small">
-              Prövningsform: övning och självständigt prov i webbformat. Innehåll {c.version}, regler{" "}
-              {c.rules}. Intyget gäller utbildning och utveckling, inte urval eller personalbeslut.
-            </p>
-          </div>
-        ))}
-      </section>
+        </details>
+      ))}
+    </section>
+  );
+}
+
+/** Interna intyg för godkända färdigheter. */
+export function Intyg({ game }: { game: Game }) {
+  const certs = certificates(course, game.state);
+  if (certs.length === 0) return null;
+  return (
+    <>
+      {certs.map((c) => (
+        <div key={c.skill} className="cert">
+          <h3>Internt intyg: {c.label}</h3>
+          <p>{c.goal}</p>
+          <ul>
+            {c.criteria.map((k) => (
+              <li key={k.id}>
+                {k.label}: visat i {k.cases.map((x) => CASE_NAME[x] ?? x).join(" och ")}
+              </li>
+            ))}
+          </ul>
+          <p className="small">
+            Prövningsform: övning och självständigt prov i webbformat. Innehåll {c.version}, regler {c.rules}.
+            Intyget gäller utbildning och utveckling, inte urval eller personalbeslut.
+          </p>
+        </div>
+      ))}
     </>
   );
 }
@@ -457,7 +442,7 @@ function Matris({ game, skill }: { game: Game; skill: string }) {
 }
 
 /** Det spelaren valt att pröva i verkligheten i sitt efterarbete. */
-function Atagaden({ game }: { game: Game }) {
+export function Atagaden({ game }: { game: Game }) {
   const rader = Object.entries(game.state.efterarbete ?? {}).filter(([, e]) => e.prova && tips[e.prova]);
   if (rader.length === 0) return null;
   return (
@@ -474,7 +459,7 @@ function Atagaden({ game }: { game: Game }) {
   );
 }
 
-function Diplom({ game }: { game: Game }) {
+export function Diplom({ game }: { game: Game }) {
   const ds = diplomas(course, game.state);
   if (ds.length === 0) return null;
   return (
@@ -519,7 +504,7 @@ function Diplom({ game }: { game: Game }) {
   );
 }
 
-function Relationer({ game }: { game: Game }) {
+export function Relationer({ game }: { game: Game }) {
   const rs = relations(course, game.state);
   const quests = openQuests(course, game.state);
   if (rs.length === 0) return null;
@@ -589,7 +574,7 @@ function MedaljMarke({ kind, tagen }: { kind: string; tagen: boolean }) {
   );
 }
 
-function Medaljer({ game }: { game: Game }) {
+export function Medaljer({ game }: { game: Game }) {
   const ms = medals(course, game.state);
   return (
     <div className="skill">
