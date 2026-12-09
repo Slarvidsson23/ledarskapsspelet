@@ -16,6 +16,8 @@ export const fall_matchdagen_variant_md: FallFil = {
     v9_monster:
       "Tre gånger den senaste månaden saknades sjukvårdsväskan vid en match. Alla tre gångerna var en söndagsmorgon, när föräldrar är matchvärdar.",
     v9_franvaro: "Matchvärdarna är aldrig med på tränarmötena.",
+    v9_dok:
+      "Underlag: Händelserapport, söndag | 09.40 Match P10, hall 2: spelare träffad i ögat av boll. ¶ Sjukvårdsväskan fanns inte i förrådet. Kylpåse hämtades från kiosken efter tio minuter. ¶ Matchvärd: förälder (Peter Nyström). ¶ Tränarmöte torsdag om tio dagar. Kanslichef: Sanna Holmberg.",
   },
   characters: {
     sanna: {
@@ -49,10 +51,21 @@ export const fall_matchdagen_variant_md: FallFil = {
       mode: "prov",
       setClock: 1000,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v9_dok" }],
       body: (c) => [
+        {
+          text: "Du samordnar matchdagarna i en innebandyförening. Det är måndag eftermiddag, och du sitter på kansliet med en kopp kaffe när Sanna kommer in med sjukvårdsväskans checklista i handen.",
+        },
+        {
+          text: "Kansliet ligger bakom läktaren, och genom väggen hör du en grupp tioåringar träna skott. Det luktar plast från de nya klubborna som står inplastade i hörnet.",
+        },
         {
           who: "sanna",
           text: "”Sjukvårdsväskan saknades igen i går. Kan du ta fram en rutin till tränarmötet?”",
+        },
+        {
+          who: "sanna",
+          text: "”En pojke i P10 fick en boll i ögat, och det fanns inga kylpåsar. Hans mamma var inte glad. Det var hon med rätta inte.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -142,6 +155,9 @@ export const fall_matchdagen_variant_md: FallFil = {
               },
             ]
           : []),
+        {
+          text: "Det är torsdag kväll, och du sitter kvar i kansliet efter träningarna. Hallen är tom och lamporna släcks en efter en. På skrivbordet ligger dina anteckningar och en lapp från Sanna: ”Till tränarmötet?”",
+        },
         { text: "Sanna vill ha förslaget till tränarmötet." },
       ],
       choices: [
@@ -234,8 +250,20 @@ export const fall_matchdagen_variant_md: FallFil = {
       mode: "prov",
       cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
       body: (c) => [
-        ...(c.is("v9_bra") ? [{ text: "Sjukvårdsväskan har funnits på plats alla fyra söndagarna." }] : []),
-        ...(!c.is("v9_bra") ? [{ text: "Sjukvårdsväskan saknades igen förra söndagen." }] : []),
+        ...(c.is("v9_bra")
+          ? [
+              {
+                text: "Sjukvårdsväskan har funnits på plats alla fyra söndagarna. Peter har satt en egen lapp på förrådsdörren med en bild av väskan, och de andra matchvärdarna har börjat skicka en tumme upp i chatten när den är på plats.",
+              },
+            ]
+          : []),
+        ...(!c.is("v9_bra")
+          ? [
+              {
+                text: "Sjukvårdsväskan saknades igen förra söndagen. Den här gången var det ingen som behövde den, men Sanna har slutat fråga.",
+              },
+            ]
+          : []),
         {
           kind: "tanke" as const,
           text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",

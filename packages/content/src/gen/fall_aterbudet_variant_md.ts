@@ -17,6 +17,8 @@ export const fall_aterbudet_variant_md: FallFil = {
       "I går morse lovade du Agneta att ringa efter ronden om hennes mamma skulle skrivas ut i dag. Ronden drog ut. Du ringde aldrig.",
     v14_behov:
       "Agneta behövde veta före tolv för att kunna ta ledigt och hämta sin mamma. Hon vill kunna nå läkaren eller den ansvariga sjuksköterskan direkt.",
+    v14_dok:
+      "Underlag: Anhöriganteckning, sal 4 säng 2 | Kontaktperson: dotter, Agneta Lindqvist. ¶ Måndag: planerad utskrivning tisdag, efter rond. Dottern hämtar. Sjuksköterskan återkommer efter ronden. ¶ Tisdag: utskrivning flyttad till onsdag. Ingen anteckning om kontakt med anhörig. ¶ Telefonnummer: saknas.",
   },
   characters: {
     agneta: {
@@ -45,9 +47,13 @@ export const fall_aterbudet_variant_md: FallFil = {
       mode: "prov",
       setClock: 3345,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v14_dok" }],
       body: (c) => [
         {
-          text: "Du samordnar dagpasset på avdelningen. Agnetas mamma skrevs inte ut i går. Hon skrivs ut i dag i stället. Du lovade att ringa Agneta efter ronden, och det gjorde du inte. Nu står hon vid expeditionen.",
+          text: "Du samordnar dagpasset på en medicinavdelning. Agnetas mamma skrevs inte ut i går, utan skrivs ut i dag i stället. Du lovade att ringa Agneta efter ronden, och det gjorde du inte. Nu står hon vid expeditionen.",
+        },
+        {
+          text: "Det är strax före åtta, och morgonrapporten har just slutat. Frukostvagnen står kvar i korridoren. Bakom dig på expeditionen ringer en telefon som ingen svarar i.",
         },
         { who: "agneta", text: "”Har du en minut? Jag väntade på ert samtal hela dagen i går.”" },
         ...(c.attempt() > 1
@@ -160,7 +166,11 @@ export const fall_aterbudet_variant_md: FallFil = {
       case: "V14",
       title: "Vad väntan kostade",
       mode: "prov",
-      body: () => [{ text: "Agneta håller bilnycklarna i handen. Hon har inte tagit av sig jackan." }],
+      body: () => [
+        {
+          text: "Agneta håller bilnycklarna i handen. Hon har inte tagit av sig jackan, och hon tittar inte bort.",
+        },
+      ],
       choices: [
         {
           id: "fraga",
@@ -286,7 +296,9 @@ export const fall_aterbudet_variant_md: FallFil = {
               },
             ]
           : []),
-        { text: "Läkaren vill att du följer med på en svår samtalsrond klockan elva." },
+        {
+          text: "Läkaren vill att du följer med på en svår samtalsrond klockan elva. Hon står redan vid dörren till sal sex med journalen.",
+        },
       ],
       choices: [
         {
@@ -393,7 +405,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         ...(c.is("v14_holl") && c.flag("v14_forslag") === "direkt"
           ? [
               {
-                text: "Agneta ringer halv tolv och får svar direkt. Hon hämtar sin mamma klockan två, med medicinlistan genomgången.",
+                text: "Agneta ringer halv tolv och får svar direkt av den som har hennes mamma. Hon hämtar sin mamma klockan två, med medicinlistan genomgången.",
               },
             ]
           : []),

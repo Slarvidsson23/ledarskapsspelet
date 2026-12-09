@@ -17,6 +17,8 @@ export const fall_aterringningen_variant_md: FallFil = {
       "I tisdags lovade du Fatima att ringa tillbaka senast fredag om varför hennes faktura var dubbelt så hög. Fredagen gick. Du ringde inte.",
     v15_behov:
       "Fatima behövde veta före löneutbetalningen om hon skulle betala hela fakturan. Hon vill kunna nå någon som ser hennes ärende, inte vänta på ett samtal.",
+    v15_dok:
+      "Underlag: Ärende 48 211, Fatima Rahimi, bageri | Tisdag: kund ringer, fakturan dubbelt så hög som vanligt. Utlovat: återkoppling senast fredag. ¶ Torsdag: orsak hittad, mätaravläsning registrerad två gånger. Faktura rättad, mellanskillnad 6 480 kr. ¶ Fredag: inbetalning av hela den ursprungliga fakturan. ¶ Återbetalning: inte beställd. ¶ Kontaktväg: telefon.",
   },
   characters: {
     fatima: {
@@ -44,9 +46,13 @@ export const fall_aterringningen_variant_md: FallFil = {
       mode: "prov",
       setClock: 500,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v15_dok" }],
       body: (c) => [
         {
-          text: "Fakturafelet är rättat sedan i torsdags. Det var en mätaravläsning som registrerats två gånger. Du lovade att ringa Fatima före fredag, och det gjorde du inte. Hon ringer nu.",
+          text: "Du är kundansvarig i kundtjänsten på ett energibolag. Fakturafelet är rättat sedan i torsdags: en mätaravläsning hade registrerats två gånger. Du lovade att ringa Fatima före fredag, och det gjorde du inte. Hon ringer nu.",
+        },
+        {
+          text: "Det är måndag morgon och kontorslandskapet fylls sakta. Skärmen ovanför gången visar redan sju i kö. Du har headsetet på och Fatimas ärende uppe, med din egen anteckning från tisdagen överst: ”Ring tillbaka senast fre.”",
         },
         {
           who: "fatima",
@@ -164,7 +170,7 @@ export const fall_aterringningen_variant_md: FallFil = {
       mode: "prov",
       body: () => [
         {
-          text: "Det är tyst i luren. I bakgrunden hörs en ugnslucka och någon som frågar efter kanelbullarna.",
+          text: "Det är tyst i luren. I bakgrunden hörs en ugnslucka och någon som frågar efter kanelbullarna. Fatima väntar på vad du ska säga.",
         },
       ],
       choices: [
@@ -292,7 +298,9 @@ export const fall_aterringningen_variant_md: FallFil = {
               },
             ]
           : []),
-        { text: "Kön har tjugo väntande, och din chef vill ha veckorapporten klockan tre." },
+        {
+          text: "Kön har tjugo väntande, och din chef vill ha veckorapporten klockan tre. Den lyser rött i hörnet av skärmen.",
+        },
       ],
       choices: [
         {
@@ -399,14 +407,14 @@ export const fall_aterringningen_variant_md: FallFil = {
         ...(c.is("v15_holl") && c.flag("v15_forslag") === "direkt"
           ? [
               {
-                text: "Fatima skriver i ärendet söndag kväll och får svar på måndag morgon. Hon förlänger avtalet.",
+                text: "Fatima skriver i ärendet söndag kväll, efter att bageriet stängt, och får svar på måndag morgon. Återbetalningen kommer på tisdagen. Hon förlänger avtalet.",
               },
             ]
           : []),
         ...(c.is("v15_holl") && c.flag("v15_forslag") === "fast_tid"
           ? [
               {
-                text: "Fatima får samtalet på fredag. Hon säger ”tack, bra”, och ber dig ringa efter fem nästa gång.",
+                text: "Fatima får samtalet på fredag, mitt i eftermiddagsbaket. Hon säger ”tack, bra”, och ber dig ringa efter fem nästa gång.",
               },
             ]
           : []),

@@ -30,15 +30,21 @@ mandat: {{a_mandat}}
 {{id_lc}}_okning: {{okning_fakta}}
 {{id_lc}}_matt: {{matt_fakta}}
 {{id_lc}}_varfor: {{varfor_fakta}}
+{{id_lc}}_dok: Underlag: {{dok}}
 
 ## {{id}}.start: {{scen1}}
 läge: prov
 klocka: {{klocka_start}}
 nytt fall: ja
+underlag: {{id_lc}}_dok
 
 {{intro}}
 
+{{miljo}}
+
 {{b}}: {{b_replik}}
+
+{{b}}: {{b_replik2}}
 
 [om omspel] tanke: Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.
 

@@ -16,6 +16,8 @@ export const fall_yrkandet_variant_md: FallFil = {
     v5_handelse:
       "I förhandlingen i går lade du fram Birgittas underlag om schemaläggning som klubbstyrelsens. Arbetsgivaren gick med på en försöksperiod. Birgitta nämndes inte.",
     v5_vill: "Birgitta vill själv presentera uppföljningen av försöksperioden.",
+    v5_dok:
+      "Underlag: Protokoll från förhandlingen | Klubben yrkar på schemaläggning fyra veckor i förväg och fasta lediga helger varannan vecka. ¶ Underlag: klubbstyrelsens sammanställning av 112 medlemmars scheman. ¶ Arbetsgivaren medger en försöksperiod om sex månader, med uppföljning. ¶ Uppföljningsmöte: fredag om två veckor. Deltagare anmäls till HR.",
   },
   characters: {
     birgitta: {
@@ -43,11 +45,16 @@ export const fall_yrkandet_variant_md: FallFil = {
       mode: "prov",
       setClock: 3610,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v5_dok" }],
       body: (c) => [
         {
-          text: "Du är ordförande i den fackliga klubben. I går fick ni igenom en försöksperiod med ny schemaläggning. Underlaget var Birgittas, men du sa ”klubbstyrelsen har tagit fram”. Flera medlemmar har tackat dig i fikarummet.",
+          text: "Du är ordförande i den fackliga klubben på ett distributionslager. I går fick ni igenom en försöksperiod med ny schemaläggning. Underlaget var Birgittas, men du sa ”klubbstyrelsen har tagit fram”. Flera medlemmar har tackat dig i fikarummet.",
+        },
+        {
+          text: "Det är lunch, och ni går längs staketet bakom lagret, där lastbilarna står och väntar på sina fönster. Birgitta har varselvästen på sig fast hon har rast.",
         },
         { who: "birgitta", text: "”Kan vi ta en promenad på lunchen? Jag vill prata om i går.”" },
+        { text: "Hon går lite för fort, som om hon ville vara framme någonstans." },
         ...(c.attempt() > 1
           ? [
               {
@@ -159,7 +166,11 @@ export const fall_yrkandet_variant_md: FallFil = {
       case: "V5",
       title: "Vad det betydde",
       mode: "prov",
-      body: () => [{ text: "Birgitta tittar på dig en stund innan hon säger något." }],
+      body: () => [
+        {
+          text: "Birgitta stannar vid grinden och tittar på dig en stund innan hon säger något. En truck backar med pipande signal bakom er.",
+        },
+      ],
       choices: [
         {
           id: "fraga",
@@ -289,7 +300,9 @@ export const fall_yrkandet_variant_md: FallFil = {
               },
             ]
           : []),
-        { text: "Du har ett rehabiliteringsmöte för en medlem klockan fyra." },
+        {
+          text: "Du har ett rehabiliteringsmöte för en medlem klockan fyra, och du har inte läst läkarintyget än.",
+        },
       ],
       choices: [
         {
@@ -396,10 +409,18 @@ export const fall_yrkandet_variant_md: FallFil = {
       cards: ["jamforelse_ratta_presentera"],
       body: (c) => [
         ...(c.is("v5_holl") && c.flag("v5_forslag") === "presentera"
-          ? [{ text: "Birgitta för fram uppföljningen. Arbetsgivaren förlänger försöket ett halvår." }]
+          ? [
+              {
+                text: "Birgitta för fram uppföljningen, med siffrorna hon räknat fram själv. Arbetsgivaren förlänger försöket ett halvår.",
+              },
+            ]
           : []),
         ...(c.is("v5_holl") && c.flag("v5_forslag") === "ratta"
-          ? [{ text: "Medlemsbrevet säger att underlaget är Birgittas. Du för fram uppföljningen själv." }]
+          ? [
+              {
+                text: "Medlemsbrevet säger att underlaget är Birgittas. Du för fram uppföljningen själv, och hon sitter med.",
+              },
+            ]
           : []),
         ...(!c.is("v5_holl")
           ? [{ text: "Du för fram uppföljningen själv. Birgitta avgår som ersättare vid årsskiftet." }]

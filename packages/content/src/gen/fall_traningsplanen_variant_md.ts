@@ -15,6 +15,8 @@ export const fall_traningsplanen_variant_md: FallFil = {
     v6_handelse:
       "På föräldramötet presenterade du säsongsplanen som ”tränarnas”. Frida nämndes inte. Flera föräldrar tackade dig.",
     v6_vill: "Frida vill själv presentera planen för vårsäsongen.",
+    v6_dok:
+      "Underlag: Säsongsplan, höst | Utarbetad av tränarna. ¶ September: grundträning, försvarsspel. ¶ Oktober: två cuper. ¶ November–december: seriespel och tekniktest. ¶ (Dokumentets egenskaper: skapat av Frida Lind.) ¶ Föräldramöte inför vårsäsongen: om tio dagar.",
   },
   characters: {
     frida: {
@@ -42,11 +44,16 @@ export const fall_traningsplanen_variant_md: FallFil = {
       mode: "prov",
       setClock: 2670,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v6_dok" }],
       body: (c) => [
         {
-          text: "Du är huvudtränare för ett handbollslag. I går presenterade du säsongsplanen för föräldrarna. Den var Fridas, men du sa ”vi tränare”. Flera föräldrar tackade dig efteråt.",
+          text: "Du är huvudtränare för ett handbollslag med fjortonåriga flickor. I går presenterade du säsongsplanen för föräldrarna. Den var Fridas, men du sa ”vi tränare”. Flera föräldrar tackade dig efteråt.",
+        },
+        {
+          text: "Träningen är slut, och hallen töms. Frida samlar ihop västarna i en IKEA-kasse utan att titta upp. Det luktar klister och gummigolv.",
         },
         { who: "frida", text: "”Har du tid att prata efter träningen? Om föräldramötet.”" },
+        { text: "Hon ställer ner kassen och sätter sig på bänken, med armbågarna på knäna." },
         ...(c.attempt() > 1
           ? [
               {
@@ -157,7 +164,11 @@ export const fall_traningsplanen_variant_md: FallFil = {
       case: "V6",
       title: "Vad det betydde",
       mode: "prov",
-      body: () => [{ text: "Frida tittar på dig en stund innan hon säger något." }],
+      body: () => [
+        {
+          text: "Frida tittar på dig en stund innan hon säger något. Någon släcker ljuset i bortre halvan av hallen.",
+        },
+      ],
       choices: [
         {
           id: "fraga",
@@ -278,7 +289,9 @@ export const fall_traningsplanen_variant_md: FallFil = {
         ...(c.flag("v6_forslag") === "presentera"
           ? [{ kind: "notis" as const, text: "Kansliet: ”Kallelsen till föräldramötet skickas i kväll.”" }]
           : []),
-        { text: "Du har kört två matcher i dag och har inte ätit." },
+        {
+          text: "Du har kört två matcher i dag och har inte ätit. Telefonen visar tre olästa meddelanden från lagchatten.",
+        },
       ],
       choices: [
         {
@@ -387,14 +400,20 @@ export const fall_traningsplanen_variant_md: FallFil = {
         ...(c.is("v6_holl") && c.flag("v6_forslag") === "presentera"
           ? [
               {
-                text: "Frida presenterar vårsäsongen. Efteråt frågar ungdomsansvarig om hon vill ta ett eget lag i höst.",
+                text: "Frida presenterar vårsäsongen. Hon har gjort egna bilder och en lista med mål för varje spelare. Efteråt frågar ungdomsansvarig om hon vill ta ett eget lag i höst.",
               },
             ]
           : []),
         ...(c.is("v6_holl") && c.flag("v6_forslag") === "ratta"
-          ? [{ text: "Veckoutskicket säger att planen är Fridas. Du presenterar vårsäsongen själv." }]
+          ? [
+              {
+                text: "Veckoutskicket säger att planen är Fridas. Du presenterar vårsäsongen själv, och nämner henne två gånger.",
+              },
+            ]
           : []),
-        ...(!c.is("v6_holl") ? [{ text: "Du presenterar vårsäsongen själv. Frida är tyst på mötet." }] : []),
+        ...(!c.is("v6_holl")
+          ? [{ text: "Du presenterar vårsäsongen själv. Frida är tyst på mötet och går före de andra." }]
+          : []),
         {
           kind: "tanke" as const,
           text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",

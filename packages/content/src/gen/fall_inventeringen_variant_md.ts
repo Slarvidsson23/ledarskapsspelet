@@ -16,6 +16,8 @@ export const fall_inventeringen_variant_md: FallFil = {
     v23_glider: "Listan fylldes i varje dag förra hösten. Sedan maj har den fyllts i två dagar av tio.",
     v23_orsak:
       "Sedan maj registrerar de nya handskannrarna varje avplock automatiskt, också från reservlagret. Saldot har stämt vid varje inventering sedan dess.",
+    v23_dok:
+      "Underlag: Beslut från lagermötet förra hösten | Varje avplock från reservlagret skrivs för hand på dagslistan, med artikelnummer, antal och signatur. ¶ Syfte: att saldot ska stämma vid inventering. ¶ Listan samlas i pärmen hos lagerchefen. ¶ Ansvarig: Henrietta Lööf, lagerchef.",
   },
   characters: {
     henrietta: {
@@ -49,13 +51,21 @@ export const fall_inventeringen_variant_md: FallFil = {
       mode: "prov",
       setClock: 1890,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v23_dok" }],
       body: (c) => [
         {
-          text: "Du är lagledare. Henrietta har pärmen med listorna på skrivbordet. De senaste sidorna är nästan tomma.",
+          text: "Du är lagledare på ett grossistlager. Det är tisdag morgon, halv åtta, och de första truckarna har just börjat köra ut från godsmottagningen. Henrietta har pärmen med listorna uppslagen på skrivbordet. De senaste sidorna är nästan tomma.",
+        },
+        {
+          text: "Hennes kontor ligger en halvtrappa upp med fönster ut mot lagret. På hyllan står tio år av inventeringspärmar i olika färger. Hon har satt en gul lapp på den senaste: ”Reservlistan?”",
         },
         {
           who: "henrietta",
           text: "”Ingen fyller i reservlistan längre. Ska vi ta tag i det, eller lägga ner den? Jag vill ha ett besked till fredag.”",
+        },
+        {
+          who: "henrietta",
+          text: "”Det var jag som drev igenom den efter differensen förra hösten. Jag vill inte att den bara dör av sig själv.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -150,6 +160,9 @@ export const fall_inventeringen_variant_md: FallFil = {
               },
             ]
           : []),
+        {
+          text: "Klockan är tio, och förmiddagens plock är i full gång. Det piper från skannrar överallt, och reservlagret luktar kartong och nytt plastemballage.",
+        },
         { text: "Oscar kommer ut från reservlagret med skannern i handen." },
       ],
       choices: [
@@ -228,6 +241,9 @@ export const fall_inventeringen_variant_md: FallFil = {
               },
             ]
           : []),
+        {
+          text: "Det är fredag efter lunch. Henrietta har pärmen framför sig igen, stängd den här gången, och en kopp kaffe hon inte har rört.",
+        },
         { text: "Henrietta vill ha ett besked." },
       ],
       choices: [
@@ -389,21 +405,21 @@ export const fall_inventeringen_variant_md: FallFil = {
         ...(c.flag("v23_beslut") === "agare"
           ? [
               {
-                text: "Oscar fyller i listan varje dag. Den visar samma sak som skannern. Det tar en kvart om dagen som ingen använder.",
+                text: "Oscar fyller i listan varje dag, och den visar samma sak som skannern. Det tar en kvart om dagen som ingen använder, och i december frågar Oscar varför de håller på.",
               },
             ]
           : []),
         ...(c.flag("v23_beslut") === "avveckla"
           ? [
               {
-                text: "Listan är borta. Saldot stämmer vid inventeringen i december. Plockarna har en kvart mer om dagen.",
+                text: "Listan är borta, och det har ni sagt till alla. Saldot stämmer vid inventeringen i december. Plockarna har en kvart mer om dagen, och Henrietta lägger den sista pärmen i arkivet.",
               },
             ]
           : []),
         ...(c.flag("v23_beslut") === "sjalv"
           ? [
               {
-                text: "Du kontrollerar listan varje fredag. Den är fortfarande nästan tom, och saldot stämmer ändå.",
+                text: "Du kontrollerar listan varje fredag. Den är fortfarande nästan tom, och saldot stämmer ändå. Det tar en halvtimme av din fredag som du inte får tillbaka.",
               },
             ]
           : []),

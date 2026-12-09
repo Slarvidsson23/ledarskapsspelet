@@ -29,15 +29,21 @@ mandat: {{a_mandat}}
 ## fakta
 {{id_lc}}_glider: {{glider_fakta}}
 {{id_lc}}_orsak: {{orsak_fakta}}
+{{id_lc}}_dok: Underlag: {{dok}}
 
 ## {{id}}.start: {{scen1}}
 läge: prov
 klocka: {{klocka_start}}
 nytt fall: ja
+underlag: {{id_lc}}_dok
 
 {{intro}}
 
+{{miljo}}
+
 {{b}}: {{b_replik}}
+
+{{b}}: {{b_replik2}}
 
 [om omspel] tanke: Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.
 
@@ -74,6 +80,8 @@ klocka: {{klocka_orsak}}
 
 [om vet du {{id_lc}}_glider] tanke: {{tanke_glider}}
 
+{{orsak_text}}
+
 {{a_fornamn}} {{a_lage}}
 
 ### val fraga: Fråga {{a_fornamn}} varför det används mindre nu, och vänta på svaret
@@ -103,6 +111,8 @@ läge: prov
 klocka: {{klocka_beslut}}
 
 [om vet du {{id_lc}}_orsak] {{a}}: {{a_replik}}
+
+{{beslut_text}}
 
 {{b_fornamn}} vill ha ett besked.
 

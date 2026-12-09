@@ -16,6 +16,8 @@ export const fall_skyddsronden_variant_md: FallFil = {
     v7_monster:
       "Tre tillbud med backande truckar den senaste månaden, alla vid skiftbytet klockan sex på morgonen när gången är full av folk.",
     v7_franvaro: "Morgonskiftet är aldrig med på skyddsronderna, som hålls klockan tio.",
+    v7_dok:
+      "Underlag: Tillbudsrapport, tisdag | 06.04 Gång C: truck backar ut från hyllgång, gående plockare tvingas kliva åt sidan. Ingen skadad. ¶ Rapporterad av: Dragan Ilić, morgonskiftet. ¶ Skyddsrond om två veckor, torsdag 10.00. Platschef: Kim Larsson.",
   },
   characters: {
     kim: {
@@ -49,10 +51,21 @@ export const fall_skyddsronden_variant_md: FallFil = {
       mode: "prov",
       setClock: 2060,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v7_dok" }],
       body: (c) => [
+        {
+          text: "Du är skyddsombud på ett centrallager. Det är tisdag förmiddag, och du har just gått förbi lastzonen när Kim vinkar in dig på sitt kontor.",
+        },
+        {
+          text: "Kontoret har ett stort fönster ut mot lagret, och du ser truckarna röra sig mellan hyllorna som i ett akvarium. På Kims skrivbord ligger morgonens tillbudsrapport, fortfarande varm från skrivaren.",
+        },
         {
           who: "kim",
           text: "”Det var ett tillbud med en truck igen i morse. Kan du ta fram en rutin till skyddsronden?”",
+        },
+        {
+          who: "kim",
+          text: "”Ingen kom till skada. Men jag har en känsla av att vi har tur, och det är inte en rutin.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -142,6 +155,9 @@ export const fall_skyddsronden_variant_md: FallFil = {
               },
             ]
           : []),
+        {
+          text: "Det är torsdag eftermiddag, en vecka senare. Du sitter i personalrummet med en kopp kaffe och ett utkast i telefonen. Genom fönstret ser du eftermiddagsskiftet byta pall i gång C.",
+        },
         { text: "Kim vill ha förslaget till skyddsronden." },
       ],
       choices: [
@@ -236,9 +252,19 @@ export const fall_skyddsronden_variant_md: FallFil = {
       cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
       body: (c) => [
         ...(c.is("v7_bra")
-          ? [{ text: "Tillbudsrapporten för månaden visar inga backande truckar vid skiftbytet." }]
+          ? [
+              {
+                text: "Tillbudsrapporten för månaden visar inga backande truckar vid skiftbytet. Dragan har börjat stanna kvar efter sitt pass varannan tisdag och gå igenom gångarna med eftermiddagsskiftet.",
+              },
+            ]
           : []),
-        ...(!c.is("v7_bra") ? [{ text: "Tillbudsrapporten för månaden ser ungefär ut som förra." }] : []),
+        ...(!c.is("v7_bra")
+          ? [
+              {
+                text: "Tillbudsrapporten för månaden ser ungefär ut som förra. Kim läser den och lägger den i pärmen utan att säga något.",
+              },
+            ]
+          : []),
         {
           kind: "tanke" as const,
           text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",

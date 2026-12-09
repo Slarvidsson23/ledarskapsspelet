@@ -16,6 +16,8 @@ export const fall_remissvaret_variant_md: FallFil = {
     v18_grans: "Nämnden fattar beslut om remissvaret i morgon klockan 13.",
     v18_okant: "Ni vet inte om felet är i texten eller i tabellen.",
     v18_vill: "Hedda vill själv visa vad hon sett, med sitt namn, och vill att du är med.",
+    v18_dok:
+      "Underlag: Remissvar om bostadstillägg, utkast till nämnden | Sidan 2: ”Förändringen berör uppskattningsvis 340 hushåll i kommunen.” ¶ Bilaga 1, tabell 3: Berörda hushåll, totalt 34. ¶ Nämnden beslutar torsdag kl. 13, punkt 7. Handläggare: Jakob Wall. Förvaltningschef: Kerstin Ahl.",
   },
   characters: {
     hedda: {
@@ -55,11 +57,22 @@ export const fall_remissvaret_variant_md: FallFil = {
       mode: "prov",
       setClock: 3810,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v18_dok" }],
       body: (c) => [
         {
-          text: "Du är utredare på förvaltningen. Hedda har remissvaret utskrivet och har strukit under en siffra med blyerts, lätt, som om hon inte vågat trycka.",
+          text: "Du är utredare på förvaltningen. Klockan är halv fyra, och korridoren har börjat tömmas. Hedda har remissvaret utskrivet och har strukit under en siffra med blyerts, lätt, som om hon inte vågat trycka.",
+        },
+        {
+          text: "Ditt rum har utsikt mot parkeringen och en fikus som ingen vattnar. På skärmen ligger nämndens dagordning för i morgon: punkt sju, remissvaret om bostadstillägg. Jakobs namn står som handläggare.",
         },
         { who: "hedda", text: "”Här står 340 hushåll. I bilagan står 34. Jag har räknat tre gånger.”" },
+        {
+          text: "Hon lägger papperen bredvid varandra på ditt skrivbord, så att siffrorna hamnar på samma höjd.",
+        },
+        {
+          who: "hedda",
+          text: "”Jakob har gjort sådana här i femton år. Jag förstår inte hur det kan bli så. Om det inte är jag som läser fel.”",
+        },
         {
           kind: "tanke" as const,
           text: "Nämnden beslutar i morgon klockan ett. Jakob skrev svaret och är på kurs. Kerstin kan dra tillbaka ärendet.",
@@ -360,35 +373,35 @@ export const fall_remissvaret_variant_md: FallFil = {
         ...(c.flag("v18_vag") === "tillsammans"
           ? [
               {
-                text: "Kerstin pausar ärendet. Felet satt i texten. Hon ber Hedda granska nästa remissvar innan det går ut.",
+                text: "Kerstin pausar ärendet. Felet satt i texten. Hon tackar Hedda med hela namnet, inför dig, och ber henne granska nästa remissvar innan det går ut.",
               },
             ]
           : []),
         ...(c.flag("v18_vag") === "utan"
           ? [
               {
-                text: "Kerstin pausar ärendet. Felet satt i texten. Hedda läser i protokollet att utredningsgruppen upptäckt det.",
+                text: "Kerstin pausar ärendet. Felet satt i texten. Hedda läser i protokollet att utredningsgruppen upptäckt det, och säger ingenting om det.",
               },
             ]
           : []),
         ...(c.flag("v18_vag") === "skarpt"
           ? [
               {
-                text: "Kerstin drar tillbaka ärendet helt och ber om en ny utredning. Felet var en enda siffra i texten.",
+                text: "Kerstin drar tillbaka ärendet helt och ber om en ny utredning. Felet var en enda siffra i texten. Jakob får veta det i ett mejl när han kommer tillbaka från kursen.",
               },
             ]
           : []),
         ...(c.flag("v18_vag") === "agare"
           ? [
               {
-                text: "Nämnden beslutar med 340 hushåll. Rättelsen måste tas upp på nästa sammanträde, om en månad.",
+                text: "Nämnden beslutar med 340 hushåll. Rättelsen måste tas upp på nästa sammanträde, om en månad, och en lokaltidning hinner skriva om siffran.",
               },
             ]
           : []),
         ...(c.flag("v18_vag") === "vanta"
           ? [
               {
-                text: "Nämnden beslutar med 340 hushåll. Rättelsen måste tas upp på nästa sammanträde, om en månad.",
+                text: "Nämnden beslutar med 340 hushåll. Rättelsen måste tas upp på nästa sammanträde, om en månad, och en lokaltidning hinner skriva om siffran.",
               },
             ]
           : []),

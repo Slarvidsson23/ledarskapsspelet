@@ -40,5 +40,10 @@ val_sjalv: Lova Kim att du själv står i gången varje morgon
 kostnad_sjalv: Kostar dig en kvart varje morgon, och du arbetar dagtid.
 val_stang: Föreslå att kvarten tas bort, eftersom ingen följer den
 scen_slut: Tre månader senare
-utfall_bra: Inga tillbud med truckar vid skiftbytet på tre månader. De nya förarna lär sig om kvarten första dagen.
-utfall_annat: Tillbuden vid skiftbytet fortsätter, ungefär ett i månaden.
+utfall_bra: Inga tillbud med truckar vid skiftbytet på tre månader. Jonna visar de nya förarna kvarten första dagen, och skylten sitter fastskruvad nu.
+utfall_annat: Tillbuden vid skiftbytet fortsätter, ungefär ett i månaden. Kim har slutat nämna truckarna.
+miljo: Ni står vid kaffeautomaten i personalrummet. Genom glasväggen ser du förmiddagsskiftet köra pall efter pall in i gång C.
+rost: Kim trycker på knappen för en andra kopp. ”Den där kvarten vid skiftbytet blev bra, va? Jag har inte hört ett ljud om truckarna sedan i våras.”
+dok: Beslut från skyddsronden i april | Truckfri kvart vid skiftbytet, 05.55–06.10, i gång A–D. ¶ Skylt vid gång C. ¶ Nya förare informeras av skiftledaren första dagen. ¶ Följs upp på skyddsronden i oktober. Skyddsombud: du.
+orsak_text: Det är onsdag morgon, fem över sex. Skiftbytet är i full gång, och gången luktar diesel och kartong. Du står vid gång C med en kopp kaffe och tittar.
+agarskap_text: Det är fredag förmiddag, och Kim har en kvart innan nästa möte. Ni sitter på hans kontor med utsikt över lagret. Han vill veta hur ni gör med kvarten framöver.

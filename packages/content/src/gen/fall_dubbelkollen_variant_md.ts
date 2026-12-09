@@ -17,6 +17,8 @@ export const fall_dubbelkollen_variant_md: FallFil = {
       "Dubbelkontrollen signerades vid nio av tio doser i våras och vid fyra av tio i oktober, nästan bara på kvällarna.",
     v22_orsak:
       "Sedan i augusti är kvällen bemannad med en sjuksköterska i stället för två. Det finns ofta ingen att dubbelkontrollera med.",
+    v22_dok:
+      "Underlag: Rutin för högriskläkemedel, sedan förra hösten | Insulin, heparin och morfin i injektionsform kontrolleras av två legitimerade sjuksköterskor före given dos. ¶ Båda signerar på listan. ¶ Gäller dygnet runt. ¶ Följs upp årligen. Ansvarig: Tuva Ringström, avdelningschef.",
   },
   characters: {
     tuva: {
@@ -50,13 +52,21 @@ export const fall_dubbelkollen_variant_md: FallFil = {
       mode: "prov",
       setClock: 540,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v22_dok" }],
       body: (c) => [
         {
-          text: "Du samordnar på avdelningen. Tuva har signeringslistan utskriven och har markerat kvällarna med gult.",
+          text: "Du samordnar på en medicinavdelning. Det är måndag morgon, ronden är just slut, och Tuva har signeringslistan utskriven på bordet i sitt rum. Hon har markerat kvällarna med gult.",
+        },
+        {
+          text: "Tuvas rum ligger längst bort i korridoren, och dörren står alltid på glänt. Utanför hör du läkemedelsvagnen rulla förbi. Den gula överstrykningspennan ligger kvar på papperet, utan lock.",
         },
         {
           who: "tuva",
           text: "”Dubbelkollen glider. Ska vi fortsätta med den, eller har den spelat ut sin roll? Jag vill ha ett besked till fredag.”",
+        },
+        {
+          who: "tuva",
+          text: "”Vi införde den efter heparinhändelsen. Jag vet att den kostar tid. Men jag vill inte ta bort den bara för att folk har slutat göra den.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -146,6 +156,9 @@ export const fall_dubbelkollen_variant_md: FallFil = {
         ...(c.knows("du", "v22_glider")
           ? [{ kind: "tanke" as const, text: "Nio av tio i våras, fyra av tio nu. Nästan bara kvällarna." }]
           : []),
+        {
+          text: "Det är måndag kväll, halv nio. Korridoren är halvmörk, och från ett rum hörs en tv på låg volym. Kvällens doser ska ut inom en halvtimme.",
+        },
         { text: "Hamid står vid läkemedelsvagnen, ensam på korridoren." },
       ],
       choices: [
@@ -224,6 +237,9 @@ export const fall_dubbelkollen_variant_md: FallFil = {
               },
             ]
           : []),
+        {
+          text: "Det är fredag eftermiddag. Tuva har en halvtimme mellan två möten och har lagt signeringslistan och schemat för kvällarna bredvid varandra på bordet.",
+        },
         { text: "Tuva vill ha ett besked." },
       ],
       choices: [
@@ -391,21 +407,21 @@ export const fall_dubbelkollen_variant_md: FallFil = {
         ...(c.flag("v22_beslut") === "agare"
           ? [
               {
-                text: "Dubbelkollen signeras vid åtta av tio doser, också på kvällen. I januari upptäcks en tiofaldig felräkning före given dos.",
+                text: "Dubbelkollen signeras vid åtta av tio doser, också på kvällen. I januari upptäcker Hamid och en kollega en tiofaldig felräkning före given dos, och han berättar om det på arbetsplatsträffen.",
               },
             ]
           : []),
         ...(c.flag("v22_beslut") === "avveckla"
           ? [
               {
-                text: "Dubbelkollen är borta. I januari ges en tiofaldig dos på kvällen. Patienten klarar sig.",
+                text: "Dubbelkollen är borta. I januari ges en tiofaldig dos på kvällen. Patienten klarar sig, efter ett dygn på intensiven.",
               },
             ]
           : []),
         ...(c.flag("v22_beslut") === "sjalv"
           ? [
               {
-                text: "Du ser varje morgon vilka doser som inte kontrollerats. På kvällen är det fortfarande ingen att kontrollera med.",
+                text: "Du ser varje morgon vilka doser som inte kontrollerats. På kvällen är det fortfarande ingen att kontrollera med, och listan i ditt fack blir tjockare.",
               },
             ]
           : []),

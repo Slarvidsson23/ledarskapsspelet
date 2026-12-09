@@ -15,6 +15,8 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
     v4_handelse:
       "På studiedagen presenterade du källkritikupplägget som ”vårt i ämneslaget”. Leila nämndes inte. Rektorn bad dig visa det för fler skolor.",
     v4_vill: "Leila vill själv presentera upplägget på nästa studiedag.",
+    v4_dok:
+      "Underlag: Veckobrevet från rektorn, fredag | Tack för en givande studiedag! Ämneslaget i svenska visade ett lektionsupplägg om källkritik som vi ska sprida till fler skolor i kommunen. Kontaktperson: du. ¶ Nästa studiedag: om sex veckor. Punkter till programmet senast torsdag om en vecka.",
   },
   characters: {
     leila: {
@@ -42,11 +44,16 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
       mode: "prov",
       setClock: 6690,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v4_dok" }],
       body: (c) => [
         {
-          text: "Du är förstelärare. I går presenterade du ett lektionsupplägg om källkritik för hela kollegiet. Upplägget var Leilas, men du sa ”vårt i ämneslaget”. Rektorn vill nu att du visar det för fler skolor.",
+          text: "Du är förstelärare på en högstadieskola. I går presenterade du ett lektionsupplägg om källkritik för hela kollegiet. Upplägget var Leilas, men du sa ”vårt i ämneslaget”. Rektorn vill nu att du visar det för fler skolor.",
+        },
+        {
+          text: "Det är fredag eftermiddag, och korridoren utanför arbetsrummet är tom. Någon har redan satt upp gårdagens presentation på anslagstavlan, med ditt namn längst ner. Leila står i dörröppningen med jackan på armen.",
         },
         { who: "leila", text: "”Har du en kvart? Jag vill prata om studiedagen.”" },
+        { text: "Hon sätter sig inte. Hon håller jackan framför sig med båda händerna, som en sköld." },
         ...(c.attempt() > 1
           ? [
               {
@@ -158,7 +165,11 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
       case: "V4",
       title: "Vad det betydde",
       mode: "prov",
-      body: () => [{ text: "Leila tittar på dig en stund innan hon säger något." }],
+      body: () => [
+        {
+          text: "Leila tittar på dig en stund innan hon säger något. Utanför fönstret går de sista eleverna mot busshållplatsen.",
+        },
+      ],
       choices: [
         {
           id: "fraga",
@@ -289,7 +300,9 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
               },
             ]
           : []),
-        { text: "Du har tjugo uppsatser kvar att rätta till i morgon." },
+        {
+          text: "Du har tjugo uppsatser kvar att rätta till i morgon. Bunten ligger på skrivbordet, och den översta har en kaffefläck.",
+        },
       ],
       choices: [
         {
@@ -398,19 +411,23 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         ...(c.is("v4_holl") && c.flag("v4_forslag") === "presentera"
           ? [
               {
-                text: "Leila visar upplägget på studiedagen. Efteråt frågar två skolor om de kan låna henne en eftermiddag.",
+                text: "Leila visar upplägget på studiedagen. Hon är nervös i början och sedan inte alls. Efteråt frågar två skolor om de kan låna henne en eftermiddag.",
               },
             ]
           : []),
         ...(c.is("v4_holl") && c.flag("v4_forslag") === "ratta"
           ? [
               {
-                text: "Veckobrevet säger att upplägget är Leilas. Rektorn ber ändå dig visa det för de andra skolorna.",
+                text: "Veckobrevet säger att upplägget är Leilas. Rektorn ber ändå dig visa det för de andra skolorna, och Leila nickar när du berättar det.",
               },
             ]
           : []),
         ...(!c.is("v4_holl")
-          ? [{ text: "Rektorn bokar in dig på två andra skolor. Leila får veta det av en kollega." }]
+          ? [
+              {
+                text: "Rektorn bokar in dig på två andra skolor. Leila får veta det av en kollega i lunchkön och säger ingenting.",
+              },
+            ]
           : []),
         {
           kind: "tanke" as const,

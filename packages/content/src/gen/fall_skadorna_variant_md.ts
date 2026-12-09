@@ -17,6 +17,8 @@ export const fall_skadorna_variant_md: FallFil = {
     v21_matt: "Antalet skador där barnet missat mer än en träning är detsamma, tre per termin.",
     v21_varfor:
       "I höstas fick tränarna en app där en skada rapporteras på en halv minut. Förut var det ett pappersformulär på kansliet.",
+    v21_dok:
+      "Underlag: Skaderapporter, ungdomssektionen | Våren: 2 rapporter. ¶ Hösten: 7 rapporter (fotled 3, knä 2, handled 1, huvud 1). ¶ Styrelsemötet söndag 11.00, punkt 4: Träningsregler för barn under 14. ¶ Sammanställt av kansliet.",
   },
   characters: {
     ann: {
@@ -50,11 +52,21 @@ export const fall_skadorna_variant_md: FallFil = {
       mode: "prov",
       setClock: 4050,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v21_dok" }],
       body: (c) => [
-        { text: "Du leder handbollssektionen. Ann ringer medan du står och plockar ihop bollar." },
+        {
+          text: "Du leder handbollssektionen. Klockan är halv åtta på onsdagskvällen, de yngsta har just gått hem, och du står i hallen och plockar ihop bollar i nätsäckar när Ann ringer.",
+        },
+        {
+          text: "Hallen ekar när du ställer ner säcken. Det luktar svett och golvvax, och någon har glömt en blå tröja på läktaren. Ann pratar fort, som hon gör när hon redan har bestämt sig.",
+        },
         {
           who: "ann",
           text: "”Sju skador den här terminen. Föräldrarna frågar. Jag vill förbjuda hoppövningar för alla under fjorton. Kan du ta fram ett förslag till styrelsemötet?”",
+        },
+        {
+          who: "ann",
+          text: "”Jag vill inte att det står i tidningen att vi lät barnen skada sig. Du kan det där med träning. Säg att du hjälper mig.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -148,7 +160,9 @@ export const fall_skadorna_variant_md: FallFil = {
               },
             ]
           : []),
-        { text: "Niklas står vid sidlinjen med telefonen i handen." },
+        {
+          text: "Niklas står vid sidlinjen på torsdagens träning med telefonen i handen och ett plåster runt ena tummen. Han nickar när du kommer, utan att släppa blicken från planen.",
+        },
       ],
       choices: [
         {
@@ -326,21 +340,21 @@ export const fall_skadorna_variant_md: FallFil = {
         ...(c.flag("v21_beslut") === "behall"
           ? [
               {
-                text: "Rapporterna ligger kvar på sju per termin. Frånvaron är densamma. Niklas ser att de flesta skadorna sker de sista tio minuterna och kortar passen.",
+                text: "Rapporterna ligger kvar på sju per termin, och frånvaron är densamma. I mars visar Niklas dig något han sett i appen: de flesta skadorna sker de sista tio minuterna. Han kortar passen själv, utan att någon bett honom.",
               },
             ]
           : []),
         ...(c.flag("v21_beslut") === "skarp"
           ? [
               {
-                text: "Tränarna slutar rapportera små skador. Två föräldrar flyttar sina barn till en klubb där de får hoppa.",
+                text: "Förbudet gäller från januari. Tränarna slutar rapportera små skador, eftersom varje rapport blir en fråga om varför de hoppade. Två föräldrar flyttar sina barn till en klubb där de får hoppa.",
               },
             ]
           : []),
         ...(c.flag("v21_beslut") === "minska"
           ? [
               {
-                text: "Rapporterna går ned till två. Att skadorna kommer i slutet av passen syns inte längre.",
+                text: "Rapporterna går ned till två per termin, och Ann är nöjd. Att skadorna kommer i slutet av passen syns inte längre i någon statistik.",
               },
             ]
           : []),

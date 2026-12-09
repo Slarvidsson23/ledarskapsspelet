@@ -17,6 +17,8 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
     v2_grans: "Nyhetsbrevet går till 40 000 kunder i morgon klockan 09.",
     v2_okant: "Ni vet inte om det gäller alla kunder eller bara de med äldre konton.",
     v2_vill: "Amira vill att det framförs som något supportteamet sett, inte hon själv.",
+    v2_dok:
+      "Underlag: Nyhetsbrevet, fredag 09.00 | Rubrik: Snabbare rapporter med en inställning. ¶ Steg 3: Gå till Inställningar och välj Återställ visning. ¶ (Amiras anteckning: efter steg 3 är listan Sparade rapporter tom på testkontot.) ¶ Mottagare: 40 000 kunder. Ansvarig för utskicket: Hanna Wikström, kommunikation.",
   },
   characters: {
     amira: {
@@ -56,11 +58,24 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
       mode: "prov",
       setClock: 5290,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v2_dok" }],
       body: (c) => [
-        { text: "Du är senior supportagent. Amira vänder sin skärm mot dig." },
+        {
+          text: "Du är senior supportagent på ett företag som säljer ekonomiprogram. Det är torsdag eftermiddag, kön har just lagt sig, och halva teamet har gått för att hämta barn.",
+        },
+        {
+          text: "Kontoret har stora fönster mot en parkering där det börjat skymma. Någon har lämnat en halväten kanelbulle på skrivbordet bredvid. I kalendern ligger morgondagens nyhetsbrev som en grön ruta: 09.00, 40 000 mottagare.",
+        },
         {
           who: "amira",
-          text: "”Om man gör som artikeln säger försvinner alla sparade rapporter. Jag testade på mitt eget testkonto.”",
+          text: "”Kan du titta på en sak? Om man gör som artikeln i morgondagens nyhetsbrev säger försvinner alla sparade rapporter. Jag testade på mitt eget testkonto.”",
+        },
+        {
+          text: "Amira vänder skärmen mot dig. Hon har öppnat testkontot i ett fönster och artikeln i ett annat, och mellan dem en tom rapportlista.",
+        },
+        {
+          who: "amira",
+          text: "”Det kanske bara gäller testkonton. Lisa har skrivit hälften av våra hjälpartiklar, och de brukar vara rätt.”",
         },
         {
           kind: "tanke" as const,
@@ -305,25 +320,37 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
       cards: ["jamforelse_vanta_eskalera"],
       body: (c) => [
         ...(c.flag("v2_vag") === "grupp"
-          ? [{ text: "Hanna plockar ut artikeln. Supportteamet skriver om den till nästa vecka." }]
+          ? [
+              {
+                text: "Hanna svarar inom en kvart och plockar ut artikeln. På fredag sitter supportteamet en timme och skriver om den. Amira testar varje steg på tre olika konton, och hennes namn står längst ner som granskare.",
+              },
+            ]
           : []),
         ...(c.flag("v2_vag") === "namn"
-          ? [{ text: "Hanna plockar ut artikeln. På måndag ber Lisa att få prata med Amira." }]
+          ? [
+              {
+                text: "Hanna plockar ut artikeln. På måndag är Lisa tillbaka och ber att få prata med Amira i det lilla mötesrummet. Amira kommer ut efter tjugo minuter och säger att det var bra, och går sedan och tar en lång lunch.",
+              },
+            ]
           : []),
         ...(c.flag("v2_vag") === "vagt"
           ? [
               {
-                text: "Nyhetsbrevet går ut klockan nio. Före lunch har supporten fått 300 samtal om försvunna rapporter.",
+                text: "Nyhetsbrevet går ut klockan nio. Före lunch har supporten fått trehundra samtal om försvunna rapporter, och kön står still hela eftermiddagen.",
               },
             ]
           : []),
         ...(c.flag("v2_vag") === "agare"
-          ? [{ text: "Lisa svarar på lördag. Nyhetsbrevet gick ut i går." }]
+          ? [
+              {
+                text: "Lisa svarar på lördag förmiddag, från en strand någonstans. Hon rättar artikeln på mobilen. Nyhetsbrevet gick ut i går.",
+              },
+            ]
           : []),
         ...(c.flag("v2_vag") === "vanta"
           ? [
               {
-                text: "Nyhetsbrevet går ut klockan nio. Före lunch har supporten fått 300 samtal om försvunna rapporter.",
+                text: "Nyhetsbrevet går ut klockan nio. Före lunch har supporten fått trehundra samtal om försvunna rapporter, och kön står still hela eftermiddagen.",
               },
             ]
           : []),

@@ -17,6 +17,8 @@ export const fall_protokollet_variant_md: FallFil = {
       "På mötet i måndags lovade du Siri besked senast fredag om punkten om nattbelysning kommer med på nästa möte. Fredagen gick. Du hörde inte av dig.",
     v13_behov:
       "Siri behövde veta i tid för att kunna förbereda nattskiftet. Hon vill kunna fråga sekreteraren direkt om dagordningen.",
+    v13_dok:
+      "Underlag: Dagordning, samverkansgruppen torsdag | 1. Föregående protokoll. ¶ 2. Sjukfrånvaro, kvartal 3. ¶ 3. Ny lastkaj, tidsplan. ¶ 4. Nattbelysning i gång D–F (anmäld av skyddsombudet). ¶ 5. Övrigt. ¶ Utskickad fredag 21.14 av sekreteraren. Underlag till punkterna skickas till sekreteraren senast onsdag.",
   },
   characters: {
     siri: {
@@ -44,9 +46,13 @@ export const fall_protokollet_variant_md: FallFil = {
       mode: "prov",
       setClock: 10565,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v13_dok" }],
       body: (c) => [
         {
-          text: "Du leder samverkansgruppen. Dagordningen för torsdagens möte gick ut i fredags kväll. Punkten om nattbelysningen kom med, men det var sekreteraren som lade till den. Du lovade Siri besked på fredagen och skrev aldrig.",
+          text: "Du leder samverkansgruppen på ett distributionslager. Dagordningen för torsdagens möte gick ut i fredags kväll. Punkten om nattbelysningen kom med, men det var sekreteraren Lotta som lade till den. Du lovade Siri besked på fredagen och skrev aldrig.",
+        },
+        {
+          text: "Det är måndag morgon och dagskiftet har just börjat. Du står i dörren till ditt kontor med kaffet när Siri kommer gående från omklädningsrummet. Hon har fortfarande nattskiftets reflexväst på sig.",
         },
         { who: "siri", text: "”Har du fem minuter? Det gäller punkten om belysningen.”" },
         ...(c.attempt() > 1
@@ -162,7 +168,7 @@ export const fall_protokollet_variant_md: FallFil = {
       mode: "prov",
       body: () => [
         {
-          text: "Siri har mappen med nattskiftets anmälningar under armen. Hon flyttar den till andra armen.",
+          text: "Siri har mappen med nattskiftets anmälningar under armen. Hon flyttar den till andra armen och tittar förbi dig, in mot kontoret.",
         },
       ],
       choices: [
@@ -289,7 +295,9 @@ export const fall_protokollet_variant_md: FallFil = {
               },
             ]
           : []),
-        { text: "Du har en budgetrevision klockan fyra och ett halvt kapitel av den kvar." },
+        {
+          text: "Du har en budgetrevision klockan fyra och ett halvt kapitel av den kvar. Dokumentet står uppe på skärmen med markören blinkande mitt i en mening.",
+        },
       ],
       choices: [
         {
@@ -396,7 +404,7 @@ export const fall_protokollet_variant_md: FallFil = {
         ...(c.is("v13_holl") && c.flag("v13_forslag") === "direkt"
           ? [
               {
-                text: "På torsdagen har Siri med sig tre anteckningar från nattskiftet. Punkten om belysningen beslutas på mötet.",
+                text: "På torsdagen har Siri med sig tre anteckningar från nattskiftet, med tider och platser. Punkten om belysningen beslutas på mötet.",
               },
             ]
           : []),
@@ -410,7 +418,7 @@ export const fall_protokollet_variant_md: FallFil = {
         ...(!c.is("v13_holl")
           ? [
               {
-                text: "Punkten om belysningen tas upp utan underlag från nattskiftet och bordläggs. Siri anmäler nästa punkt direkt till arbetsmiljöverket.",
+                text: "Punkten om belysningen tas upp utan underlag från nattskiftet och bordläggs. Siri anmäler nästa punkt direkt till Arbetsmiljöverket.",
               },
             ]
           : []),

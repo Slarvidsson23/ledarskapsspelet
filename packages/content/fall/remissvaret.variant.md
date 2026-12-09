@@ -36,7 +36,7 @@ okant_fakta: Ni vet inte om felet är i texten eller i tabellen.
 grupp: utredningsgruppen
 scen1: Onsdag eftermiddag
 klocka_start: onsdag 15.30
-intro: Du är utredare på förvaltningen. Hedda har remissvaret utskrivet och har strukit under en siffra med blyerts, lätt, som om hon inte vågat trycka.
+intro: Du är utredare på förvaltningen. Klockan är halv fyra, och korridoren har börjat tömmas. Hedda har remissvaret utskrivet och har strukit under en siffra med blyerts, lätt, som om hon inte vågat trycka.
 k_replik: ”Här står 340 hushåll. I bilagan står 34. Jag har räknat tre gånger.”
 tanke_lage: Nämnden beslutar i morgon klockan ett. Jakob skrev svaret och är på kurs. Kerstin kan dra tillbaka ärendet.
 k_onskan: ”Jag vill visa Kerstin själv. Jag har bara varit här i två månader, och jag vill att hon vet att jag läser noga. Men jag vill inte gå ensam.”
@@ -49,7 +49,11 @@ beslutet: ärendet
 tidsgrans: i morgon klockan 13
 scen2: Torsdag förmiddag
 klocka_slut: torsdag 11.00
-utfall_tillsammans: Kerstin pausar ärendet. Felet satt i texten. Hon ber Hedda granska nästa remissvar innan det går ut.
-utfall_utan: Kerstin pausar ärendet. Felet satt i texten. Hedda läser i protokollet att utredningsgruppen upptäckt det.
-utfall_skarpt: Kerstin drar tillbaka ärendet helt och ber om en ny utredning. Felet var en enda siffra i texten.
-utfall_sent: Nämnden beslutar med 340 hushåll. Rättelsen måste tas upp på nästa sammanträde, om en månad.
+utfall_tillsammans: Kerstin pausar ärendet. Felet satt i texten. Hon tackar Hedda med hela namnet, inför dig, och ber henne granska nästa remissvar innan det går ut.
+utfall_utan: Kerstin pausar ärendet. Felet satt i texten. Hedda läser i protokollet att utredningsgruppen upptäckt det, och säger ingenting om det.
+utfall_skarpt: Kerstin drar tillbaka ärendet helt och ber om en ny utredning. Felet var en enda siffra i texten. Jakob får veta det i ett mejl när han kommer tillbaka från kursen.
+utfall_sent: Nämnden beslutar med 340 hushåll. Rättelsen måste tas upp på nästa sammanträde, om en månad, och en lokaltidning hinner skriva om siffran.
+miljo: Ditt rum har utsikt mot parkeringen och en fikus som ingen vattnar. På skärmen ligger nämndens dagordning för i morgon: punkt sju, remissvaret om bostadstillägg. Jakobs namn står som handläggare.
+k_gest: Hon lägger papperen bredvid varandra på ditt skrivbord, så att siffrorna hamnar på samma höjd.
+k_replik2: ”Jakob har gjort sådana här i femton år. Jag förstår inte hur det kan bli så. Om det inte är jag som läser fel.”
+dok: Remissvar om bostadstillägg, utkast till nämnden | Sidan 2: ”Förändringen berör uppskattningsvis 340 hushåll i kommunen.” ¶ Bilaga 1, tabell 3: Berörda hushåll, totalt 34. ¶ Nämnden beslutar torsdag kl. 13, punkt 7. Handläggare: Jakob Wall. Förvaltningschef: Kerstin Ahl.

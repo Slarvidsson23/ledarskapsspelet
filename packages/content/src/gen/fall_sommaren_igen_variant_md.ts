@@ -16,6 +16,8 @@ export const fall_sommaren_igen_variant_md: FallFil = {
       "Tre felanmälningar i juli blev liggande i mer än tre veckor, efter en sommar där allt åtgärdades inom en vecka.",
     v12_orsak:
       "Ledamoten som hade felanmälningarna förra sommaren flyttade i våras, och ingen tog över. Rutinen stod bara i ett gammalt protokoll.",
+    v12_dok:
+      "Underlag: Protokoll från styrelsemötet i augusti förra året, § 6 | Styrelsen beslutar att en ledamot har felanmälningarna under fastighetsskötarens semesterveckor. ¶ Felanmälningar ska åtgärdas eller beställas inom en vecka. ¶ Rutinen följs upp efter sommaren.",
   },
   characters: {
     ali: {
@@ -43,8 +45,15 @@ export const fall_sommaren_igen_variant_md: FallFil = {
       mode: "prov",
       setClock: 313620,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v12_dok" }],
       body: (c) => [
         { text: "Ordföranden Gun säger på styrelsemötet att sommaren har varit lugn. Ingen har klagat." },
+        {
+          text: "Ni sitter i föreningslokalen i källaren, där det alltid är lite för kallt och luktar tvättmedel från tvättstugan bredvid. Någon har tagit med kanelbullar. Ali sitter längst ut och antecknar i ett nytt block.",
+        },
+        {
+          text: "Gun bläddrar vidare i dagordningen. ”Då var det rutinen för semesterveckorna. Den verkar fungera, så den kan vi bocka av. Punkt sju.”",
+        },
         ...(c.attempt() > 1
           ? [
               {
@@ -124,7 +133,9 @@ export const fall_sommaren_igen_variant_md: FallFil = {
       mode: "prov",
       setClock: 316530,
       body: (c) => [
-        { text: "Du har en stund för att ta reda på varför." },
+        {
+          text: "Det är onsdag kväll. Du har lånat pärmen med felanmälningar från Gun och sitter vid köksbordet med den uppslagen. Ali har lovat att ringa när han kommit hem från jobbet.",
+        },
         ...(c.knows("du", "v12_glider")
           ? [{ kind: "tanke" as const, text: "Tre felanmälningar låg i mer än tre veckor i juli." }]
           : []),
@@ -197,7 +208,9 @@ export const fall_sommaren_igen_variant_md: FallFil = {
       mode: "prov",
       setClock: 323700,
       body: (c) => [
-        { text: "Det är dags att bestämma hur det blir framöver." },
+        {
+          text: "Det är måndag igen, och styrelsen samlas i källaren. Gun har satt rutinen som punkt tre på dagordningen, med en fråga efter: ”Hur gör vi framöver?”",
+        },
         ...(c.knows("du", "v12_orsak")
           ? [
               {
@@ -278,9 +291,19 @@ export const fall_sommaren_igen_variant_md: FallFil = {
       cards: ["kalla_halla", "jamforelse_skarpa_justera"],
       body: (c) => [
         ...(c.is("v12_bra")
-          ? [{ text: "Alla felanmälningar under semesterveckorna åtgärdas inom en vecka. Ali har listan." }]
+          ? [
+              {
+                text: "Alla felanmälningar under semesterveckorna åtgärdas inom en vecka. Ali har listan, och i juni skickar han själv ut en påminnelse till styrelsen om vem som har vilken vecka.",
+              },
+            ]
           : []),
-        ...(!c.is("v12_bra") ? [{ text: "Felanmälningarna blir liggande under semestern igen." }] : []),
+        ...(!c.is("v12_bra")
+          ? [
+              {
+                text: "Felanmälningarna blir liggande under semestern igen. I augusti säger Gun att sommaren har varit lugn.",
+              },
+            ]
+          : []),
         {
           kind: "tanke" as const,
           text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",

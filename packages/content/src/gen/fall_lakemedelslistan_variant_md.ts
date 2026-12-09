@@ -16,6 +16,8 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
     v1_grans: "Listan tas i bruk i morgon klockan 07.",
     v1_okant: "Ni vet inte hur många patienter som berörs.",
     v1_vill: "Sara vill att det framförs som något kvällslaget sett, inte hon själv.",
+    v1_dok:
+      "Underlag: Ny läkemedelslista, utdrag för rum 4 | Säng 2: Metoprolol 50 mg, kl. 08 och 20. Dygnsdos enligt listan: 200 mg. ¶ På pappersbladet: 50 mg morgon och 50 mg kväll, dygnsdos 100 mg. ¶ Säng 3: Furosemid 40 mg, kl. 08. Dygnsdos enligt listan: 40 mg. ¶ Listan tas i bruk onsdag kl. 07.00. Godkänns av avdelningschef Ulla Strand.",
   },
   characters: {
     sara: {
@@ -57,13 +59,24 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
       mode: "prov",
       setClock: 2600,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v1_dok" }],
       body: (c) => [
         {
-          text: "Du är sjuksköterska på en medicinavdelning. Sara kommer in på expeditionen med en utskrift.",
+          text: "Du är sjuksköterska på en medicinavdelning och har kvällspasset. Klockan är tjugo över sju, och korridoren har den där tystnaden som kommer efter middagen, när de flesta besökare har gått och nattpersonalen ännu inte kommit.",
+        },
+        {
+          text: "Expeditionen luktar handsprit och kallnat kaffe. På skärmen bredvid dig ligger den nya läkemedelslistan, den som ska ersätta pappersbladen i morgon bitti. Någon har satt en lapp på skärmkanten: ”Nya listan 07.00!” med tre utropstecken.",
         },
         {
           who: "sara",
-          text: "”Titta här. Alla som har sin medicin delad på morgon och kväll får hela dosen två gånger i den nya listan.”",
+          text: "”Har du en minut? Titta här. Alla som har sin medicin delad på morgon och kväll får hela dosen två gånger i den nya listan. Jag jämförde med pappersbladen för rum fyra.”",
+        },
+        {
+          text: "Sara håller utskriften med båda händerna, som om den kunde blåsa bort. Hon har strukit under tre rader med blyerts, så lätt att det nästan inte syns.",
+        },
+        {
+          who: "sara",
+          text: "”Jag kan ha missförstått hur den räknar. Hans har gått igenom den med oss, och han är så noggrann.”",
         },
         {
           kind: "tanke" as const,
@@ -308,33 +321,37 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
       cards: ["jamforelse_vanta_eskalera"],
       body: (c) => [
         ...(c.flag("v1_vag") === "grupp"
-          ? [{ text: "Ulla skjuter upp listan ett dygn. Fyra patienter hade fått dubbel dos." }]
+          ? [
+              {
+                text: "Ulla svarar efter tio minuter och skjuter upp listan ett dygn. På morgonen går du och Sara igenom den tillsammans med farmaceuten. Fyra patienter hade fått dubbel dos. Sara säger inget, men hon stannar kvar en stund efter rapporten.",
+              },
+            ]
           : []),
         ...(c.flag("v1_vag") === "namn"
           ? [
               {
-                text: "Ulla skjuter upp listan. På torsdag frågar Hans Sara varför hon inte kom till honom först.",
+                text: "Ulla skjuter upp listan. På torsdagen kommer Hans tillbaka från kursen och går direkt till Sara. Du hör inte vad de säger, men efteråt äter hon lunch i personalrummet på andra våningen i stället för med er.",
               },
             ]
           : []),
         ...(c.flag("v1_vag") === "vagt"
           ? [
               {
-                text: "Listan tas i bruk klockan sju. Vid åttarundan upptäcker en kollega felet hos första patienten.",
+                text: "Listan tas i bruk klockan sju. Vid åttarundan stannar en kollega vid säng två i rum fyra och räknar tabletterna två gånger. Det blir en avvikelserapport, och ett samtal med Ulla som ingen vill ha.",
               },
             ]
           : []),
         ...(c.flag("v1_vag") === "agare"
           ? [
               {
-                text: "Hans svarar klockan sex på morgonen. Han hinner rätta listan, men ingen har sagt något till Ulla.",
+                text: "Hans svarar klockan sex på morgonen, från hotellet. Han rättar listan innan den går i bruk, men ingen har sagt något till Ulla, och hon får höra det av en slump vid kaffet.",
               },
             ]
           : []),
         ...(c.flag("v1_vag") === "vanta"
           ? [
               {
-                text: "Listan tas i bruk klockan sju. Vid åttarundan upptäcker en kollega felet hos första patienten.",
+                text: "Listan tas i bruk klockan sju. Vid åttarundan stannar en kollega vid säng två i rum fyra och räknar tabletterna två gånger. Det blir en avvikelserapport, och ett samtal med Ulla som ingen vill ha.",
               },
             ]
           : []),

@@ -24,15 +24,21 @@ mandat: {{p_mandat}}
 ## fakta
 {{id_lc}}_handelse: {{handelse_fakta}}
 {{id_lc}}_vill: {{p_fornamn}} vill själv presentera {{nasta}}.
+{{id_lc}}_dok: Underlag: {{dok}}
 
 ## {{id}}.start: {{scen1}}
 läge: prov
 klocka: {{klocka_start}}
 nytt fall: ja
+underlag: {{id_lc}}_dok
 
 {{intro}}
 
+{{miljo}}
+
 {{p}}: {{p_oppning}}
+
+{{p_gest}}
 
 [om omspel] tanke: Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.
 
@@ -71,7 +77,7 @@ nästa: {{id}}.lyssna
 ## {{id}}.lyssna: Vad det betydde
 läge: prov
 
-{{p_fornamn}} tittar på dig en stund innan hon säger något.
+{{p_lyssna}}
 
 ### val fraga: Fråga vad det betydde för henne, och vänta på svaret
 detalj: Kan ta tid, och du vet inte vad som kommer.

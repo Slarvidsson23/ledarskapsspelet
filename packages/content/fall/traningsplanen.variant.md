@@ -24,7 +24,7 @@ handelse_fakta: På föräldramötet presenterade du säsongsplanen som ”trän
 nasta: planen för vårsäsongen
 scen1: Kvällen efter föräldramötet
 klocka_start: tisdag 20.30
-intro: Du är huvudtränare för ett handbollslag. I går presenterade du säsongsplanen för föräldrarna. Den var Fridas, men du sa ”vi tränare”. Flera föräldrar tackade dig efteråt.
+intro: Du är huvudtränare för ett handbollslag med fjortonåriga flickor. I går presenterade du säsongsplanen för föräldrarna. Den var Fridas, men du sa ”vi tränare”. Flera föräldrar tackade dig efteråt.
 p_oppning: ”Har du tid att prata efter träningen? Om föräldramötet.”
 val_namnge: ”I går presenterade jag din plan som tränarnas och nämnde inte dig. Det var fel av mig.”
 val_miss: ”Det blev lite rörigt i går.”
@@ -36,9 +36,13 @@ scen_senare: Tio dagar senare
 klocka_senare: söndag vecka 2 19.10
 notis_ratta: Lagchatten: ”Veckoutskicket går ut i kväll kl 21.”
 notis_presentera: Kansliet: ”Kallelsen till föräldramötet skickas i kväll.”
-stress: Du har kört två matcher i dag och har inte ätit.
+stress: Du har kört två matcher i dag och har inte ätit. Telefonen visar tre olästa meddelanden från lagchatten.
 hall_ratta: Skriv de tre meningarna i veckoutskicket nu
 hall_presentera: Skriv in Frida som presentatör i kallelsen nu
-utfall_presentera: Frida presenterar vårsäsongen. Efteråt frågar ungdomsansvarig om hon vill ta ett eget lag i höst.
-utfall_ratta: Veckoutskicket säger att planen är Fridas. Du presenterar vårsäsongen själv.
-utfall_inget: Du presenterar vårsäsongen själv. Frida är tyst på mötet.
+utfall_presentera: Frida presenterar vårsäsongen. Hon har gjort egna bilder och en lista med mål för varje spelare. Efteråt frågar ungdomsansvarig om hon vill ta ett eget lag i höst.
+utfall_ratta: Veckoutskicket säger att planen är Fridas. Du presenterar vårsäsongen själv, och nämner henne två gånger.
+utfall_inget: Du presenterar vårsäsongen själv. Frida är tyst på mötet och går före de andra.
+miljo: Träningen är slut, och hallen töms. Frida samlar ihop västarna i en IKEA-kasse utan att titta upp. Det luktar klister och gummigolv.
+p_gest: Hon ställer ner kassen och sätter sig på bänken, med armbågarna på knäna.
+p_lyssna: Frida tittar på dig en stund innan hon säger något. Någon släcker ljuset i bortre halvan av hallen.
+dok: Säsongsplan, höst | Utarbetad av tränarna. ¶ September: grundträning, försvarsspel. ¶ Oktober: två cuper. ¶ November–december: seriespel och tekniktest. ¶ (Dokumentets egenskaper: skapat av Frida Lind.) ¶ Föräldramöte inför vårsäsongen: om tio dagar.

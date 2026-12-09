@@ -40,5 +40,10 @@ val_sjalv: Lova Gun att du själv tar felanmälningarna varje sommar
 kostnad_sjalv: Kostar dig semesterveckorna varje år.
 val_stang: Föreslå att styrelsen lämnar felanmälningar helt till fastighetsskötaren, också på semestern
 scen_slut: Nästa sommar
-utfall_bra: Alla felanmälningar under semesterveckorna åtgärdas inom en vecka. Ali har listan.
-utfall_annat: Felanmälningarna blir liggande under semestern igen.
+utfall_bra: Alla felanmälningar under semesterveckorna åtgärdas inom en vecka. Ali har listan, och i juni skickar han själv ut en påminnelse till styrelsen om vem som har vilken vecka.
+utfall_annat: Felanmälningarna blir liggande under semestern igen. I augusti säger Gun att sommaren har varit lugn.
+miljo: Ni sitter i föreningslokalen i källaren, där det alltid är lite för kallt och luktar tvättmedel från tvättstugan bredvid. Någon har tagit med kanelbullar. Ali sitter längst ut och antecknar i ett nytt block.
+rost: Gun bläddrar vidare i dagordningen. ”Då var det rutinen för semesterveckorna. Den verkar fungera, så den kan vi bocka av. Punkt sju.”
+dok: Protokoll från styrelsemötet i augusti förra året, § 6 | Styrelsen beslutar att en ledamot har felanmälningarna under fastighetsskötarens semesterveckor. ¶ Felanmälningar ska åtgärdas eller beställas inom en vecka. ¶ Rutinen följs upp efter sommaren.
+orsak_text: Det är onsdag kväll. Du har lånat pärmen med felanmälningar från Gun och sitter vid köksbordet med den uppslagen. Ali har lovat att ringa när han kommit hem från jobbet.
+agarskap_text: Det är måndag igen, och styrelsen samlas i källaren. Gun har satt rutinen som punkt tre på dagordningen, med en fråga efter: ”Hur gör vi framöver?”

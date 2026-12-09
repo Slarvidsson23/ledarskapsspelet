@@ -35,15 +35,23 @@ mandat: {{b_mandat}}
 {{id_lc}}_grans: {{grans_fakta}}
 {{id_lc}}_okant: {{okant_fakta}}
 {{id_lc}}_vill: {{k_fornamn}} vill att det framförs som något {{grupp}} sett, inte hon själv.
+{{id_lc}}_dok: Underlag: {{dok}}
 
 ## {{id}}.start: {{scen1}}
 läge: prov
 klocka: {{klocka_start}}
 nytt fall: ja
+underlag: {{id_lc}}_dok
 
 {{intro}}
 
+{{miljo}}
+
 {{k}}: {{k_replik}}
+
+{{k_gest}}
+
+{{k}}: {{k_replik2}}
 
 tanke: {{tanke_lage}}
 

@@ -30,7 +30,7 @@ glider_fakta: Dubbelkontrollen signerades vid nio av tio doser i våras och vid 
 orsak_fakta: Sedan i augusti är kvällen bemannad med en sjuksköterska i stället för två. Det finns ofta ingen att dubbelkontrollera med.
 scen1: Måndag
 klocka_start: måndag 09.00
-intro: Du samordnar på avdelningen. Tuva har signeringslistan utskriven och har markerat kvällarna med gult.
+intro: Du samordnar på en medicinavdelning. Det är måndag morgon, ronden är just slut, och Tuva har signeringslistan utskriven på bordet i sitt rum. Hon har markerat kvällarna med gult.
 b_replik: ”Dubbelkollen glider. Ska vi fortsätta med den, eller har den spelat ut sin roll? Jag vill ha ett besked till fredag.”
 val_kolla: Jämför signeringarna månad för månad och fråga dag- och kvällspersonal hur de gör
 val_lugnt: Konstatera att det inte har skett några läkemedelsfel sedan i våras
@@ -47,6 +47,11 @@ val_agare: Låt Hamid äga dubbelkollen på kvällen, med en undersköterska utb
 val_avveckla: Avveckla dubbelkollen formellt, berätta det för alla och kolla läkemedelsfelen igen om tre månader
 val_sjalv: Ta själv ansvar för att dubbelkollen följs, och kontrollera listan varje morgon
 scen4: Tre månader senare
-utfall_agare: Dubbelkollen signeras vid åtta av tio doser, också på kvällen. I januari upptäcks en tiofaldig felräkning före given dos.
-utfall_avveckla: Dubbelkollen är borta. I januari ges en tiofaldig dos på kvällen. Patienten klarar sig.
-utfall_sjalv: Du ser varje morgon vilka doser som inte kontrollerats. På kvällen är det fortfarande ingen att kontrollera med.
+utfall_agare: Dubbelkollen signeras vid åtta av tio doser, också på kvällen. I januari upptäcker Hamid och en kollega en tiofaldig felräkning före given dos, och han berättar om det på arbetsplatsträffen.
+utfall_avveckla: Dubbelkollen är borta. I januari ges en tiofaldig dos på kvällen. Patienten klarar sig, efter ett dygn på intensiven.
+utfall_sjalv: Du ser varje morgon vilka doser som inte kontrollerats. På kvällen är det fortfarande ingen att kontrollera med, och listan i ditt fack blir tjockare.
+miljo: Tuvas rum ligger längst bort i korridoren, och dörren står alltid på glänt. Utanför hör du läkemedelsvagnen rulla förbi. Den gula överstrykningspennan ligger kvar på papperet, utan lock.
+b_replik2: ”Vi införde den efter heparinhändelsen. Jag vet att den kostar tid. Men jag vill inte ta bort den bara för att folk har slutat göra den.”
+dok: Rutin för högriskläkemedel, sedan förra hösten | Insulin, heparin och morfin i injektionsform kontrolleras av två legitimerade sjuksköterskor före given dos. ¶ Båda signerar på listan. ¶ Gäller dygnet runt. ¶ Följs upp årligen. Ansvarig: Tuva Ringström, avdelningschef.
+orsak_text: Det är måndag kväll, halv nio. Korridoren är halvmörk, och från ett rum hörs en tv på låg volym. Kvällens doser ska ut inom en halvtimme.
+beslut_text: Det är fredag eftermiddag. Tuva har en halvtimme mellan två möten och har lagt signeringslistan och schemat för kvällarna bredvid varandra på bordet.

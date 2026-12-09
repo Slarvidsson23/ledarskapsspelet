@@ -24,13 +24,17 @@ mandat: {{p_mandat}}
 ## fakta
 {{id_lc}}_lofte: {{lofte_fakta}}
 {{id_lc}}_behov: {{behov_fakta}}
+{{id_lc}}_dok: Underlag: {{dok}}
 
 ## {{id}}.start: {{scen1}}
 läge: prov
 klocka: {{klocka_start}}
 nytt fall: ja
+underlag: {{id_lc}}_dok
 
 {{intro}}
+
+{{miljo}}
 
 {{p}}: {{p_oppning}}
 

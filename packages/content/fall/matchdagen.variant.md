@@ -42,5 +42,10 @@ kostnad_med: Kostar en söndagsmorgon för dig.
 val_tung: Skriv en matchvärdspärm på tjugo sidor och be Sanna besluta den
 kostnad_tung: Kostar två kvällar av din tid.
 scen3: Fyra söndagar senare
-utfall_bra: Sjukvårdsväskan har funnits på plats alla fyra söndagarna.
-utfall_annat: Sjukvårdsväskan saknades igen förra söndagen.
+utfall_bra: Sjukvårdsväskan har funnits på plats alla fyra söndagarna. Peter har satt en egen lapp på förrådsdörren med en bild av väskan, och de andra matchvärdarna har börjat skicka en tumme upp i chatten när den är på plats.
+utfall_annat: Sjukvårdsväskan saknades igen förra söndagen. Den här gången var det ingen som behövde den, men Sanna har slutat fråga.
+intro: Du samordnar matchdagarna i en innebandyförening. Det är måndag eftermiddag, och du sitter på kansliet med en kopp kaffe när Sanna kommer in med sjukvårdsväskans checklista i handen.
+miljo: Kansliet ligger bakom läktaren, och genom väggen hör du en grupp tioåringar träna skott. Det luktar plast från de nya klubborna som står inplastade i hörnet.
+b_replik2: ”En pojke i P10 fick en boll i ögat, och det fanns inga kylpåsar. Hans mamma var inte glad. Det var hon med rätta inte.”
+dok: Händelserapport, söndag | 09.40 Match P10, hall 2: spelare träffad i ögat av boll. ¶ Sjukvårdsväskan fanns inte i förrådet. Kylpåse hämtades från kiosken efter tio minuter. ¶ Matchvärd: förälder (Peter Nyström). ¶ Tränarmöte torsdag om tio dagar. Kanslichef: Sanna Holmberg.
+forslag_text: Det är torsdag kväll, och du sitter kvar i kansliet efter träningarna. Hallen är tom och lamporna släcks en efter en. På skrivbordet ligger dina anteckningar och en lapp från Sanna: ”Till tränarmötet?”

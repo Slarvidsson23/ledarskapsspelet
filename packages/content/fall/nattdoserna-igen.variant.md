@@ -40,5 +40,10 @@ val_sjalv: Lova Britt att du själv läser alla överlämningsprotokoll varje ve
 kostnad_sjalv: Kostar dig två timmar i veckan, och du arbetar dag.
 val_stang: Föreslå att överlämningen tas bort, eftersom den inte används
 scen_slut: Tre månader senare
-utfall_bra: En sen nattdos på tre månader. Raden finns i mallen igen, och de nya lär sig den första natten.
-utfall_annat: De sena nattdoserna fortsätter, två eller tre i månaden.
+utfall_bra: En sen nattdos på tre månader. Raden finns i mallen igen, och Leo visar de nya hur överlämningen går till redan första natten.
+utfall_annat: De sena nattdoserna fortsätter, två eller tre i månaden. På morgonmötena säger ingen något om dem.
+miljo: Morgonmötet hålls stående vid expeditionen, som alltid. Nattpersonalen har gått hem, och dagpasset håller kaffekoppar och telefoner. Någon har ritat en sol på whiteboarden bredvid dagens beläggning.
+rost: Britt nickar åt dig. ”Överlämningen 21.30 verkar ha satt sig. Bra jobbat. Vi behöver inte ta upp den på arbetsplatsträffen.”
+dok: Rutin för kvällsöverlämning, från april | Kl. 21.30 går kvällens och nattens sjuksköterska igenom nattdoserna rad för rad. ¶ Överlämningsmallen har en rad per patient med nattdos. ¶ Avvikelser för sena doser rapporteras samma natt. ¶ Rutinen följs upp efter sex månader. Ansvarig: ombud för patientsäkerhet.
+orsak_text: Det är onsdag kväll, tjugo i tio. Kvällsöverlämningen har just slutat, och korridoren är halvmörk. Leo sitter kvar vid datorn på expeditionen med överlämningsmallen uppe.
+agarskap_text: Det är fredag eftermiddag. Britt har bokat en halvtimme med dig i sitt rum för att bestämma hur det blir med överlämningen framöver. Hennes kalender är full resten av dagen.

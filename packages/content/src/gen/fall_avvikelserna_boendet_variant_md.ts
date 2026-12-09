@@ -17,6 +17,8 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
     v20_matt: "Antalet fall som lett till läkarbesök eller sjukhus är detsamma, två på ett halvår.",
     v20_varfor:
       "I somras fick nattpersonalen en surfplatta att rapportera på direkt i rummet. Förut skrevs bara fallen ner som syntes på morgonen.",
+    v20_dok:
+      "Underlag: Avvikelser, fall, per månad | April 3, maj 2, juni 3. ¶ Juli 6, augusti 7, september 7, oktober 8. ¶ 11 av 36 avvikelser gäller samma tre boende. ¶ Arbetsplatsträff torsdag 14.00: Rutin för tillsyn nattetid. Ansvarig: Yvonne Holm, enhetschef.",
   },
   characters: {
     yvonne: {
@@ -50,13 +52,21 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
       mode: "prov",
       setClock: 2040,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v20_dok" }],
       body: (c) => [
         {
-          text: "Du är samordnande sjuksköterska. Yvonne har tagit med sig kaffe till ditt rum, vilket hon bara gör när hon vill något.",
+          text: "Du är samordnande sjuksköterska på ett äldreboende. Det är tisdag förmiddag, morgonrapporten är klar, och Yvonne har tagit med sig kaffe till ditt rum, vilket hon bara gör när hon vill något.",
+        },
+        {
+          text: "Genom dörren hör du radion från dagrummet och någon som skrattar. Yvonne ställer muggen på ditt skrivbord, på en hög med läkemedelslistor, och sätter sig utan att ta av sig kavajen.",
         },
         {
           who: "yvonne",
           text: "”Åtta fall i oktober. Vi måste göra något. Jag vill ha tillsyn var femtonde minut på natten för alla med fallrisk. Kan du skriva rutinen till arbetsplatsträffen?”",
+        },
+        {
+          who: "yvonne",
+          text: "”Sonen till fru Lind ringde i går. Han frågade om vi har koll på nätterna. Jag vill kunna säga ja.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -150,7 +160,9 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
               },
             ]
           : []),
-        { text: "Ida sitter vid medicinvagnen med surfplattan i knät." },
+        {
+          text: "Ida sitter vid medicinvagnen i korridoren med surfplattan i knät. Hon har tänt bara den lilla lampan, och skärmen lyser upp ansiktet underifrån.",
+        },
       ],
       choices: [
         {
@@ -328,21 +340,21 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
         ...(c.flag("v20_beslut") === "behall"
           ? [
               {
-                text: "Avvikelserna ligger kvar på åtta i månaden. Läkarbesöken är fortfarande två på ett halvår. Ida ser att två av de boende faller vid samma tid och föreslår själv en ändring.",
+                text: "Avvikelserna ligger kvar på åtta i månaden, och läkarbesöken är fortfarande två på ett halvår. I januari ser Ida att två av de boende faller vid samma tid varje natt, strax efter tre, och föreslår själv att de får en kvällsrutin med toalettbesök.",
               },
             ]
           : []),
         ...(c.flag("v20_beslut") === "skarp"
           ? [
               {
-                text: "Nattpersonalen hinner inte med tillsynen. Avvikelserna går ned till tre. De boende sover sämre när dörren öppnas fyra gånger i timmen.",
+                text: "Nattpersonalen hinner inte med tillsynen. Avvikelserna går ned till tre, eftersom ingen har tid att skriva. De boende sover sämre när dörren öppnas fyra gånger i timmen, och två av dem blir oroliga på dagarna.",
               },
             ]
           : []),
         ...(c.flag("v20_beslut") === "minska"
           ? [
               {
-                text: "Avvikelserna går ned till en i månaden. Att samma person faller vid samma tid varje natt syns inte längre.",
+                text: "Avvikelserna går ned till en i månaden, och Yvonne kan svara sonen att det har blivit bättre. Att samma person faller vid samma tid varje natt syns inte längre.",
               },
             ]
           : []),

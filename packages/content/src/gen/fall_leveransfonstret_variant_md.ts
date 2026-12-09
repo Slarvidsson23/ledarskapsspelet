@@ -16,6 +16,8 @@ export const fall_leveransfonstret_variant_md: FallFil = {
     v16_grans: "Det nya schemat gäller från 06.00 i morgon.",
     v16_okant: "Ni vet inte om den ena bilen kan tas emot på kaj tre i stället.",
     v16_vill: "Elsa vill själv visa vad hon sett, med sitt namn, och vill att du är med.",
+    v16_dok:
+      "Underlag: Nytt lastschema, torsdag | 06.00 Kaj 4: Bil 1 (trailer, 13,6 m), backar in. ¶ 06.00 Kaj 4: Bil 2 (lastbil, 12 m), backar in. ¶ 06.30 Kaj 3: ledig. ¶ Gäller från torsdag 06.00. Planerare: Mats Öberg. Jour i kväll: Agnes Sandberg, driftchef.",
   },
   characters: {
     elsa: {
@@ -55,13 +57,24 @@ export const fall_leveransfonstret_variant_md: FallFil = {
       mode: "prov",
       setClock: 4160,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v16_dok" }],
       body: (c) => [
         {
-          text: "Du leder kvällsskiftet på lagret. Elsa står i dörren till kontoret med det utskrivna schemat i handen, vikt i fyra.",
+          text: "Du leder kvällsskiftet på lagret. Klockan är tjugo över nio, och de sista truckarna har parkerats vid laddstationen. Elsa står i dörren till kontoret med det utskrivna schemat i handen, vikt i fyra.",
+        },
+        {
+          text: "Lysrören surrar, och från kajen hör du en port som någon glömt stänga slå i vinden. På väggen sitter det gamla schemat kvar med tejp i hörnen. Det nya ska gälla från sex i morgon.",
         },
         {
           who: "elsa",
           text: "”Kaj fyra. Två bilar klockan sex. Det går inte, de backar in i varandra. Jag har kört där i tolv år.”",
+        },
+        {
+          text: "Hon vecklar upp papperet och slätar ut det mot skrivbordet med handflatan, två gånger, fast det redan ligger platt.",
+        },
+        {
+          who: "elsa",
+          text: "”Mats har säkert räknat på det. Men han har aldrig stått där klockan sex när trailern från Norrköping kommer in.”",
         },
         {
           kind: "tanke" as const,
@@ -361,29 +374,37 @@ export const fall_leveransfonstret_variant_md: FallFil = {
       cards: ["jamforelse_vanta_eskalera"],
       body: (c) => [
         ...(c.flag("v16_vag") === "tillsammans"
-          ? [{ text: "Agnes pausar schemat. På fredag bjuder Mats in Elsa när kajerna planeras om." }]
+          ? [
+              {
+                text: "Agnes pausar schemat och kör det gamla en dag till. Elsa förklarar själv, med papperet på bordet, och Agnes skriver upp hennes namn. På fredagen bjuder Mats in Elsa när kajerna planeras om.",
+              },
+            ]
           : []),
         ...(c.flag("v16_vag") === "utan"
-          ? [{ text: "Agnes pausar schemat. Elsa får höra av en kollega att kvällslaget hade sett något." }]
+          ? [
+              {
+                text: "Agnes pausar schemat. På torsdagen säger en kollega till Elsa att kvällslaget hade sett något. Hon nickar och går ut till trucken utan att säga något.",
+              },
+            ]
           : []),
         ...(c.flag("v16_vag") === "skarpt"
           ? [
               {
-                text: "Agnes pausar schemat men ringer Mats mitt i hans ledighet för att fråga vad som är fel. Ingen kan svara på det.",
+                text: "Agnes pausar schemat men ringer Mats mitt i hans ledighet för att fråga vad som är fel. Han vet inte vad hon menar. Ingen kan svara på frågan förrän Elsa kommer in klockan fem.",
               },
             ]
           : []),
         ...(c.flag("v16_vag") === "agare"
           ? [
               {
-                text: "Klockan 06.05 står två lastbilar på kaj fyra. En backspegel går sönder. Ingen skadas.",
+                text: "Klockan 06.05 står två lastbilar på kaj fyra. En backspegel går sönder, och en chaufför står länge och pratar i telefon. Ingen skadas.",
               },
             ]
           : []),
         ...(c.flag("v16_vag") === "vanta"
           ? [
               {
-                text: "Klockan 06.05 står två lastbilar på kaj fyra. En backspegel går sönder. Ingen skadas.",
+                text: "Klockan 06.05 står två lastbilar på kaj fyra. En backspegel går sönder, och en chaufför står länge och pratar i telefon. Ingen skadas.",
               },
             ]
           : []),

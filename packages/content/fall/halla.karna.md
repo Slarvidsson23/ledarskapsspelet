@@ -22,13 +22,19 @@ mandat: {{a_mandat}}
 ## fakta
 {{id_lc}}_glider: {{glider_fakta}}
 {{id_lc}}_orsak: {{orsak_fakta}}
+{{id_lc}}_dok: Underlag: {{dok}}
 
 ## {{id}}.start: {{scen1}}
 läge: prov
 klocka: {{klocka_start}}
 nytt fall: ja
+underlag: {{id_lc}}_dok
 
 {{intro}}
+
+{{miljo}}
+
+{{rost}}
 
 [om omspel] tanke: Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.
 
@@ -59,7 +65,7 @@ nästa: {{id}}.orsak
 läge: prov
 klocka: {{klocka_orsak}}
 
-Du har en stund för att ta reda på varför.
+{{orsak_text}}
 
 [om vet du {{id_lc}}_glider] tanke: {{tanke_glider}}
 
@@ -89,7 +95,7 @@ nästa: {{id}}.agarskap
 läge: prov
 klocka: {{klocka_agarskap}}
 
-Det är dags att bestämma hur det blir framöver.
+{{agarskap_text}}
 
 [om vet du {{id_lc}}_orsak] {{a}}: {{a_replik}}
 

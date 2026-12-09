@@ -35,8 +35,8 @@ okant_fakta: Ni vet inte om det gäller alla kunder eller bara de med äldre kon
 grupp: supportteamet
 scen1: Torsdag eftermiddag
 klocka_start: torsdag 16.10
-intro: Du är senior supportagent. Amira vänder sin skärm mot dig.
-k_replik: ”Om man gör som artikeln säger försvinner alla sparade rapporter. Jag testade på mitt eget testkonto.”
+intro: Du är senior supportagent på ett företag som säljer ekonomiprogram. Det är torsdag eftermiddag, kön har just lagt sig, och halva teamet har gått för att hämta barn.
+k_replik: ”Kan du titta på en sak? Om man gör som artikeln i morgondagens nyhetsbrev säger försvinner alla sparade rapporter. Jag testade på mitt eget testkonto.”
 tanke_lage: Hanna skickar nyhetsbrevet i morgon klockan nio. Lisa skrev artikeln, och hon är på semester.
 k_onskan: ”Säg att supportteamet har sett det. Lisa anställde mig, jag vill inte att det ser ut som att jag sågar henne.”
 val_grupp: Skriv till Hanna i dag: ”Artikeln i morgondagens nyhetsbrev får kunder att radera sina rapporter. Vi vet inte än om det gäller alla konton. Kan den plockas ut tills vi kollat? Supportteamet har sett det.”
@@ -48,7 +48,11 @@ beslutet: utskicket
 tidsgrans: i morgon klockan 09
 scen2: Fredag förmiddag
 klocka_slut: fredag 10.30
-utfall_bra: Hanna plockar ut artikeln. Supportteamet skriver om den till nästa vecka.
-utfall_namn: Hanna plockar ut artikeln. På måndag ber Lisa att få prata med Amira.
-utfall_sent: Nyhetsbrevet går ut klockan nio. Före lunch har supporten fått 300 samtal om försvunna rapporter.
-utfall_agare: Lisa svarar på lördag. Nyhetsbrevet gick ut i går.
+utfall_bra: Hanna svarar inom en kvart och plockar ut artikeln. På fredag sitter supportteamet en timme och skriver om den. Amira testar varje steg på tre olika konton, och hennes namn står längst ner som granskare.
+utfall_namn: Hanna plockar ut artikeln. På måndag är Lisa tillbaka och ber att få prata med Amira i det lilla mötesrummet. Amira kommer ut efter tjugo minuter och säger att det var bra, och går sedan och tar en lång lunch.
+utfall_sent: Nyhetsbrevet går ut klockan nio. Före lunch har supporten fått trehundra samtal om försvunna rapporter, och kön står still hela eftermiddagen.
+utfall_agare: Lisa svarar på lördag förmiddag, från en strand någonstans. Hon rättar artikeln på mobilen. Nyhetsbrevet gick ut i går.
+miljo: Kontoret har stora fönster mot en parkering där det börjat skymma. Någon har lämnat en halväten kanelbulle på skrivbordet bredvid. I kalendern ligger morgondagens nyhetsbrev som en grön ruta: 09.00, 40 000 mottagare.
+k_gest: Amira vänder skärmen mot dig. Hon har öppnat testkontot i ett fönster och artikeln i ett annat, och mellan dem en tom rapportlista.
+k_replik2: ”Det kanske bara gäller testkonton. Lisa har skrivit hälften av våra hjälpartiklar, och de brukar vara rätt.”
+dok: Nyhetsbrevet, fredag 09.00 | Rubrik: Snabbare rapporter med en inställning. ¶ Steg 3: Gå till Inställningar och välj Återställ visning. ¶ (Amiras anteckning: efter steg 3 är listan Sparade rapporter tom på testkontot.) ¶ Mottagare: 40 000 kunder. Ansvarig för utskicket: Hanna Wikström, kommunikation.

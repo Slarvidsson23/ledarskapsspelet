@@ -42,5 +42,10 @@ kostnad_med: Kostar två kvällar, och någon i styrelsen måste ta semesterveck
 val_tung: Skriv en felanmälningspolicy på tre sidor och be Gun ta upp den för beslut
 kostnad_tung: Kostar en helg av din tid.
 scen3: Nästa sommar
-utfall_bra: Under semesterveckorna åtgärdas alla felanmälningar inom en vecka.
-utfall_annat: Under semesterveckorna blir två felanmälningar liggande i en månad igen.
+utfall_bra: Nästa sommar åtgärdas alla felanmälningar inom en vecka, också under semesterveckorna. Tove skriver ett tack i föreningens Facebookgrupp, och Gun visar det på styrelsemötet.
+utfall_annat: Nästa sommar blir två felanmälningar liggande i en månad igen. Gun får nya arga mejl, och ett av dem är från Tove.
+intro: Du sitter i styrelsen för en bostadsrättsförening med tre hus och sextio lägenheter. Det är måndag kväll, och du har just kommit hem när Gun knackar på. Hon bor två trappor upp och knackar hellre än ringer.
+miljo: Hon står kvar i trapphuset med en plastficka under armen. Bakom henne surrar ventilationen, och någon har satt upp en lapp på anslagstavlan om en borttappad nyckelknippa.
+b_replik2: ”Jag fick tre arga mejl om den. Jag vill inte behöva svara samma sak nästa sommar. Du är bra på sådant här.”
+dok: Felanmälan, hus B | 12 juli: Porten går inte i lås, den slår upp i blåsten. (Tove Berglund, B 4) ¶ 3 augusti: Påminnelse. Porten fortfarande trasig. (Tove Berglund) ¶ 19 augusti: Åtgärdad av fastighetsskötaren. ¶ Styrelsemöte om tre veckor. Ordförande: Gun Wallin.
+forslag_text: Det är onsdag kväll. Du har ett kollegieblock med anteckningar framför dig och en kopp te som kallnat. Gun har skrivit i styrelsens chatt att hon vill ha något att titta på före mötet.

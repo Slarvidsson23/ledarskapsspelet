@@ -15,6 +15,8 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
     v11_glider: "Tre sena nattdoser den senaste månaden, efter fyra månader med högst en.",
     v11_orsak:
       "Två nya på natten har inte fått höra om överlämningen, och raden för nattdoserna försvann när överlämningsmallen byttes i oktober.",
+    v11_dok:
+      "Underlag: Rutin för kvällsöverlämning, från april | Kl. 21.30 går kvällens och nattens sjuksköterska igenom nattdoserna rad för rad. ¶ Överlämningsmallen har en rad per patient med nattdos. ¶ Avvikelser för sena doser rapporteras samma natt. ¶ Rutinen följs upp efter sex månader. Ansvarig: ombud för patientsäkerhet.",
   },
   characters: {
     leo: {
@@ -43,9 +45,16 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
       mode: "prov",
       setClock: 262590,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v11_dok" }],
       body: (c) => [
         {
           text: "Enhetschefen Britt säger på morgonmötet att det har varit lugnt med nattdoserna. Ingen har rapporterat något på länge.",
+        },
+        {
+          text: "Morgonmötet hålls stående vid expeditionen, som alltid. Nattpersonalen har gått hem, och dagpasset håller kaffekoppar och telefoner. Någon har ritat en sol på whiteboarden bredvid dagens beläggning.",
+        },
+        {
+          text: "Britt nickar åt dig. ”Överlämningen 21.30 verkar ha satt sig. Bra jobbat. Vi behöver inte ta upp den på arbetsplatsträffen.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -125,7 +134,9 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
       mode: "prov",
       setClock: 266260,
       body: (c) => [
-        { text: "Du har en stund för att ta reda på varför." },
+        {
+          text: "Det är onsdag kväll, tjugo i tio. Kvällsöverlämningen har just slutat, och korridoren är halvmörk. Leo sitter kvar vid datorn på expeditionen med överlämningsmallen uppe.",
+        },
         ...(c.knows("du", "v11_glider")
           ? [{ kind: "tanke" as const, text: "Tre sena doser på en månad, efter fyra lugna." }]
           : []),
@@ -198,7 +209,9 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
       mode: "prov",
       setClock: 268680,
       body: (c) => [
-        { text: "Det är dags att bestämma hur det blir framöver." },
+        {
+          text: "Det är fredag eftermiddag. Britt har bokat en halvtimme med dig i sitt rum för att bestämma hur det blir med överlämningen framöver. Hennes kalender är full resten av dagen.",
+        },
         ...(c.knows("du", "v11_orsak")
           ? [
               {
@@ -280,11 +293,17 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
         ...(c.is("v11_bra")
           ? [
               {
-                text: "En sen nattdos på tre månader. Raden finns i mallen igen, och de nya lär sig den första natten.",
+                text: "En sen nattdos på tre månader. Raden finns i mallen igen, och Leo visar de nya hur överlämningen går till redan första natten.",
               },
             ]
           : []),
-        ...(!c.is("v11_bra") ? [{ text: "De sena nattdoserna fortsätter, två eller tre i månaden." }] : []),
+        ...(!c.is("v11_bra")
+          ? [
+              {
+                text: "De sena nattdoserna fortsätter, två eller tre i månaden. På morgonmötena säger ingen något om dem.",
+              },
+            ]
+          : []),
         {
           kind: "tanke" as const,
           text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",

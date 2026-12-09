@@ -16,6 +16,8 @@ export const fall_felanmalan_variant_md: FallFil = {
     v8_monster:
       "Fyra felanmälningar det senaste året blev liggande i mer än en månad. Alla fyra kom in under fastighetsskötarens semester.",
     v8_franvaro: "De som felanmäler är nästan aldrig med på styrelsemötena.",
+    v8_dok:
+      "Underlag: Felanmälan, hus B | 12 juli: Porten går inte i lås, den slår upp i blåsten. (Tove Berglund, B 4) ¶ 3 augusti: Påminnelse. Porten fortfarande trasig. (Tove Berglund) ¶ 19 augusti: Åtgärdad av fastighetsskötaren. ¶ Styrelsemöte om tre veckor. Ordförande: Gun Wallin.",
   },
   characters: {
     gun: {
@@ -49,10 +51,21 @@ export const fall_felanmalan_variant_md: FallFil = {
       mode: "prov",
       setClock: 1170,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v8_dok" }],
       body: (c) => [
+        {
+          text: "Du sitter i styrelsen för en bostadsrättsförening med tre hus och sextio lägenheter. Det är måndag kväll, och du har just kommit hem när Gun knackar på. Hon bor två trappor upp och knackar hellre än ringer.",
+        },
+        {
+          text: "Hon står kvar i trapphuset med en plastficka under armen. Bakom henne surrar ventilationen, och någon har satt upp en lapp på anslagstavlan om en borttappad nyckelknippa.",
+        },
         {
           who: "gun",
           text: "”Porten i hus B stod trasig i fem veckor i somras. Kan du ta fram ett förslag till styrelsemötet?”",
+        },
+        {
+          who: "gun",
+          text: "”Jag fick tre arga mejl om den. Jag vill inte behöva svara samma sak nästa sommar. Du är bra på sådant här.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -142,6 +155,9 @@ export const fall_felanmalan_variant_md: FallFil = {
               },
             ]
           : []),
+        {
+          text: "Det är onsdag kväll. Du har ett kollegieblock med anteckningar framför dig och en kopp te som kallnat. Gun har skrivit i styrelsens chatt att hon vill ha något att titta på före mötet.",
+        },
         { text: "Gun vill ha förslaget till styrelsemötet." },
       ],
       choices: [
@@ -235,10 +251,18 @@ export const fall_felanmalan_variant_md: FallFil = {
       cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
       body: (c) => [
         ...(c.is("v8_bra")
-          ? [{ text: "Under semesterveckorna åtgärdas alla felanmälningar inom en vecka." }]
+          ? [
+              {
+                text: "Nästa sommar åtgärdas alla felanmälningar inom en vecka, också under semesterveckorna. Tove skriver ett tack i föreningens Facebookgrupp, och Gun visar det på styrelsemötet.",
+              },
+            ]
           : []),
         ...(!c.is("v8_bra")
-          ? [{ text: "Under semesterveckorna blir två felanmälningar liggande i en månad igen." }]
+          ? [
+              {
+                text: "Nästa sommar blir två felanmälningar liggande i en månad igen. Gun får nya arga mejl, och ett av dem är från Tove.",
+              },
+            ]
           : []),
         {
           kind: "tanke" as const,

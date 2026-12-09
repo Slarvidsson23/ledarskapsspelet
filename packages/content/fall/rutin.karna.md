@@ -28,13 +28,21 @@ mandat: {{a_mandat}}
 ## fakta
 {{id_lc}}_monster: {{monster_fakta}}
 {{id_lc}}_franvaro: {{franvaro_fakta}}
+{{id_lc}}_dok: Underlag: {{dok}}
 
 ## {{id}}.start: {{scen1}}
 läge: prov
 klocka: {{klocka_start}}
 nytt fall: ja
+underlag: {{id_lc}}_dok
+
+{{intro}}
+
+{{miljo}}
 
 {{b}}: {{b_replik}}
+
+{{b}}: {{b_replik2}}
 
 [om omspel] tanke: Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.
 
@@ -67,6 +75,8 @@ läge: prov
 klocka: {{klocka_forslag}}
 
 [om vet du {{id_lc}}_monster] tanke: {{tanke_monster}}
+
+{{forslag_text}}
 
 {{b_fornamn}} vill ha förslaget till {{forum}}.
 

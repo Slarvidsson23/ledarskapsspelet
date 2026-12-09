@@ -36,7 +36,7 @@ okant_fakta: Ni vet inte om den ena bilen kan tas emot på kaj tre i stället.
 grupp: kvällslaget
 scen1: Onsdag kväll
 klocka_start: onsdag 21.20
-intro: Du leder kvällsskiftet på lagret. Elsa står i dörren till kontoret med det utskrivna schemat i handen, vikt i fyra.
+intro: Du leder kvällsskiftet på lagret. Klockan är tjugo över nio, och de sista truckarna har parkerats vid laddstationen. Elsa står i dörren till kontoret med det utskrivna schemat i handen, vikt i fyra.
 k_replik: ”Kaj fyra. Två bilar klockan sex. Det går inte, de backar in i varandra. Jag har kört där i tolv år.”
 tanke_lage: Schemat gäller från sex i morgon. Mats gjorde det och är ledig. Agnes har jour i kväll.
 k_onskan: ”Jag vill visa Agnes själv. Det är jag som kör där. Men följ med, hon lyssnar mer på dig.”
@@ -49,7 +49,11 @@ beslutet: det nya schemat
 tidsgrans: i morgon klockan 06.00
 scen2: Torsdag morgon
 klocka_slut: torsdag 07.30
-utfall_tillsammans: Agnes pausar schemat. På fredag bjuder Mats in Elsa när kajerna planeras om.
-utfall_utan: Agnes pausar schemat. Elsa får höra av en kollega att kvällslaget hade sett något.
-utfall_skarpt: Agnes pausar schemat men ringer Mats mitt i hans ledighet för att fråga vad som är fel. Ingen kan svara på det.
-utfall_sent: Klockan 06.05 står två lastbilar på kaj fyra. En backspegel går sönder. Ingen skadas.
+utfall_tillsammans: Agnes pausar schemat och kör det gamla en dag till. Elsa förklarar själv, med papperet på bordet, och Agnes skriver upp hennes namn. På fredagen bjuder Mats in Elsa när kajerna planeras om.
+utfall_utan: Agnes pausar schemat. På torsdagen säger en kollega till Elsa att kvällslaget hade sett något. Hon nickar och går ut till trucken utan att säga något.
+utfall_skarpt: Agnes pausar schemat men ringer Mats mitt i hans ledighet för att fråga vad som är fel. Han vet inte vad hon menar. Ingen kan svara på frågan förrän Elsa kommer in klockan fem.
+utfall_sent: Klockan 06.05 står två lastbilar på kaj fyra. En backspegel går sönder, och en chaufför står länge och pratar i telefon. Ingen skadas.
+miljo: Lysrören surrar, och från kajen hör du en port som någon glömt stänga slå i vinden. På väggen sitter det gamla schemat kvar med tejp i hörnen. Det nya ska gälla från sex i morgon.
+k_gest: Hon vecklar upp papperet och slätar ut det mot skrivbordet med handflatan, två gånger, fast det redan ligger platt.
+k_replik2: ”Mats har säkert räknat på det. Men han har aldrig stått där klockan sex när trailern från Norrköping kommer in.”
+dok: Nytt lastschema, torsdag | 06.00 Kaj 4: Bil 1 (trailer, 13,6 m), backar in. ¶ 06.00 Kaj 4: Bil 2 (lastbil, 12 m), backar in. ¶ 06.30 Kaj 3: ledig. ¶ Gäller från torsdag 06.00. Planerare: Mats Öberg. Jour i kväll: Agnes Sandberg, driftchef.

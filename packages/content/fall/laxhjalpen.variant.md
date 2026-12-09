@@ -30,7 +30,7 @@ glider_fakta: Läxhjälpen hade tjugo barn i snitt i fjol. Sedan skolstarten kom
 orsak_fakta: Skolan har flyttat slutet på skoldagen till 15.30. Läxhjälpen börjar 15.00, och bussen från skolan går 15.40.
 scen1: Tisdag
 klocka_start: tisdag 18.00
-intro: Du sitter i styrelsen. Lovisa har räknat närvarolistorna och skrivit siffrorna på en servett på styrelsemötet.
+intro: Du sitter i styrelsen för en ideell förening som driver läxhjälp på biblioteket. Det är tisdag kväll och styrelsemöte. Lovisa har räknat närvarolistorna och skrivit siffrorna på en servett.
 b_replik: ”Fem barn. Behövs läxhjälpen fortfarande, eller ska vi lägga pengarna på något annat? Jag vill ha ett förslag till nästa möte.”
 val_kolla: Jämför närvaron vecka för vecka och fråga volontärerna och två föräldrar
 val_lugnt: Konstatera att ingen förälder har hört av sig
@@ -47,6 +47,11 @@ val_agare: Flytta läxhjälpen till 15.45–17.30, låt Faisal äga den med en �
 val_avveckla: Lägg ner läxhjälpen formellt, berätta det för föräldrarna och se över behovet igen i vår
 val_sjalv: Ta själv ansvar för läxhjälpen och gå dit varje tisdag
 scen4: I vår
-utfall_agare: Läxhjälpen har arton barn igen. Faisal har ordnat så att två volontärer möter barnen vid busshållplatsen.
-utfall_avveckla: Läxhjälpen är nedlagd. I mars frågar skolans kurator om föreningen kan starta något för barnen som går hem till tomma lägenheter.
-utfall_sjalv: Du går dit varje tisdag. Tiderna är desamma, och barnen kommer fortfarande när ni plockar ihop.
+utfall_agare: Läxhjälpen har arton barn igen i vår. Faisal har ordnat så att två volontärer möter barnen vid busshållplatsen, och de går tillsammans till biblioteket.
+utfall_avveckla: Läxhjälpen är nedlagd, och bidraget går till en sommarläsning. I mars frågar skolans kurator om föreningen kan starta något för barnen som går hem till tomma lägenheter.
+utfall_sjalv: Du går dit varje tisdag. Tiderna är desamma, och barnen kommer fortfarande när ni plockar ihop. Mellanmålet tar ni hem.
+miljo: Ni sitter i bibliotekets lilla mötesrum, där stolarna är för låga och det står en bokvagn med återlämnade böcker i hörnet. Servetten ligger mitt på bordet bredvid en termos.
+b_replik2: ”Vi har bidraget från kommunen för ett år till. Sedan måste vi visa att det gör nytta. Fem barn är svårt att visa.”
+dok: Läxhjälpen, verksamhetsplan | Tisdagar 15.00–17.00 på biblioteket. ¶ Tre till fem volontärer, mellanmål ingår. ¶ Kommunalt bidrag: 40 000 kr per år, till och med nästa höst. ¶ Ansvarig i styrelsen: ordförande Lovisa Öhman.
+orsak_text: Det är tisdag veckan efter, tio över tre. Biblioteket är nästan tomt. Mellanmålet står framdukat på ett bord: tjugo frukter, tjugo mackor.
+beslut_text: Det är styrelsemöte igen, i samma rum. Lovisa har servetten med sig, vikt i fickan, och lägger den på bordet när ni kommer till punkten.

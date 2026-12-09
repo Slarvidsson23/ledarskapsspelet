@@ -18,6 +18,8 @@ export const fall_tillbuden_variant_md: FallFil = {
       "Antalet olyckor med sjukfrånvaro är detsamma, en på ett halvår, och försäkringsärendena har inte ökat.",
     v19_varfor:
       "I april började rapporterna tas upp på fredagsmötet, och den som skrivit fick ett tack. Nu skriver också de som förut lät bli.",
+    v19_dok:
+      "Underlag: Tillbudsrapporter per månad | Januari 4, februari 3, mars 4. ¶ April 6, maj 8, juni 9, augusti 8, september 9. ¶ Vanligast: halkrisk på ställning (12), fallande material (9), elkablar över gångväg (7). ¶ Veckomötet onsdag 15.00. Platschef: Monika Falk.",
   },
   characters: {
     monika: {
@@ -51,13 +53,21 @@ export const fall_tillbuden_variant_md: FallFil = {
       mode: "prov",
       setClock: 435,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v19_dok" }],
       body: (c) => [
         {
-          text: "Du är arbetsledare. Monika har lagt en utskrift på bordet i bodan, med en röd ring runt en siffra.",
+          text: "Du är arbetsledare på ett bostadsbygge. Klockan är kvart över sju på måndagsmorgonen, och kaffet i bodan har just börjat bli drickbart. Monika har lagt en utskrift på bordet, med en röd ring runt en siffra.",
+        },
+        {
+          text: "Det luktar våta overaller och kaffe. Genom fönstret ser du kranen svänga in den första pallen med gips. Monika står kvar med jackan på och handen på utskriften, som om den kunde blåsa iväg.",
         },
         {
           who: "monika",
           text: "”Nio tillbud i september. Det är dubbelt mot i våras. Jag vill ha en skärpt rutin, med kontroll av varje moment innan man börjar. Kan du ta fram ett förslag till veckomötet?”",
+        },
+        {
+          who: "monika",
+          text: "”Beställaren frågade om siffran på förra byggmötet. Jag vill inte behöva svara att vi inte vet varför.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -151,7 +161,9 @@ export const fall_tillbuden_variant_md: FallFil = {
               },
             ]
           : []),
-        { text: "Ahmed kommer förbi bodan med en rapport i handen." },
+        {
+          text: "Ahmed kommer förbi bodan efter lunch med en rapport i handen och sågspån på axlarna. Han stannar i dörren och väntar på att du ska titta upp.",
+        },
       ],
       choices: [
         {
@@ -329,21 +341,21 @@ export const fall_tillbuden_variant_md: FallFil = {
         ...(c.flag("v19_beslut") === "behall"
           ? [
               {
-                text: "Rapporterna ligger kvar på nio i månaden. Olyckorna är fortfarande en på ett halvår. Monika börjar visa siffrorna för andra byggen.",
+                text: "Rapporterna ligger kvar på nio i månaden, och olyckorna är fortfarande en på ett halvår. Monika börjar visa siffrorna för andra byggen, och i november ber en annan platschef att få veta hur ni fick folk att skriva.",
               },
             ]
           : []),
         ...(c.flag("v19_beslut") === "skarp"
           ? [
               {
-                text: "Rapporterna går ned till tre i månaden. I november halkar en kollega på en ställning som två andra hade sett var isig.",
+                text: "Kontrollerna tar tjugo minuter före varje moment, och rapporterna går ned till tre i månaden. I november halkar en kollega på en ställning som två andra hade sett var isig, men ingen hade skrivit.",
               },
             ]
           : []),
         ...(c.flag("v19_beslut") === "minska"
           ? [
               {
-                text: "Rapporterna går ned till två i månaden. Ingen vet längre om ställningarna är isiga på morgnarna.",
+                text: "Rapporterna går ned till två i månaden, och veckomötet blir kortare. Ingen vet längre om ställningarna är isiga på morgnarna.",
               },
             ]
           : []),

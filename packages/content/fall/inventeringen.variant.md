@@ -30,7 +30,7 @@ glider_fakta: Listan fylldes i varje dag förra hösten. Sedan maj har den fyllt
 orsak_fakta: Sedan maj registrerar de nya handskannrarna varje avplock automatiskt, också från reservlagret. Saldot har stämt vid varje inventering sedan dess.
 scen1: Tisdag
 klocka_start: tisdag 07.30
-intro: Du är lagledare. Henrietta har pärmen med listorna på skrivbordet. De senaste sidorna är nästan tomma.
+intro: Du är lagledare på ett grossistlager. Det är tisdag morgon, halv åtta, och de första truckarna har just börjat köra ut från godsmottagningen. Henrietta har pärmen med listorna uppslagen på skrivbordet. De senaste sidorna är nästan tomma.
 b_replik: ”Ingen fyller i reservlistan längre. Ska vi ta tag i det, eller lägga ner den? Jag vill ha ett besked till fredag.”
 val_kolla: Jämför listan med saldot och inventeringarna, och fråga plockarna hur de gör
 val_lugnt: Konstatera att ingen har klagat på saldot
@@ -47,6 +47,11 @@ val_agare: Låt Oscar äga listan, med en genomgång med Henrietta första freda
 val_avveckla: Avveckla listan formellt, berätta det för alla och jämför saldot vid nästa inventering
 val_sjalv: Ta själv ansvar för att listan fylls i, och kontrollera den varje fredag
 scen4: Tre månader senare
-utfall_agare: Oscar fyller i listan varje dag. Den visar samma sak som skannern. Det tar en kvart om dagen som ingen använder.
-utfall_avveckla: Listan är borta. Saldot stämmer vid inventeringen i december. Plockarna har en kvart mer om dagen.
-utfall_sjalv: Du kontrollerar listan varje fredag. Den är fortfarande nästan tom, och saldot stämmer ändå.
+utfall_agare: Oscar fyller i listan varje dag, och den visar samma sak som skannern. Det tar en kvart om dagen som ingen använder, och i december frågar Oscar varför de håller på.
+utfall_avveckla: Listan är borta, och det har ni sagt till alla. Saldot stämmer vid inventeringen i december. Plockarna har en kvart mer om dagen, och Henrietta lägger den sista pärmen i arkivet.
+utfall_sjalv: Du kontrollerar listan varje fredag. Den är fortfarande nästan tom, och saldot stämmer ändå. Det tar en halvtimme av din fredag som du inte får tillbaka.
+miljo: Hennes kontor ligger en halvtrappa upp med fönster ut mot lagret. På hyllan står tio år av inventeringspärmar i olika färger. Hon har satt en gul lapp på den senaste: ”Reservlistan?”
+b_replik2: ”Det var jag som drev igenom den efter differensen förra hösten. Jag vill inte att den bara dör av sig själv.”
+dok: Beslut från lagermötet förra hösten | Varje avplock från reservlagret skrivs för hand på dagslistan, med artikelnummer, antal och signatur. ¶ Syfte: att saldot ska stämma vid inventering. ¶ Listan samlas i pärmen hos lagerchefen. ¶ Ansvarig: Henrietta Lööf, lagerchef.
+orsak_text: Klockan är tio, och förmiddagens plock är i full gång. Det piper från skannrar överallt, och reservlagret luktar kartong och nytt plastemballage.
+beslut_text: Det är fredag efter lunch. Henrietta har pärmen framför sig igen, stängd den här gången, och en kopp kaffe hon inte har rört.

@@ -16,6 +16,8 @@ export const fall_lagerlistan_variant_md: FallFil = {
     v3_grans: "Matbeställningen skickas i morgon klockan 10.",
     v3_okant: "Ni vet inte om fler barn saknar uppgifter.",
     v3_vill: "Moa vill att det framförs som något ledargruppen sett, inte hon själv.",
+    v3_dok:
+      "Underlag: Deltagarlistan, sommarlägret | 24 barn, 6 ledare. ¶ Kolumnen Allergi/specialkost: ifylld för 9 barn. ¶ Elsa L. och Oskar B.: tomt. ¶ Matbeställningen till Lägergården Tallnäs skickas torsdag 10.00 av ordförande Siv Persson, utifrån listan. ¶ Ansvarig för listan: Kent Åberg.",
   },
   characters: {
     moa: {
@@ -57,11 +59,24 @@ export const fall_lagerlistan_variant_md: FallFil = {
       mode: "prov",
       setClock: 4095,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v3_dok" }],
       body: (c) => [
-        { text: "Du är lägerledare i en friluftsförening. Moa ringer." },
+        {
+          text: "Du är lägerledare i en friluftsförening. Det är onsdag kväll, disken är klar, och du har just satt dig i soffan när telefonen ringer. Det är Moa.",
+        },
+        {
+          text: "I bakgrunden hör du hennes lillebror spela något med mycket explosioner. På soffbordet ligger din egen utskrift av deltagarlistan, med kaffefläckar och en blyertsring kring fredagens samlingstid.",
+        },
         {
           who: "moa",
-          text: "”Elsa och Oskar har nötallergi, men det står inte i listan. Beställningen till lägergården bygger på den.”",
+          text: "”Hej, förlåt att jag ringer så sent. Elsa och Oskar har nötallergi, men det står inte i listan. Beställningen till lägergården bygger på den.”",
+        },
+        {
+          text: "Hon pratar fort, som när man har bestämt sig för att säga något innan man hinner ångra sig.",
+        },
+        {
+          who: "moa",
+          text: "”Jag vet att Kent har gjort listan i alla år. Han kanske har det någon annanstans. Men det står inte där.”",
         },
         {
           kind: "tanke" as const,
@@ -308,25 +323,37 @@ export const fall_lagerlistan_variant_md: FallFil = {
         ...(c.flag("v3_vag") === "grupp"
           ? [
               {
-                text: "Siv väntar med beställningen till eftermiddagen. Ni hittar ett tredje barn med allergi.",
+                text: "Siv väntar med beställningen till eftermiddagen. Ni går igenom listan tillsammans, och hittar ett tredje barn med glutenintolerans. Lägergården skickar en ny meny på fredagen, utan nötter.",
               },
             ]
           : []),
         ...(c.flag("v3_vag") === "namn"
           ? [
               {
-                text: "Siv väntar med beställningen. När Kent kommer hem frågar han Moa varför hon gick förbi honom.",
+                text: "Siv väntar med beställningen. När Kent kommer hem på söndagen ringer han Moa och frågar varför hon gick förbi honom. Hon kommer på ledarmötet, men sitter längst bak.",
               },
             ]
           : []),
         ...(c.flag("v3_vag") === "vagt"
-          ? [{ text: "Beställningen skickas klockan tio. Lägergården planerar en meny med jordnötssås." }]
+          ? [
+              {
+                text: "Beställningen skickas klockan tio. På fredagen får ni menyn från lägergården: kyckling med jordnötssås på tisdagen.",
+              },
+            ]
           : []),
         ...(c.flag("v3_vag") === "agare"
-          ? [{ text: "Kent svarar på lördag. Beställningen skickades i torsdags." }]
+          ? [
+              {
+                text: "Kent svarar på lördagen, från ett hotell med dålig täckning. Han lägger till allergierna i listan. Beställningen skickades i torsdags.",
+              },
+            ]
           : []),
         ...(c.flag("v3_vag") === "vanta"
-          ? [{ text: "Beställningen skickas klockan tio. Lägergården planerar en meny med jordnötssås." }]
+          ? [
+              {
+                text: "Beställningen skickas klockan tio. På fredagen får ni menyn från lägergården: kyckling med jordnötssås på tisdagen.",
+              },
+            ]
           : []),
         {
           kind: "tanke" as const,

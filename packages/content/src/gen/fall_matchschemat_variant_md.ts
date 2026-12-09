@@ -17,6 +17,8 @@ export const fall_matchschemat_variant_md: FallFil = {
     v17_grans: "Matchschemat publiceras för alla lag i kväll klockan 20.",
     v17_okant: "Ni vet inte om det går att flytta en match utan att ett annat lag får samma problem.",
     v17_vill: "Malte vill själv visa vad hon sett, med sitt namn, och vill att du är med.",
+    v17_dok:
+      "Underlag: Cupens matchschema, P12, lördag | 12.00 Plan 3: Ert lag – Björkvik ¶ 13.00 Plan 3: Ert lag – Norrsund ¶ 14.00 Plan 3: Ert lag – Ekbacken ¶ Prognos lördag: 30 grader, sol. ¶ Schemat publiceras för alla lag torsdag 20.00. Tävlingsledare: Sofia Ek.",
   },
   characters: {
     malte: {
@@ -56,13 +58,24 @@ export const fall_matchschemat_variant_md: FallFil = {
       mode: "prov",
       setClock: 5440,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v17_dok" }],
       body: (c) => [
         {
-          text: "Du är lagledare för tolvåringarna. Malte har schemat uppe i telefonen och har ringat in tre rader med fingret.",
+          text: "Du är lagledare för tolvåringarna i en fotbollsklubb. Träningen är slut, och de sista barnen har cyklat hem. Malte har schemat uppe i telefonen och har ringat in tre rader med fingret.",
+        },
+        {
+          text: "Kvällssolen ligger fortfarande på konstgräset, och det luktar varmt gummi från planen. Konerna står kvar i en hög vid målet. Någon har lämnat en vattenflaska på bänken, halvfull.",
         },
         {
           who: "malte",
           text: "”Kolla. Tre matcher i rad, klockan tolv, ett och två. Det ska vara trettio grader. Ingen har tänkt på det.”",
+        },
+        {
+          text: "Han håller fram telefonen och drar den sedan tillbaka lite, som om han inte riktigt vill släppa den.",
+        },
+        {
+          who: "malte",
+          text: "”Bertil har gjort schemat i typ tio år. Jag är sjutton. Men det står ju där.”",
         },
         {
           kind: "tanke" as const,
@@ -364,35 +377,35 @@ export const fall_matchschemat_variant_md: FallFil = {
         ...(c.flag("v17_vag") === "tillsammans"
           ? [
               {
-                text: "Sofia flyttar en match och lägger in en vattenpaus. Hon frågar Malte om han vill vara matchvärd på cupen.",
+                text: "Sofia flyttar en match och lägger in en vattenpaus. Hon tittar på Malte när hon säger att det var bra sett. Sedan frågar hon om han vill vara matchvärd på cupen.",
               },
             ]
           : []),
         ...(c.flag("v17_vag") === "utan"
           ? [
               {
-                text: "Sofia flyttar en match. Malte ser det nya schemat i föräldragruppen och vet inte att det var hans fynd som flyttade den.",
+                text: "Sofia flyttar en match. Malte ser det nya schemat i föräldragruppen samma kväll. Han vet inte att det var hans fynd som flyttade den, och ingen säger något.",
               },
             ]
           : []),
         ...(c.flag("v17_vag") === "skarpt"
           ? [
               {
-                text: "Sofia skjuter upp publiceringen och kallar till krismöte. Tre föräldrar hör att schemat är farligt och skriver i föräldragruppen.",
+                text: "Sofia skjuter upp publiceringen och kallar till krismöte. Tre föräldrar hör att schemat är farligt och skriver i föräldragruppen. Bertil får läsa det där innan någon har pratat med honom.",
               },
             ]
           : []),
         ...(c.flag("v17_vag") === "agare"
           ? [
               {
-                text: "Schemat publiceras klockan åtta. När det ska ändras på söndagen har två lag redan bokat resor efter det.",
+                text: "Schemat publiceras klockan åtta. När det ska ändras på söndagen har två lag redan bokat resor efter det, och Sofia får ringa runt hela kvällen.",
               },
             ]
           : []),
         ...(c.flag("v17_vag") === "vanta"
           ? [
               {
-                text: "Schemat publiceras klockan åtta. När det ska ändras på söndagen har två lag redan bokat resor efter det.",
+                text: "Schemat publiceras klockan åtta. När det ska ändras på söndagen har två lag redan bokat resor efter det, och Sofia får ringa runt hela kvällen.",
               },
             ]
           : []),

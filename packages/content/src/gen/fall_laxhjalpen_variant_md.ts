@@ -16,6 +16,8 @@ export const fall_laxhjalpen_variant_md: FallFil = {
     v24_glider: "Läxhjälpen hade tjugo barn i snitt i fjol. Sedan skolstarten kommer fem.",
     v24_orsak:
       "Skolan har flyttat slutet på skoldagen till 15.30. Läxhjälpen börjar 15.00, och bussen från skolan går 15.40.",
+    v24_dok:
+      "Underlag: Läxhjälpen, verksamhetsplan | Tisdagar 15.00–17.00 på biblioteket. ¶ Tre till fem volontärer, mellanmål ingår. ¶ Kommunalt bidrag: 40 000 kr per år, till och med nästa höst. ¶ Ansvarig i styrelsen: ordförande Lovisa Öhman.",
   },
   characters: {
     lovisa: {
@@ -49,13 +51,21 @@ export const fall_laxhjalpen_variant_md: FallFil = {
       mode: "prov",
       setClock: 2520,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "v24_dok" }],
       body: (c) => [
         {
-          text: "Du sitter i styrelsen. Lovisa har räknat närvarolistorna och skrivit siffrorna på en servett på styrelsemötet.",
+          text: "Du sitter i styrelsen för en ideell förening som driver läxhjälp på biblioteket. Det är tisdag kväll och styrelsemöte. Lovisa har räknat närvarolistorna och skrivit siffrorna på en servett.",
+        },
+        {
+          text: "Ni sitter i bibliotekets lilla mötesrum, där stolarna är för låga och det står en bokvagn med återlämnade böcker i hörnet. Servetten ligger mitt på bordet bredvid en termos.",
         },
         {
           who: "lovisa",
           text: "”Fem barn. Behövs läxhjälpen fortfarande, eller ska vi lägga pengarna på något annat? Jag vill ha ett förslag till nästa möte.”",
+        },
+        {
+          who: "lovisa",
+          text: "”Vi har bidraget från kommunen för ett år till. Sedan måste vi visa att det gör nytta. Fem barn är svårt att visa.”",
         },
         ...(c.attempt() > 1
           ? [
@@ -145,6 +155,9 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         ...(c.knows("du", "v24_glider")
           ? [{ kind: "tanke" as const, text: "Tjugo i fjol, fem nu. Raset kom precis vid skolstarten." }]
           : []),
+        {
+          text: "Det är tisdag veckan efter, tio över tre. Biblioteket är nästan tomt. Mellanmålet står framdukat på ett bord: tjugo frukter, tjugo mackor.",
+        },
         { text: "Faisal sitter vid ett tomt bord på biblioteket och ser på klockan." },
       ],
       choices: [
@@ -223,6 +236,9 @@ export const fall_laxhjalpen_variant_md: FallFil = {
               },
             ]
           : []),
+        {
+          text: "Det är styrelsemöte igen, i samma rum. Lovisa har servetten med sig, vikt i fickan, och lägger den på bordet när ni kommer till punkten.",
+        },
         { text: "Lovisa vill ha ett besked." },
       ],
       choices: [
@@ -387,21 +403,21 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         ...(c.flag("v24_beslut") === "agare"
           ? [
               {
-                text: "Läxhjälpen har arton barn igen. Faisal har ordnat så att två volontärer möter barnen vid busshållplatsen.",
+                text: "Läxhjälpen har arton barn igen i vår. Faisal har ordnat så att två volontärer möter barnen vid busshållplatsen, och de går tillsammans till biblioteket.",
               },
             ]
           : []),
         ...(c.flag("v24_beslut") === "avveckla"
           ? [
               {
-                text: "Läxhjälpen är nedlagd. I mars frågar skolans kurator om föreningen kan starta något för barnen som går hem till tomma lägenheter.",
+                text: "Läxhjälpen är nedlagd, och bidraget går till en sommarläsning. I mars frågar skolans kurator om föreningen kan starta något för barnen som går hem till tomma lägenheter.",
               },
             ]
           : []),
         ...(c.flag("v24_beslut") === "sjalv"
           ? [
               {
-                text: "Du går dit varje tisdag. Tiderna är desamma, och barnen kommer fortfarande när ni plockar ihop.",
+                text: "Du går dit varje tisdag. Tiderna är desamma, och barnen kommer fortfarande när ni plockar ihop. Mellanmålet tar ni hem.",
               },
             ]
           : []),

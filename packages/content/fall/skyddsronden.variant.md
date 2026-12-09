@@ -42,5 +42,10 @@ kostnad_med: Kostar en tidig morgon för dig, och Kim behöver godkänna att tru
 val_tung: Skriv en rutin på fyra sidor för all truckkörning och be Kim besluta den
 kostnad_tung: Kostar en dag av din tid.
 scen3: En månad senare
-utfall_bra: Tillbudsrapporten för månaden visar inga backande truckar vid skiftbytet.
-utfall_annat: Tillbudsrapporten för månaden ser ungefär ut som förra.
+utfall_bra: Tillbudsrapporten för månaden visar inga backande truckar vid skiftbytet. Dragan har börjat stanna kvar efter sitt pass varannan tisdag och gå igenom gångarna med eftermiddagsskiftet.
+utfall_annat: Tillbudsrapporten för månaden ser ungefär ut som förra. Kim läser den och lägger den i pärmen utan att säga något.
+intro: Du är skyddsombud på ett centrallager. Det är tisdag förmiddag, och du har just gått förbi lastzonen när Kim vinkar in dig på sitt kontor.
+miljo: Kontoret har ett stort fönster ut mot lagret, och du ser truckarna röra sig mellan hyllorna som i ett akvarium. På Kims skrivbord ligger morgonens tillbudsrapport, fortfarande varm från skrivaren.
+b_replik2: ”Ingen kom till skada. Men jag har en känsla av att vi har tur, och det är inte en rutin.”
+dok: Tillbudsrapport, tisdag | 06.04 Gång C: truck backar ut från hyllgång, gående plockare tvingas kliva åt sidan. Ingen skadad. ¶ Rapporterad av: Dragan Ilić, morgonskiftet. ¶ Skyddsrond om två veckor, torsdag 10.00. Platschef: Kim Larsson.
+forslag_text: Det är torsdag eftermiddag, en vecka senare. Du sitter i personalrummet med en kopp kaffe och ett utkast i telefonen. Genom fönstret ser du eftermiddagsskiftet byta pall i gång C.
