@@ -136,6 +136,15 @@ Deno.test("översikten räknar spelare, avhopp, ledtrådar och val", () => {
   assertEquals(res.avvikelser[0]!.niva, "hog");
 });
 
+Deno.test("den som har en profil men inte börjat spela räknas med", () => {
+  const data = tioSomStannar();
+  data.users.push(anvandare(99, { samtycke: true }));
+  const res = analysera(course, data, { nu: NU });
+  assertEquals(res.nyckeltal.spelare, 11);
+  const p = res.personer.find((x) => x.id === anvandare(99).id)!;
+  assertEquals([p.val, p.start, p.fallPaborjade], [0, null, 0]);
+});
+
 Deno.test("gruppfiltret tar bara med gruppens spelare", () => {
   const data = tioSomStannar();
   assertEquals(analysera(course, data, { nu: NU, grupp: "g1" }).nyckeltal.spelare, 5);

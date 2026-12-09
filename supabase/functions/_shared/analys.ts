@@ -549,8 +549,9 @@ export function analysera(
     l.push(o);
     perUser.set(o.omgang.user, l);
   }
-  const users = [...perUser.keys()].map((id) => allaUsers.get(id)).filter((u): u is User => Boolean(u));
-  const personer = users.map((u) => personRad(course, u, perUser.get(u.id)!, nu));
+  // Också de som skapat en profil men inte börjat spela: att de aldrig kom igång är en del av bilden.
+  const users = data.users.filter((u) => iGrupp(u));
+  const personer = users.map((u) => personRad(course, u, perUser.get(u.id) ?? [], nu));
 
   // ——— Scener
   const scener = new Map<string, ScenStat & { tider: number[]; naddeSet: Set<string> }>();
