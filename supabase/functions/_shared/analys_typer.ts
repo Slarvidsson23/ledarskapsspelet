@@ -62,6 +62,24 @@ export interface ScenStat {
   underlagOppnat: number;
 }
 
+/** Svårigheten ur spelarnas första försök: andel av maxpoängen för valen, i snitt per spelare. */
+export interface Svarighet {
+  spelare: number;
+  andel: number | null;
+  grad: "latt" | "medel" | "svar" | null;
+  /** Plats bland fallen med tillräckligt underlag, 1 = svårast. */
+  rang: number | null;
+}
+
+export interface FallStat {
+  id: string;
+  titel: string;
+  arena: string;
+  paborjade: number;
+  klara: number;
+  svarighet: Svarighet;
+}
+
 export interface KritStat {
   nyckel: string;
   label: string;
@@ -140,7 +158,7 @@ export interface Oversikt {
   };
   perDag: { dag: string; spelare: number; val: number }[];
   grupper: GruppStat[];
-  fall: { id: string; titel: string; arena: string; paborjade: number; klara: number }[];
+  fall: FallStat[];
   scener: ScenStat[];
   kriterier: KritStat[];
   personer: PersonRad[];

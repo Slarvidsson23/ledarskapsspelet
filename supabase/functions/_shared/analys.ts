@@ -6,6 +6,7 @@ import {
   sceneOf,
   step,
   newGame,
+  POANGREGLER,
   summarize,
   type Course,
   type Game,
@@ -20,6 +21,8 @@ import type {
   Steg,
   ScenStat,
   KritStat,
+  FallStat,
+  Svarighet,
   PersonRad,
   GruppStat,
   Anvandning,
@@ -296,6 +299,32 @@ export const REGLER: Regel[] = [
 const REGEL = Object.fromEntries(REGLER.map((r) => [r.id, r])) as Record<string, Regel>;
 
 // ———————————————————————————————————————————— Hjälpfunktioner
+
+/** Minsta antal spelare innan ett fall får en svårighetsgrad. Färre ger för osäkra tal. */
+export const SVARIGHET_MIN_SPELARE = 5;
+
+/**
+ * Svårighetsgrad per fall ur spelarnas andel av maxpoängen i första försöket (klassisk p-värdesanalys). Över 0,7
+ * lätt, under 0,4 svår. Fall med färre än SVARIGHET_MIN_SPELARE spelare får ingen grad och ingen rang.
+ */
+export function svarighetsrang(andelar: Map<string, number[]>): Map<string, Svarighet> {
+  const out = new Map<string, Svarighet>();
+  for (const [c, xs] of andelar) {
+    const andel = xs.length ? Math.round((xs.reduce((a, x) => a + x, 0) / xs.length) * 100) / 100 : null;
+    const nog = xs.length >= SVARIGHET_MIN_SPELARE && andel !== null;
+    out.set(c, {
+      spelare: xs.length,
+      andel,
+      grad: !nog ? null : andel! >= 0.7 ? "latt" : andel! < 0.4 ? "svar" : "medel",
+      rang: null,
+    });
+  }
+  const rangade = [...out.entries()]
+    .filter(([, v]) => v.grad !== null)
+    .sort((a, b) => a[1].andel! - b[1].andel! || a[0].localeCompare(b[0]));
+  rangade.forEach(([, v], i) => (v.rang = i + 1));
+  return out;
+}
 
 export function median(xs: number[]): number | null {
   if (xs.length === 0) return null;
@@ -713,13 +742,34 @@ export function analysera(
       fallMap.set(c, f);
     }
   }
-  const fall = [...fallMap.entries()]
+  // Svårigheten: varje spelares första försök i fallet, snittet av poängen för valen delat med maxpoängen.
+  const forsta = new Map<string, Map<string, number[]>>();
+  for (const o of omspelade) {
+    if (!o.game) continue;
+    for (const ob of o.game.state.observations) {
+      if (ob.attempt !== 1) continue;
+      const perSpelare = forsta.get(ob.case) ?? new Map<string, number[]>();
+      const xs = perSpelare.get(o.omgang.user) ?? [];
+      xs.push(POANGREGLER.niva[ob.level] / POANGREGLER.niva.visat);
+      perSpelare.set(o.omgang.user, xs);
+      forsta.set(ob.case, perSpelare);
+    }
+  }
+  const andelar = new Map<string, number[]>();
+  for (const [c, perSpelare] of forsta)
+    andelar.set(
+      c,
+      [...perSpelare.values()].map((xs) => xs.reduce((a, x) => a + x, 0) / xs.length),
+    );
+  const grader = svarighetsrang(andelar);
+  const fall: FallStat[] = [...fallMap.entries()]
     .map(([id, f]) => ({
       id,
       titel: course.cases?.[id]?.title ?? id,
       arena: course.cases?.[id]?.arena ?? "",
       paborjade: f.paborjade.size,
       klara: f.klara.size,
+      svarighet: grader.get(id) ?? { spelare: 0, andel: null, grad: null, rang: null },
     }))
     .sort((a, b) => b.paborjade - a.paborjade);
 

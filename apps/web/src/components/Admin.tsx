@@ -14,6 +14,9 @@ import type {
 } from "../../../../supabase/functions/_shared/analys_typer.ts";
 import type { Konto, KontoLage } from "../lib/konto.ts";
 
+const SVARIGHET_MIN = 5;
+const SVARIGHETSNAMN = { latt: "Lätt", medel: "Medel", svar: "Svår" } as const;
+
 export type Hamta = <T>(path: string, body: Record<string, unknown>) => Promise<T>;
 type Data = Oversikt & { dagar: number };
 
@@ -359,6 +362,11 @@ function OversiktVy({ data, visa }: { data: Data; visa: (f: Flik) => void }) {
 
       <section className="g-kort" aria-labelledby="fall-titel">
         <h2 id="fall-titel">Fallen</h2>
+        <p className="small">
+          Svårigheten räknas ur spelarnas första försök: hur stor andel av maxpoängen för valen de fick, i
+          snitt. Över 70 % lätt, under 40 % svår. Numret är platsen bland fallen, där 1 är svårast. Ett fall
+          får en grad först när minst {SVARIGHET_MIN} spelare har spelat det.
+        </p>
         <table className="admin-tabell">
           <thead>
             <tr>
@@ -367,6 +375,7 @@ function OversiktVy({ data, visa }: { data: Data; visa: (f: Flik) => void }) {
               <th scope="col">Påbörjat</th>
               <th scope="col">Klart</th>
               <th scope="col">Andel klart</th>
+              <th scope="col">Svårighet</th>
             </tr>
           </thead>
           <tbody>
@@ -384,6 +393,18 @@ function OversiktVy({ data, visa }: { data: Data; visa: (f: Flik) => void }) {
                     ]}
                   />{" "}
                   {pct(f.klara, f.paborjade)}
+                </td>
+                <td>
+                  {f.svarighet.grad ? (
+                    <>
+                      {SVARIGHETSNAMN[f.svarighet.grad]} · {Math.round((f.svarighet.andel ?? 0) * 100)} %
+                      <span className="small"> · nr {f.svarighet.rang}</span>
+                    </>
+                  ) : (
+                    <span className="small">
+                      För få ({f.svarighet.spelare} av {SVARIGHET_MIN})
+                    </span>
+                  )}
                 </td>
               </tr>
             ))}

@@ -530,6 +530,14 @@ const MEDALJSLAG: [string, string][] = [
   ["uthallighet", "Att komma tillbaka och öva vidare."],
 ];
 
+const MEDALJNAMN: Record<string, string> = {
+  utforskande: "Utforskande",
+  fordjupning: "Fördjupning",
+  relation: "Relationer",
+  reflektion: "Reflektion",
+  uthallighet: "Uthållighet",
+};
+
 const MEDALJFORM: Record<string, { fa: string; d: string }> = {
   utforskande: { fa: "#2f6f62", d: "M16 4 L28 16 L16 28 L4 16 Z" },
   fordjupning: { fa: "#3c5a8a", d: "M16 3 A13 13 0 1 0 16.1 3 M16 9 L16 23 M10 16 L22 16" },
@@ -577,38 +585,40 @@ export function Medaljer({ game }: { game: Game }) {
       <p className="small">
         Medaljer visar vad du har gjort, aldrig hur det gick. De räknas inte mot diplom.
       </p>
-      <ul className="medaljskap">
-        {(course.medals ?? []).map((m) => {
-          const tagen = ms.find((x) => x.id === m.id);
-          return (
-            <li key={m.id} className={tagen ? "tagen" : "ej-tagen"}>
-              <MedaljMarke kind={m.kind} tagen={Boolean(tagen)} />
-              <span>
-                <strong>{m.label}</strong>
-                <span className="small">
-                  {tagen ? tagen.text : (MEDALJSLAG.find(([k]) => k === m.kind)?.[1] ?? "")}
-                </span>
-              </span>
-              <span className="sr-only">{tagen ? "Tagen." : "Inte tagen än."}</span>
-            </li>
-          );
-        })}
-      </ul>
-      <h4>Vad spelet uppmärksammar</h4>
-      <ul className="medalj-slag">
-        {MEDALJSLAG.map(([kind, text]) => {
-          const alla = (course.medals ?? []).filter((m) => m.kind === kind);
-          const tagna = alla.filter((m) => ms.some((x) => x.id === m.id)).length;
-          return alla.length === 0 ? null : (
-            <li key={kind}>
-              {text}{" "}
+      <p className="small">
+        {ms.length} av {(course.medals ?? []).length} medaljer tagna.
+      </p>
+      {MEDALJSLAG.map(([kind, text]) => {
+        const alla = (course.medals ?? []).filter((m) => m.kind === kind);
+        if (alla.length === 0) return null;
+        const tagna = alla.filter((m) => ms.some((x) => x.id === m.id)).length;
+        return (
+          <section key={kind} className="medalj-grupp" aria-labelledby={`medalj-${kind}`}>
+            <h4 id={`medalj-${kind}`}>
+              {MEDALJNAMN[kind] ?? kind}{" "}
               <span className="small">
-                {tagna} av {alla.length}
+                · {tagna} av {alla.length}
               </span>
-            </li>
-          );
-        })}
-      </ul>
+            </h4>
+            <p className="small">{text}</p>
+            <ul className="medaljskap">
+              {alla.map((m) => {
+                const tagen = ms.find((x) => x.id === m.id);
+                return (
+                  <li key={m.id} className={tagen ? "tagen" : "ej-tagen"}>
+                    <MedaljMarke kind={m.kind} tagen={Boolean(tagen)} />
+                    <span>
+                      <strong>{m.label}</strong>
+                      {tagen && <span className="small">{tagen.text}</span>}
+                    </span>
+                    <span className="sr-only">{tagen ? "Tagen." : "Inte tagen än."}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
     </div>
   );
 }

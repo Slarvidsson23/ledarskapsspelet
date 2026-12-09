@@ -7,6 +7,7 @@ import {
   anvandning,
   personDetalj,
   spelaOm,
+  svarighetsrang,
   utvecklingssteg,
   type Avvikelse,
   type Handelse,
@@ -242,4 +243,22 @@ Deno.test("användningsspåret räknar tid per vy utan pauser", () => {
   assertEquals(a.vyer.find((v) => v.target === "hem")?.ganger, 2);
   assertEquals(a.vyer.find((v) => v.target === "spela")?.tidMin, 2);
   assertEquals(a.oppnat[0], { target: "underlag:Rapport", n: 1, personer: 1 });
+});
+
+Deno.test("svårighetsgraden kräver fem spelare och rangordnar det svåraste först", () => {
+  const r = svarighetsrang(
+    new Map([
+      ["A", [1, 1, 0.9, 0.8, 1]],
+      ["B", [0.1, 0.3, 0.2, 0.4, 0]],
+      ["C", [0.5, 0.6, 0.5, 0.4, 0.5]],
+      ["D", [0, 0]],
+    ]),
+  );
+  assertEquals(r.get("A")?.grad, "latt");
+  assertEquals(r.get("B")?.grad, "svar");
+  assertEquals(r.get("C")?.grad, "medel");
+  assertEquals(r.get("B")?.rang, 1);
+  assertEquals(r.get("A")?.rang, 3);
+  assertEquals(r.get("D")?.grad, null);
+  assertEquals(r.get("D")?.rang, null);
 });

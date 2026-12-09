@@ -68,7 +68,16 @@ export const oversikt: Oversikt & { dagar: number } = {
       kriterier: {},
     },
   ],
-  fall: [{ id: "S1", titel: "Leveransen på fredag", arena: "naringsliv", paborjade: 12, klara: 9 }],
+  fall: [
+    {
+      id: "S1",
+      titel: "Leveransen på fredag",
+      arena: "naringsliv",
+      paborjade: 12,
+      klara: 9,
+      svarighet: { spelare: 12, andel: 0.35, grad: "svar", rang: 1 },
+    },
+  ],
   scener: [
     {
       id: "S1.start",

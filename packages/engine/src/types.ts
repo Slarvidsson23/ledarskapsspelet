@@ -110,6 +110,31 @@ export interface MedalFacts {
   reflections: number;
   /** Omval i övning. */
   retries: number;
+  /** Fall spelade fram till knutpunkten. */
+  klara: number;
+  /** Fall som spelaren tagit om minst en gång. */
+  omtag: number;
+  /** Avslutade utforskande omspel. */
+  utforskningar: number;
+  /** Vardagsexperiment påbörjade och genomförda. */
+  experimentStartade: number;
+  experimentKlara: number;
+  /** Sparade versioner av ledarfrågorna. */
+  ledarsyfte: number;
+  /** Scener där spelaren tog stöd (ledtråd eller omval). */
+  stod: number;
+  /** Efterarbeten där alla fyra frågorna besvarats. */
+  efterarbeteHela: number;
+  /** Spelade fall per slag av erbjudande. */
+  kapitel: number;
+  perspektiv: number;
+  repetitioner: number;
+  /** Spelade fall där problemet saknar ensam ägare. */
+  delade: number;
+  /** Den längsta följd av kapiteldelar spelaren spelat, med fallet de bygger på. */
+  kedja: number;
+  /** Val där spelaren angav hur säker hon var. */
+  sakerhet: number;
 }
 
 export interface Medal {

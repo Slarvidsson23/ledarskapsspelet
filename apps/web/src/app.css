@@ -4304,3 +4304,10 @@ button.tg:hover {
   font-weight: 600;
   background: var(--accent-soft, rgba(0, 0, 0, 0.04));
 }
+
+.medalj-grupp {
+  margin-top: 1rem;
+}
+.medalj-grupp h4 {
+  margin-bottom: 0.15rem;
+}

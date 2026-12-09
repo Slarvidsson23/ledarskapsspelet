@@ -44,6 +44,8 @@ export function medalFacts(course: Course, s: WorldState): MedalFacts {
     if (a && !arenas.includes(a)) arenas.push(a);
   }
   const cardsRead = s.opened.filter((id) => course.cards?.[id]);
+  const spelade = (kind: string) =>
+    (course.offers ?? []).filter((o) => o.kind === kind && cases.includes(offerCase(course, o) ?? "")).length;
   const kinds = [...new Set(cardsRead.map((id) => course.cards?.[id]?.kind).filter((k) => k !== undefined))];
   return {
     scenes: s.visited.length,
@@ -56,7 +58,51 @@ export function medalFacts(course: Course, s: WorldState): MedalFacts {
       Object.keys(s.flags).filter((k) => k.startsWith("reflektion:")).length +
       Object.keys(s.efterarbete ?? {}).length,
     retries: s.retries,
+    klara: (s.klara ?? []).length,
+    omtag: Object.values(s.attempts).filter((n) => n >= 2).length,
+    utforskningar: (s.utforskningar ?? []).length,
+    experimentStartade: (s.experiment ?? []).length,
+    experimentKlara: (s.experiment ?? []).filter((e) => e.klar !== undefined).length,
+    ledarsyfte: (s.ledarsyfte ?? []).length,
+    stod: s.supported.length,
+    efterarbeteHela: Object.values(s.efterarbete ?? {}).filter(
+      (e) => e.bad?.trim() && e.antog?.trim() && e.foljupp?.trim() && e.prova?.trim(),
+    ).length,
+    kapitel: spelade("kapitel"),
+    perspektiv: spelade("perspektiv"),
+    repetitioner: spelade("repetition"),
+    delade: cases.filter((c) => course.cases?.[c]?.typ === "delat").length,
+    kedja: langstaKedja(course, cases),
+    sakerhet: s.observations.filter((o) => o.sakerhet !== undefined).length,
   };
+}
+
+/** Fallet bakom varje erbjudande. */
+function offerCase(course: Course, o: { scene: string }): string | undefined {
+  return course.scenes[o.scene]?.case;
+}
+
+/** Den längsta kedjan av spelade fall där varje kapiteldel följer på det förra fallet. */
+function langstaKedja(course: Course, cases: string[]): number {
+  const foregaende = new Map<string, string>();
+  for (const o of course.offers ?? []) {
+    const c = offerCase(course, o);
+    if (o.kind === "kapitel" && o.efter && c) foregaende.set(c, o.efter);
+  }
+  let langst = 0;
+  for (const c of cases) {
+    let n = 1;
+    let x = c;
+    const sedda = new Set([x]);
+    while (foregaende.has(x)) {
+      x = foregaende.get(x)!;
+      if (sedda.has(x) || !cases.includes(x)) break;
+      sedda.add(x);
+      n++;
+    }
+    if (n > 1) langst = Math.max(langst, n);
+  }
+  return langst;
 }
 
 export function medals(course: Course, s: WorldState): Medal[] {

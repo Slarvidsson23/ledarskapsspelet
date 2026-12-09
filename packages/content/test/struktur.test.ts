@@ -5,6 +5,7 @@ import {
   diplomas,
   explore,
   medals,
+  medalFacts,
   newGame,
   personHistorik,
   bidrag,
@@ -18,6 +19,7 @@ import {
   valbara,
   retrospect,
   type Game,
+  type MedalFacts,
 } from "@ledarskapsspelet/engine";
 import { arenor, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
 import { course, experiment, kontrafakta, tips } from "../src/index.ts";
@@ -87,6 +89,54 @@ describe("sidouppdrag", () => {
           q.id,
         ).toContain(medalj);
     }
+  });
+
+  it("varje medalj kan tas, ingen tas utan att spelaren gjort något, och varje sort har medaljer", () => {
+    const tom = medalFacts(course, newGame(course).state);
+    const alla = (course.medals ?? []).filter((m) => m.earned(tom)).map((m) => m.id);
+    expect(alla, "medaljer utan att ha gjort något").toEqual([]);
+    const full: MedalFacts = {
+      scenes: 1000,
+      cases: [],
+      arenas: ["a", "b", "c", "d", "e", "f"],
+      cardsRead: Array.from({ length: 30 }, (_, i) => `k${i}`),
+      cardKindsRead: ["kalla", "myt", "metod", "malkonflikt", "jamforelse", "citat"],
+      questsDone: [
+        { id: "x", kind: "reparera" },
+        { id: "y", kind: "buffra" },
+      ],
+      reflections: 50,
+      retries: 10,
+      klara: 60,
+      omtag: 10,
+      utforskningar: 5,
+      experimentStartade: 3,
+      experimentKlara: 3,
+      ledarsyfte: 3,
+      stod: 5,
+      efterarbeteHela: 3,
+      kapitel: 5,
+      perspektiv: 5,
+      repetitioner: 3,
+      delade: 2,
+      kedja: 4,
+      sakerhet: 20,
+    };
+    for (const m of course.medals ?? []) expect(m.earned(full), m.id).toBe(true);
+    const ids = (course.medals ?? []).map((m) => m.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.length).toBeGreaterThanOrEqual(40);
+    for (const sort of ["utforskande", "fordjupning", "relation", "reflektion", "uthallighet"])
+      expect((course.medals ?? []).filter((m) => m.kind === sort).length, sort).toBeGreaterThanOrEqual(3);
+    for (const m of course.medals ?? []) expect(m.text, m.id).toMatch(/^Du /);
+  });
+
+  it("medaljernas kedja och kapitel räknas ur de fall som spelats", () => {
+    const delar = (course.offers ?? []).filter((o) => o.kind === "kapitel" && o.efter);
+    expect(delar.length).toBeGreaterThan(0);
+    const facts = medalFacts(course, newGame(course).state);
+    expect(facts.kedja).toBe(0);
+    expect(facts.kapitel).toBe(0);
   });
 
   it("ett sidouppdrag är övning: inga prov och inga omval som låser", () => {
@@ -783,7 +833,15 @@ describe("omspel: utforska en annan väg eller ersätta försöket", () => {
     expect(g.state.trust).toEqual(efterSq1.state.trust);
     expect(samira(g).punkter).toEqual(samira(efterSq1).punkter);
     expect(g.state.observations).toEqual(efterSq1.state.observations);
-    expect(medals(course, g.state).map((m) => m.id)).toEqual(medals(course, efterSq1.state).map((m) => m.id));
+    // Den enda nya medaljen är den för att ha utforskat, som ges för handlingen och inte för hur det gick.
+    expect(medals(course, g.state).map((m) => m.id)).toEqual(
+      expect.arrayContaining(medals(course, efterSq1.state).map((m) => m.id)),
+    );
+    expect(
+      medals(course, g.state)
+        .map((m) => m.id)
+        .filter((id) => !medals(course, efterSq1.state).some((x) => x.id === id)),
+    ).toEqual(["utforskade"]);
     expect(g.state.attempts).toEqual(efterSq1.state.attempts);
     const j = jamforelse(course, g)!;
     expect(j.case).toBe("SQ1");
