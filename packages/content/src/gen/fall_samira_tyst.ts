@@ -23,6 +23,8 @@ export const fall_samira_tyst: FallFil = {
     sq1_tyst: "Samira har inte sagt något på de två senaste mötena.",
     sq1_foljd: "Samira har slutat ta upp avvikelser innan hon är helt säker, för att slippa stå ensam igen.",
     sq1_overens: "Du och Samira har kommit överens om hur nästa avvikelse ska tas upp.",
+    sq1_dok:
+      "Underlag: Minnesanteckningar, måndagsmötet | Veckans leveranser: tre, alla i tid. ¶ Avvikelser sedan förra mötet: inga anmälda. ¶ Nästa leverans till Hallbergs: om fyra veckor.",
   },
   characters: {},
   start: false,
@@ -37,6 +39,7 @@ export const fall_samira_tyst: FallFil = {
       freshCase: true,
       cards: ["kalla_reparation"],
       hint: "Vad gjorde du själv i torsdags? Börja där, inte i hur Samira verkar må.",
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "sq1_dok" }],
       body: (c) => [
         {
           text: "Måndagsmötet är slut. Erik gick igenom veckans leveranser i tjugo minuter. Samira satt längst bort, med anteckningsblocket uppslaget på en tom sida.",

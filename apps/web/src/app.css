@@ -3689,9 +3689,32 @@ button.tg:hover {
     display: none;
   }
 }
+.vand-blad {
+  display: none;
+}
 @media (max-width: 959px) {
   .sida.hoger {
     border-top: 1px dashed var(--line);
+  }
+  /* En sida per skärm: texten, sedan läget och valen. */
+  .uppslag[data-sida="v"] > .sida.hoger,
+  .uppslag[data-sida="h"] > .sida.vanster {
+    display: none;
+  }
+  .uppslag[data-sida="h"] > .sida.hoger {
+    border-top: 0;
+  }
+  .vand-blad {
+    display: inline-flex;
+  }
+  .sid-fot .vand-blad {
+    width: 100%;
+    justify-content: center;
+    margin-top: 1rem;
+  }
+  .vand-blad.tillbaka-text {
+    align-self: flex-start;
+    margin-bottom: 0.5rem;
   }
   .sida .line {
     grid-template-columns: 1fr;
@@ -4211,4 +4234,23 @@ button.tg:hover {
 }
 .admin-person h2 {
   margin: 0;
+}
+
+/* Granskningen av en evidenspost */
+.granskning {
+  border-left: 4px solid var(--line);
+  background: var(--sunk);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 0.9rem;
+}
+.granskning p {
+  margin: 0.2rem 0;
+}
+.granskning.g-kontrollerad,
+.granskning.g-rattad {
+  border-left-color: var(--ok);
+}
+.referenser a {
+  word-break: break-all;
 }

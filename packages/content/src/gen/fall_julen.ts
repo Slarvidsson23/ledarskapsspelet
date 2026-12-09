@@ -17,6 +17,8 @@ export const fall_julen: FallFil = {
     h2_anna_ringt: "Anna ringde hemtjänsten i morse. Julafton är fullbokad.",
     h2_pappa_vill:
       "Pappa vill inte ha hemtjänst på julafton. Han vill att någon av barnen äter med honom, och det behöver inte vara Anna.",
+    h2_dok:
+      "Underlag: Syskonchatten, 14 november | Anna: ”Vem bokar hemtjänst för julaftons kväll? Jag ska till svärmor i år.” ¶ Du: ”Jag tar det.” ¶ Viktor: ”Bra. Jag kommer upp på annandagen.”",
   },
   characters: {},
   start: false,
@@ -39,6 +41,7 @@ export const fall_julen: FallFil = {
       setClock: 509420,
       freshCase: true,
       hint: "Vad gjorde du, och vad gjorde du inte?",
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "h2_dok" }],
       body: (c) => [
         {
           kind: "notis" as const,

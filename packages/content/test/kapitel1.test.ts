@@ -189,7 +189,7 @@ describe("karaktärsminne och följder", () => {
       "vidare",
     ]);
     expect(g.state.flags.rapport_skickad).toBe(true);
-    expect(view(course, g).choices.map((c) => c.id)).toEqual(["kontrollera", "lat_vara"]);
+    expect(view(course, g).choices.map((c) => c.id)).toEqual(["kontrollera", "kontrollera_erik", "lat_vara"]);
   });
 });
 

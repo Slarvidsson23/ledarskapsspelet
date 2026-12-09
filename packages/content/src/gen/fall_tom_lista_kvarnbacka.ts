@@ -13,6 +13,8 @@ export const fall_tom_lista_kvarnbacka: FallFil = {
   facts: {
     g3_klag: "Kundklagomålen om fel i rapporterna har ökat från två till sju i månaden sedan chefsbytet.",
     g3_kv: "Kvällsskiftet slutade skriva i listan när ingen längre svarade på det de skrev.",
+    g3_dok:
+      "Underlag: Avvikelseappen, från koncernen | Licens: 49 kr per användare och månad. ¶ Införande: två veckor. ¶ Avvikelser registreras med kategori, allvarlighet och ansvarig. ¶ Används i dag av fyra av koncernens sju avdelningar.",
   },
   characters: {
     johan: {
@@ -39,6 +41,7 @@ export const fall_tom_lista_kvarnbacka: FallFil = {
       mode: "prov",
       setClock: 393660,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "g3_dok" }],
       body: (c) => [
         {
           text: "Lin har bytt jobb. Den delade listan för avvikelser fick tolv rader i månaden förra året. Sedan chefsbytet har den fått en.",

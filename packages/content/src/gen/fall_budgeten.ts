@@ -15,6 +15,8 @@ export const fall_budgeten: FallFil = {
     x2_arsmotet:
       "På årsmötet presenterade du budgetförslaget som styrelsens. Ines nämndes inte. Flera medlemmar tackade dig.",
     x2_vill_presentera: "Ines vill själv presentera budgetuppföljningen på medlemsmötet i juni.",
+    x2_dok:
+      "Underlag: Protokoll från årsmötet, § 9 Budget | Ordföranden presenterade styrelsens budgetförslag för nästa år. ¶ Årsmötet fastställde budgeten utan ändringar. ¶ Budgeten följs upp på medlemsmötet i juni.",
   },
   characters: {
     ines: {
@@ -43,6 +45,7 @@ export const fall_budgeten: FallFil = {
       mode: "prov",
       setClock: 5400,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "x2_dok" }],
       body: (c) => [
         {
           text: "Du är ordförande i bostadsrättsföreningen. I går presenterade du budgeten på årsmötet. Den var Ines arbete, men du sa ”styrelsen”. Flera medlemmar tackade dig efteråt.",

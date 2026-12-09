@@ -14,6 +14,8 @@ export const fall_kylrummet_restaurang: FallFil = {
     g5_logg:
       "Kylrummet har inte haft fel temperatur på åtta år. I natt var det strömavbrott i hela kvarteret i fyra timmar.",
     g5_berord: "Hanna stängde som vanligt och kylrummet höll rätt temperatur när hon gick.",
+    g5_dok:
+      "Underlag: Egenkontrollprogrammet, kyla | Kylrummet: högst +4 °C. ¶ Temperaturen läses av vid öppning och vid stängning och skrivs i pärmen vid kylrummet. ¶ Vid för hög temperatur: kassera känsliga varor och meddela köksmästaren. ¶ Programmet ses över en gång om året, eller när något har hänt.",
   },
   characters: {
     daniel: {
@@ -46,6 +48,7 @@ export const fall_kylrummet_restaurang: FallFil = {
       mode: "prov",
       setClock: 1890,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "g5_dok" }],
       body: (c) => [
         { text: "Kylrummet höll tolv grader i morse. Varor för åtta tusen kronor fick slängas." },
         { who: "daniel", text: "”Det här får inte hända igen. Kan du ta fram en ny rutin redan i dag?”" },

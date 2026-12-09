@@ -42,11 +42,13 @@ h1_pappa_vill: Pappa sa till dig i förtroende att han inte vill flytta, men att
 h1_boende: Viktor har bokat en visning på ett äldreboende på onsdag, utan att fråga pappa.
 h1_motet: Biståndshandläggaren träffar pappa och er syskon på torsdag klockan 10. Där bestäms vilken hjälp pappa får hemma.
 h1_anna_trott: Anna har varit hos pappa varje dag i tre veckor och sover dåligt.
+h1_dok: Underlag: Brev från kommunen | Biståndshandläggare Lena Öberg kommer på hembesök torsdag kl 10.00 för att tala med Bengt om hans behov av stöd i hemmet. ¶ Anhöriga är välkomna om Bengt vill det. ¶ Exempel på stöd: hemtjänst, trygghetslarm, spisvakt, matleveranser.
 
 ## H1.start: Måndag kväll hos pappa
 läge: övning
 klocka: måndag 19.30
 nytt fall: ja
+underlag: h1_dok
 ledtråd: Vems liv är det som ska bestämmas om?
 
 Det luktar bränt i köket. En kastrull står i diskhon, svart i botten.
@@ -250,6 +252,22 @@ detalj: Rättvist, alla fyra syskon får säga sitt.
 om: inte vet du h1_anna_trott
 bedöm: F2.R3 delvis: Torsdag går att hålla, och du visste inte hur slut Anna var. Men du frågade inte heller.
 logg: Du sa att ni fördelar kvällarna på torsdag.
+nästa: H1.bengt
+
+### val i_kvall_vet: Säg att du kollar din vecka och skriver till henne i kväll vilka kvällar du kan
+detalj: Ärligt om att du inte vet än. Anna får vänta några timmar till.
+om: vet du h1_anna_trott
+tid: 1
+bedöm: F2.R3 delvis: Ett besked i kväll är en tid som går att hålla. Men Anna sa att hon inte orkar fler kvällar, och hon vet fortfarande inte om onsdagen blir hennes.
+logg: Du sa att du skriver i kväll vilka kvällar du kan.
+nästa: H1.bengt
+
+### val i_kvall: Säg att du kollar din vecka och skriver till henne i kväll vilka kvällar du kan
+detalj: Ärligt om att du inte vet än. Anna får vänta några timmar till.
+om: inte vet du h1_anna_trott
+tid: 1
+bedöm: F2.R3 delvis: Ett besked i kväll är en tid som går att hålla. Men det är ett löfte om ett besked, inte om en kväll, och du frågade inte vad Anna behöver.
+logg: Du sa att du skriver i kväll vilka kvällar du kan.
 nästa: H1.bengt
 
 ## H1.bengt: Onsdag eftermiddag, hemma hos pappa

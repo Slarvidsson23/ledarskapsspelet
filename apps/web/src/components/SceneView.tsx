@@ -44,6 +44,37 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
   const story = useRef<HTMLDivElement>(null);
   const [sakerhet, setSakerhet] = useState<number | undefined>(undefined);
   const seen = useRef<{ scene: string; count: number }>({ scene: "", count: 0 });
+  // På smal skärm visas en sida i taget: texten först, sedan läget och valen. Bladet vänds med en knapp.
+  const [sida, setSida] = useState<"v" | "h">("v");
+  const sidaRef = useRef<"v" | "h">("v");
+  // Fokus flyttas först när den nya sidan syns, alltså efter att sidbytet har ritats.
+  const efterVand = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    efterVand.current?.();
+    efterVand.current = null;
+  }, [sida]);
+  const vand = (till: "v" | "h", mal: () => HTMLElement | null) => {
+    const gor = () => {
+      const el = mal();
+      el?.scrollIntoView?.({ block: "start" });
+      el?.focus();
+    };
+    if (sidaRef.current === till) return gor();
+    sidaRef.current = till;
+    efterVand.current = gor;
+    setSida(till);
+  };
+  const hogerSida = useRef<HTMLDivElement>(null);
+  // På smal skärm börjar valsidan överst, med läget och underlaget före valen. På bred skärm går fokus till valen.
+  const smal = () => typeof window !== "undefined" && window.matchMedia?.("(max-width: 959px)").matches;
+  const tillValen = () =>
+    vand("h", () => {
+      if (!smal()) return document.getElementById("valen");
+      window.scrollTo?.(0, 0);
+      hogerSida.current?.focus({ preventScroll: true });
+      return null;
+    });
+  const tillTexten = () => vand("v", () => heading.current);
 
   // Ny scen: fokus till rubriken. Samma scen med nya stycken (svaret på en följdfråga): fokus till det första nya
   // stycket, så att läsaren fortsätter där hen var i stället för att hamna överst.
@@ -54,13 +85,21 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
     setError(null);
     const prev = seen.current;
     const count = v.paragraphs.length;
-    if (prev.scene === v.sceneId && count > prev.count) {
-      const el = story.current?.children.item(prev.count) as HTMLElement | null;
-      el?.focus();
-      el?.scrollIntoView?.({ block: "center" });
-    } else {
-      heading.current?.focus();
-    }
+    const fokus = () => {
+      if (prev.scene === v.sceneId && count > prev.count) {
+        const el = story.current?.children.item(prev.count) as HTMLElement | null;
+        el?.focus();
+        el?.scrollIntoView?.({ block: "center" });
+      } else {
+        heading.current?.focus();
+      }
+    };
+    // Efter ett val visas texten igen. Var valsidan uppe väntar fokus tills texten syns.
+    if (sidaRef.current === "h") {
+      sidaRef.current = "v";
+      efterVand.current = fokus;
+      setSida("v");
+    } else fokus();
     seen.current = { scene: v.sceneId, count };
   }, [v.sceneId, v.seq, v.paragraphs.length]);
 
@@ -421,7 +460,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
   );
 
   return (
-    <div className={uppslag ? "uppslag" : "bok knut"}>
+    <div className={uppslag ? "uppslag" : "bok knut"} data-sida={uppslag ? sida : undefined}>
       <article className={uppslag ? "scene sida vanster" : "scene"} aria-labelledby="scene-title">
         {uppslag && <span className="bokmarke-band" aria-hidden="true" />}
         {uppslag && (
@@ -460,9 +499,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
               href="#valen"
               onClick={(e) => {
                 e.preventDefault();
-                const h = document.getElementById("valen");
-                h?.scrollIntoView({ block: "start" });
-                h?.focus();
+                tillValen();
               }}
             >
               Gå till valen ↓
@@ -572,12 +609,26 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
                 })}
               </ol>
             )}
+            <button className="btn primary vand-blad" onClick={tillValen}>
+              Vänd blad: läget och valen ›
+            </button>
             <span className="sidnr">{sidaV}</span>
           </footer>
         )}
         {!uppslag && valen}
       </article>
-      <div className={uppslag ? "sida hoger" : "bok-hoger"}>
+      <div
+        className={uppslag ? "sida hoger" : "bok-hoger"}
+        ref={hogerSida}
+        tabIndex={uppslag ? -1 : undefined}
+        aria-label={uppslag ? "Läget och valen" : undefined}
+        role={uppslag ? "region" : undefined}
+      >
+        {uppslag && (
+          <button className="btn ghost small vand-blad tillbaka-text" onClick={tillTexten}>
+            ‹ Tillbaka till texten
+          </button>
+        )}
         {uppslag && marginal}
         {uppslag && valen}
         {uppslag && talare.length > 0 && (

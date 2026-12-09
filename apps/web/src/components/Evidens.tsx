@@ -3,7 +3,7 @@
 // begränsningen alltid är desamma.
 import { useMemo, useState } from "react";
 import { begrepp, tips, vardagsfraga } from "@ledarskapsspelet/content";
-import { klasser, poster, type Klass } from "@ledarskapsspelet/ramverk";
+import { GRANSKNINGSMETOD, granskning, klasser, poster, type Klass } from "@ledarskapsspelet/ramverk";
 import { evidensText } from "@ledarskapsspelet/ramverk/evidenstext";
 import { EvidensLiten, kopplingar, kritNamn } from "./EvidensLiten.tsx";
 import { AktivaFilter, KLASSFARG, Tagg, omradeFarg } from "./Tagg.tsx";
@@ -93,6 +93,7 @@ export function EvidensSida({ id, goto }: { id: string; goto: (hash: string) => 
   const p = k.post;
   const t = evidensText[id];
   const relBegrepp = begrepp.filter((b) => b.poster.includes(id));
+  const gr = granskning(id);
   return (
     <section className="panel evidens-sida" aria-labelledby="ev-sida-titel">
       <p className="small">
@@ -250,14 +251,37 @@ export function EvidensSida({ id, goto }: { id: string; goto: (hash: string) => 
         <>
           <h3>Referenser</h3>
           <ol className="referenser">
-            {t.referenser.map((r) => (
-              <li key={r}>{r}</li>
-            ))}
+            {t.referenser.map((r, i) => {
+              const doi = gr.g?.doi[i];
+              return (
+                <li key={r}>
+                  {r}{" "}
+                  {doi && (
+                    <a href={`https://doi.org/${doi}`} rel="noreferrer" target="_blank">
+                      doi:{doi}
+                    </a>
+                  )}
+                </li>
+              );
+            })}
           </ol>
-          <p className="small">
-            Texten är återgiven med egna ord, utan citat. Referenserna är sammanställda ur kännedom om
-            litteraturen och ska kontrolleras mot källan, liksom klassningen.
-          </p>
+          <aside className={`granskning g-${gr.status}`} aria-label="Granskning">
+            {gr.g ? (
+              <>
+                <p>
+                  <strong>{gr.status === "rattad" ? "Granskad och rättad" : "Granskad"}</strong> {gr.g.datum}.{" "}
+                  {GRANSKNINGSMETOD}
+                </p>
+                {gr.g.anmarkning && <p className="small">{gr.g.anmarkning}</p>}
+              </>
+            ) : (
+              <p>
+                <strong>Inte granskad än.</strong> Texten är återgiven med egna ord, utan citat. Referenserna
+                är sammanställda ur kännedom om litteraturen och ska kontrolleras mot källan, liksom
+                klassningen.
+              </p>
+            )}
+          </aside>
         </>
       )}
       <p className="small varning-not">
@@ -275,6 +299,7 @@ export function EvidensBank({ goto }: { goto: (hash: string) => void }) {
   const [klass, setKlass] = useState<Klass | "">("");
   const [omrade, setOmrade] = useState("");
   const [anvands, setAnvands] = useState(false);
+  const [granskad, setGranskad] = useState(false);
   const [sort, setSort] = useState<Sortering>("klass");
   const omraden = useMemo(() => [...new Set(poster.map((p) => p.omrade))], []);
   const iSpelet = useMemo(
@@ -288,6 +313,7 @@ export function EvidensBank({ goto }: { goto: (hash: string) => void }) {
         (!klass || p.klass === klass) &&
         (!omrade || p.omrade === omrade) &&
         (!anvands || iSpelet.has(p.id)) &&
+        (!granskad || granskning(p.id).status !== "ej") &&
         (!fraga ||
           `${p.namn} ${p.upphov} ${p.grund} ${p.omrade} ${evidensText[p.id]?.kort ?? ""} ${evidensText[p.id]?.beskrivning ?? ""}`
             .toLocaleLowerCase("sv")
@@ -308,6 +334,7 @@ export function EvidensBank({ goto }: { goto: (hash: string) => void }) {
       : []),
     ...(omrade ? [{ nyckel: "omrade", etikett: omrade, farg: omradeFarg(omrade) }] : []),
     ...(anvands ? [{ nyckel: "anvands", etikett: "Det spelet tränar", farg: "#7a6a5a" }] : []),
+    ...(granskad ? [{ nyckel: "granskad", etikett: "Granskade", farg: "#2f8a6b" }] : []),
   ];
   return (
     <section className="panel evidensbank" aria-labelledby="bank-titel">
@@ -369,6 +396,10 @@ export function EvidensBank({ goto }: { goto: (hash: string) => void }) {
           <input type="checkbox" checked={anvands} onChange={(e) => setAnvands(e.target.checked)} />
           Bara det spelet tränar
         </label>
+        <label className="check">
+          <input type="checkbox" checked={granskad} onChange={(e) => setGranskad(e.target.checked)} />
+          Bara granskade ({poster.filter((p) => granskning(p.id).status !== "ej").length})
+        </label>
         <label>
           Sortera{" "}
           <select value={sort} onChange={(e) => setSort(e.target.value as Sortering)}>
@@ -380,11 +411,20 @@ export function EvidensBank({ goto }: { goto: (hash: string) => void }) {
       </div>
       <AktivaFilter
         filter={aktiva}
-        ta={(n) => (n === "klass" ? setKlass("") : n === "omrade" ? setOmrade("") : setAnvands(false))}
+        ta={(n) =>
+          n === "klass"
+            ? setKlass("")
+            : n === "omrade"
+              ? setOmrade("")
+              : n === "granskad"
+                ? setGranskad(false)
+                : setAnvands(false)
+        }
         rensa={() => {
           setKlass("");
           setOmrade("");
           setAnvands(false);
+          setGranskad(false);
         }}
       />
       <p className="small" role="status">

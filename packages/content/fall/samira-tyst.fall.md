@@ -20,11 +20,13 @@ uppdrag: Frivilligt. Samira har blivit tyst sedan torsdagen.
 sq1_tyst: Samira har inte sagt något på de två senaste mötena.
 sq1_foljd: Samira har slutat ta upp avvikelser innan hon är helt säker, för att slippa stå ensam igen.
 sq1_overens: Du och Samira har kommit överens om hur nästa avvikelse ska tas upp.
+sq1_dok: Underlag: Minnesanteckningar, måndagsmötet | Veckans leveranser: tre, alla i tid. ¶ Avvikelser sedan förra mötet: inga anmälda. ¶ Nästa leverans till Hallbergs: om fyra veckor.
 
 ## SQ1.start: Måndagsmötet
 läge: övning
 klocka: måndag vecka 2 09.40
 nytt fall: ja
+underlag: sq1_dok
 kort: kalla_reparation
 ledtråd: Vad gjorde du själv i torsdags? Börja där, inte i hur Samira verkar må.
 

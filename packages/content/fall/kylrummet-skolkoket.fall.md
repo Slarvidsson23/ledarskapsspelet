@@ -27,11 +27,13 @@ mandat: Städar kylrummet varje fredag efter lunch.
 ## fakta
 g6_logg: Kylrummet har haft för hög temperatur fyra gånger i år. Alla gånger efter fredagsstädningen, när dörren ställs upp för att mattorna ska torka.
 g6_berord: Yusuf ställde upp dörren under fredagsstädningen, som han har lärt sig av den han tog över efter.
+g6_dok: Underlag: Egenkontrollprogrammet, kyla | Kylrummet: högst +4 °C. ¶ Temperaturen läses av vid öppning och vid stängning och skrivs i loggboken i dörrfickan. ¶ Vid för hög temperatur: kassera känsliga varor och meddela kostchefen. ¶ Programmet ses över en gång om året, eller när något har hänt.
 
 ## G6.start: Kylrummet
 läge: prov
 klocka: måndag 06.45
 nytt fall: ja
+underlag: g6_dok
 
 Kylrummet höll elva grader i morse. Varor för sex tusen kronor fick slängas.
 

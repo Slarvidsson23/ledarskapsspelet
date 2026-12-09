@@ -22,11 +22,13 @@ mandat: Beslutar om avdelningens rutiner. Har varit chef i en månad.
 ## fakta
 g4_klag: Klagomålen från anhöriga och patienter om natten har minskat från fem till en i månaden sedan i våras.
 g4_kv: Nattpersonalen säger att det händer mindre sedan apoteket började leverera färdiga dospåsar i våras.
+g4_dok: Underlag: Det digitala avvikelsesystemet, från regionen | Rapportering från datorerna på expeditionen. ¶ Utbildning: 45 minuter per medarbetare. ¶ Används i dag av regionens övriga medicinavdelningar.
 
 ## G4.start: Listan är nästan tom
 läge: prov
 klocka: måndag vecka 40 08.30
 nytt fall: ja
+underlag: g4_dok
 
 Britt har gått i pension. Pärmen för nattens avvikelser fick tio anteckningar i månaden förra året. Sedan chefsbytet har den fått en.
 

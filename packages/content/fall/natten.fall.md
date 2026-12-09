@@ -26,11 +26,13 @@ mandat: Arbetar natt tre veckor av fyra. Har aldrig varit på en arbetsplatsträ
 ## fakta
 g2_monster: Fyra gånger den senaste månaden gavs en nattlig dos mer än en timme för sent. Alla fyra gånger var det natten mellan skiftbyten.
 g2_natt: Nattpersonalen är aldrig med på arbetsplatsträffarna.
+g2_dok: Underlag: Avvikelserapport från i natt | Dos ordinerad kl 22.00 gavs kl 23.30. Patienten opåverkad. ¶ Orsak enligt rapporten: ”Hög arbetsbelastning.” ¶ Rapporterad av: nattsjuksköterskan. ¶ Arbetsplatsträff: torsdag 13.00–14.30 i konferensrummet.
 
 ## G2.start: Måndag morgon
 läge: prov
 klocka: måndag 08.10
 nytt fall: ja
+underlag: g2_dok
 
 britt: ”I natt gavs en dos en och en halv timme för sent igen. Kan du ta fram ett förslag på en rutin till arbetsplatsträffen?”
 

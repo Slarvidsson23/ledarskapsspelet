@@ -544,7 +544,7 @@ const rader: Rad[] = [
   [
     100,
     "Evidence-Centered Design",
-    "Mislevy, Almond och Lukas",
+    "Mislevy, Steinberg och Almond",
     "C",
     "Designramverk för prov. Inget effektpåstående.",
     true,

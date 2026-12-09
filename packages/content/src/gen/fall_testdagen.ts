@@ -19,6 +19,8 @@ export const fall_testdagen: FallFil = {
     i2_vill: "Samar vill inte att det blir känt i laget att tiden flyttats för Noors skull.",
     i2_andra:
       "Ni vet inte om fler barn fastar, eller om en förmiddagstid passar dem som spelar match på söndagen.",
+    i2_dok:
+      "Underlag: Schema för testdagen, utkast | Lördag 14.00: samling i hallen. ¶ 14.15–15.30: stationer med sprint, passningar och skott. ¶ 15.45: avslutning. ¶ Schemat skickas till föräldrarna torsdag kväll.",
   },
   characters: {
     samar: {
@@ -48,6 +50,7 @@ export const fall_testdagen: FallFil = {
       setClock: 143710,
       freshCase: true,
       hint: "Vem bestämmer tiderna nu?",
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "i2_dok" }],
       body: (c) => [
         {
           text: "Samar står vid staketet med Noors vattenflaska i handen, fast Noor inte har druckit något på hela träningen.",

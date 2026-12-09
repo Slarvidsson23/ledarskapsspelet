@@ -16,6 +16,8 @@ export const fall_natten: FallFil = {
     g2_monster:
       "Fyra gånger den senaste månaden gavs en nattlig dos mer än en timme för sent. Alla fyra gånger var det natten mellan skiftbyten.",
     g2_natt: "Nattpersonalen är aldrig med på arbetsplatsträffarna.",
+    g2_dok:
+      "Underlag: Avvikelserapport från i natt | Dos ordinerad kl 22.00 gavs kl 23.30. Patienten opåverkad. ¶ Orsak enligt rapporten: ”Hög arbetsbelastning.” ¶ Rapporterad av: nattsjuksköterskan. ¶ Arbetsplatsträff: torsdag 13.00–14.30 i konferensrummet.",
   },
   characters: {
     britt: {
@@ -49,6 +51,7 @@ export const fall_natten: FallFil = {
       mode: "prov",
       setClock: 490,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "g2_dok" }],
       body: (c) => [
         {
           who: "britt",

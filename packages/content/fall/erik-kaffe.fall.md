@@ -18,11 +18,13 @@ uppdrag: Frivilligt. Bygg förtroende med Erik innan nästa leverans.
 ## fakta
 sq2_overens: Du och Erik har kommit överens om att den som hittar ett fel får ta upp det själv, efter en genomgång med honom.
 sq2_migrering: Erik har varit ensam om källtabellerna sedan migreringen och vill gärna lära upp någon.
+sq2_dok: Underlag: Leveransplanen | Nästa leverans till Hallbergs: om fyra veckor. ¶ Källtabeller och exporter: Erik. Ersättare: ingen utsedd. ¶ Från avstämningen: avvikelser tas upp tidigare, före godkännandet.
 
 ## SQ2.start: Fredag eftermiddag
 läge: övning
 klocka: fredag 15.40
 nytt fall: ja
+underlag: sq2_dok
 kort: kalla_trygghet
 reflektion: Vad hoppas du att det här samtalet gör nästa gång något går snett?
 

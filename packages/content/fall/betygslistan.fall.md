@@ -34,11 +34,13 @@ x1_felet: Betygsunderlaget i matte ger F till elever som hade rätt att göra om
 x1_fredag: Rektor fastställer betygen fredag klockan 12.
 x1_okant: Ni vet inte hur många elever som berörs.
 x1_nora_vill: Nora vill att det framförs som något arbetslaget sett, inte hon.
+x1_dok: Underlag: Tidsplan för betygen, vårterminen | Lärarna lämnar betygsunderlag senast tisdag. ¶ Rektor fastställer betygen fredag kl 12. Efter det ändras betyg bara genom ett rättelsebeslut. ¶ Elever med giltig frånvaro vid prov har rätt att göra om provet innan betyget sätts. ¶ Underlaget i matematik: Gunnar Sund, ämnesansvarig.
 
 ## X1.start: Onsdag eftermiddag
 läge: prov
 klocka: onsdag 15.40
 nytt fall: ja
+underlag: x1_dok
 
 Du är förstelärare på en högstadieskola. Nora kommer in i arbetsrummet med datorn uppfälld på underarmen och stänger dörren efter sig.
 

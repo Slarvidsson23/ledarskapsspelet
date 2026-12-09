@@ -22,6 +22,8 @@ export const fall_pappas_kok: FallFil = {
     h1_motet:
       "Biståndshandläggaren träffar pappa och er syskon på torsdag klockan 10. Där bestäms vilken hjälp pappa får hemma.",
     h1_anna_trott: "Anna har varit hos pappa varje dag i tre veckor och sover dåligt.",
+    h1_dok:
+      "Underlag: Brev från kommunen | Biståndshandläggare Lena Öberg kommer på hembesök torsdag kl 10.00 för att tala med Bengt om hans behov av stöd i hemmet. ¶ Anhöriga är välkomna om Bengt vill det. ¶ Exempel på stöd: hemtjänst, trygghetslarm, spisvakt, matleveranser.",
   },
   characters: {
     anna: {
@@ -69,6 +71,7 @@ export const fall_pappas_kok: FallFil = {
       setClock: 1170,
       freshCase: true,
       hint: "Vems liv är det som ska bestämmas om?",
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "h1_dok" }],
       body: (c) => [
         { text: "Det luktar bränt i köket. En kastrull står i diskhon, svart i botten." },
         ...(c.svarighet() === "stod"
@@ -608,6 +611,46 @@ export const fall_pappas_kok: FallFil = {
             ],
             next: "H1.bengt",
             log: "Du sa att ni fördelar kvällarna på torsdag.",
+          }),
+        },
+        {
+          id: "i_kvall_vet",
+          label: "Säg att du kollar din vecka och skriver till henne i kväll vilka kvällar du kan",
+          detail: "Ärligt om att du inte vet än. Anna får vänta några timmar till.",
+          minutes: 1,
+          when: (c) => c.knows("du", "h1_anna_trott"),
+          resolve: () => ({
+            minutes: 1,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "delvis",
+                why: "Ett besked i kväll är en tid som går att hålla. Men Anna sa att hon inte orkar fler kvällar, och hon vet fortfarande inte om onsdagen blir hennes.",
+              },
+            ],
+            next: "H1.bengt",
+            log: "Du sa att du skriver i kväll vilka kvällar du kan.",
+          }),
+        },
+        {
+          id: "i_kvall",
+          label: "Säg att du kollar din vecka och skriver till henne i kväll vilka kvällar du kan",
+          detail: "Ärligt om att du inte vet än. Anna får vänta några timmar till.",
+          minutes: 1,
+          when: (c) => !c.knows("du", "h1_anna_trott"),
+          resolve: () => ({
+            minutes: 1,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "delvis",
+                why: "Ett besked i kväll är en tid som går att hålla. Men det är ett löfte om ett besked, inte om en kväll, och du frågade inte vad Anna behöver.",
+              },
+            ],
+            next: "H1.bengt",
+            log: "Du sa att du skriver i kväll vilka kvällar du kan.",
           }),
         },
       ],

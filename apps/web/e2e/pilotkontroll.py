@@ -31,6 +31,11 @@ TEMAN = ["papper", "nattbla", "kvall"]
 async def vy(pg, h):
     await pg.evaluate(f"location.hash = '{h}'"); await pg.wait_for_timeout(300)
 
+async def vand(pg):
+    # På smal skärm: vänd blad till valsidan om texten visas.
+    k = pg.get_by_role("button", name="Vänd blad: läget och valen ›")
+    if await k.count() and await k.first.is_visible(): await k.first.click(); await pg.wait_for_timeout(200)
+
 async def click(pg, name):
     await pg.get_by_role("button", name=name).first.click(); await pg.wait_for_timeout(200)
 
@@ -90,13 +95,18 @@ async def main():
             ctx = await b.new_context(viewport={"width":w,"height":740}); pg = await ctx.new_page()
             await pg.goto(URL); await overflow(pg, "Startsidan", w)
             await click(pg, "Börja"); await overflow(pg, "Första scenen", w)
+            # En sida per skärm: valen ligger på nästa sida.
+            if await pg.locator(".sida.hoger").is_visible(): f("smal", f"{w}px: valsidan syns samtidigt som texten")
+            await vand(pg); await overflow(pg, "Valsidan", w)
+            if not await pg.get_by_role("heading", name="Det du redan vet").is_visible(): f("smal", f"{w}px: Det du redan vet syns inte på valsidan")
             await click(pg, "Skriv till Lin"); await pg.wait_for_timeout(300); await overflow(pg, "Meddelandebyggaren", w)
             knapp = pg.get_by_role("button", name="Skicka").or_(pg.get_by_role("button", name="Välj i alla"))
             bb = await knapp.first.bounding_box()
             if not bb or bb["y"] > 740 or bb["y"] < 0: f("smal", f"{w}px: skicka-knappen syns inte i fönstret när byggaren är öppen (y={bb and round(bb['y'])})")
             
             await click(pg, "Tillbaka")
-            for n in KAPITEL: await click(pg, n)
+            for n in KAPITEL:
+                await vand(pg); await click(pg, n)
             await overflow(pg, "Knutpunkten", w); 
             for h in VYER:
                 await vy(pg, h); await overflow(pg, h, w)

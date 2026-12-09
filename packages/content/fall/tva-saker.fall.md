@@ -19,6 +19,7 @@ m1_sms: Prisutskicket till två tusen kunder går 13.20. Ulrika Ström godkände
 m1_osaker: Dalia såg felet i förhandsvisningen. Ingen har jämfört med den nya prislistan.
 m1_dalia_vill: Dalia vill inte bli nämnd förrän det är kontrollerat. Hon fick en anmärkning för ett felaktigt ärende förra veckan.
 m1_lofte: Du lovade Oskar återkoppling på hans första kvalitetsgranskning i dag 13.00. Du flyttade den redan en gång, i fredags.
+m1_dok: Underlag: Utskicket 13.20, förhandsvisning | ”Från den 1 januari är ditt nya elpris 1,89 kr per kWh.” ¶ Mottagare: 2 014. ¶ Godkänt av Ulrika Ström, onsdag 16.42.
 
 ## person dalia
 namn: Dalia Nasser
@@ -39,6 +40,7 @@ mandat: Ny sedan sex veckor. Väntar på sin första återkoppling.
 läge: övning
 klocka: torsdag 12.55
 nytt fall: ja
+underlag: m1_dok
 ledtråd: Vad av det här går inte att göra senare?
 
 Väggskärmen ovanför kundtjänsten lyser gul: fjorton kunder väntar. Någon har ställt en burk med kanelbullar bredvid skrivaren, och ingen hinner ta.
@@ -261,6 +263,14 @@ sätt: m1_namn
 förtroende: dalia -1 | Hennes namn kom upp innan det var kontrollerat.
 bedöm: F1.K3 ej: Ulrika behövde inte namnet för att agera. Nu står Dalia som avsändare för något ingen har kontrollerat.
 logg: Du sa till Ulrika att Dalia sa att priset var fel.
+nästa: M1.nav
+
+### val forsiktigt_sent: ”Har du prislistan nära? Jag vill dubbelkolla ett pris i utskicket med dig.”
+detalj: Försiktigt, och ingen pekas ut. Ulrika vet inte varför, eller att det kan brådska.
+sätt: m1_chef
+bedöm: F1.K3 visat: Dalias namn kom inte upp innan det var kontrollerat.
+bedöm: F1.K2 delvis: Ulrika får inte veta att utskicket kan ha fel pris, eller att det redan gått till 2 014 mottagare. Hon kan inte avgöra om en rättelse behövs.
+logg: Du bad Ulrika dubbelkolla ett pris i utskicket med dig.
 nästa: M1.nav
 
 ## M1.oskar: Genomgången

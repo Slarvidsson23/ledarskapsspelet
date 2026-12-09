@@ -42,11 +42,13 @@ i1_jonna_orolig: Jonna vill inte att det ska se ut som att hon sågar Henrik, so
 i1_jonna_vill: Jonna vill att ni säger att ni såg det tillsammans.
 i1_alva_hort: Alva har hört av en kompis att hon hamnat i ”sämsta gruppen”.
 i1_mira_chef: Mira har bokat ledigt för cupen och måste ge sin chef besked i dag.
+i1_dok: Underlag: Kvarnbacka IF, roller i laget | Huvudtränare (Henrik): träningsupplägg, nivågrupper och laguttagning. ¶ Lagledare (du): kontakten med föräldrarna, kallelser och anmälningar till cuper. ¶ Ungdomsledare (Jonna): stationer och uppvärmning. ¶ Föräldramöte: måndag 19.00 i klubbstugan.
 
 ## I1.morgon: Lördag morgon
 läge: övning
 klocka: lördag 07.40
 nytt fall: ja
+underlag: i1_dok
 reflektion: Hur märks det i resten av dagen att morgonen började så här?
 
 Du har sovit fyra timmar. Den yngsta hade feber i natt, och kaffet tog slut i går.
@@ -225,6 +227,22 @@ detalj: Alla får samma information samtidigt, och du slipper ett extra mejl.
 om: inte vet du i1_mira_chef
 bedöm: F2.R3 delvis: Måndag är en tid som går att hålla, och du kände inte till att Mira behövde besked i dag. Men du frågade inte heller vad hon behövde.
 logg: Du sa att tiderna kommer på föräldramötet på måndag.
+nästa: I1.jonna
+
+### val snart_vet: Säg att du skickar tiderna så fort du hunnit läsa spelschemat
+detalj: Ärligt: du har inte öppnat mejlet. Mira får ingen tid att planera efter.
+om: vet du i1_mira_chef
+tid: 1
+bedöm: F2.R3 ej: Mira sa att hon måste ge sin chef besked i dag. ”Så fort jag hunnit” säger inte om det blir i dag, så hon kan inte planera efter det.
+logg: Du sa att du skickar tiderna så fort du hunnit läsa schemat.
+nästa: I1.jonna
+
+### val snart: Säg att du skickar tiderna så fort du hunnit läsa spelschemat
+detalj: Ärligt: du har inte öppnat mejlet. Mira får ingen tid att planera efter.
+om: inte vet du i1_mira_chef
+tid: 1
+bedöm: F2.R3 delvis: Du lovar att återkomma, men utan en tid. Mira vet inte när hon kan räkna med svaret, och du frågade inte när hon behöver det.
+logg: Du sa att du skickar tiderna så fort du hunnit läsa schemat.
 nästa: I1.jonna
 
 ## I1.jonna: Jonna och listorna

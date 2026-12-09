@@ -225,7 +225,7 @@ export const del1: Record<string, EvidensText> = {
   "17": {
     kort: "Skäl, samråd och att väcka engagemang ger oftare verkligt stöd än påtryckning och legitimitet.",
     beskrivning:
-      "Yukl och kollegor har studerat vilka påverkanstaktiker som leder till engagemang, följsamhet eller motstånd. Rationell övertygelse, samråd och inspirerande vädjanden hänger oftare ihop med engagemang; påtryckning och att hänvisa till regler ger i bästa fall följsamhet. Metaanalytiskt stöd finns för sambanden, och de gäller i alla riktningar: uppåt, nedåt och åt sidan.",
+      "Yukl och kollegor har studerat vilka påverkanstaktiker som leder till engagemang, följsamhet eller motstånd. Rationell övertygelse, samråd och inspirerande vädjanden hänger oftare ihop med engagemang; påtryckning och att hänvisa till regler ger i bästa fall följsamhet. En metaanalys av elva taktiker stödjer sambanden. Riktningen spelar roll: i Yukl och Traceys fältstudie fungerade inställsamhet och byteshandel måttligt mot medarbetare och kollegor, men inte mot chefen.",
     exempel:
       "”Kan du vänta till 15.30, så kontrollerar Erik och Samira mot källdatan?” är ett skäl och ett förslag. ”Du måste stoppa utskicket” är påtryckning.",
     fraga: "Vilken taktik tar du till när du har bråttom, och hur brukar den tas emot?",

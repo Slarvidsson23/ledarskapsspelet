@@ -725,6 +725,18 @@ const skickad: Scene = {
       }),
     },
     {
+      id: "kontrollera_erik",
+      label: "Be Erik kontrollera oktober mot källdatan på egen hand",
+      detail: "Erik kan källdatan och är snabbast. Samira får veta resultatet efteråt.",
+      minutes: 15,
+      when: (c) => !felKant(c),
+      resolve: () => ({
+        effects: [{ t: "set", k: "kontroll_med", v: "erik" }],
+        next: "S1.kontrollen",
+        log: "Du bad Erik kontrollera på egen hand, trots att rapporten redan gått.",
+      }),
+    },
+    {
       id: "lat_vara",
       label: "Låt det vara. Den är skickad.",
       detail: "Det som är gjort är gjort, och resten av eftermiddagen är full.",
@@ -1105,6 +1117,20 @@ const senSignal: Scene = {
       }),
     },
     {
+      id: "tillsammans",
+      label: "Gå till Lin med Samira och låt henne visa mönstret medan du står bredvid",
+      detail: "Tio minuter. Samira är nervös, och Lin har bara tjugo minuter.",
+      minutes: 10,
+      resolve: () => ({
+        effects: [
+          { t: "set", k: "nordfrakt_ok", v: true },
+          { t: "set", k: "nordfrakt_tillsammans", v: true },
+        ],
+        next: "S2.hub",
+        log: "Du gick till Lin tillsammans med Samira, med tjugo minuter kvar.",
+      }),
+    },
+    {
       id: "samira_sjalv",
       label: "Be Samira ta det med Lin själv",
       detail: "Det är hennes fynd. Hon är ny och var med i torsdags.",
@@ -1135,6 +1161,10 @@ const hub: Scene = {
       ),
       c.is("nordfrakt_samira") &&
         n("Nordfrakt hölls kvar. Lin berättar att Samira kom till henne själv, med sex minuter kvar."),
+      c.is("nordfrakt_tillsammans") &&
+        n(
+          "Nordfrakt hölls kvar. Samira visade mönstret för Lin själv. Hon tittade på dig två gånger, och sedan inte mer.",
+        ),
       behovSamira(c) &&
         tanke(
           "Samira pekades ut på avstämningen i går, innan hon hunnit kontrollera. Det var du som bad Erik ta upp det.",
@@ -1620,6 +1650,26 @@ const mandagLin: Scene = {
           : [],
         next: "knut",
         log: "Du skickade Lin ett läge klockan tio.",
+      }),
+    },
+    {
+      id: "som_den_ar",
+      label: "Skicka planen som den är klockan tio, med Eriks del markerad som saknad",
+      detail: "Lin får allt du har nu. Det ser ofärdigt ut, och hon kan läsa det som ditt slutliga förslag.",
+      minutes: 10,
+      resolve: (c) => ({
+        observe: c.is("lin_status_lofte")
+          ? [
+              obs(
+                "F2",
+                "R3",
+                "visat",
+                "Du höll tiden du lovade Lin och sa vad som saknades, i stället för att låta tystnaden tala.",
+              ),
+            ]
+          : [],
+        next: "knut",
+        log: "Du skickade planen som den var klockan tio, med det som saknades markerat.",
       }),
     },
     {

@@ -16,6 +16,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
       "Kylrummet har haft för hög temperatur fyra gånger i år. Alla gånger efter fredagsstädningen, när dörren ställs upp för att mattorna ska torka.",
     g6_berord:
       "Yusuf ställde upp dörren under fredagsstädningen, som han har lärt sig av den han tog över efter.",
+    g6_dok:
+      "Underlag: Egenkontrollprogrammet, kyla | Kylrummet: högst +4 °C. ¶ Temperaturen läses av vid öppning och vid stängning och skrivs i loggboken i dörrfickan. ¶ Vid för hög temperatur: kassera känsliga varor och meddela kostchefen. ¶ Programmet ses över en gång om året, eller när något har hänt.",
   },
   characters: {
     malin: {
@@ -48,6 +50,7 @@ export const fall_kylrummet_skolkoket: FallFil = {
       mode: "prov",
       setClock: 405,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "g6_dok" }],
       body: (c) => [
         { text: "Kylrummet höll elva grader i morse. Varor för sex tusen kronor fick slängas." },
         { who: "malin", text: "”Det här får inte hända igen. Kan du ta fram en ny rutin redan i dag?”" },

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { poster } from "../src/index.ts";
+import { granskade, granskning, poster } from "../src/index.ts";
 import { evidensText } from "../src/evidenstext/index.ts";
 
 describe("evidenstexterna", () => {
@@ -24,5 +24,22 @@ describe("evidenstexterna", () => {
     // Repliker i spelets egna exempel använder ” ”. Engelska citattecken skulle tyda på ett citat ur en källa.
     for (const [id, t] of Object.entries(evidensText))
       expect(JSON.stringify(t).includes('\\"'), id).toBe(false);
+  });
+});
+
+describe("granskningen", () => {
+  it("gäller poster som finns, med en DOI-plats per referens", () => {
+    for (const [id, g] of Object.entries(granskade)) {
+      expect(
+        poster.some((p) => p.id === id),
+        id,
+      ).toBe(true);
+      expect(g.doi.length, id).toBe(evidensText[id]!.referenser.length);
+      for (const d of g.doi) if (d) expect(d, id).toMatch(/^10\.\d{4,}\//);
+      if (g.status === "rattad") expect(g.anmarkning, id).toBeTruthy();
+    }
+  });
+  it("alla poster som bär kriterier i piloten är granskade", () => {
+    for (const p of poster.filter((x) => x.pilot)) expect(granskning(p.id).status, p.id).not.toBe("ej");
   });
 });

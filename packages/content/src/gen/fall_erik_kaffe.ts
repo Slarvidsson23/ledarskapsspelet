@@ -23,6 +23,8 @@ export const fall_erik_kaffe: FallFil = {
     sq2_overens:
       "Du och Erik har kommit överens om att den som hittar ett fel får ta upp det själv, efter en genomgång med honom.",
     sq2_migrering: "Erik har varit ensam om källtabellerna sedan migreringen och vill gärna lära upp någon.",
+    sq2_dok:
+      "Underlag: Leveransplanen | Nästa leverans till Hallbergs: om fyra veckor. ¶ Källtabeller och exporter: Erik. Ersättare: ingen utsedd. ¶ Från avstämningen: avvikelser tas upp tidigare, före godkännandet.",
   },
   characters: {},
   start: false,
@@ -37,6 +39,7 @@ export const fall_erik_kaffe: FallFil = {
       freshCase: true,
       cards: ["kalla_trygghet"],
       reflect: "Vad hoppas du att det här samtalet gör nästa gång något går snett?",
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "sq2_dok" }],
       body: (c) => [
         { text: "Leveransen är ute. Erik står vid kaffemaskinen och väntar på att den ska bli klar." },
         {

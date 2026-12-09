@@ -21,7 +21,7 @@ export const del2: Record<string, EvidensText> = {
   "22": {
     kort: "I team där man tror att det är tryggt att ta mellanmänskliga risker lär man sig mer av misstag.",
     beskrivning:
-      "Edmondson definierade psykologisk trygghet som en delad tro i teamet att det är säkert att ta mellanmänskliga risker: fråga, erkänna misstag, säga emot. I hennes studier av sjukhusteam rapporterade de bättre teamen fler fel, inte färre, eftersom de vågade berätta. Senare metaanalyser visar samband med lärande, informationsdelning och prestation.",
+      "Edmondson definierade psykologisk trygghet som en delad tro i teamet att det är säkert att ta mellanmänskliga risker: fråga, erkänna misstag, säga emot. Redan i en tidigare studie av vårdavdelningar hade hon sett att de bättre teamen rapporterade fler fel, inte färre, eftersom de vågade berätta. I studien av 51 team på ett tillverkningsföretag hängde tryggheten ihop med lärandebeteenden, som i sin tur hängde ihop med prestationen. En metaanalys med 136 urval visar samband med bland annat informationsdelning, lärande och prestation.",
     exempel:
       "Om första invändningen på avstämningen bemöts med ”bra att du säger det, hur kan vi kolla?” blir nästa invändning lättare att säga.",
     fraga: "Hur skulle en ny medarbetare beskriva vad som händer hos er när någon gör fel?",
@@ -29,6 +29,7 @@ export const del2: Record<string, EvidensText> = {
     missforstand:
       "Att trygghet betyder att man inte ställer krav. Hög trygghet och höga krav går bra ihop och ger mest lärande.",
     referenser: [
+      "Edmondson, A. C. (1996). Learning from mistakes is easier said than done: Group and organizational influences on the detection and correction of human error. The Journal of Applied Behavioral Science, 32(1), 5–28.",
       "Edmondson, A. (1999). Psychological safety and learning behavior in work teams. Administrative Science Quarterly, 44(2), 350–383.",
       "Frazier, M. L., Fainshmidt, S., Klinger, R. L., Pezeshkan, A. & Vracheva, V. (2017). Psychological safety: A meta-analytic review and extension. Personnel Psychology, 70(1), 113–165.",
       "Edmondson, A. C. & Lei, Z. (2014). Psychological safety: The history, renaissance, and future of an interpersonal construct. Annual Review of Organizational Psychology and Organizational Behavior, 1, 23–43.",
@@ -137,13 +138,13 @@ export const del2: Record<string, EvidensText> = {
   "31": {
     kort: "Grupper pratar mest om det alla redan vet och missar det som bara en person vet.",
     beskrivning:
-      "Stasser och Titus visade att när information är fördelad så att den rätta lösningen bara syns om alla delar det de vet, väljer grupper ofta fel. Gemensam information nämns oftare och väger tyngre. Metaanalyser bekräftar effekten och visar att strukturerade diskussioner och uttryckliga roller hjälper.",
+      "Stasser och Titus visade att när information är fördelad så att den rätta lösningen bara syns om alla delar det de vet, väljer grupper ofta fel. Gemensam information nämns oftare och väger tyngre. En metaanalys av 65 studier bekräftar mönstret: grupper med fördelad information hittar den bästa lösningen mer sällan, och ju mer av den unika informationen som kommer fram, desto bättre blir beslutet.",
     exempel:
       "Samira har sett siffrorna, Erik känner källdatan och Lin vet vad kunden behöver. Om ingen frågar efter det unika fattas beslutet på det alla redan visste.",
     fraga: "Vem i din grupp vet något som aldrig kommer upp på mötena?",
     prova: "Inled nästa beslutsmöte med att var och en säger en sak de tror att bara de vet.",
     referenser: [
-      "Stasser, G. & Titus, W. (1985). Pooling of unshared information in group decision making. Journal of Personality and Social Psychology, 48(6), 1467–1478.",
+      "Stasser, G. & Titus, W. (1985). Pooling of unshared information in group decision making: Biased information sampling during discussion. Journal of Personality and Social Psychology, 48(6), 1467–1478.",
       "Lu, L., Yuan, Y. C. & McLeod, P. L. (2012). Twenty-five years of hidden profiles in group decision making: A meta-analysis. Personality and Social Psychology Review, 16(1), 54–75.",
     ],
   },

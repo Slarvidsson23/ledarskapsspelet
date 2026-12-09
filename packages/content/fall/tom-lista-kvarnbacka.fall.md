@@ -22,11 +22,13 @@ mandat: Beslutar om gruppens rutiner. Har varit chef i en månad.
 ## fakta
 g3_klag: Kundklagomålen om fel i rapporterna har ökat från två till sju i månaden sedan chefsbytet.
 g3_kv: Kvällsskiftet slutade skriva i listan när ingen längre svarade på det de skrev.
+g3_dok: Underlag: Avvikelseappen, från koncernen | Licens: 49 kr per användare och månad. ¶ Införande: två veckor. ¶ Avvikelser registreras med kategori, allvarlighet och ansvarig. ¶ Används i dag av fyra av koncernens sju avdelningar.
 
 ## G3.start: Listan är nästan tom
 läge: prov
 klocka: måndag vecka 40 09.00
 nytt fall: ja
+underlag: g3_dok
 
 Lin har bytt jobb. Den delade listan för avvikelser fick tolv rader i månaden förra året. Sedan chefsbytet har den fått en.
 

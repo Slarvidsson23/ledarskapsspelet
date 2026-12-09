@@ -19,6 +19,8 @@ export const fall_tva_saker: FallFil = {
       "Dalia vill inte bli nämnd förrän det är kontrollerat. Hon fick en anmärkning för ett felaktigt ärende förra veckan.",
     m1_lofte:
       "Du lovade Oskar återkoppling på hans första kvalitetsgranskning i dag 13.00. Du flyttade den redan en gång, i fredags.",
+    m1_dok:
+      "Underlag: Utskicket 13.20, förhandsvisning | ”Från den 1 januari är ditt nya elpris 1,89 kr per kWh.” ¶ Mottagare: 2 014. ¶ Godkänt av Ulrika Ström, onsdag 16.42.",
   },
   characters: {
     dalia: {
@@ -59,6 +61,7 @@ export const fall_tva_saker: FallFil = {
       setClock: 5095,
       freshCase: true,
       hint: "Vad av det här går inte att göra senare?",
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "m1_dok" }],
       body: () => [
         {
           text: "Väggskärmen ovanför kundtjänsten lyser gul: fjorton kunder väntar. Någon har ställt en burk med kanelbullar bredvid skrivaren, och ingen hinner ta.",
@@ -547,6 +550,30 @@ export const fall_tva_saker: FallFil = {
             ],
             next: "M1.nav",
             log: "Du sa till Ulrika att Dalia sa att priset var fel.",
+          }),
+        },
+        {
+          id: "forsiktigt_sent",
+          label: "”Har du prislistan nära? Jag vill dubbelkolla ett pris i utskicket med dig.”",
+          detail: "Försiktigt, och ingen pekas ut. Ulrika vet inte varför, eller att det kan brådska.",
+          resolve: () => ({
+            effects: [{ t: "set", k: "m1_chef", v: true }],
+            observe: [
+              {
+                skill: "F1",
+                crit: "K3",
+                level: "visat",
+                why: "Dalias namn kom inte upp innan det var kontrollerat.",
+              },
+              {
+                skill: "F1",
+                crit: "K2",
+                level: "delvis",
+                why: "Ulrika får inte veta att utskicket kan ha fel pris, eller att det redan gått till 2 014 mottagare. Hon kan inte avgöra om en rättelse behövs.",
+              },
+            ],
+            next: "M1.nav",
+            log: "Du bad Ulrika dubbelkolla ett pris i utskicket med dig.",
           }),
         },
       ],

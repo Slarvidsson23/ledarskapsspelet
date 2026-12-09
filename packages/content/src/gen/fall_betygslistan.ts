@@ -16,6 +16,8 @@ export const fall_betygslistan: FallFil = {
     x1_fredag: "Rektor fastställer betygen fredag klockan 12.",
     x1_okant: "Ni vet inte hur många elever som berörs.",
     x1_nora_vill: "Nora vill att det framförs som något arbetslaget sett, inte hon.",
+    x1_dok:
+      "Underlag: Tidsplan för betygen, vårterminen | Lärarna lämnar betygsunderlag senast tisdag. ¶ Rektor fastställer betygen fredag kl 12. Efter det ändras betyg bara genom ett rättelsebeslut. ¶ Elever med giltig frånvaro vid prov har rätt att göra om provet innan betyget sätts. ¶ Underlaget i matematik: Gunnar Sund, ämnesansvarig.",
   },
   characters: {
     nora: {
@@ -55,6 +57,7 @@ export const fall_betygslistan: FallFil = {
       mode: "prov",
       setClock: 3820,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "x1_dok" }],
       body: (c) => [
         {
           text: "Du är förstelärare på en högstadieskola. Nora kommer in i arbetsrummet med datorn uppfälld på underarmen och stänger dörren efter sig.",

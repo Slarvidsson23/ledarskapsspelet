@@ -25,11 +25,13 @@ i2_mandat_jonna: Henrik gav Jonna ansvaret för vårens testdag i höstas. Hon b
 i2_mandat_henrik: Henrik bestämmer tiderna för testdagen. Jonna planerar stationerna.
 i2_vill: Samar vill inte att det blir känt i laget att tiden flyttats för Noors skull.
 i2_andra: Ni vet inte om fler barn fastar, eller om en förmiddagstid passar dem som spelar match på söndagen.
+i2_dok: Underlag: Schema för testdagen, utkast | Lördag 14.00: samling i hallen. ¶ 14.15–15.30: stationer med sprint, passningar och skott. ¶ 15.45: avslutning. ¶ Schemat skickas till föräldrarna torsdag kväll.
 
 ## I2.start: Efter träningen
 läge: övning
 klocka: tisdag vecka 15 19.10
 nytt fall: ja
+underlag: i2_dok
 ledtråd: Vem bestämmer tiderna nu?
 
 Samar står vid staketet med Noors vattenflaska i handen, fast Noor inte har druckit något på hela träningen.

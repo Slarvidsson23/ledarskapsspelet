@@ -21,11 +21,13 @@ mandat: Arbetar kvällar. Har aldrig hört talas om den delade listan.
 ## fakta
 l1_glider: Den delade listan har fått två rader de senaste tre månaderna, mot tolv de första tre. Två avvikelser kom fram först hos kunden.
 l1_orsak: Nils har slutat. Ingen har berättat om listan för de nya på kvällsskiftet, och Lin har slutat gå igenom den varje fredag.
+l1_dok: Underlag: Rutinen för avvikelser, från i januari | Alla skriver avvikelser i den delade listan, också när man är osäker. ¶ Lin går igenom listan varje fredag och svarar på varje rad. ¶ Nya i gruppen får rutinen av sin handledare första veckan. ¶ Rutinen följs upp efter sex månader.
 
 ## L1.start: Ett halvår senare
 läge: övning
 klocka: måndag vecka 28 09.15
 nytt fall: ja
+underlag: l1_dok
 ledtråd: Hur vet du att den fungerar?
 kort: kalla_halla
 

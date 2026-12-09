@@ -21,6 +21,8 @@ export const fall_nivagrupperna: FallFil = {
     i1_jonna_vill: "Jonna vill att ni säger att ni såg det tillsammans.",
     i1_alva_hort: "Alva har hört av en kompis att hon hamnat i ”sämsta gruppen”.",
     i1_mira_chef: "Mira har bokat ledigt för cupen och måste ge sin chef besked i dag.",
+    i1_dok:
+      "Underlag: Kvarnbacka IF, roller i laget | Huvudtränare (Henrik): träningsupplägg, nivågrupper och laguttagning. ¶ Lagledare (du): kontakten med föräldrarna, kallelser och anmälningar till cuper. ¶ Ungdomsledare (Jonna): stationer och uppvärmning. ¶ Föräldramöte: måndag 19.00 i klubbstugan.",
   },
   characters: {
     jonna: {
@@ -70,6 +72,7 @@ export const fall_nivagrupperna: FallFil = {
       setClock: 7660,
       freshCase: true,
       reflect: "Hur märks det i resten av dagen att morgonen började så här?",
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "i1_dok" }],
       body: () => [
         { text: "Du har sovit fyra timmar. Den yngsta hade feber i natt, och kaffet tog slut i går." },
         {
@@ -432,6 +435,46 @@ export const fall_nivagrupperna: FallFil = {
             ],
             next: "I1.jonna",
             log: "Du sa att tiderna kommer på föräldramötet på måndag.",
+          }),
+        },
+        {
+          id: "snart_vet",
+          label: "Säg att du skickar tiderna så fort du hunnit läsa spelschemat",
+          detail: "Ärligt: du har inte öppnat mejlet. Mira får ingen tid att planera efter.",
+          minutes: 1,
+          when: (c) => c.knows("du", "i1_mira_chef"),
+          resolve: () => ({
+            minutes: 1,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "ej",
+                why: "Mira sa att hon måste ge sin chef besked i dag. ”Så fort jag hunnit” säger inte om det blir i dag, så hon kan inte planera efter det.",
+              },
+            ],
+            next: "I1.jonna",
+            log: "Du sa att du skickar tiderna så fort du hunnit läsa schemat.",
+          }),
+        },
+        {
+          id: "snart",
+          label: "Säg att du skickar tiderna så fort du hunnit läsa spelschemat",
+          detail: "Ärligt: du har inte öppnat mejlet. Mira får ingen tid att planera efter.",
+          minutes: 1,
+          when: (c) => !c.knows("du", "i1_mira_chef"),
+          resolve: () => ({
+            minutes: 1,
+            observe: [
+              {
+                skill: "F2",
+                crit: "R3",
+                level: "delvis",
+                why: "Du lovar att återkomma, men utan en tid. Mira vet inte när hon kan räkna med svaret, och du frågade inte när hon behöver det.",
+              },
+            ],
+            next: "I1.jonna",
+            log: "Du sa att du skickar tiderna så fort du hunnit läsa schemat.",
           }),
         },
       ],

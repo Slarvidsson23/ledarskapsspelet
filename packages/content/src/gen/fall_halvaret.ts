@@ -15,6 +15,8 @@ export const fall_halvaret: FallFil = {
       "Den delade listan har fått två rader de senaste tre månaderna, mot tolv de första tre. Två avvikelser kom fram först hos kunden.",
     l1_orsak:
       "Nils har slutat. Ingen har berättat om listan för de nya på kvällsskiftet, och Lin har slutat gå igenom den varje fredag.",
+    l1_dok:
+      "Underlag: Rutinen för avvikelser, från i januari | Alla skriver avvikelser i den delade listan, också när man är osäker. ¶ Lin går igenom listan varje fredag och svarar på varje rad. ¶ Nya i gruppen får rutinen av sin handledare första veckan. ¶ Rutinen följs upp efter sex månader.",
   },
   characters: {
     vera: {
@@ -43,6 +45,7 @@ export const fall_halvaret: FallFil = {
       freshCase: true,
       cards: ["kalla_halla"],
       hint: "Hur vet du att den fungerar?",
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "l1_dok" }],
       body: (c) => [
         {
           who: "lin",

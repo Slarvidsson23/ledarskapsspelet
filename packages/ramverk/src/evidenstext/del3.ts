@@ -137,7 +137,7 @@ export const del3: Record<string, EvidensText> = {
     prova: "Gör något den här veckan som visar välvilja mot någon, utan att det syns för andra.",
     referenser: [
       "Mayer, R. C., Davis, J. H. & Schoorman, F. D. (1995). An integrative model of organizational trust. Academy of Management Review, 20(3), 709–734.",
-      "Colquitt, J. A., Scott, B. A. & LePine, J. A. (2007). Trust, trustworthiness, and trust propensity: A meta-analytic test. Journal of Applied Psychology, 92(4), 909–927.",
+      "Colquitt, J. A., Scott, B. A. & LePine, J. A. (2007). Trust, trustworthiness, and trust propensity: A meta-analytic test of their unique relationships with risk taking and job performance. Journal of Applied Psychology, 92(4), 909–927.",
     ],
   },
   "52": {
@@ -238,7 +238,7 @@ export const del3: Record<string, EvidensText> = {
   "60": {
     kort: "Efter ett förtroendebrott beror reparationen på vad brottet gällde: förmåga eller integritet.",
     beskrivning:
-      "Kim och kollegor visade att en ursäkt fungerar bättre vid brott som gäller förmåga, medan förnekelse kan fungera bättre vid brott som gäller integritet, men bara om förnekelsen är sann. Senare forskning betonar att handlingar över tid väger tyngre än ord, och att reparation är en process. Stödet kommer från experiment och ett antal fältstudier.",
+      "Kim och kollegor visade att en ursäkt fungerar bättre vid brott som gäller förmåga, medan förnekelse fungerade bättre vid brott som gäller integritet. Det gällde när senare bevis visade att förnekelsen stämde; när bevisen i stället visade skuld var det ursäkten som reparerade mer. Senare forskning betonar att handlingar över tid väger tyngre än ord, och att reparation är en process. Stödet kommer från experiment och ett antal fältstudier.",
     exempel:
       "Att inte ringa tillbaka som man lovade kan uppfattas som slarv (förmåga) eller som att man inte bryr sig (integritet). Samtalet efteråt behöver möta den tolkning den andra har gjort.",
     fraga: "Hur tror du att den du svek tolkade det: att du inte kunde, eller att du inte brydde dig?",

@@ -27,11 +27,13 @@ mandat: Stänger köket tre kvällar i veckan.
 ## fakta
 g5_logg: Kylrummet har inte haft fel temperatur på åtta år. I natt var det strömavbrott i hela kvarteret i fyra timmar.
 g5_berord: Hanna stängde som vanligt och kylrummet höll rätt temperatur när hon gick.
+g5_dok: Underlag: Egenkontrollprogrammet, kyla | Kylrummet: högst +4 °C. ¶ Temperaturen läses av vid öppning och vid stängning och skrivs i pärmen vid kylrummet. ¶ Vid för hög temperatur: kassera känsliga varor och meddela köksmästaren. ¶ Programmet ses över en gång om året, eller när något har hänt.
 
 ## G5.start: Kylrummet
 läge: prov
 klocka: tisdag 07.30
 nytt fall: ja
+underlag: g5_dok
 
 Kylrummet höll tolv grader i morse. Varor för åtta tusen kronor fick slängas.
 

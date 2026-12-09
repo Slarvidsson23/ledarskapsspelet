@@ -240,7 +240,7 @@ export const del5: Record<string, EvidensText> = {
   "100": {
     kort: "Ett bra prov börjar med vad man vill kunna säga om den som prövas, och vilka handlingar som skulle visa det.",
     beskrivning:
-      "Evidence-Centered Design, utvecklat av Mislevy, Almond och Lukas, är ett ramverk för att utforma bedömningar. Man börjar med vad man vill påstå om den bedömdas förmåga, bestämmer vilka observerbara handlingar som skulle stödja påståendet och konstruerar sedan uppgifter som ger tillfälle till de handlingarna. Det är en begreppsram och ett arbetssätt, inte en effektteori.",
+      "Evidence-Centered Design, utvecklat av Mislevy och kollegor vid ETS, är ett ramverk för att utforma bedömningar. Man börjar med vad man vill påstå om den bedömdas förmåga, bestämmer vilka observerbara handlingar som skulle stödja påståendet och konstruerar sedan uppgifter som ger tillfälle till de handlingarna. Det är en begreppsram och ett arbetssätt, inte en effektteori.",
     exempel:
       "Spelets bedömning är byggd så: varje kriterium har beteenden som visar det, och varje fall ger tillfälle till dem. Om en väg inte gav tillfälle står det att underlag saknas.",
     fraga:
@@ -248,6 +248,7 @@ export const del5: Record<string, EvidensText> = {
     prova:
       "Skriv ner vilka konkreta handlingar som skulle visa att någon klarar en uppgift, innan du bedömer.",
     referenser: [
+      "Mislevy, R. J., Steinberg, L. S. & Almond, R. G. (2003). On the structure of educational assessments. Measurement: Interdisciplinary Research and Perspectives, 1(1), 3–62.",
       "Mislevy, R. J., Almond, R. G. & Lukas, J. F. (2003). A brief introduction to evidence-centered design (ETS Research Report RR-03-16). Educational Testing Service.",
     ],
   },

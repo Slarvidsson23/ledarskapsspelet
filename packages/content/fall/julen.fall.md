@@ -18,11 +18,13 @@ uppdrag: Det är den tjugonde december. Du skulle boka hemtjänst för julafton,
 h2_missen: I november lovade du att boka hemtjänst för julaftons kväll, så att Anna kan vara hos sin svärmor. Du har inte bokat.
 h2_anna_ringt: Anna ringde hemtjänsten i morse. Julafton är fullbokad.
 h2_pappa_vill: Pappa vill inte ha hemtjänst på julafton. Han vill att någon av barnen äter med honom, och det behöver inte vara Anna.
+h2_dok: Underlag: Syskonchatten, 14 november | Anna: ”Vem bokar hemtjänst för julaftons kväll? Jag ska till svärmor i år.” ¶ Du: ”Jag tar det.” ¶ Viktor: ”Bra. Jag kommer upp på annandagen.”
 
 ## H2.start: Den tjugonde december
 läge: övning
 klocka: torsdag vecka 51 18.20
 nytt fall: ja
+underlag: h2_dok
 ledtråd: Vad gjorde du, och vad gjorde du inte?
 
 notis: Anna, 17.52: ”Ringde hemtjänsten. Julafton är full. Du skulle boka i november.”

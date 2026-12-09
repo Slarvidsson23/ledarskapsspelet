@@ -22,11 +22,13 @@ mandat: Gjorde budgetförslaget. Har inget emot att synas, men har aldrig fått 
 ## fakta
 x2_arsmotet: På årsmötet presenterade du budgetförslaget som styrelsens. Ines nämndes inte. Flera medlemmar tackade dig.
 x2_vill_presentera: Ines vill själv presentera budgetuppföljningen på medlemsmötet i juni.
+x2_dok: Underlag: Protokoll från årsmötet, § 9 Budget | Ordföranden presenterade styrelsens budgetförslag för nästa år. ¶ Årsmötet fastställde budgeten utan ändringar. ¶ Budgeten följs upp på medlemsmötet i juni.
 
 ## X2.start: Dagen efter årsmötet
 läge: prov
 klocka: torsdag 18.00
 nytt fall: ja
+underlag: x2_dok
 
 Du är ordförande i bostadsrättsföreningen. I går presenterade du budgeten på årsmötet. Den var Ines arbete, men du sa ”styrelsen”. Flera medlemmar tackade dig efteråt.
 

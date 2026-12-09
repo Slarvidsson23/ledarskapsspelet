@@ -16,6 +16,8 @@ export const fall_tom_lista_avdelningen: FallFil = {
       "Klagomålen från anhöriga och patienter om natten har minskat från fem till en i månaden sedan i våras.",
     g4_kv:
       "Nattpersonalen säger att det händer mindre sedan apoteket började leverera färdiga dospåsar i våras.",
+    g4_dok:
+      "Underlag: Det digitala avvikelsesystemet, från regionen | Rapportering från datorerna på expeditionen. ¶ Utbildning: 45 minuter per medarbetare. ¶ Används i dag av regionens övriga medicinavdelningar.",
   },
   characters: {
     eva: {
@@ -42,6 +44,7 @@ export const fall_tom_lista_avdelningen: FallFil = {
       mode: "prov",
       setClock: 393630,
       freshCase: true,
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "g4_dok" }],
       body: (c) => [
         {
           text: "Britt har gått i pension. Pärmen för nattens avvikelser fick tio anteckningar i månaden förra året. Sedan chefsbytet har den fått en.",
