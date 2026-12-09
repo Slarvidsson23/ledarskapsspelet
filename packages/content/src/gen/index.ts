@@ -21,6 +21,7 @@ import { fall_lagerlistan_variant_md } from "./fall_lagerlistan_variant_md.ts";
 import { fall_lakemedelslistan_variant_md } from "./fall_lakemedelslistan_variant_md.ts";
 import { fall_laxhjalpen_variant_md } from "./fall_laxhjalpen_variant_md.ts";
 import { fall_lektionsupplagget_variant_md } from "./fall_lektionsupplagget_variant_md.ts";
+import { fall_leveransen_april } from "./fall_leveransen_april.ts";
 import { fall_leveransfonstret_variant_md } from "./fall_leveransfonstret_variant_md.ts";
 import { fall_lins_torsdag } from "./fall_lins_torsdag.ts";
 import { fall_matchdagen_variant_md } from "./fall_matchdagen_variant_md.ts";
@@ -74,6 +75,7 @@ export const filer: FallFil[] = [
   fall_lakemedelslistan_variant_md,
   fall_laxhjalpen_variant_md,
   fall_lektionsupplagget_variant_md,
+  fall_leveransen_april,
   fall_leveransfonstret_variant_md,
   fall_lins_torsdag,
   fall_matchdagen_variant_md,
