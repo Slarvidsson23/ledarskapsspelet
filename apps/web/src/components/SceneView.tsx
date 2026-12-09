@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
+  vagkarta,
   bidrag,
   jamforelse,
   medals,
@@ -107,10 +108,29 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
     </li>
   );
 
-  // Personerna som talar i scenen får en fotnot vid första repliken, med roll och mandat längst ner på sidan.
-  const talare = [
-    ...new Set(v.paragraphs.map((p) => p.who).filter((w): w is string => Boolean(w) && w !== "du")),
-  ].filter((w) => course.characters[w]);
+  // Personerna i scenen får en fotnot första gången de talar eller nämns, med roll och mandat längst ner på
+  // sidan. Ett förnamn räknas bara om ingen annan person i spelet har samma förnamn.
+  const fornamn = (id: string) => course.characters[id]?.name.split(" ")[0] ?? "";
+  // Förnamn som också är vanliga ord (”Hans röst …”) räknas bara med efternamnet.
+  const unikt = (id: string) =>
+    fornamn(id) !== "Hans" &&
+    Object.values(course.characters).filter((c) => c.name.split(" ")[0] === fornamn(id)).length === 1;
+  const kandidater = Object.keys(course.characters).filter((id) => id !== "du");
+  const talare: string[] = [];
+  for (const p of v.paragraphs) {
+    if (p.who && p.who !== "du" && course.characters[p.who] && !talare.includes(p.who)) talare.push(p.who);
+    if (p.who) continue;
+    const hittade: [number, string][] = [];
+    for (const id of kandidater) {
+      if (talare.includes(id)) continue;
+      const namn = course.characters[id]!.name;
+      const i = p.text.indexOf(namn);
+      const m = unikt(id) ? new RegExp(`\\b${fornamn(id)}\\b`).exec(p.text) : null;
+      const pos = i >= 0 ? i : m ? m.index : -1;
+      if (pos >= 0) hittade.push([pos, id]);
+    }
+    for (const [, id] of hittade.sort((a, b) => a[0] - b[0])) talare.push(id);
+  }
   const sedda = new Set<string>();
   const fotnot = (who: string) => {
     if (sedda.has(who) || !talare.includes(who)) return null;
@@ -123,6 +143,33 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
         </a>
       </sup>
     );
+  };
+  /** Sätter en fotnot efter första omnämnandet av varje person i ett stycke berättartext. */
+  const medFotnoter = (text: string) => {
+    const delar: ReactNode[] = [];
+    let rest = text;
+    for (;;) {
+      let basta: { i: number; len: number; who: string } | null = null;
+      for (const id of talare) {
+        if (sedda.has(id)) continue;
+        const namn = course.characters[id]!.name;
+        let i = rest.indexOf(namn);
+        let len = namn.length;
+        if (i < 0 && unikt(id)) {
+          const m = new RegExp(`\\b${fornamn(id)}\\b`).exec(rest);
+          if (m) {
+            i = m.index;
+            len = fornamn(id).length;
+          }
+        }
+        if (i >= 0 && (!basta || i < basta.i)) basta = { i, len, who: id };
+      }
+      if (!basta) break;
+      delar.push(rest.slice(0, basta.i + basta.len), fotnot(basta.who));
+      rest = rest.slice(basta.i + basta.len);
+    }
+    delar.push(rest);
+    return delar;
   };
   // Sidnumret: hur många av fallets scener som lästs. Vänster sida udda, höger jämn, som i en bok.
   const lastaSidor = new Set(game.state.visited.filter((id) => course.scenes[id]?.case === v.caseId)).size;
@@ -152,7 +199,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
           </p>
         ) : (
           <p key={i} className="narr" tabIndex={-1}>
-            {p.text}
+            {uppslag ? medFotnoter(p.text) : p.text}
           </p>
         ),
       )}
@@ -377,6 +424,13 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
     <div className={uppslag ? "uppslag" : "bok knut"}>
       <article className={uppslag ? "scene sida vanster" : "scene"} aria-labelledby="scene-title">
         {uppslag && <span className="bokmarke-band" aria-hidden="true" />}
+        {uppslag && (
+          <nav className="scen-nav" aria-label="I boken">
+            <a href="#hem">‹ Innehåll</a>
+            <a href="#aterblick">Återblick</a>
+            <a href="#begrepp">Begreppen</a>
+          </nav>
+        )}
         <header className="scene-head">
           <div className="scene-meta">
             {uppslag && course.cases?.[v.caseId] && (
@@ -440,6 +494,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
         )}
 
         {v.knot && <Resultat game={game} />}
+        {v.knot && <Vagkarta game={game} busy={busy} choices={v.choices} send={send} />}
         {v.knot && !v.finished && pagaende.length > 0 && (
           <section className="pagaende" aria-labelledby="pagaende-titel">
             <h3 id="pagaende-titel" className="actions-title">
@@ -897,5 +952,65 @@ function HoppNotis({
         </button>
       )}
     </p>
+  );
+}
+
+/**
+ * Vägkartan efter ett fall: varje beslut, med din väg, vägar du provat och de som ännu är okända. Kartan
+ * säger inget om vilken väg som var bäst; det gör bedömningen, som gäller valet utifrån läget då.
+ */
+function Vagkarta({
+  game,
+  busy,
+  choices,
+  send,
+}: {
+  game: Game;
+  busy: boolean;
+  choices: { id: string; label: string }[];
+  send: (ev: EventInput) => Promise<void> | void;
+}) {
+  const sista = [...game.state.log]
+    .reverse()
+    .find((l) => l.kind === "val" && !l.ersatt && course.scenes[l.scene]?.case !== "knut");
+  const caseId = sista ? course.scenes[sista.scene]?.case : undefined;
+  if (!caseId || (game.state.pausade ?? []).some((p) => p.case === caseId)) return null;
+  const steg = vagkarta(course, game, caseId);
+  if (steg.length === 0) return null;
+  const okanda = steg.reduce((n, x) => n + x.vagar.filter((v) => v.status === "okand").length, 0);
+  const prova = choices.find((c) => c.id === `utforska-${caseId}`);
+  const STATUS = { din: "Din väg", provad: "Provad", okand: "Okänd väg" } as const;
+  return (
+    <section className="vagkarta" aria-labelledby="vagkarta-titel">
+      <h3 id="vagkarta-titel">Vägarna i {course.cases?.[caseId]?.title ?? "fallet"}</h3>
+      <p className="small">
+        Varje beslut du fattade, med vägarna du inte tog.{" "}
+        {okanda > 0 ? `${okanda} vägar är ännu okända.` : ""}
+      </p>
+      <ol className="vagkarta-steg">
+        {steg.map((x) => (
+          <li key={x.scene}>
+            <span className="vagkarta-scen">{x.title}</span>
+            <ul className="vagkarta-vagar">
+              {x.vagar.map((v) => (
+                <li key={v.id} className={`vag vag-${v.status}`}>
+                  <span className="vag-status">{STATUS[v.status]}</span>
+                  <span className="vag-text">{v.label.replace(/ …$/, "")}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      {prova && (
+        <button
+          className="btn ghost small"
+          disabled={busy}
+          onClick={() => void send({ kind: "choose", choice: prova.id })}
+        >
+          Prova en annan väg
+        </button>
+      )}
+    </section>
   );
 }

@@ -44,6 +44,7 @@ nytt fall: ja
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val kolla: {{val_kolla}}
+detalj: Tar en timme. Ingen har klagat.
 tid: 60
 lär: du: {{id_lc}}_glider
 sätt: {{id_lc}}_kvar = {{kvar}}
@@ -52,6 +53,7 @@ logg: Du tog reda på hur förbättringen används.
 nästa: {{id}}.orsak
 
 ### val lugnt: {{val_lugnt}}
+detalj: Inga klagomål. Det finns annat som brinner.
 tid: 5
 sätt: {{id_lc}}_kvar = {{kvar}}
 bedöm: F4.H1 ej: Att ingen klagar är vad man ser både när något fungerar och när ingen längre använder det.
@@ -59,6 +61,7 @@ logg: Du konstaterade att ingen klagat.
 nästa: {{id}}.orsak
 
 ### val paminn: {{val_paminn}}
+detalj: Snabbt och synligt för alla.
 tid: 10
 sätt: {{id_lc}}_kvar = {{kvar}}
 bedöm: F4.H1 delvis: Påminnelsen kan få fart på det, men du vet inte om det används eller varför inte.
@@ -74,6 +77,7 @@ klocka: {{klocka_orsak}}
 {{a_fornamn}} {{a_lage}}
 
 ### val fraga: Fråga {{a_fornamn}} varför det används mindre nu, och vänta på svaret
+detalj: Tar en kvart, och svaret kan vara obekvämt.
 tid: 15
 lär: du: {{id_lc}}_orsak
 bedöm: F4.H2 visat: Du frågade någon som gör jobbet i dag innan du bestämde något. Det var så du fick veta vad som ändrats.
@@ -81,12 +85,14 @@ logg: Du frågade {{a_fornamn}} varför.
 nästa: {{id}}.beslut
 
 ### val skarp: {{val_skarp}}
+detalj: Tydligt. Ingen kan säga att de inte visste.
 tid: 10
 bedöm: F4.H2 ej: Du skärpte kravet innan du visste varför det glidit.
 logg: Du skärpte kravet.
 nästa: {{id}}.beslut
 
 ### val anta: {{val_anta}}
+detalj: Troligt, och snabbt att åtgärda.
 tid: 5
 bedöm: F4.H2 delvis: Det kan vara rätt, men det är en gissning. Om det är något annat som ändrats, löser förslaget fel problem.
 logg: Du antog att det var {{antagande}}.
@@ -101,6 +107,7 @@ klocka: {{klocka_beslut}}
 {{b_fornamn}} vill ha ett besked.
 
 ### val agare: {{val_agare}}
+detalj: Tar en timme att sätta upp. Någon annan får ansvaret.
 om: {{id_lc}}_kvar = kvar och vet du {{id_lc}}_orsak
 tid: 60
 sätt: {{id_lc}}_beslut = agare
@@ -109,6 +116,7 @@ logg: Du lät någon på plats äga förbättringen, med ett datum för uppfölj
 nästa: {{id}}.slut
 
 ### val agare_ovetande: {{val_agare}}
+detalj: Tar en timme att sätta upp. Någon annan får ansvaret.
 om: {{id_lc}}_kvar = kvar och inte vet du {{id_lc}}_orsak
 tid: 60
 sätt: {{id_lc}}_beslut = agare
@@ -117,6 +125,7 @@ logg: Du lät någon på plats äga förbättringen, med ett datum för uppfölj
 nästa: {{id}}.slut
 
 ### val agare_borta: {{val_agare}}
+detalj: Tar en timme att sätta upp. Någon annan får ansvaret.
 om: {{id_lc}}_kvar = borta
 tid: 60
 sätt: {{id_lc}}_beslut = agare
@@ -125,6 +134,7 @@ logg: Du lät någon på plats äga förbättringen, med ett datum för uppfölj
 nästa: {{id}}.slut
 
 ### val avveckla: {{val_avveckla}}
+detalj: Ärligt om läget. Någon kan tycka att ni ger upp.
 om: {{id_lc}}_kvar = borta och vet du {{id_lc}}_orsak
 tid: 30
 sätt: {{id_lc}}_beslut = avveckla
@@ -133,6 +143,7 @@ logg: Du avvecklade förbättringen och bestämde när ni kollar att problemet i
 nästa: {{id}}.slut
 
 ### val avveckla_ovetande: {{val_avveckla}}
+detalj: Ärligt om läget. Någon kan tycka att ni ger upp.
 om: {{id_lc}}_kvar = borta och inte vet du {{id_lc}}_orsak
 tid: 30
 sätt: {{id_lc}}_beslut = avveckla
@@ -141,6 +152,7 @@ logg: Du avvecklade förbättringen och bestämde när ni kollar att problemet i
 nästa: {{id}}.slut
 
 ### val avveckla_kvar: {{val_avveckla}}
+detalj: Ärligt om läget. Någon kan tycka att ni ger upp.
 om: {{id_lc}}_kvar = kvar
 tid: 30
 sätt: {{id_lc}}_beslut = avveckla
@@ -149,6 +161,7 @@ logg: Du avvecklade förbättringen och bestämde när ni kollar att problemet i
 nästa: {{id}}.slut
 
 ### val sjalv: {{val_sjalv}}
+detalj: Du vet att det blir gjort. Det blir ditt, varje vecka.
 tid: 20
 sätt: {{id_lc}}_beslut = sjalv
 bedöm: F4.H3 delvis: Det finns någon som håller i det, men det är du, och du finns inte där det görs.

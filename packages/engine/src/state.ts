@@ -547,6 +547,7 @@ function applyOutcome(
   out: Outcome,
   reflection: string | undefined,
   sakerhet?: number,
+  valId?: string,
 ): void {
   const scene = sceneOf(course, s.scene);
   const basis = [...(s.known[PLAYER] ?? [])];
@@ -567,7 +568,16 @@ function applyOutcome(
       ...(sakerhet === undefined ? {} : { sakerhet }),
     });
   }
-  if (out.log) s.log.push({ seq: s.seq, clock: s.clock, scene: scene.id, kind: "val", text: out.log, basis });
+  if (out.log)
+    s.log.push({
+      seq: s.seq,
+      clock: s.clock,
+      scene: scene.id,
+      kind: "val",
+      text: out.log,
+      basis,
+      ...(valId ? { val: valId } : {}),
+    });
   if (reflection && reflection.trim()) s.flags[`reflektion:${scene.id}`] = reflection.trim().slice(0, 2000);
   for (const e of out.effects ?? []) applyEffect(course, s, e);
   // Ett fall är klart när spelaren går från det till knutpunkten, utan att ha lämnat det för nu.
@@ -702,7 +712,7 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
     ev.kind === "choose" && typeof ev.sakerhet === "number" && ev.sakerhet >= 0 && ev.sakerhet <= 100
       ? Math.round(ev.sakerhet)
       : undefined;
-  applyOutcome(course, s, out, ev.kind === "choose" ? ev.reflection : undefined, sakerhet);
+  applyOutcome(course, s, out, ev.kind === "choose" ? ev.reflection : undefined, sakerhet, ev.choice);
   s.seq += 1;
   return { state: s, stack: [...game.stack, before] };
 }

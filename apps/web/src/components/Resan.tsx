@@ -7,7 +7,7 @@ import { Spegel } from "./Spegel.tsx";
 import { KategoriStaplar } from "./Utveckling.tsx";
 import { Fardigheter } from "./Panels.tsx";
 import { ExperimentKort } from "./Experiment.tsx";
-import { EvidensLiten, posterFor } from "./Evidens.tsx";
+import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
 import { oppnaLabb } from "./Labb.tsx";
 
 export type ResanFlik = "utveckling" | "aterblick" | "allaval";

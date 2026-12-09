@@ -353,6 +353,7 @@ export const fall_tom_lista_kvarnbacka: FallFil = {
         {
           id: "ingen",
           label: "Bestäm inget mer. Det får visa sig.",
+          detail: "Ni har gjort mycket redan. Det får visa sig om det håller.",
           resolve: () => ({
             observe: [
               {

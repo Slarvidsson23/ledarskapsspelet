@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import type { Game, Level, Observation } from "@ledarskapsspelet/engine";
 import { course, vardagsfraga } from "@ledarskapsspelet/content";
-import { EvidensLiten, posterFor } from "./Evidens.tsx";
+import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
 
 const SERIE = ["#257de0", "#f47230", "#00b894", "#f2a600"];
 const NIVA: Record<Level, string> = { visat: "Visat", delvis: "Delvis", ej: "Inte visat" };

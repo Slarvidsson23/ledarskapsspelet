@@ -156,6 +156,7 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Ida och två till som rapporterar varför de skriver oftare nu",
+          detail: "Tar en halvtimme och tre samtal.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -175,6 +176,7 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
         {
           id: "skicka",
           label: "Skicka ut en enkät till alla om rapporteringen",
+          detail: "Alla får säga något. Svaren kommer om en vecka.",
           minutes: 20,
           resolve: () => ({
             minutes: 20,
@@ -193,6 +195,7 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
         {
           id: "chef",
           label: "Låt Yvonne bestämma, hon har mandatet",
+          detail: "Hon har mandatet och vill ha det klart.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -232,6 +235,7 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
           id: "behall",
           label:
             "Föreslå att rapporteringen behålls, att nattpersonalen får en sammanfattning varje månad och att ni jämför med läkarbesöken igen i februari",
+          detail: "Mer arbete varje månad, för dig och för dem som rapporterar.",
           minutes: 30,
           when: (c) => c.knows("du", "v20_matt"),
           resolve: () => ({
@@ -253,6 +257,7 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
           id: "behall_ovetande",
           label:
             "Föreslå att rapporteringen behålls, att nattpersonalen får en sammanfattning varje månad och att ni jämför med läkarbesöken igen i februari",
+          detail: "Mer arbete varje månad, för dig och för dem som rapporterar.",
           minutes: 30,
           when: (c) => !c.knows("du", "v20_matt"),
           resolve: () => ({
@@ -274,6 +279,7 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
           id: "skarp",
           label:
             "Föreslå tillsyn var femtonde minut för alla med fallrisk, och att varje avvikelse ska skrivas om av sjuksköterskan",
+          detail: "Visar att ni tar det på allvar.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -293,6 +299,7 @@ export const fall_avvikelserna_boendet_variant_md: FallFil = {
         {
           id: "minska",
           label: "Föreslå att bara fall som kräver läkare ska rapporteras",
+          detail: "Färre rapporter och mindre jobb för alla.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,

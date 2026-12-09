@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { summarize, view, type EventInput, type Game, type Offer } from "@ledarskapsspelet/engine";
 import { course, vardagsfraga } from "@ledarskapsspelet/content";
 import { nivaer } from "@ledarskapsspelet/ramverk";
-import { EvidensLiten, posterFor } from "./Evidens.tsx";
+import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
 import { ArenaEmblem } from "./Bild.tsx";
 
 export const TYP: Record<Offer["kind"] | "sidouppdrag", string> = {

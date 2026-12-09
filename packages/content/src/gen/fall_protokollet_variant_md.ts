@@ -66,6 +66,7 @@ export const fall_protokollet_variant_md: FallFil = {
           id: "namnge",
           label:
             "”Jag lovade dig besked i fredags om din punkt, och jag hörde inte av mig. Det var fel av mig.”",
+          detail: "Obekvämt. Inga förmildrande omständigheter.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v13_lofte" },
@@ -92,6 +93,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "miss",
           label: "”Det blev rörigt med dagordningen i fredags.”",
+          detail: "Ett erkännande utan att älta.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v13_lofte" }],
             observe: [
@@ -109,6 +111,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "forklara",
           label: "”Jag satt i budgetmöten hela fredagen. Det var inte så att jag glömde dig.”",
+          detail: "Skälen är sanna, och hon borde få höra dem.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v13_lofte" },
@@ -132,6 +135,24 @@ export const fall_protokollet_variant_md: FallFil = {
             log: "Du förklarade varför du inte hann.",
           }),
         },
+        {
+          id: "gottgor",
+          label: "Börja med att erbjuda något som gör det bättre nu",
+          detail: "Konkret, och visar att du menar allvar.",
+          resolve: () => ({
+            effects: [{ t: "learn", who: ["du"], fact: "v13_lofte" }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "ej",
+                why: "Erbjudandet kan vara generöst, men det kommer före det du lovade och inte höll. Siri får ta ställning till ett förslag innan någon har sagt vad som hände.",
+              },
+            ],
+            next: "V13.lyssna",
+            log: "Du började med att erbjuda något som kunde göra det bättre.",
+          }),
+        },
       ],
     },
     {
@@ -148,6 +169,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad väntan ledde till för henne, och vänta på svaret",
+          detail: "Hon kan bli arg. Det tar den tid det tar.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -167,6 +189,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "lova",
           label: "Säg att det inte ska hända igen",
+          detail: "Det hon vill höra, och det går fort.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -185,6 +208,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår att väntan ställde till det, och fråga om det stämmer",
+          detail: "Visar att du förstår, utan att hon måste förklara.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -224,6 +248,7 @@ export const fall_protokollet_variant_md: FallFil = {
           id: "fast_tid",
           label:
             "Föreslå att du skickar ett besked till Siri varje onsdag före ett möte, även när dagordningen inte är klar",
+          detail: "Förutsägbart, även dagar när inget är klart.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -235,6 +260,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "direkt",
           label: "Föreslå att Siri får fråga sekreteraren Lotta direkt, och att du säger till Lotta i dag",
+          detail: "Hon slipper gå via dig. Du släpper kontrollen.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -269,6 +295,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "hall_fast_ovetande",
           label: "Skicka Siri ett kort besked nu: ”Dagordningen är inte klar. Din punkt står kvar.”",
+          detail: "Några minuter mitt i allt annat.",
           minutes: 3,
           when: (c) => c.flag("v13_forslag") === "fast_tid" && !c.knows("du", "v13_behov"),
           resolve: () => ({
@@ -292,6 +319,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "hall_fast",
           label: "Skicka Siri ett kort besked nu: ”Dagordningen är inte klar. Din punkt står kvar.”",
+          detail: "Några minuter mitt i allt annat.",
           minutes: 3,
           when: (c) => c.flag("v13_forslag") === "fast_tid" && c.knows("du", "v13_behov"),
           resolve: () => ({
@@ -312,6 +340,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "hall_direkt",
           label: "Svara Lotta nu: ”Ja, svara henne direkt, nu och framöver.”",
+          detail: "Några minuter, och sedan klarar hon sig utan dig.",
           minutes: 5,
           when: (c) => c.flag("v13_forslag") === "direkt",
           resolve: () => ({
@@ -340,6 +369,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "senare",
           label: "Vänta tills du har ett riktigt svar att ge",
+          detail: "Då har du något riktigt att säga.",
           resolve: () => ({
             effects: [{ t: "trust", who: "siri", d: -1, why: "Det andra löftet hölls inte heller." }],
             observe: [

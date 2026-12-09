@@ -88,6 +88,7 @@ export const fall_remissvaret_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Hedda hur hon vill att det förs fram",
+          detail: "Två minuter av tiden ni har.",
           minutes: 2,
           when: (c) => !c.is("v18_fragad"),
           resolve: () => ({
@@ -104,6 +105,7 @@ export const fall_remissvaret_variant_md: FallFil = {
           id: "tillsammans",
           label:
             "Gå till Kerstin med Hedda: Hedda visar siffrorna, du säger att ni inte vet var felet sitter och ber Kerstin pausa ärendet tills det är kontrollerat",
+          detail: "Tar en kvart, och hon får stå där när det sägs.",
           minutes: 15,
           when: (c) => c.is("v18_fragad"),
           resolve: () => ({
@@ -147,6 +149,7 @@ export const fall_remissvaret_variant_md: FallFil = {
           id: "tillsammans_ofragad",
           label:
             "Gå till Kerstin med Hedda: Hedda visar siffrorna, du säger att ni inte vet var felet sitter och ber Kerstin pausa ärendet tills det är kontrollerat",
+          detail: "Tar en kvart, och hon får stå där när det sägs.",
           minutes: 15,
           when: (c) => !c.is("v18_fragad"),
           resolve: () => ({
@@ -184,6 +187,7 @@ export const fall_remissvaret_variant_md: FallFil = {
           id: "utan",
           label:
             "Mejla Kerstin själv: ”Utredningsgruppen har sett att remissvaret säger 340 hushåll men bilagan 34. Vi vet inte var felet sitter. Kan ärendet vänta tills vi kontrollerat?”",
+          detail: "Snabbare. Du tar samtalet själv.",
           minutes: 10,
           when: (c) => c.is("v18_fragad"),
           resolve: () => ({
@@ -222,6 +226,7 @@ export const fall_remissvaret_variant_md: FallFil = {
           id: "utan_ofragad",
           label:
             "Mejla Kerstin själv: ”Utredningsgruppen har sett att remissvaret säger 340 hushåll men bilagan 34. Vi vet inte var felet sitter. Kan ärendet vänta tills vi kontrollerat?”",
+          detail: "Snabbare. Du tar samtalet själv.",
           minutes: 10,
           when: (c) => !c.is("v18_fragad"),
           resolve: () => ({
@@ -258,6 +263,7 @@ export const fall_remissvaret_variant_md: FallFil = {
         {
           id: "skarpt",
           label: "Mejla Kerstin: ”Remissvaret är fel och måste dras tillbaka.”",
+          detail: "Kort och tydligt. Ingen kan missförstå.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -287,6 +293,7 @@ export const fall_remissvaret_variant_md: FallFil = {
         {
           id: "agare",
           label: "Mejla Jakob på kursen och be honom rätta",
+          detail: "Den som ändrade det kan ändra tillbaka. Ett meddelande tar en minut.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -318,6 +325,7 @@ export const fall_remissvaret_variant_md: FallFil = {
         {
           id: "vanta",
           label: "Ta upp det på gruppmötet på fredag",
+          detail: "Alla är på plats då, och du hinner förbereda dig.",
           resolve: () => ({
             effects: [{ t: "set", k: "v18_vag", v: "vanta" }],
             observe: [

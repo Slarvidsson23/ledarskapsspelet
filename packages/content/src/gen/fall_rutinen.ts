@@ -16,6 +16,8 @@ export const fall_rutinen: FallFil = {
       "Tre gånger det senaste halvåret kom en avvikelse fram först efter att något skickats. Varje gång hade någon sett den tidigare men väntat.",
     g1_samira: "Samira säger att hon hade sagt något tidigare om hon vetat att det var okej att vara osäker.",
     g1_kvall: "Kvällsskiftet är aldrig med på måndagsmötet.",
+    dok_kalender:
+      "Underlag: Din kalender, vecka 3 | Måndag 09.10 Lin: ett förslag till rutin för avvikelser, till fredag. ¶ Måndag 09.30 Måndagsmötet. ¶ Tisdag och torsdag: leveransplanen och två kundmöten. ¶ Onsdag 13.00 En halvtimme utan möten. ¶ Fredag 10.00 Lin har tio minuter för förslaget.",
   },
   characters: {
     nils: {
@@ -44,6 +46,7 @@ export const fall_rutinen: FallFil = {
       freshCase: true,
       cards: ["kalla_rutiner"],
       hint: "Hände det här bara en gång?",
+      onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "dok_kalender" }],
       body: (c) => [
         {
           who: "lin",

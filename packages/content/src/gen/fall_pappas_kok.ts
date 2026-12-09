@@ -89,6 +89,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "fraga",
           label: "Sätt dig vid köksbordet och fråga hur han har det, innan du säger något om spisen",
+          detail: "Tar tid, och spisen står där bredvid er.",
           minutes: 20,
           resolve: () => ({
             minutes: 20,
@@ -111,6 +112,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "direkt",
           label: "Säg rakt ut att det här inte går längre",
+          detail: "Ärligt. Han kan sluta lyssna.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -175,6 +177,7 @@ export const fall_pappas_kok: FallFil = {
           id: "fraga_pappa",
           label:
             "Ring pappa i kväll och fråga om du får berätta vad han sa, eller om han vill säga det själv. Skriv sedan till syskonen att visningen bör vänta till efter torsdagens möte.",
+          detail: "Ett samtal till i kväll. Visningen kan hinna bokas.",
           minutes: 15,
           when: (c) => c.knows("du", "h1_pappa_vill"),
           resolve: () => ({
@@ -218,6 +221,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "beratta",
           label: "Skriv i chatten: ”Pappa vill inte flytta, han sa det till mig. Avboka visningen.”",
+          detail: "Två minuter, och visningen avbokas. Pappa vet inte att du berättade.",
           minutes: 2,
           when: (c) => c.knows("du", "h1_pappa_vill"),
           resolve: () => ({
@@ -267,6 +271,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "vanta_visning",
           label: "Skriv: ”Kan visningen vänta? Vi borde fråga pappa först, och vi ses ju på torsdag.”",
+          detail: "Snabbt, och ingen avbokas förrän ni vet.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -302,6 +307,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "ring_forst",
           label: "Ring pappa innan du säger något till syskonen, och fråga vad han själv vill",
+          detail: "Syskonen får vänta på svar medan du ringer.",
           minutes: 15,
           when: (c) => !c.knows("du", "h1_pappa_vill"),
           resolve: () => ({
@@ -340,6 +346,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "torsdag",
           label: "Låt det vara till torsdag. Då ses alla ändå.",
+          detail: "Ni ses ändå, och det är lättare att prata då.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "h1_boende" },
@@ -396,6 +403,7 @@ export const fall_pappas_kok: FallFil = {
           id: "namnge",
           label:
             "”Förra veckan skrev jag att du alltid överdriver. Det var orättvist, och du hade rätt om spisen.”",
+          detail: "Det du skrev står kvar i chatten. Nu säger du det högt.",
           resolve: () => ({
             effects: [
               {
@@ -422,6 +430,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "menade",
           label: "”Jag menade inget illa med det där i chatten.”",
+          detail: "Sant. Du var trött och arg, inte elak.",
           resolve: () => ({
             observe: [
               {
@@ -438,6 +447,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "stress",
           label: "”Vi har ju alla varit stressade.”",
+          detail: "Sant för er alla, och det lättar trycket.",
           resolve: () => ({
             effects: [
               {
@@ -477,6 +487,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "fraga",
           label: "Fråga hur hon själv har det, och låt henne prata klart",
+          detail: "Femton minuter av lunchen, och hon kan ha mycket att säga.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -499,6 +510,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "planen",
           label: "Gå direkt till vad ni ska säga på torsdag",
+          detail: "Torsdag är snart. Det behövs en plan.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -517,6 +529,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "avlasta",
           label: "Erbjud dig att ta kvällarna hos pappa resten av veckan",
+          detail: "Konkret hjälp. Det tar dina kvällar resten av veckan.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -552,6 +565,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "tva_kvallar",
           label: "Säg att du tar onsdag och fredag kväll hos pappa den här veckan",
+          detail: "Två kvällar den här veckan. Du har redan mycket.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -563,6 +577,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "motet_vet",
           label: "Säg att ni får fördela kvällarna på mötet på torsdag",
+          detail: "Rättvist, alla fyra syskon får säga sitt.",
           when: (c) => c.knows("du", "h1_anna_trott"),
           resolve: () => ({
             observe: [
@@ -580,6 +595,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "motet",
           label: "Säg att ni får fördela kvällarna på mötet på torsdag",
+          detail: "Rättvist, alla fyra syskon får säga sitt.",
           when: (c) => !c.knows("du", "h1_anna_trott"),
           resolve: () => ({
             observe: [
@@ -679,6 +695,7 @@ export const fall_pappas_kok: FallFil = {
           id: "pappa_forst",
           label:
             "Säg ingenting förrän pappa har pratat klart. Säg sedan vad du oroar dig för, som din oro och inte som ett beslut.",
+          detail: "Långsamt, och det kan sluta utan ett beslut.",
           minutes: 45,
           resolve: () => ({
             minutes: 45,
@@ -694,6 +711,7 @@ export const fall_pappas_kok: FallFil = {
           id: "plan",
           label:
             "Lägg fram planen ni syskon har kommit fram till: spisvakt, hemtjänst på kvällen och en provperiod",
+          detail: "Ni har en plan, och tiden på mötet räcker till den.",
           minutes: 45,
           resolve: () => ({
             minutes: 45,
@@ -705,6 +723,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "handlaggaren",
           label: "Låt handläggaren leda helt. Det är hennes jobb.",
+          detail: "Hon kan det här. Det är svårt att vara både son och part.",
           minutes: 45,
           resolve: () => ({
             minutes: 45,
@@ -752,6 +771,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "aka",
           label: "Åk till pappa som du lovade",
+          detail: "Två timmar. Det har varit en lång vecka.",
           minutes: 120,
           when: (c) => c.is("h1_lofte"),
           resolve: () => ({
@@ -781,6 +801,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "skriv",
           label: "Skriv till Anna att du inte hinner i kväll",
+          detail: "Ärligt om att du inte orkar. Anna får ta det.",
           when: (c) => c.is("h1_lofte"),
           resolve: () => ({
             effects: [{ t: "trust", who: "anna", d: -1, why: "Hon hade räknat med kvällen." }],
@@ -799,6 +820,7 @@ export const fall_pappas_kok: FallFil = {
         {
           id: "vila",
           label: "Stanna hemma",
+          detail: "Du behöver vila.",
           when: (c) => !c.is("h1_lofte"),
           resolve: () => ({ next: "H1.slut", log: "Du stannade hemma." }),
         },

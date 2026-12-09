@@ -345,6 +345,8 @@ export interface LogEntry {
   kind: "val" | "folj" | "lofte";
   /** Det spelaren visste vid valet. Bara för kind "val". */
   basis?: string[];
+  /** Valets id, för vägkartan. Bara för kind "val". Saknas i äldre omgångar. */
+  val?: string;
   /** Försöket gjordes om och ersattes. Syns i historiken, men inte som en del av berättelsen. */
   ersatt?: boolean;
 }

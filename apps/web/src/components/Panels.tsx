@@ -18,7 +18,7 @@ import { useState } from "react";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
 import { course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
-import { EvidensLiten, posterFor } from "./Evidens.tsx";
+import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
   visat: "Visat",
@@ -33,11 +33,30 @@ const CASE_NAME: Record<string, string> = Object.fromEntries(
 const arenaOf = (caseId: string) => course.arenas?.[course.cases?.[caseId]?.arena ?? ""];
 const RELATION = { anstrangd: "Ansträngd", stabil: "Stabil", stark: "Stark" };
 
+/** Ett underlag är en fakta som börjar med ”Underlag:”, med titel, lodstreck och innehåll. ¶ ger ny rad. */
+export function lasUnderlag(text: string): { titel: string; rader: string[] } {
+  const [titel, ...rest] = text.replace(/^Underlag:\s*/, "").split("|");
+  return {
+    titel: titel!.trim(),
+    rader: rest
+      .join("|")
+      .split("¶")
+      .map((x) => x.trim())
+      .filter(Boolean),
+  };
+}
+
+/** I återblicken räcker underlagets titel. */
+export const kortUnderlag = (text: string) =>
+  text.startsWith("Underlag:") ? `Underlag: ${lasUnderlag(text).titel}` : text;
+
 export function Sidebar({ game }: { game: Game }) {
   const v = view(course, game);
   // Bara det aktuella fallets kunskap. Tidigare fall finns i återblicken.
   const known = knownBy(course, game, "du", v.caseId);
-  const vet = known.filter((k) => !/^(lofte|hallet|brutet):/.test(k));
+  const alla = known.filter((k) => !/^(lofte|hallet|brutet):/.test(k));
+  const underlag = alla.filter((k) => k.startsWith("Underlag:")).map(lasUnderlag);
+  const vet = alla.filter((k) => !k.startsWith("Underlag:"));
   return (
     <aside className="side" aria-label="Läget">
       <section className="du-vet" aria-labelledby="du-vet-titel">
@@ -52,6 +71,21 @@ export function Sidebar({ game }: { game: Game }) {
           <p className="small">Inget mer än det som står i texten. Det du får veta samlas här.</p>
         )}
       </section>
+      {underlag.length > 0 && (
+        <section className="underlag" aria-labelledby="underlag-titel">
+          <h3 id="underlag-titel">Underlag</h3>
+          {underlag.map((u) => (
+            <details key={u.titel} className="dokument">
+              <summary>{u.titel}</summary>
+              <div className="dokument-text">
+                {u.rader.map((r, i) => (
+                  <p key={i}>{r}</p>
+                ))}
+              </div>
+            </details>
+          ))}
+        </section>
+      )}
       {v.promises.length > 0 && (
         <section className="du-lovat" aria-labelledby="lovat-titel">
           <h3 id="lovat-titel">Dina åtaganden</h3>
@@ -149,7 +183,7 @@ export function Retro({
                         <summary>Det här visste du</summary>
                         <ul>
                           {e.knew.map((k) => (
-                            <li key={k}>{k}</li>
+                            <li key={k}>{kortUnderlag(k)}</li>
                           ))}
                         </ul>
                       </details>

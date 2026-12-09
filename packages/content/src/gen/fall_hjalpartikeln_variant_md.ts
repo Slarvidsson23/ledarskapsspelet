@@ -90,6 +90,7 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Amira hur hon vill att det förs fram",
+          detail: "Två minuter av tiden ni har.",
           minutes: 2,
           when: (c) => !c.is("v2_fragad"),
           resolve: () => ({
@@ -106,6 +107,7 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
           id: "grupp",
           label:
             "Skriv till Hanna i dag: ”Artikeln i morgondagens nyhetsbrev får kunder att radera sina rapporter. Vi vet inte än om det gäller alla konton. Kan den plockas ut tills vi kollat? Supportteamet har sett det.”",
+          detail: "Skyddar henne. Hon får inget erkännande nu.",
           minutes: 10,
           when: (c) => c.is("v2_fragad"),
           resolve: () => ({
@@ -143,6 +145,7 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
           id: "grupp_ofragad",
           label:
             "Skriv till Hanna i dag: ”Artikeln i morgondagens nyhetsbrev får kunder att radera sina rapporter. Vi vet inte än om det gäller alla konton. Kan den plockas ut tills vi kollat? Supportteamet har sett det.”",
+          detail: "Skyddar henne. Hon får inget erkännande nu.",
           minutes: 10,
           when: (c) => !c.is("v2_fragad"),
           resolve: () => ({
@@ -180,6 +183,7 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
           id: "namn",
           label:
             "Skriv till Hanna i dag: ”Amira har hittat ett fel i Lisas artikel. Kunder kan radera sina rapporter. Kan ni vänta?”",
+          detail: "Ger henne äran. Hennes namn står i meddelandet.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -214,6 +218,7 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
         {
           id: "vagt",
           label: "Skriv till Hanna: ”Något i artikeln verkar fel. Kan du kolla?”",
+          detail: "Kort, och ingen hamnar i skottlinjen.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -240,6 +245,7 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
         {
           id: "agare",
           label: "Skriv till Lisa på semestern och be henne rätta artikeln",
+          detail: "Den som skrev det kan rätta det bäst.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -266,6 +272,7 @@ export const fall_hjalpartikeln_variant_md: FallFil = {
         {
           id: "vanta",
           label: "Ta upp det på teammötet på måndag",
+          detail: "Fler är på plats då, och ni hinner titta mer.",
           resolve: () => ({
             effects: [{ t: "set", k: "v2_vag", v: "vanta" }],
             observe: [

@@ -49,6 +49,21 @@ Rader som börjar med `//` är kommentarer och syns inte i spelet.
 | `reflektion: …` | En fråga efter valet. Svaret sparas för bedömarna men poängsätts inte. |
 | `slut: ja` | Scenen saknar val. |
 | `perspektiv: jonna` | Scenen visas ur en annan persons ögon. Den får inte bedömas. |
+| `underlag: dok_lista, dok_mejl` | Dokument spelaren har framför sig när scenen börjar (se nedan). |
+
+## Underlag
+
+Ett underlag är ett dokument spelaren kan läsa när hon ska agera: ett mejl, en lista, ett schema, ett protokoll.
+Det skrivs som en fakta vars text börjar med `Underlag:`, sedan titeln, ett lodstreck och innehållet. `¶` ger ny
+rad.
+
+```
+## fakta
+dok_lista: Underlag: Listan för avvikelser | 3 okt: siffror dubbla i exporten (Samira) ¶ 17 okt: (tom)
+```
+
+Underlaget visas under ”Underlag” på högra sidan, och räknas som något spelaren vet när hon väljer. Det får
+inte innehålla något som scenens bedömning förutsätter att spelaren tagit reda på själv.
 
 ## Text i en scen
 
@@ -62,7 +77,7 @@ Rader som börjar med `//` är kommentarer och syns inte i spelet.
 | Rad | Betyder |
 | --- | --- |
 | `tid: 10` | Minuter valet tar. Visas för spelaren. |
-| `detalj: …` | Förklarande text under knappen. |
+| `detalj: …` | Text under knappen: vad valet ger och vad det kostar. Krävs för bedömda val. Se `docs/skrivguide.md`. |
 | `om: villkor` | Valet finns bara när villkoret gäller. |
 | `sätt: pratat` / `sätt: forslag = sjalv` | Sätter en flagga, med eller utan värde. |
 | `förtroende: samira +1` | Ändrar förtroendet. Under noll räknas relationen som ansträngd. |

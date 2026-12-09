@@ -73,6 +73,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "kolla",
           label: "Jämför närvaron vecka för vecka och fråga volontärerna och två föräldrar",
+          detail: "Tar en timme. Ingen har klagat.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -95,6 +96,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "lugnt",
           label: "Konstatera att ingen förälder har hört av sig",
+          detail: "Inga klagomål. Det finns annat som brinner.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -114,6 +116,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "paminn",
           label: "Skicka ut en påminnelse till föräldrarna om att läxhjälpen finns",
+          detail: "Snabbt och synligt för alla.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -148,6 +151,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Faisal varför det används mindre nu, och vänta på svaret",
+          detail: "Tar en kvart, och svaret kan vara obekvämt.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -167,6 +171,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "skarp",
           label: "Kräv att barnen anmäler sig i förväg, så att volontärerna vet vilka som kommer",
+          detail: "Tydligt. Ingen kan säga att de inte visste.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -185,6 +190,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "anta",
           label: "Utgå från att intresset har sjunkit och föreslå kortare tider",
+          detail: "Troligt, och snabbt att åtgärda.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -224,6 +230,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
           id: "agare",
           label:
             "Flytta läxhjälpen till 15.45–17.30, låt Faisal äga den med en återkoppling till styrelsen varje månad",
+          detail: "Tar en timme att sätta upp. Någon annan får ansvaret.",
           minutes: 60,
           when: (c) => c.flag("v24_kvar") === "kvar" && c.knows("du", "v24_orsak"),
           resolve: () => ({
@@ -245,6 +252,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
           id: "agare_ovetande",
           label:
             "Flytta läxhjälpen till 15.45–17.30, låt Faisal äga den med en återkoppling till styrelsen varje månad",
+          detail: "Tar en timme att sätta upp. Någon annan får ansvaret.",
           minutes: 60,
           when: (c) => c.flag("v24_kvar") === "kvar" && !c.knows("du", "v24_orsak"),
           resolve: () => ({
@@ -266,6 +274,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
           id: "agare_borta",
           label:
             "Flytta läxhjälpen till 15.45–17.30, låt Faisal äga den med en återkoppling till styrelsen varje månad",
+          detail: "Tar en timme att sätta upp. Någon annan får ansvaret.",
           minutes: 60,
           when: (c) => c.flag("v24_kvar") === "borta",
           resolve: () => ({
@@ -286,6 +295,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "avveckla",
           label: "Lägg ner läxhjälpen formellt, berätta det för föräldrarna och se över behovet igen i vår",
+          detail: "Ärligt om läget. Någon kan tycka att ni ger upp.",
           minutes: 30,
           when: (c) => c.flag("v24_kvar") === "borta" && c.knows("du", "v24_orsak"),
           resolve: () => ({
@@ -306,6 +316,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "avveckla_ovetande",
           label: "Lägg ner läxhjälpen formellt, berätta det för föräldrarna och se över behovet igen i vår",
+          detail: "Ärligt om läget. Någon kan tycka att ni ger upp.",
           minutes: 30,
           when: (c) => c.flag("v24_kvar") === "borta" && !c.knows("du", "v24_orsak"),
           resolve: () => ({
@@ -326,6 +337,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "avveckla_kvar",
           label: "Lägg ner läxhjälpen formellt, berätta det för föräldrarna och se över behovet igen i vår",
+          detail: "Ärligt om läget. Någon kan tycka att ni ger upp.",
           minutes: 30,
           when: (c) => c.flag("v24_kvar") === "kvar",
           resolve: () => ({
@@ -346,6 +358,7 @@ export const fall_laxhjalpen_variant_md: FallFil = {
         {
           id: "sjalv",
           label: "Ta själv ansvar för läxhjälpen och gå dit varje tisdag",
+          detail: "Du vet att det blir gjort. Det blir ditt, varje vecka.",
           minutes: 20,
           resolve: () => ({
             minutes: 20,

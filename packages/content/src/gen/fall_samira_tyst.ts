@@ -54,6 +54,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "prata",
           label: "Be om tio minuter på tu man hand",
+          detail: "Tio minuter i en vecka som redan är full. Hon kan uppfatta det som allvarligt.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -65,6 +66,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "chatt",
           label: "Skriv i chatten: ”Allt bra? Du var tyst i dag.”",
+          detail: "Två minuter och lågmält. Hon kan svara när hon vill.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -79,6 +81,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "vanta",
           label: "Låt det vara. Det brukar gå över.",
+          detail: "Det brukar gå över, och hon har inte sagt något.",
           resolve: () => ({ next: "SQ1.slut", log: "Du lät det vara." }),
         },
       ],
@@ -99,6 +102,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "prata",
           label: "Gå bort till henne och be om tio minuter ändå",
+          detail: "Hon har sagt att allt är bra. Du går dit ändå.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -109,6 +113,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "lat",
           label: "Ta svaret för vad det är",
+          detail: "Hon har svarat. Du respekterar det.",
           resolve: () => ({ next: "SQ1.slut", log: "Du tog svaret för vad det var." }),
         },
       ],
@@ -130,6 +135,7 @@ export const fall_samira_tyst: FallFil = {
           id: "namnge",
           label:
             "”I torsdags lät jag Erik ta upp ditt fynd inför alla innan du hunnit kontrollera det. Det borde jag ha stoppat.”",
+          detail: "Obekvämt. Du säger vad du själv lät hända.",
           resolve: () => ({
             effects: [
               { t: "set", k: "sq1_namngav", v: true },
@@ -150,6 +156,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "ledsen",
           label: "”Jag är ledsen om torsdagen blev jobbig för dig.”",
+          detail: "Varmt, och du slipper gå in på detaljerna.",
           resolve: () => ({
             observe: [
               {
@@ -166,6 +173,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "erik",
           label: "”Erik borde inte ha tagit upp det där inför alla.”",
+          detail: "Sant. Det var Erik som sa det.",
           resolve: () => ({
             effects: [{ t: "trust", who: "samira", d: -1 }],
             observe: [
@@ -195,6 +203,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad torsdagen har betytt för henne sedan dess, och vänta på svaret",
+          detail: "Tio minuter, och du kan få höra något du inte vill.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -218,6 +227,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "forklara",
           label: "Förklara hur pressad du var i torsdags, så att hon förstår",
+          detail: "Hon får veta att det inte var personligt.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -236,6 +246,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår om hon känt sig utpekad, och fråga om det stämmer",
+          detail: "Visar att du har förstått, utan att hon måste säga det själv.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -282,6 +293,7 @@ export const fall_samira_tyst: FallFil = {
           id: "sjalv",
           label:
             "Föreslå att hon tar upp nästa avvikelse själv på måndagsmötet, och att ni går igenom den en kvart innan",
+          detail: "Hon får synas med det hon ser. Det kräver en kvart varje gång.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -297,6 +309,7 @@ export const fall_samira_tyst: FallFil = {
           id: "via_dig",
           label:
             "Föreslå att hon skickar avvikelser till dig först, så tar du upp dem och säger att de är hennes",
+          detail: "Tryggt för henne. Allt går genom dig.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -311,6 +324,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "inget",
           label: "”Säg till om det är något, så löser vi det.”",
+          detail: "Öppet och utan krav på henne.",
           resolve: () => ({
             observe: [
               {
@@ -361,6 +375,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "hall",
           label: "Svara att det blir som ni sa, och boka kvarten på måndag nu",
+          detail: "Tre minuter nu, mitt i offerten.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -383,6 +398,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "senare",
           label: "Svara ”Bra! Vi tar det när det lugnat sig.”",
+          detail: "Offerten brinner. Hon förstår.",
           resolve: () => ({
             effects: [{ t: "trust", who: "samira", d: -1 }],
             observe: [
@@ -400,6 +416,7 @@ export const fall_samira_tyst: FallFil = {
         {
           id: "kvall",
           label: "Svara att du läser underlaget i kväll efter offerten och återkommer i morgon",
+          detail: "Du hinner läsa ordentligt. Kvällen är redan full.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,

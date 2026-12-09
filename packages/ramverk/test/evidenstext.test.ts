@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { evidensText, poster } from "../src/index.ts";
+import { poster } from "../src/index.ts";
+import { evidensText } from "../src/evidenstext/index.ts";
 
 describe("evidenstexterna", () => {
   it("finns för varje post, och bara för poster som finns", () => {

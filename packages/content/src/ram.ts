@@ -106,6 +106,13 @@ export const characters: Record<string, Character> = {
 /** Fakta som kan bli kända. Texten visas i återblicken under ”Det här visste du”. */
 export const facts: Record<string, string> = {
   avvikelser: "Samira har sett två avvikelser i oktober som kan ändra rapportens slutsats.",
+  // Underlag: dokument spelaren har framför sig. Visas under ”Underlag” på högra sidan.
+  dok_rapport:
+    "Underlag: Rapporten till Hallbergs, utkast | Sammanfattning: transportkostnaderna minskade med åtta procent jämfört med förra kvartalet. ¶ September: 1 240 leveranser, 15 300 enheter, 31,20 kr per enhet. ¶ Oktober: 1 255 leveranser, 29 800 enheter, 16,40 kr per enhet. ¶ Godkänns av Lin Berg i dag 15.00. Skickas till kunden direkt efter godkännandet.",
+  dok_dagen:
+    "Underlag: Torsdagens hållpunkter | 14.45 Avstämning vid whiteboarden, fem minuter: Lin, Erik, Samira och du. ¶ 15.00 Lin godkänner rapporten till Hallbergs. ¶ Kunden har frågat efter rapporten två gånger den här veckan.",
+  dok_flikar:
+    "Underlag: Samiras två flikar | Rader i transportdatan per terminal, september och oktober: ¶ Norr 4 120 och 8 240. ¶ Syd 3 905 och 7 810. ¶ Väst 2 980 och 5 960. ¶ Öst 3 310 och 3 352. ¶ Antalet leveranser är nästan detsamma båda månaderna. Kostnaden per enhet går inte att förklara utan källtabellerna.",
   samira_vill_kolla: "Samira vill kontrollera underlaget innan hennes namn kommer upp.",
   lin_15: "Lin godkänner utskicket klockan 15.00.",
   erik_kalldata: "Erik har åtkomst till källdatan men kan inte stoppa utskicket.",

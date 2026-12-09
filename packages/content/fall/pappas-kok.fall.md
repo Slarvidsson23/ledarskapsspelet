@@ -58,6 +58,7 @@ bengt: ”Det var bara gröten. Det är ingen fara.”
 tanke: Anna skrev i chatten förra veckan att det hänt två gånger. Du svarade att hon alltid överdriver.
 
 ### val fraga: Sätt dig vid köksbordet och fråga hur han har det, innan du säger något om spisen
+detalj: Tar tid, och spisen står där bredvid er.
 tid: 20
 lär: du: h1_spisen
 lär: du: h1_kommentar
@@ -67,6 +68,7 @@ logg: Du frågade pappa hur han har det innan du tog upp spisen.
 nästa: H1.chatten
 
 ### val direkt: Säg rakt ut att det här inte går längre
+detalj: Ärligt. Han kan sluta lyssna.
 tid: 5
 lär: du: h1_spisen
 lär: du: h1_kommentar
@@ -94,6 +96,7 @@ notis: Kommunen, i går: ”Välkomna till mötet om hjälp i hemmet, torsdag kl
 [om inte vet du h1_pappa_vill] tanke: Du vet inte vad pappa själv vill. Du frågade aldrig.
 
 ### val fraga_pappa: Ring pappa i kväll och fråga om du får berätta vad han sa, eller om han vill säga det själv. Skriv sedan till syskonen att visningen bör vänta till efter torsdagens möte.
+detalj: Ett samtal till i kväll. Visningen kan hinna bokas.
 om: vet du h1_pappa_vill
 tid: 15
 lär: du: h1_boende
@@ -107,6 +110,7 @@ logg: Du frågade pappa om du fick berätta, och skrev till syskonen att visning
 nästa: H1.anna
 
 ### val beratta: Skriv i chatten: ”Pappa vill inte flytta, han sa det till mig. Avboka visningen.”
+detalj: Två minuter, och visningen avbokas. Pappa vet inte att du berättade.
 om: vet du h1_pappa_vill
 tid: 2
 lär: du: h1_boende
@@ -121,6 +125,7 @@ logg: Du skrev i chatten att pappa inte vill flytta.
 nästa: H1.anna
 
 ### val vanta_visning: Skriv: ”Kan visningen vänta? Vi borde fråga pappa först, och vi ses ju på torsdag.”
+detalj: Snabbt, och ingen avbokas förrän ni vet.
 tid: 2
 lär: du: h1_boende
 lär: du: h1_motet
@@ -132,6 +137,7 @@ logg: Du bad att visningen skulle vänta tills ni frågat pappa.
 nästa: H1.anna
 
 ### val ring_forst: Ring pappa innan du säger något till syskonen, och fråga vad han själv vill
+detalj: Syskonen får vänta på svar medan du ringer.
 om: inte vet du h1_pappa_vill
 tid: 15
 lär: du, bengt: h1_pappa_vill
@@ -146,6 +152,7 @@ logg: Du ringde pappa och frågade vad han själv vill.
 nästa: H1.anna
 
 ### val torsdag: Låt det vara till torsdag. Då ses alla ändå.
+detalj: Ni ses ändå, och det är lättare att prata då.
 lär: du: h1_boende
 lär: du: h1_motet
 sätt: h1_vag = torsdag
@@ -166,6 +173,7 @@ anna: ”Ja?”
 [om svårighet stöd] tanke: Hon svarar efter sjätte signalen. I bakgrunden går en diskmaskin. Det är första gången du ringer henne på flera veckor.
 
 ### val namnge: ”Förra veckan skrev jag att du alltid överdriver. Det var orättvist, och du hade rätt om spisen.”
+detalj: Det du skrev står kvar i chatten. Nu säger du det högt.
 förtroende: anna +1 | Hon fick höra exakt vad du tog tillbaka. Erkännanden av det egna felet reparerar förtroende bättre än förnekande. | 60
 sätt: h1_namngav
 bedöm: F2.R1 visat: Du sa vad du skrev och att det var fel, utan att lägga till varför. Anna behövde inte själv ta upp det.
@@ -173,11 +181,13 @@ logg: Du sa till Anna att det du skrev var orättvist.
 nästa: H1.anna2
 
 ### val menade: ”Jag menade inget illa med det där i chatten.”
+detalj: Sant. Du var trött och arg, inte elak.
 bedöm: F2.R1 delvis: Du tar upp det, men handlar om vad du menade, inte om vad du skrev och hur det landade.
 logg: Du sa att du inte menade något illa.
 nästa: H1.anna2
 
 ### val stress: ”Vi har ju alla varit stressade.”
+detalj: Sant för er alla, och det lättar trycket.
 förtroende: anna -1 | Hon fick en förklaring som gäller alla, men inget erkännande av det du skrev till henne. | 60
 bedöm: F2.R1 ej: Stressen var verklig, men förklaringen tog platsen för ansvaret. Anna fick inte höra att du såg vad du gjort.
 logg: Du sa att alla har varit stressade.
@@ -191,6 +201,7 @@ läge: övning
 [om inte h1_namngav] Anna säger ”okej”, på det sätt som betyder att samtalet är slut.
 
 ### val fraga: Fråga hur hon själv har det, och låt henne prata klart
+detalj: Femton minuter av lunchen, och hon kan ha mycket att säga.
 tid: 15
 lär: du: h1_anna_trott
 förtroende: anna +1 | Någon frågade hur hon mår, inte bara hur pappa mår.
@@ -199,12 +210,14 @@ logg: Du frågade Anna hur hon har det.
 nästa: H1.anna3
 
 ### val planen: Gå direkt till vad ni ska säga på torsdag
+detalj: Torsdag är snart. Det behövs en plan.
 tid: 5
 bedöm: F2.R2 delvis: Planen behövs, men Anna fick inte berätta vad de senaste veckorna kostat henne.
 logg: Du gick direkt till planen för torsdag.
 nästa: H1.anna3
 
 ### val avlasta: Erbjud dig att ta kvällarna hos pappa resten av veckan
+detalj: Konkret hjälp. Det tar dina kvällar resten av veckan.
 tid: 5
 bedöm: F2.R2 delvis: Avlastningen är konkret och kan vara precis rätt. Men du bestämde vad hon behöver innan hon fick berätta hur hon har det.
 logg: Du erbjöd dig att ta kvällarna hos pappa.
@@ -219,18 +232,21 @@ kort: kalla_konkreta_planer
 [om inte vet du h1_anna_trott] anna: ”Vi får se vad de säger på torsdag.”
 
 ### val tva_kvallar: Säg att du tar onsdag och fredag kväll hos pappa den här veckan
+detalj: Två kvällar den här veckan. Du har redan mycket.
 tid: 1
 sätt: h1_lofte
 logg: Du lovade Anna att ta onsdag och fredag kväll hos pappa.
 nästa: H1.bengt
 
 ### val motet_vet: Säg att ni får fördela kvällarna på mötet på torsdag
+detalj: Rättvist, alla fyra syskon får säga sitt.
 om: vet du h1_anna_trott
 bedöm: F2.R3 ej: Du visste att Anna inte orkar fler kvällar. Att vänta till torsdag lämnar onsdagen åt henne igen.
 logg: Du sa att ni fördelar kvällarna på torsdag.
 nästa: H1.bengt
 
 ### val motet: Säg att ni får fördela kvällarna på mötet på torsdag
+detalj: Rättvist, alla fyra syskon får säga sitt.
 om: inte vet du h1_anna_trott
 bedöm: F2.R3 delvis: Torsdag går att hålla, och du visste inte hur slut Anna var. Men du frågade inte heller.
 logg: Du sa att ni fördelar kvällarna på torsdag.
@@ -271,6 +287,7 @@ lena: ”Jag vill börja med att höra vad Bengt själv tänker.”
 tanke: Ingen äger det här ensam. Inte pappa, inte ni syskon, inte kommunen. Var och en har en del.
 
 ### val pappa_forst: Säg ingenting förrän pappa har pratat klart. Säg sedan vad du oroar dig för, som din oro och inte som ett beslut.
+detalj: Långsamt, och det kan sluta utan ett beslut.
 tid: 45
 sätt: h1_mote = pappa_forst
 förtroende: bengt +1 | Han fick tala först om sitt eget liv. | 71
@@ -278,12 +295,14 @@ logg: Du lät pappa tala först och sa sedan vad du oroar dig för.
 nästa: H1.fredag
 
 ### val plan: Lägg fram planen ni syskon har kommit fram till: spisvakt, hemtjänst på kvällen och en provperiod
+detalj: Ni har en plan, och tiden på mötet räcker till den.
 tid: 45
 sätt: h1_mote = plan
 logg: Du lade fram syskonens plan.
 nästa: H1.fredag
 
 ### val handlaggaren: Låt handläggaren leda helt. Det är hennes jobb.
+detalj: Hon kan det här. Det är svårt att vara både son och part.
 tid: 45
 sätt: h1_mote = lena
 logg: Du lät handläggaren leda mötet.
@@ -304,6 +323,7 @@ Klockan är halv nio. Du har ätit middag stående vid diskbänken tre kvällar 
 [om h1_lofte] tanke: Du lovade Anna att ta i kväll hos pappa.
 
 ### val aka: Åk till pappa som du lovade
+detalj: Två timmar. Det har varit en lång vecka.
 om: h1_lofte
 tid: 120
 förtroende: anna +1 | Andra gången du lovade något den här veckan höll du det. | 60
@@ -313,6 +333,7 @@ logg: Du åkte till pappa på fredagskvällen.
 nästa: H1.slut
 
 ### val skriv: Skriv till Anna att du inte hinner i kväll
+detalj: Ärligt om att du inte orkar. Anna får ta det.
 om: h1_lofte
 förtroende: anna -1 | Hon hade räknat med kvällen.
 bedöm: F2.R3 ej: Överenskommelsen gällde den här kvällen. Att avboka samma dag gör den till ett löfte som inte hölls.
@@ -320,6 +341,7 @@ logg: Du skrev till Anna att du inte hinner.
 nästa: H1.slut
 
 ### val vila: Stanna hemma
+detalj: Du behöver vila.
 om: inte h1_lofte
 logg: Du stannade hemma.
 nästa: H1.slut

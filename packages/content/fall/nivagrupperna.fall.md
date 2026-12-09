@@ -60,6 +60,7 @@ notis: Jonna, 07.32: ”Har du sett listorna Henrik skickade till oss tränare? 
 Träningen börjar 10.00. Du är lagledare för flickor och pojkar födda 2014 i Kvarnbacka IF, på ideell basis.
 
 ### val bada: Svara båda kort: Mira att ni pratar på träningen, Jonna att ni tar det efteråt
+detalj: Fem minuter innan du ens har druckit kaffe. Båda vet att du sett det.
 tid: 5
 sätt: i1_svarat_mira
 sätt: i1_svarat_jonna
@@ -69,6 +70,7 @@ logg: Du svarade Mira och Jonna att ni pratar på träningen.
 nästa: I1.traning
 
 ### val jonna: Svara bara Jonna: ”Bra sett. Vi tar det efter träningen.”
+detalj: Jonna får svar direkt. Mira får vänta lite till.
 tid: 2
 sätt: i1_svarat_jonna
 lär: du: i1_lofte_mira
@@ -77,6 +79,7 @@ logg: Du svarade Jonna men inte Mira.
 nästa: I1.traning
 
 ### val vanta: Lägg undan telefonen tills du är mer vaken
+detalj: Du svarar bättre om en timme. Telefonen fortsätter plinga.
 lär: du: i1_lofte_mira
 lär: du: i1_listorna
 logg: Du lade undan telefonen.
@@ -96,6 +99,7 @@ Mira står vid staketet med armarna i kors.
 tanke: Alva brukar vara först på plan.
 
 ### val fraga: Gå fram till Alva i pausen, när ingen annan är nära, och fråga hur hon har det
+detalj: Hon kan vilja vara ifred, och de andra ser att du går dit.
 tid: 5
 lär: du: i1_alva_hort
 sätt: i1_alva_fragad
@@ -103,10 +107,12 @@ logg: Du frågade Alva i pausen hur hon har det.
 nästa: I1.alva
 
 ### val lat: Låt henne vara. Hon är nog bara trött i dag.
+detalj: Hon slipper uppmärksamheten. Du vet inte varför hon står där.
 logg: Du lät Alva vara.
 nästa: I1.mira
 
 ### val skarp: Ropa att alla ska vara med på uppvärmningen nu, Alva också
+detalj: Träningen kommer igång, och ingen får särbehandling.
 sätt: i1_alva_skarp
 följd: Alva reser sig utan att titta upp och springer sist i ledet resten av passet.
 logg: Du ropade att Alva skulle vara med på uppvärmningen.
@@ -139,6 +145,7 @@ Barnen plockar ihop konerna. Mira kommer fram.
 [om inte i1_svarat_mira] mira: ”Jag skrev till dig i morse.”
 
 ### val namnge: ”Jag lovade att ringa dig i fredags om cupen, och det gjorde jag inte. Det var fel av mig.”
+detalj: Inga ursäkter. Mira får det rakt.
 förtroende: mira +1
 sätt: i1_namngav
 bedöm: F2.R1 visat: Du sa vad du lovat och att du inte höll det, utan att lägga till varför. Mira behövde inte själv påpeka det.
@@ -146,11 +153,13 @@ logg: Du sa att du lovat att ringa och inte gjorde det.
 nästa: I1.mira2
 
 ### val forlat: ”Förlåt om du fick vänta.”
+detalj: En ursäkt, utan att göra det större än det är.
 bedöm: F2.R1 delvis: Ursäkten är vänlig men handlar om att Mira väntade, inte om att du lovade något och inte höll det.
 logg: Du bad om ursäkt för att Mira fick vänta.
 nästa: I1.mira2
 
 ### val vecka: ”Det har varit en helt galen vecka, du vet hur det är.”
+detalj: Sant. Mira har också barn och vet hur en vecka kan bli.
 förtroende: mira -1
 bedöm: F2.R1 ej: Det kan vara sant, men förklaringen kom i stället för ansvaret. Mira fick höra varför, inte att du såg vad du gjort.
 logg: Du sa att veckan varit galen.
@@ -164,6 +173,7 @@ läge: övning
 [om inte i1_namngav] Mira väntar på vad du ska säga sedan.
 
 ### val fraga: Fråga vad det har ställt till med att hon inte fick besked, och vänta på svaret
+detalj: Det kan ta en stund, och hon är fortfarande arg.
 tid: 5
 lär: du: i1_mira_chef
 förtroende: mira +1
@@ -172,12 +182,14 @@ logg: Du frågade vad det ställt till med.
 nästa: I1.mira3
 
 ### val svar: Gå direkt till svaret: Alva får vara med i cupen
+detalj: Hon får det hon kom för, på en gång.
 tid: 1
 bedöm: F2.R2 delvis: Beskedet var det Mira behövde, men hon fick inte berätta vad väntan har kostat. Därför vet du inte vad mer som brådskar för henne.
 logg: Du sa direkt att Alva får vara med.
 nästa: I1.mira3
 
 ### val nar: Fråga när hon behöver beskedet senast, och säg att du ordnar det
+detalj: Praktiskt. Du tar ansvar för nästa steg.
 tid: 3
 lär: du: i1_mira_chef
 bedöm: F2.R2 delvis: Du frågade efter det praktiska och fick veta tidsgränsen. Men inte vad väntan har kostat henne, och det var det hon behövde få säga.
@@ -195,18 +207,21 @@ kort: kalla_konkreta_planer
 tanke: Spelschemat ligger i en mejl du inte har öppnat än.
 
 ### val ikvall: Lova att skicka tider och samlingsplats senast i kväll klockan 20
+detalj: Konkret, och du har fyra timmar på dig. Kvällen är redan full.
 tid: 1
 sätt: i1_lofte_ikvall
 logg: Du lovade Mira tider och samlingsplats senast klockan 20 i kväll.
 nästa: I1.jonna
 
 ### val mandag_vet: Säg att alla får tiderna på föräldramötet på måndag
+detalj: Alla får samma information samtidigt, och du slipper ett extra mejl.
 om: vet du i1_mira_chef
 bedöm: F2.R3 ej: Du visste att Mira måste ge sin chef besked i dag. En tid på måndag går inte att hålla så att den hjälper henne.
 logg: Du sa att tiderna kommer på föräldramötet på måndag.
 nästa: I1.jonna
 
 ### val mandag: Säg att alla får tiderna på föräldramötet på måndag
+detalj: Alla får samma information samtidigt, och du slipper ett extra mejl.
 om: inte vet du i1_mira_chef
 bedöm: F2.R3 delvis: Måndag är en tid som går att hålla, och du kände inte till att Mira behövde besked i dag. Men du frågade inte heller vad hon behövde.
 logg: Du sa att tiderna kommer på föräldramötet på måndag.
@@ -229,6 +244,7 @@ notis: Henrik i tränarnas chatt: ”Listorna går ut till föräldrarna i morgo
 [om i1_jonna_fragad] jonna: ”Säg gärna att vi såg det tillsammans. Men inte att det var jag som hittade det. Henrik var min tränare i sex år.”
 
 ### val fraga_jonna: Fråga Jonna hur hon vill att det här förs fram
+detalj: Tre minuter. Hon är nitton och kanske inte vill bli tillfrågad inför andra.
 om: inte i1_jonna_fragad
 tid: 3
 sätt: i1_jonna_fragad
@@ -238,6 +254,7 @@ logg: Du frågade Jonna hur hon vill att det förs fram.
 nästa: I1.jonna
 
 ### val ring: Ring Henrik i eftermiddag, före utskicket
+detalj: Ett samtal på lördagseftermiddagen, om listor han gjort själv.
 tid: 5
 lär: du: i1_utskick
 lär: du: i1_vet_inte
@@ -246,6 +263,7 @@ logg: Du bestämde dig för att ringa Henrik i eftermiddag.
 nästa: I1.samtal
 
 ### val chatt: Skriv i tränarnas chatt, där Henrik också är med
+detalj: Snabbt, och alla tränare ser det. Henrik också.
 tid: 3
 sätt: i1_namn = chatt
 bedöm: F1.K1 visat: Henrik läser chatten och kan ändra listorna.
@@ -256,6 +274,7 @@ logg: Du skrev om listorna i tränarnas chatt.
 nästa: I1.kvall
 
 ### val mote: Ta upp det på föräldramötet på måndag, när alla är där
+detalj: Alla föräldrar är där, och du hinner kolla fler listor först.
 bedöm: F1.K1 delvis: Henrik är med på föräldramötet, men där kan han inte ändra något utan att alla redan har sett listorna.
 bedöm: F1.K2 ej: Listorna går ut i morgon klockan 18. På måndag har Alva, Elias och Noor redan läst att de är i grupp 3.
 bedöm: F1.K3 ej: Inför alla föräldrar blir Jonnas iakttagelse en offentlig kritik av Henrik.
@@ -271,6 +290,7 @@ ledtråd: Vad vet ni, och vad vet ni inte? Vad behöver Henrik för att kunna v�
 henrik: ”Hej! Gäller det cupen?”
 
 ### val tillsammans: ”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”
+detalj: Saklig, och du låter Jonna stå bredvid när du säger det.
 om: i1_jonna_fragad
 sätt: i1_namn = tillsammans
 bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket. Henrik kan vänta utan att något hunnit gå fel.
@@ -279,6 +299,7 @@ logg: Du berättade för Henrik, sa vad ni inte vet och bad honom vänta. Du sa 
 nästa: I1.henrik
 
 ### val tillsammans_ofragad: ”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”
+detalj: Saklig, och du låter Jonna stå bredvid när du säger det.
 om: inte i1_jonna_fragad
 sätt: i1_namn = tillsammans
 bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket.
@@ -287,6 +308,7 @@ logg: Du berättade för Henrik, sa vad ni inte vet och bad honom vänta. Du sa 
 nästa: I1.henrik
 
 ### val utan_namn: ”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat?”
+detalj: Saklig. Henrik vet inte var det kommer ifrån.
 sätt: i1_namn = inget
 bedöm: F1.K2 visat: Du sa vad ni vet, vad ni inte vet och vad du ber om, ett dygn före utskicket.
 bedöm: F1.K3 visat: Du nämnde inte vem som såg det. Henrik får allt han behöver för att agera, och ingen behöver stå till svars inför sin gamla tränare.
@@ -294,6 +316,7 @@ logg: Du berättade för Henrik, sa vad ni inte vet och bad honom vänta, utan a
 nästa: I1.henrik
 
 ### val jonna_hittade: ”Jonna har hittat ett fel i dina listor. Tre barn var sjuka på testdagen.”
+detalj: Rakt och ärligt. Jonna får äran för det hon såg.
 sätt: i1_namn = pekat
 bedöm: F1.K2 delvis: Henrik får veta det före utskicket, men du säger inte vad ni är osäkra på eller vad du vill att han gör.
 bedöm: F1.K3 ej: Jonna står nu ensam som den som hittat fel hos sin gamla tränare.
@@ -301,6 +324,7 @@ logg: Du sa till Henrik att Jonna hittat ett fel i hans listor.
 nästa: I1.henrik
 
 ### val vagt: ”Listorna kanske inte stämmer helt. Kan du kolla dem någon gång?”
+detalj: Mjukt. Henrik slipper känna sig ifrågasatt.
 sätt: i1_namn = vagt
 bedöm: F1.K2 ej: ”Någon gång” räcker inte när listorna går ut i morgon klockan 18. Henrik vet inte vad som är fel eller hur bråttom det är.
 bedöm: F1.K3 delvis: Jonna nämns inte, men det hon såg kommer inte heller fram. Den som väcker en fråga ska skyddas, inte tystas.
@@ -321,16 +345,19 @@ henrik: ”En sak till. Styrelsen har beslutat om nivågrupperna. Kan jag räkna
 tanke: Du är inte säker på att nivågrupper är rätt för tolvåringar. Men det är inte du som har fattat beslutet, och du var inte med när det fattades.
 
 ### val bakom: ”Ja. Jag har frågor om upplägget, men jag tar dem med dig. På mötet förklarar jag beslutet som det är.”
+detalj: Du står för beslutet utåt och tar dina frågor med Henrik.
 sätt: i1_beslut = bakom
 logg: Du lovade att förklara beslutet på mötet och ta dina frågor med Henrik.
 nästa: I1.kvall
 
 ### val arlig: ”Jag förklarar beslutet, men om någon frågar säger jag att jag själv har frågor om det.”
+detalj: Ärligt mot föräldrarna. Henrik kan uppleva det som att du går emot honom.
 sätt: i1_beslut = arlig
 logg: Du sa att du förklarar beslutet men inte döljer att du har frågor.
 nästa: I1.kvall
 
 ### val styrelsen: ”Det är bättre att någon från styrelsen förklarar det. Jag kan inte stå för något jag inte var med om att besluta.”
+detalj: Det är styrelsens beslut. Föräldrarna får höra det från dem som tog det.
 sätt: i1_beslut = styrelsen
 logg: Du bad att någon från styrelsen förklarar beslutet.
 nästa: I1.kvall
@@ -346,6 +373,7 @@ Barnen ska sova. Du har fortfarande inte öppnat mejlet med spelschemat.
 [om inte i1_lofte_ikvall] tanke: Det finns ingenting du måste göra i kväll.
 
 ### val skicka: Öppna mejlet och skicka tider och samlingsplats till Mira nu
+detalj: Tio minuter av lördagskvällen. Du lovade klockan 20.
 om: i1_lofte_ikvall
 tid: 10
 förtroende: mira +1
@@ -355,6 +383,7 @@ logg: Du skickade tiderna till Mira 19.50.
 nästa: I1.jonna_kvall
 
 ### val imorgon: Skicka det i morgon bitti i stället. Hon klarar sig.
+detalj: Du är trött, och mejlet blir bättre i morgon.
 om: i1_lofte_ikvall
 förtroende: mira -1
 bedöm: F2.R3 ej: Det var andra gången på en vecka du lovade Mira besked vid en viss tid. Att skjuta upp nu gör två brutna löften av ett.
@@ -362,6 +391,7 @@ logg: Du väntade med tiderna till söndag morgon.
 nästa: I1.jonna_kvall
 
 ### val vila: Gå och lägg dig
+detalj: Det har varit en lång dag.
 om: inte i1_lofte_ikvall
 logg: Du gick och lade dig.
 nästa: I1.jonna_kvall

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { course } from "@ledarskapsspelet/content";
 import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
 import { supabase } from "./lib/supabase.ts";
@@ -7,16 +7,20 @@ import { SceneView } from "./components/SceneView.tsx";
 import { About, Retro, Sidebar } from "./components/Panels.tsx";
 import { MinneVy } from "./components/Minne.tsx";
 import { Rating } from "./components/Rating.tsx";
-import { EvidensBank, EvidensSida } from "./components/Evidens.tsx";
 import { KursSida, Kurser } from "./components/Kurser.tsx";
 import { Hem } from "./components/Hem.tsx";
 import { Labb } from "./components/Labb.tsx";
 import { PersonSida } from "./components/PersonSida.tsx";
+
+// Registret, evidensbanken och begreppen bär mycket text. De laddas först när de öppnas.
+const EvidensBank = lazy(() => import("./components/Evidens.tsx").then((m) => ({ default: m.EvidensBank })));
+const EvidensSida = lazy(() => import("./components/Evidens.tsx").then((m) => ({ default: m.EvidensSida })));
+const Register = lazy(() => import("./components/Register.tsx").then((m) => ({ default: m.Register })));
+const BegreppBank = lazy(() => import("./components/Begrepp.tsx").then((m) => ({ default: m.BegreppBank })));
+const BegreppSida = lazy(() => import("./components/Begrepp.tsx").then((m) => ({ default: m.BegreppSida })));
 import { AllaVal, ResanHuvud, ResanOversikt } from "./components/Resan.tsx";
 import { ExLibris } from "./components/ExLibris.tsx";
-import { Register } from "./components/Register.tsx";
 import { Losblad } from "./components/Losblad.tsx";
-import { BegreppBank, BegreppSida } from "./components/Begrepp.tsx";
 
 type Tab =
   | "hem"
@@ -221,8 +225,12 @@ export function App({ backend: injected }: { backend?: Backend }) {
           </button>
         )}
         {tab === "bedom" && supabase && <Rating client={supabase} />}
-        {tab === "register" && <Register />}
-        {tab === "begrepp" && (route.post ? <BegreppSida id={route.post} goto={goto} /> : <BegreppBank />)}
+        <Suspense fallback={<p className="center">Laddar …</p>}>
+          {tab === "register" && <Register />}
+          {tab === "begrepp" && (route.post ? <BegreppSida id={route.post} goto={goto} /> : <BegreppBank />)}
+          {tab === "evidens" &&
+            (route.post ? <EvidensSida id={route.post} goto={goto} /> : <EvidensBank goto={goto} />)}
+        </Suspense>
         {tab === "losblad" && (
           <Losblad
             game={status.kind === "playing" ? status.game : undefined}
@@ -242,8 +250,6 @@ export function App({ backend: injected }: { backend?: Backend }) {
         {tab === "hem" && status.kind === "playing" && (
           <Hem game={status.game} goto={goto} dispatch={dispatch} />
         )}
-        {tab === "evidens" &&
-          (route.post ? <EvidensSida id={route.post} goto={goto} /> : <EvidensBank goto={goto} />)}
         {tab === "kurser" &&
           (route.post ? (
             <KursSida

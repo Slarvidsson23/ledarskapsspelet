@@ -344,6 +344,7 @@ export const fall_kylrummet_restaurang: FallFil = {
         {
           id: "sjalv",
           label: "Sätt igång själv. Det är bråttom.",
+          detail: "Snabbast. Det är bråttom, och du vet vad som behövs.",
           resolve: () => ({
             observe: [
               {

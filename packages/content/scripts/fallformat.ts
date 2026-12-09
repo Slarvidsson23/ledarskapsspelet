@@ -52,6 +52,8 @@ interface Scen {
   reflektion?: string;
   slut: boolean;
   perspektiv?: string;
+  /** Fakta (dokument) som spelaren har framför sig när scenen börjar. */
+  underlag: string[];
   /** Spelaren kan lämna fallet här och fortsätta senare, efter ett annat fall. */
   paus: boolean;
   stycken: Stycke[];
@@ -189,6 +191,7 @@ export function parse(text: string, fil: string): Fall {
           lage: "ovning",
           nyttFall: false,
           kort: [],
+          underlag: [],
           slut: false,
           paus: false,
           stycken: [],
@@ -253,6 +256,7 @@ export function parse(text: string, fil: string): Fall {
           "slut",
           "perspektiv",
           "paus",
+          "underlag",
         ];
         if (kv && kanda.includes(kv[0])) {
           const [k, v] = kv;
@@ -270,6 +274,11 @@ export function parse(text: string, fil: string): Fall {
           else if (k === "reflektion") scen.reflektion = v;
           else if (k === "slut") scen.slut = v === "ja";
           else if (k === "paus") scen.paus = v === "ja";
+          else if (k === "underlag")
+            scen.underlag = v
+              .split(",")
+              .map((x) => x.trim())
+              .filter(Boolean);
           else if (k === "perspektiv") {
             if (!ID.test(v)) fel(`Perspektivet anges med personens id, t.ex. ”perspektiv: jonna”.`);
             scen.perspektiv = v;
@@ -377,7 +386,12 @@ export function parse(text: string, fil: string): Fall {
     if (!s.slut && s.val.length === 0)
       fel(`Scenen ${s.id} har inga val och är inte markerad ”slut: ja”.`, s.rad);
     for (const v of s.val) if (!v.nasta) fel(`Valet ${v.id} saknar ”nästa:”.`, v.rad);
+    for (const v of s.val)
+      if (v.bedom.length > 0 && !v.detalj)
+        fel(`Valet ${v.id} bedöms men saknar ”detalj:” som säger vad valet ger och kostar.`, v.rad);
     if (s.stycken.length === 0) fel(`Scenen ${s.id} har ingen text.`, s.rad);
+    for (const u of s.underlag)
+      if (!fall.fakta[u]) fel(`Underlaget ”${u}” i scenen ${s.id} finns inte under ## fakta.`, s.rad);
   }
   for (const k of ["fall", "titel", "arena"]) if (!fall.meta[k]) fel(`Fallet saknar ”${k}:” överst.`, 1);
   for (const s of fall.scener)
@@ -465,6 +479,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
       ${s.slut ? "end: true," : ""}
       ${s.paus ? "pausable: true," : ""}
       ${s.perspektiv ? `perspective: ${S(s.perspektiv)},` : ""}
+      ${s.underlag.length ? `onEnter: () => [${s.underlag.map((u) => `{ t: "learn" as const, who: ["du"], fact: ${S(u)} }`).join(", ")}],` : ""}
       body: (${behoverC ? "c" : ""}) => [${stycken.join(", ")}],
       ${val.length ? `choices: [${val.join(", ")}],` : ""}
     }`;

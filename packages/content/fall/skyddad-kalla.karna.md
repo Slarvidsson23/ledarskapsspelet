@@ -54,6 +54,7 @@ tanke: {{tanke_lage}}
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val fraga: Fråga {{k_fornamn}} hur hon vill att det förs fram
+detalj: Två minuter av tiden ni har.
 om: inte {{id_lc}}_fragad
 tid: 2
 sätt: {{id_lc}}_fragad
@@ -62,6 +63,7 @@ logg: Du frågade {{k_fornamn}} hur hon vill att det förs fram.
 nästa: {{id}}.start
 
 ### val grupp: {{val_grupp}}
+detalj: Skyddar henne. Hon får inget erkännande nu.
 om: {{id_lc}}_fragad
 tid: 10
 lär: du: {{id_lc}}_felet
@@ -74,6 +76,7 @@ logg: Du gick till {{b_fornamn}}, sa vad ni inte vet och bad henne vänta. Du sa
 nästa: {{id}}.slut
 
 ### val grupp_ofragad: {{val_grupp}}
+detalj: Skyddar henne. Hon får inget erkännande nu.
 om: inte {{id_lc}}_fragad
 tid: 10
 lär: du: {{id_lc}}_felet
@@ -86,6 +89,7 @@ logg: Du gick till {{b_fornamn}}, sa vad ni inte vet och bad henne vänta. Du sa
 nästa: {{id}}.slut
 
 ### val namn: {{val_namn}}
+detalj: Ger henne äran. Hennes namn står i meddelandet.
 tid: 10
 lär: du: {{id_lc}}_felet
 sätt: {{id_lc}}_vag = namn
@@ -96,6 +100,7 @@ logg: Du sa till {{b_fornamn}} att {{k_fornamn}} hittat felet.
 nästa: {{id}}.slut
 
 ### val vagt: {{val_vagt}}
+detalj: Kort, och ingen hamnar i skottlinjen.
 tid: 3
 sätt: {{id_lc}}_vag = vagt
 bedöm: F1.K1 visat: {{b_fornamn}} är rätt mottagare.
@@ -105,6 +110,7 @@ logg: Du sa till {{b_fornamn}} att något verkar fel.
 nästa: {{id}}.slut
 
 ### val agare: {{val_agare}}
+detalj: Den som skrev det kan rätta det bäst.
 tid: 3
 sätt: {{id_lc}}_vag = agare
 bedöm: F1.K1 delvis: {{a_fornamn}} kan rätta felet men inte stoppa {{beslutet}}, och {{a_pron}} är svår att nå.
@@ -114,6 +120,7 @@ logg: Du skrev till {{a_fornamn}}.
 nästa: {{id}}.slut
 
 ### val vanta: {{val_vanta}}
+detalj: Fler är på plats då, och ni hinner titta mer.
 sätt: {{id_lc}}_vag = vanta
 bedöm: F1.K1 delvis: Där kan felet ses, men inte stoppas.
 bedöm: F1.K2 ej: Tidsgränsen är {{tidsgrans}}. Då har det redan hänt.

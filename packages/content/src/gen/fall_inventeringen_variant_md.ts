@@ -73,6 +73,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "kolla",
           label: "Jämför listan med saldot och inventeringarna, och fråga plockarna hur de gör",
+          detail: "Tar en timme. Ingen har klagat.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -95,6 +96,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "lugnt",
           label: "Konstatera att ingen har klagat på saldot",
+          detail: "Inga klagomål. Det finns annat som brinner.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -114,6 +116,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "paminn",
           label: "Sätt upp en påminnelse vid reservlagret om att listan gäller",
+          detail: "Snabbt och synligt för alla.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -153,6 +156,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Oscar varför det används mindre nu, och vänta på svaret",
+          detail: "Tar en kvart, och svaret kan vara obekvämt.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -172,6 +176,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "skarp",
           label: "Inför att den som inte fyller i listan får en anmärkning",
+          detail: "Tydligt. Ingen kan säga att de inte visste.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -190,6 +195,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "anta",
           label: "Utgå från att folk har slarvat och be alla skärpa sig",
+          detail: "Troligt, och snabbt att åtgärda.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -228,6 +234,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "agare",
           label: "Låt Oscar äga listan, med en genomgång med Henrietta första fredagen varje månad",
+          detail: "Tar en timme att sätta upp. Någon annan får ansvaret.",
           minutes: 60,
           when: (c) => c.flag("v23_kvar") === "kvar" && c.knows("du", "v23_orsak"),
           resolve: () => ({
@@ -248,6 +255,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "agare_ovetande",
           label: "Låt Oscar äga listan, med en genomgång med Henrietta första fredagen varje månad",
+          detail: "Tar en timme att sätta upp. Någon annan får ansvaret.",
           minutes: 60,
           when: (c) => c.flag("v23_kvar") === "kvar" && !c.knows("du", "v23_orsak"),
           resolve: () => ({
@@ -268,6 +276,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "agare_borta",
           label: "Låt Oscar äga listan, med en genomgång med Henrietta första fredagen varje månad",
+          detail: "Tar en timme att sätta upp. Någon annan får ansvaret.",
           minutes: 60,
           when: (c) => c.flag("v23_kvar") === "borta",
           resolve: () => ({
@@ -288,6 +297,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "avveckla",
           label: "Avveckla listan formellt, berätta det för alla och jämför saldot vid nästa inventering",
+          detail: "Ärligt om läget. Någon kan tycka att ni ger upp.",
           minutes: 30,
           when: (c) => c.flag("v23_kvar") === "borta" && c.knows("du", "v23_orsak"),
           resolve: () => ({
@@ -308,6 +318,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "avveckla_ovetande",
           label: "Avveckla listan formellt, berätta det för alla och jämför saldot vid nästa inventering",
+          detail: "Ärligt om läget. Någon kan tycka att ni ger upp.",
           minutes: 30,
           when: (c) => c.flag("v23_kvar") === "borta" && !c.knows("du", "v23_orsak"),
           resolve: () => ({
@@ -328,6 +339,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "avveckla_kvar",
           label: "Avveckla listan formellt, berätta det för alla och jämför saldot vid nästa inventering",
+          detail: "Ärligt om läget. Någon kan tycka att ni ger upp.",
           minutes: 30,
           when: (c) => c.flag("v23_kvar") === "kvar",
           resolve: () => ({
@@ -348,6 +360,7 @@ export const fall_inventeringen_variant_md: FallFil = {
         {
           id: "sjalv",
           label: "Ta själv ansvar för att listan fylls i, och kontrollera den varje fredag",
+          detail: "Du vet att det blir gjort. Det blir ditt, varje vecka.",
           minutes: 20,
           resolve: () => ({
             minutes: 20,

@@ -68,6 +68,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "namnge",
           label: "”Jag lovade att ringa dig senast fredag, och jag ringde inte. Det var fel av mig.”",
+          detail: "Obekvämt. Inga förmildrande omständigheter.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v15_lofte" },
@@ -94,6 +95,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "miss",
           label: "”Ja, det blev lite fel i förra veckan.”",
+          detail: "Ett erkännande utan att älta.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v15_lofte" }],
             observe: [
@@ -111,6 +113,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "forklara",
           label: "”Vi hade ett utskick som strulade i torsdags. Hela kundtjänsten var upptagen.”",
+          detail: "Skälen är sanna, och hon borde få höra dem.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v15_lofte" },
@@ -134,6 +137,24 @@ export const fall_aterringningen_variant_md: FallFil = {
             log: "Du förklarade varför du inte hann.",
           }),
         },
+        {
+          id: "gottgor",
+          label: "Börja med att erbjuda något som gör det bättre nu",
+          detail: "Konkret, och visar att du menar allvar.",
+          resolve: () => ({
+            effects: [{ t: "learn", who: ["du"], fact: "v15_lofte" }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "ej",
+                why: "Erbjudandet kan vara generöst, men det kommer före det du lovade och inte höll. Fatima får ta ställning till ett förslag innan någon har sagt vad som hände.",
+              },
+            ],
+            next: "V15.lyssna",
+            log: "Du började med att erbjuda något som kunde göra det bättre.",
+          }),
+        },
       ],
     },
     {
@@ -150,6 +171,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad väntan ledde till för henne, och vänta på svaret",
+          detail: "Hon kan bli arg. Det tar den tid det tar.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -169,6 +191,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "lova",
           label: "Säg att det inte ska hända igen",
+          detail: "Det hon vill höra, och det går fort.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -187,6 +210,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår att väntan ställde till det, och fråga om det stämmer",
+          detail: "Visar att du förstår, utan att hon måste förklara.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -226,6 +250,7 @@ export const fall_aterringningen_variant_md: FallFil = {
           id: "fast_tid",
           label:
             "Föreslå att du ringer Fatima varje fredag tills pengarna är tillbaka, även om inget har hänt",
+          detail: "Förutsägbart, även dagar när inget är klart.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -238,6 +263,7 @@ export const fall_aterringningen_variant_md: FallFil = {
           id: "direkt",
           label:
             "Föreslå att Fatima får ärendets nummer och kan skriva direkt i ärendet, och att du lägger till henne i dag",
+          detail: "Hon slipper gå via dig. Du släpper kontrollen.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -272,6 +298,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "hall_fast_ovetande",
           label: "Ring Fatima nu: ”Återbetalningen är beställd. Den kommer på tisdag.”",
+          detail: "Några minuter mitt i allt annat.",
           minutes: 3,
           when: (c) => c.flag("v15_forslag") === "fast_tid" && !c.knows("du", "v15_behov"),
           resolve: () => ({
@@ -295,6 +322,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "hall_fast",
           label: "Ring Fatima nu: ”Återbetalningen är beställd. Den kommer på tisdag.”",
+          detail: "Några minuter mitt i allt annat.",
           minutes: 3,
           when: (c) => c.flag("v15_forslag") === "fast_tid" && c.knows("du", "v15_behov"),
           resolve: () => ({
@@ -315,6 +343,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "hall_direkt",
           label: "Skicka inbjudan till ärendet nu, och skriv en rad om att återbetalningen kommer på tisdag",
+          detail: "Några minuter, och sedan klarar hon sig utan dig.",
           minutes: 5,
           when: (c) => c.flag("v15_forslag") === "direkt",
           resolve: () => ({
@@ -343,6 +372,7 @@ export const fall_aterringningen_variant_md: FallFil = {
         {
           id: "senare",
           label: "Vänta tills du har ett riktigt svar att ge",
+          detail: "Då har du något riktigt att säga.",
           resolve: () => ({
             effects: [{ t: "trust", who: "fatima", d: -1, why: "Det andra löftet hölls inte heller." }],
             observe: [

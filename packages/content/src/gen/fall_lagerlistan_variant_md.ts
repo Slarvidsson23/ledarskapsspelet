@@ -91,6 +91,7 @@ export const fall_lagerlistan_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Moa hur hon vill att det förs fram",
+          detail: "Två minuter av tiden ni har.",
           minutes: 2,
           when: (c) => !c.is("v3_fragad"),
           resolve: () => ({
@@ -107,6 +108,7 @@ export const fall_lagerlistan_variant_md: FallFil = {
           id: "grupp",
           label:
             "Ring Siv i kväll: ”Listan saknar allergier för två barn, och beställningen bygger på den. Vi vet inte om fler saknas. Kan beställningen vänta tills vi gått igenom listan? Ledargruppen har sett det.”",
+          detail: "Skyddar henne. Hon får inget erkännande nu.",
           minutes: 10,
           when: (c) => c.is("v3_fragad"),
           resolve: () => ({
@@ -144,6 +146,7 @@ export const fall_lagerlistan_variant_md: FallFil = {
           id: "grupp_ofragad",
           label:
             "Ring Siv i kväll: ”Listan saknar allergier för två barn, och beställningen bygger på den. Vi vet inte om fler saknas. Kan beställningen vänta tills vi gått igenom listan? Ledargruppen har sett det.”",
+          detail: "Skyddar henne. Hon får inget erkännande nu.",
           minutes: 10,
           when: (c) => !c.is("v3_fragad"),
           resolve: () => ({
@@ -181,6 +184,7 @@ export const fall_lagerlistan_variant_md: FallFil = {
           id: "namn",
           label:
             "Ring Siv i kväll: ”Moa har hittat fel i Kents lista. Två barn saknar allergier. Kan beställningen vänta?”",
+          detail: "Ger henne äran. Hennes namn står i meddelandet.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -215,6 +219,7 @@ export const fall_lagerlistan_variant_md: FallFil = {
         {
           id: "vagt",
           label: "Sms:a Siv: ”Listan kanske inte stämmer helt. Kan du titta?”",
+          detail: "Kort, och ingen hamnar i skottlinjen.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -241,6 +246,7 @@ export const fall_lagerlistan_variant_md: FallFil = {
         {
           id: "agare",
           label: "Skicka ett meddelande till Kent och be honom rätta listan",
+          detail: "Den som skrev det kan rätta det bäst.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -267,6 +273,7 @@ export const fall_lagerlistan_variant_md: FallFil = {
         {
           id: "vanta",
           label: "Ta upp det på ledarmötet på lördag",
+          detail: "Fler är på plats då, och ni hinner titta mer.",
           resolve: () => ({
             effects: [{ t: "set", k: "v3_vag", v: "vanta" }],
             observe: [

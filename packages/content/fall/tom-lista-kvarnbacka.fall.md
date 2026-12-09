@@ -151,6 +151,7 @@ logg: Du lät Johan äga det.
 nästa: G3.slut
 
 ### val ingen: Bestäm inget mer. Det får visa sig.
+detalj: Ni har gjort mycket redan. Det får visa sig om det håller.
 bedöm: F4.H3 ej: Utan ägare och utan datum är det så rutiner glider.
 logg: Du bestämde inget om uppföljning.
 nästa: G3.slut

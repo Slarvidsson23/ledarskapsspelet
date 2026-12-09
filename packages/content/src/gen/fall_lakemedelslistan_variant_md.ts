@@ -93,6 +93,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Sara hur hon vill att det förs fram",
+          detail: "Två minuter av tiden ni har.",
           minutes: 2,
           when: (c) => !c.is("v1_fragad"),
           resolve: () => ({
@@ -109,6 +110,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
           id: "grupp",
           label:
             "Ring Ulla i kväll: ”Den nya listan visar dubbel dos för patienter med delad dosering. Vi vet inte hur många det gäller. Kan vi vänta med att ta den i bruk tills det är kollat? Kvällslaget har sett det.”",
+          detail: "Skyddar henne. Hon får inget erkännande nu.",
           minutes: 10,
           when: (c) => c.is("v1_fragad"),
           resolve: () => ({
@@ -146,6 +148,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
           id: "grupp_ofragad",
           label:
             "Ring Ulla i kväll: ”Den nya listan visar dubbel dos för patienter med delad dosering. Vi vet inte hur många det gäller. Kan vi vänta med att ta den i bruk tills det är kollat? Kvällslaget har sett det.”",
+          detail: "Skyddar henne. Hon får inget erkännande nu.",
           minutes: 10,
           when: (c) => !c.is("v1_fragad"),
           resolve: () => ({
@@ -183,6 +186,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
           id: "namn",
           label:
             "Ring Ulla i kväll: ”Sara har hittat ett fel i Hans nya lista. Patienter med delad dos får dubbelt. Kan vi vänta?”",
+          detail: "Ger henne äran. Hennes namn står i meddelandet.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -217,6 +221,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
         {
           id: "vagt",
           label: "Skriv till Ulla: ”Något verkar konstigt i den nya listan. Kan du titta?”",
+          detail: "Kort, och ingen hamnar i skottlinjen.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -243,6 +248,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
         {
           id: "agare",
           label: "Sms:a Hans på kursen och be honom rätta listan",
+          detail: "Den som skrev det kan rätta det bäst.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -269,6 +275,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
         {
           id: "vanta",
           label: "Ta upp det på avdelningsmötet på torsdag",
+          detail: "Fler är på plats då, och ni hinner titta mer.",
           resolve: () => ({
             effects: [{ t: "set", k: "v1_vag", v: "vanta" }],
             observe: [

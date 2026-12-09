@@ -65,6 +65,7 @@ export const fall_yrkandet_variant_md: FallFil = {
           id: "namnge",
           label:
             "”I går lade jag fram ditt underlag som styrelsens och nämnde inte dig. Det var fel av mig.”",
+          detail: "Kort och obekvämt. Du står för det inför henne.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v5_handelse" },
@@ -91,6 +92,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "miss",
           label: "”Det blev lite fel i går, va?”",
+          detail: "Mjukare. Ni kan gå vidare utan att älta.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v5_handelse" }],
             observe: [
@@ -108,6 +110,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "vet",
           label: "”Styrelsen vet ju att det är ditt underlag.”",
+          detail: "Stämmer troligen, och lugnar stämningen.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v5_handelse" },
@@ -131,6 +134,24 @@ export const fall_yrkandet_variant_md: FallFil = {
             log: "Du sa att alla ändå vet att det var hennes arbete.",
           }),
         },
+        {
+          id: "berom",
+          label: "Börja med att säga hur bra hennes arbete är, och att fler borde få se det",
+          detail: "Sant, och det värmer. Det är lättare att börja där.",
+          resolve: () => ({
+            effects: [{ t: "learn", who: ["du"], fact: "v5_handelse" }],
+            observe: [
+              {
+                skill: "F2",
+                crit: "R1",
+                level: "ej",
+                why: "Berömmet är sant, men det tar platsen för det du själv gjorde. Birgitta får tacka för komplimangen i stället för att höra att du såg vad som hände.",
+              },
+            ],
+            next: "V5.lyssna",
+            log: "Du började med att berömma hennes arbete.",
+          }),
+        },
       ],
     },
     {
@@ -143,6 +164,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad det betydde för henne, och vänta på svaret",
+          detail: "Kan ta tid, och du vet inte vad som kommer.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -162,6 +184,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "tack",
           label: "Tacka henne för arbetet",
+          detail: "Hon har gjort ett bra jobb, och det säger du gärna.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -180,6 +203,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår om det kändes orättvist, och fråga om det stämmer",
+          detail: "Visar att du har tänkt på det, utan att hon behöver förklara.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -218,6 +242,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "ratta",
           label: "Föreslå att du skriver i medlemsbrevet att underlaget är Birgittas, före nästa utskick",
+          detail: "Snabbt, och det står kvar i skrift.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -230,6 +255,7 @@ export const fall_yrkandet_variant_md: FallFil = {
           id: "presentera",
           label:
             "Föreslå att Birgitta för fram uppföljningen av försöket själv, och att du anmäler henne till förhandlingen",
+          detail: "Synligt för alla, men det dröjer.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -269,6 +295,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "hall_ratta",
           label: "Skriv de tre meningarna till medlemsbrevet nu",
+          detail: "Tar en kvart nu, när annat också väntar.",
           minutes: 15,
           when: (c) => c.flag("v5_forslag") === "ratta" && c.knows("du", "v5_vill"),
           resolve: () => ({
@@ -289,6 +316,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "hall_ratta_ovetande",
           label: "Skriv de tre meningarna till medlemsbrevet nu",
+          detail: "Tar en kvart nu, när annat också väntar.",
           minutes: 15,
           when: (c) => c.flag("v5_forslag") === "ratta" && !c.knows("du", "v5_vill"),
           resolve: () => ({
@@ -312,6 +340,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "hall_presentera",
           label: "Anmäl Birgitta till uppföljningen nu, med henne som föredragande",
+          detail: "Fem minuter. Sedan är det hennes.",
           minutes: 5,
           when: (c) => c.flag("v5_forslag") === "presentera",
           resolve: () => ({
@@ -340,6 +369,7 @@ export const fall_yrkandet_variant_md: FallFil = {
         {
           id: "senare",
           label: "Det får bli nästa gång. Det har lagt sig nu.",
+          detail: "Stämningen är god igen. Varför riva upp det?",
           resolve: () => ({
             effects: [
               { t: "trust", who: "birgitta", d: -1, why: "Det andra löftet om samma sak hölls inte heller." },

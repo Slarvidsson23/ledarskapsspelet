@@ -37,6 +37,7 @@ ines: ”Har du en kvart? Jag vill prata om i går.”
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val namnge: ”I går presenterade jag din budget som styrelsens och nämnde inte dig. Det var fel av mig.”
+detalj: Kort och obekvämt. Du står för det inför henne.
 lär: du: x2_arsmotet
 förtroende: ines +1 | Hon fick höra exakt vad du gjorde, utan bortförklaring. | 60
 bedöm: F2.R1 visat: Du sa vad du gjorde, var och inför vilka, utan att förklara bort det.
@@ -44,12 +45,14 @@ logg: Du sa till Ines att du presenterade hennes budget utan att nämna henne.
 nästa: X2.lyssna
 
 ### val miss: ”Det blev visst lite fel i går.”
+detalj: Mjukare. Ni kan gå vidare utan att älta.
 lär: du: x2_arsmotet
 bedöm: F2.R1 delvis: Du tar upp det, men ”det blev fel” säger inte vad du gjorde. Ines får själv fylla i.
 logg: Du sa att det blev lite fel i går.
 nästa: X2.lyssna
 
 ### val vet: ”Alla vet ju att budgeten är ditt jobb.”
+detalj: Stämmer troligen, och lugnar stämningen.
 lär: du: x2_arsmotet
 förtroende: ines -1 | Det hon upplevde fick inget erkännande. | 60
 bedöm: F2.R1 ej: Det kan vara sant i styrelsen, men inte för de medlemmar som tackade dig. Förklaringen tog platsen för ansvaret.
@@ -62,6 +65,7 @@ läge: prov
 Ines har sitt kollegieblock med sig men öppnar det inte. Hon tittar på dig en stund innan hon säger något.
 
 ### val fraga: Fråga vad det betydde för henne, och vänta på svaret
+detalj: Kan ta tid, och du vet inte vad som kommer.
 tid: 5
 lär: du: x2_vill_presentera
 bedöm: F2.R2 visat: Du frågade efter följden och lät henne svara. Det var då hon sa vad hon egentligen vill.
@@ -69,12 +73,14 @@ logg: Du frågade Ines vad det betydde för henne.
 nästa: X2.forslag
 
 ### val tack: Tacka henne för budgeten
+detalj: Hon har gjort ett bra jobb, och det säger du gärna.
 tid: 1
 bedöm: F2.R2 ej: Tacket är förtjänt, men det ersätter samtalet om vad som hände. Ines får inte berätta vad det betydde för henne.
 logg: Du tackade Ines för budgeten.
 nästa: X2.forslag
 
 ### val gissa: Säg att du förstår om det kändes orättvist, och fråga om det stämmer
+detalj: Visar att du har tänkt på det, utan att hon behöver förklara.
 tid: 3
 bedöm: F2.R2 delvis: Du gav henne en väg in, men med dina ord. Den som får en färdig tolkning håller ofta med i stället för att berätta, och Ines sa inget om vad hon egentligen vill.
 logg: Du sa att du förstod om det kändes orättvist.
@@ -90,12 +96,14 @@ läge: prov
 Två förslag är rimliga.
 
 ### val ratta: Föreslå att du skriver i nyhetsbrevet att budgeten var Ines arbete, före nästa stopptid
+detalj: Snabbt, och det står kvar i skrift.
 tid: 2
 sätt: x2_forslag = ratta
 logg: Du föreslog att rätta i nyhetsbrevet.
 nästa: X2.veckor
 
 ### val presentera: Föreslå att Ines presenterar budgetuppföljningen på medlemsmötet i juni, och att du sätter upp det på dagordningen
+detalj: Synligt för alla medlemmar, men först i juni.
 tid: 2
 sätt: x2_forslag = presentera
 logg: Du föreslog att Ines presenterar uppföljningen i juni.
@@ -112,6 +120,7 @@ klocka: torsdag vecka 3 17.40
 Du har ont i huvudet och en tvättid klockan 19.
 
 ### val hall_ratta: Skriv de tre meningarna till nyhetsbrevet nu
+detalj: Tar en kvart nu, när annat också väntar.
 om: x2_forslag = ratta och vet du x2_vill_presentera
 tid: 15
 bedöm: F2.R3 delvis: Du höll det du lovade, en kväll när det var lätt att låta bli. Men Ines hade sagt att hon helst ville presentera själv, och det förslaget valde du bort.
@@ -120,6 +129,7 @@ logg: Du skrev rättelsen till nyhetsbrevet.
 nästa: X2.slut
 
 ### val hall_ratta_ovetande: Skriv de tre meningarna till nyhetsbrevet nu
+detalj: Tar en kvart nu, när annat också väntar.
 om: x2_forslag = ratta och inte vet du x2_vill_presentera
 tid: 15
 förtroende: ines +1 | Det du lovade blev av.
@@ -129,6 +139,7 @@ logg: Du skrev rättelsen till nyhetsbrevet.
 nästa: X2.slut
 
 ### val hall_presentera: Sätt upp Ines som föredragande på dagordningen nu
+detalj: Fem minuter. Sedan är det hennes punkt.
 om: x2_forslag = presentera
 tid: 5
 förtroende: ines +1 | Det du lovade blev av, och det var det hon själv bett om.
@@ -138,6 +149,7 @@ logg: Du satte upp Ines på dagordningen.
 nästa: X2.slut
 
 ### val senare: Det får bli nästa gång. Det har lagt sig nu.
+detalj: Stämningen i föreningen är god igen. Varför riva upp det?
 förtroende: ines -1 | Det andra löftet om samma sak hölls inte heller.
 bedöm: F2.R3 ej: Stopptiden var i kväll. Att skjuta upp gör överenskommelsen till ett löfte som inte hölls.
 logg: Du lät det vara till nästa gång.

@@ -2,7 +2,7 @@
 // forskningen bakom. En egen sida per begrepp.
 import { useState } from "react";
 import { BEGREPP_KATEGORIER, begrepp, begreppMedId } from "@ledarskapsspelet/content";
-import { EvidensLiten } from "./Evidens.tsx";
+import { EvidensLiten } from "./EvidensLiten.tsx";
 import { AktivaFilter, Tagg, kategoriFarg } from "./Tagg.tsx";
 
 export function BegreppBank() {

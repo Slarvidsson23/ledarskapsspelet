@@ -208,7 +208,7 @@ describe("skrivformatet", () => {
   it("ett giltigt fall går att läsa", () => {
     const f = parse(
       huvud +
-        "## X1.a: Start\nläge: prov\nklocka: tisdag vecka 2 08.15\n\nText.\n\nlin: ”Hej.”\n\n### val ok: Gör det\nbedöm: F1.K1 visat: Bra.\nnästa: knut\n",
+        "## X1.a: Start\nläge: prov\nklocka: tisdag vecka 2 08.15\n\nText.\n\nlin: ”Hej.”\n\n### val ok: Gör det\ndetalj: Tar fem minuter.\nbedöm: F1.K1 visat: Bra.\nnästa: knut\n",
       "test.fall.md",
     );
     expect(f.scener[0]?.lage).toBe("prov");
@@ -221,6 +221,9 @@ describe("skrivformatet", () => {
     expect(utanNasta.rad).toBe(10);
     expect(utanNasta.fel).toContain("nästa");
     expect(fel('## X1.a: Start\n\nlin: "Hej."\n\n### val ok: Ok\nnästa: knut\n').fel).toContain("” ”");
+    expect(
+      fel("## X1.a: Start\n\nText.\n\n### val ok: Ok\nbedöm: F1.K1 visat: Bra.\nnästa: knut\n").fel,
+    ).toContain("detalj");
     expect(fel("## X1.a: Start\n\nText.\n\n### val ok: Ok\nom: kanske lite\nnästa: knut\n").fel).toContain(
       "Villkoret",
     );

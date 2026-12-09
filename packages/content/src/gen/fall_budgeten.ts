@@ -65,6 +65,7 @@ export const fall_budgeten: FallFil = {
           id: "namnge",
           label:
             "”I går presenterade jag din budget som styrelsens och nämnde inte dig. Det var fel av mig.”",
+          detail: "Kort och obekvämt. Du står för det inför henne.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "x2_arsmotet" },
@@ -91,6 +92,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "miss",
           label: "”Det blev visst lite fel i går.”",
+          detail: "Mjukare. Ni kan gå vidare utan att älta.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "x2_arsmotet" }],
             observe: [
@@ -108,6 +110,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "vet",
           label: "”Alla vet ju att budgeten är ditt jobb.”",
+          detail: "Stämmer troligen, och lugnar stämningen.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "x2_arsmotet" },
@@ -147,6 +150,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad det betydde för henne, och vänta på svaret",
+          detail: "Kan ta tid, och du vet inte vad som kommer.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -166,6 +170,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "tack",
           label: "Tacka henne för budgeten",
+          detail: "Hon har gjort ett bra jobb, och det säger du gärna.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -184,6 +189,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår om det kändes orättvist, och fråga om det stämmer",
+          detail: "Visar att du har tänkt på det, utan att hon behöver förklara.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -222,6 +228,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "ratta",
           label: "Föreslå att du skriver i nyhetsbrevet att budgeten var Ines arbete, före nästa stopptid",
+          detail: "Snabbt, och det står kvar i skrift.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -234,6 +241,7 @@ export const fall_budgeten: FallFil = {
           id: "presentera",
           label:
             "Föreslå att Ines presenterar budgetuppföljningen på medlemsmötet i juni, och att du sätter upp det på dagordningen",
+          detail: "Synligt för alla medlemmar, men först i juni.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -273,6 +281,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "hall_ratta",
           label: "Skriv de tre meningarna till nyhetsbrevet nu",
+          detail: "Tar en kvart nu, när annat också väntar.",
           minutes: 15,
           when: (c) => c.flag("x2_forslag") === "ratta" && c.knows("du", "x2_vill_presentera"),
           resolve: () => ({
@@ -293,6 +302,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "hall_ratta_ovetande",
           label: "Skriv de tre meningarna till nyhetsbrevet nu",
+          detail: "Tar en kvart nu, när annat också väntar.",
           minutes: 15,
           when: (c) => c.flag("x2_forslag") === "ratta" && !c.knows("du", "x2_vill_presentera"),
           resolve: () => ({
@@ -316,6 +326,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "hall_presentera",
           label: "Sätt upp Ines som föredragande på dagordningen nu",
+          detail: "Fem minuter. Sedan är det hennes punkt.",
           minutes: 5,
           when: (c) => c.flag("x2_forslag") === "presentera",
           resolve: () => ({
@@ -344,6 +355,7 @@ export const fall_budgeten: FallFil = {
         {
           id: "senare",
           label: "Det får bli nästa gång. Det har lagt sig nu.",
+          detail: "Stämningen i föreningen är god igen. Varför riva upp det?",
           resolve: () => ({
             effects: [
               { t: "trust", who: "ines", d: -1, why: "Det andra löftet om samma sak hölls inte heller." },

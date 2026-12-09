@@ -36,6 +36,7 @@ Kalendern på kylskåpet hemma hos pappa har en ring runt den tjugofjärde. Du s
 [om vet du h1_anna_trott] tanke: Anna sover bättre sedan i höstas. Hon har sagt det två gånger, som om hon inte litade på det.
 
 ### val namnge: Ring Anna: ”Jag lovade att boka hemtjänsten i november, och det gjorde jag inte. Det var mitt ansvar.”
+detalj: Tio minuter, och Anna är redan arg.
 tid: 10
 lär: du: h2_missen
 lär: du: h2_anna_ringt
@@ -45,6 +46,7 @@ logg: Du ringde Anna och sa att du inte bokat.
 nästa: H2.lyssna
 
 ### val miss: Skriv i syskonchatten: ”Det blev visst fel med julen. Vi löser det.”
+detalj: Två minuter. Alla syskon ser det samtidigt.
 tid: 2
 lär: du: h2_missen
 bedöm: F2.R1 delvis: Du tar upp det, men inte att det var ditt löfte. Anna och Viktor får själva fylla i vem som missade.
@@ -52,6 +54,7 @@ logg: Du skrev att det blivit fel med julen.
 nästa: H2.lyssna
 
 ### val jobbet: Ring Anna: ”Det har varit bokslut i tre veckor. Jag hann inte.”
+detalj: Sant. Bokslutet har tagit alla kvällar.
 tid: 10
 lär: du: h2_missen
 lär: du: h2_anna_ringt
@@ -68,6 +71,7 @@ reflektion: Vem påverkades av att du inte bokade, och vem frågade du?
 [om vet du h2_anna_ringt] anna: ”Jag har redan sagt till svärmor att vi kommer.” En paus. ”Jag orkar inte bråka om det här.”
 
 ### val fraga_pappa: Ring pappa och fråga vad han själv vill med julafton, och vänta på svaret
+detalj: Tjugo minuter, och han säger kanske att det inte spelar någon roll.
 tid: 20
 lär: du: h2_pappa_vill
 förtroende: bengt +1 | Någon frågade honom, innan det bestämdes.
@@ -76,6 +80,7 @@ logg: Du frågade pappa vad han vill med julafton.
 nästa: H2.forslag
 
 ### val fraga_anna: Fråga Anna vad det har ställt till med för henne
+detalj: Hon har burit det här i en månad.
 tid: 10
 förtroende: anna +1 | Någon frågade hur hon har det, inte bara hur pappa har det.
 bedöm: F2.R2 delvis: Anna fick berätta vad missen kostade henne, och det behövde hon. Men julaftonen är pappas, och honom frågade ingen.
@@ -83,6 +88,7 @@ logg: Du frågade Anna vad det ställt till med.
 nästa: H2.forslag
 
 ### val losa: Säg att du ringer runt till privata hemtjänstföretag i kväll
+detalj: Handling direkt. Det kostar en kväll med telefonen.
 tid: 5
 bedöm: F2.R2 ej: Du gick direkt till lösningen. Varken Anna eller pappa fick säga vad det betydde, och lösningen bygger på att pappa vill ha hemtjänst.
 logg: Du sa att du ringer runt i kväll.
@@ -99,6 +105,7 @@ klocka: torsdag vecka 51 19.30
 [om inte vet du h2_pappa_vill och inte pb1_beslut = punkt] Pappa har inte sagt något om julafton.
 
 ### val du_ater: Säg att du äter julmiddag hos pappa, och att du kommer klockan fyra
+detalj: Din egen julafton flyttar. Pappa vet vem som kommer och när.
 om: vet du h2_pappa_vill
 tid: 5
 sätt: h2_forslag = du_ater
@@ -108,6 +115,7 @@ logg: Du sa att du äter julmiddag hos pappa klockan fyra.
 nästa: H2.julafton
 
 ### val du_ater_ovet: Säg att du äter julmiddag hos pappa, och att du kommer klockan fyra
+detalj: Din egen julafton flyttar. Pappa vet vem som kommer och när.
 om: inte vet du h2_pappa_vill
 tid: 5
 sätt: h2_forslag = du_ater
@@ -116,6 +124,7 @@ logg: Du sa att du äter julmiddag hos pappa klockan fyra.
 nästa: H2.julafton
 
 ### val privat: Boka ett privat hemtjänstföretag för julaftons kväll
+detalj: Löser kvällen, och kostar en hel del.
 tid: 30
 sätt: h2_forslag = privat
 bedöm: F2.R3 delvis: Det är en uppföljning som går att genomföra. Men den ersätter ditt löfte med en främling, utan att någon frågat pappa om det.
@@ -123,6 +132,7 @@ logg: Du bokade ett privat hemtjänstföretag.
 nästa: H2.julafton
 
 ### val viktor: Föreslå att Viktor kommer upp från Göteborg och tar julafton
+detalj: Han är också pappas barn. Det är långt från Göteborg, och han vet ingenting än.
 tid: 5
 sätt: h2_forslag = viktor
 bedöm: F2.R3 ej: Det var ditt löfte. Att lägga det på någon som inte varit med i samtalet gör det till ett nytt löfte som ingen gett.

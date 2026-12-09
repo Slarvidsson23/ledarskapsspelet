@@ -91,6 +91,7 @@ export const fall_betygslistan: FallFil = {
         {
           id: "fraga",
           label: "Fråga Nora hur hon vill att det förs fram",
+          detail: "Två minuter. Betygen sätts på fredag.",
           minutes: 2,
           when: (c) => !c.is("x1_fragad"),
           resolve: () => ({
@@ -107,6 +108,7 @@ export const fall_betygslistan: FallFil = {
           id: "arbetslaget",
           label:
             "Mejla Maria i dag: ”Matteunderlaget ger F till elever som hade rätt att göra om provet. Vi vet inte än hur många det gäller. Kan fastställandet vänta tills vi kollat? Det har kommit fram i arbetslaget.”",
+          detail: "Skyddar Nora. Hon får inget erkännande nu.",
           minutes: 10,
           when: (c) => c.is("x1_fragad"),
           resolve: () => ({
@@ -144,6 +146,7 @@ export const fall_betygslistan: FallFil = {
           id: "arbetslaget_ofragad",
           label:
             "Mejla Maria i dag: ”Matteunderlaget ger F till elever som hade rätt att göra om provet. Vi vet inte än hur många det gäller. Kan fastställandet vänta tills vi kollat? Det har kommit fram i arbetslaget.”",
+          detail: "Skyddar Nora. Hon får inget erkännande nu.",
           minutes: 10,
           when: (c) => !c.is("x1_fragad"),
           resolve: () => ({
@@ -181,6 +184,7 @@ export const fall_betygslistan: FallFil = {
           id: "nora",
           label:
             "Mejla Maria i dag: ”Nora har hittat ett fel i Gunnars betygsunderlag. Elever som skulle göra om provet har fått F. Kan fastställandet vänta?”",
+          detail: "Ger Nora äran. Hennes namn står i mejlet.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -215,6 +219,7 @@ export const fall_betygslistan: FallFil = {
         {
           id: "vagt",
           label: "Mejla Maria: ”Något verkar fel i matteunderlaget. Kan du titta på det?”",
+          detail: "Kort, och ingen hamnar i skottlinjen.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -241,6 +246,7 @@ export const fall_betygslistan: FallFil = {
         {
           id: "gunnar",
           label: "Sms:a Gunnar på resan och be honom rätta formeln",
+          detail: "Han skrev formeln och kan rätta den på en minut.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -267,6 +273,7 @@ export const fall_betygslistan: FallFil = {
         {
           id: "mandag",
           label: "Ta upp det på arbetslagsmötet på måndag",
+          detail: "Hela arbetslaget är där, och ni hinner titta mer.",
           resolve: () => ({
             effects: [{ t: "set", k: "x1_vag", v: "mandag" }],
             observe: [

@@ -153,6 +153,7 @@ logg: Du lät Malin besluta direkt.
 nästa: G6.slut
 
 ### val sjalv: Sätt igång själv. Det är bråttom.
+detalj: Snabbast. Det är bråttom, och du vet vad som behövs.
 bedöm: F3.U2 ej: Du har inget mandat att besluta, och de som berörs har inte varit med.
 logg: Du satte igång själv.
 nästa: G6.slut

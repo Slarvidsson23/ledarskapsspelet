@@ -157,6 +157,7 @@ export const fall_tillbuden_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Ahmed och två till som rapporterar varför de skriver oftare nu",
+          detail: "Tar en halvtimme och tre samtal.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -176,6 +177,7 @@ export const fall_tillbuden_variant_md: FallFil = {
         {
           id: "skicka",
           label: "Skicka ut en enkät till alla om rapporteringen",
+          detail: "Alla får säga något. Svaren kommer om en vecka.",
           minutes: 20,
           resolve: () => ({
             minutes: 20,
@@ -194,6 +196,7 @@ export const fall_tillbuden_variant_md: FallFil = {
         {
           id: "chef",
           label: "Låt Monika bestämma, hon har mandatet",
+          detail: "Hon har mandatet och vill ha det klart.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -233,6 +236,7 @@ export const fall_tillbuden_variant_md: FallFil = {
           id: "behall",
           label:
             "Föreslå att rutinen behålls, att varje tillbud får ett svar inom en vecka och att ni jämför med olyckorna igen om tre månader",
+          detail: "Mer arbete varje månad, för dig och för dem som rapporterar.",
           minutes: 30,
           when: (c) => c.knows("du", "v19_matt"),
           resolve: () => ({
@@ -254,6 +258,7 @@ export const fall_tillbuden_variant_md: FallFil = {
           id: "behall_ovetande",
           label:
             "Föreslå att rutinen behålls, att varje tillbud får ett svar inom en vecka och att ni jämför med olyckorna igen om tre månader",
+          detail: "Mer arbete varje månad, för dig och för dem som rapporterar.",
           minutes: 30,
           when: (c) => !c.knows("du", "v19_matt"),
           resolve: () => ({
@@ -275,6 +280,7 @@ export const fall_tillbuden_variant_md: FallFil = {
           id: "skarp",
           label:
             "Föreslå en skärpt rutin med kontroll före varje moment och krav på förklaring vid varje tillbud",
+          detail: "Visar att ni tar det på allvar.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -294,6 +300,7 @@ export const fall_tillbuden_variant_md: FallFil = {
         {
           id: "minska",
           label: "Föreslå att bara tillbud som kunde ha lett till sjukfrånvaro ska rapporteras",
+          detail: "Färre rapporter och mindre jobb för alla.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,

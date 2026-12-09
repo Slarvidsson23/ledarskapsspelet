@@ -213,3 +213,67 @@ export function knownBy(course: Course, game: Game, who: string = PLAYER, caseId
     .filter((f) => !caseId || who !== PLAYER || course.scenes[s.factScene[f] ?? ""]?.case === caseId)
     .map((f) => course.facts[f] ?? f);
 }
+
+/** En väg i vägkartan: ett val i en scen och hur spelaren förhåller sig till det. */
+export interface Vag {
+  id: string;
+  label: string;
+  /** "din": vägen som räknas. "provad": i ett ersatt försök eller när spelaren provade en annan väg. */
+  status: "din" | "provad" | "okand";
+}
+
+export interface VagkartaSteg {
+  scene: string;
+  title: string;
+  vagar: Vag[];
+}
+
+/**
+ * Vägkartan för ett fall: varje scen där spelaren valt, med alla vägar i scenen. Visar vilken väg som räknas,
+ * vilka som provats och vilka som ännu är okända. Ingen bedömning: kartan säger inget om vilken väg som var
+ * bäst. Val utan id (äldre omgångar) matchas inte, och då visas scenen utan markerad väg.
+ */
+export function vagkarta(course: Course, game: Game, caseId: string): VagkartaSteg[] {
+  const s = game.state;
+  const iFallet = (scene: string) => course.scenes[scene]?.case === caseId;
+  const valen = s.log.filter((l) => l.kind === "val" && iFallet(l.scene));
+  const provade = new Set(
+    [
+      ...valen.filter((l) => l.ersatt),
+      ...(s.utforskningar ?? []).filter((u) => u.case === caseId).flatMap((u) => u.log),
+    ]
+      .filter((l) => l.kind === "val" && l.val)
+      .map((l) => `${l.scene}|${l.val}`),
+  );
+  // En scen kan ha flera val som räknas, till exempel en fråga som leder tillbaka till samma scen.
+  const dina = new Map<string, Set<string>>();
+  for (const l of valen.filter((x) => !x.ersatt && x.val))
+    dina.set(l.scene, new Set([...(dina.get(l.scene) ?? []), l.val!]));
+  const ut: VagkartaSteg[] = [];
+  for (const l of valen.filter((x) => !x.ersatt)) {
+    if (ut.some((x) => x.scene === l.scene)) continue;
+    const sc = course.scenes[l.scene];
+    if (!sc) continue;
+    const alla = [
+      ...(sc.choices ?? []).map((c) => ({ id: c.id, label: c.label })),
+      ...(sc.compose ?? []).map((c) => ({ id: c.id, label: c.label })),
+    ];
+    // Samma knapptext kan finnas i flera villkorade val; kartan visar den en gång.
+    const vagar: Vag[] = [];
+    for (const a of alla) {
+      const status: Vag["status"] = dina.get(l.scene)?.has(a.id)
+        ? "din"
+        : provade.has(`${l.scene}|${a.id}`)
+          ? "provad"
+          : "okand";
+      const finns = vagar.find((v) => v.label === a.label);
+      if (finns) {
+        if (status === "din" || (status === "provad" && finns.status === "okand")) finns.status = status;
+        continue;
+      }
+      vagar.push({ id: a.id, label: a.label, status });
+    }
+    if (vagar.length > 1) ut.push({ scene: l.scene, title: sc.title, vagar });
+  }
+  return ut;
+}

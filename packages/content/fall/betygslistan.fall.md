@@ -53,6 +53,7 @@ tanke: Maria fastställer betygen på fredag klockan tolv. Gunnar byggde underla
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val fraga: Fråga Nora hur hon vill att det förs fram
+detalj: Två minuter. Betygen sätts på fredag.
 om: inte x1_fragad
 tid: 2
 sätt: x1_fragad
@@ -61,6 +62,7 @@ logg: Du frågade Nora hur hon vill att det förs fram.
 nästa: X1.start
 
 ### val arbetslaget: Mejla Maria i dag: ”Matteunderlaget ger F till elever som hade rätt att göra om provet. Vi vet inte än hur många det gäller. Kan fastställandet vänta tills vi kollat? Det har kommit fram i arbetslaget.”
+detalj: Skyddar Nora. Hon får inget erkännande nu.
 om: x1_fragad
 tid: 10
 lär: du: x1_felet
@@ -73,6 +75,7 @@ logg: Du mejlade Maria om felet, sa vad ni inte vet och bad henne vänta. Du skr
 nästa: X1.slut
 
 ### val arbetslaget_ofragad: Mejla Maria i dag: ”Matteunderlaget ger F till elever som hade rätt att göra om provet. Vi vet inte än hur många det gäller. Kan fastställandet vänta tills vi kollat? Det har kommit fram i arbetslaget.”
+detalj: Skyddar Nora. Hon får inget erkännande nu.
 om: inte x1_fragad
 tid: 10
 lär: du: x1_felet
@@ -85,6 +88,7 @@ logg: Du mejlade Maria om felet, sa vad ni inte vet och bad henne vänta. Du skr
 nästa: X1.slut
 
 ### val nora: Mejla Maria i dag: ”Nora har hittat ett fel i Gunnars betygsunderlag. Elever som skulle göra om provet har fått F. Kan fastställandet vänta?”
+detalj: Ger Nora äran. Hennes namn står i mejlet.
 tid: 10
 lär: du: x1_felet
 sätt: x1_vag = nora
@@ -95,6 +99,7 @@ logg: Du mejlade Maria att Nora hittat ett fel i Gunnars underlag.
 nästa: X1.slut
 
 ### val vagt: Mejla Maria: ”Något verkar fel i matteunderlaget. Kan du titta på det?”
+detalj: Kort, och ingen hamnar i skottlinjen.
 tid: 3
 sätt: x1_vag = vagt
 bedöm: F1.K1 visat: Maria är rätt mottagare.
@@ -104,6 +109,7 @@ logg: Du skrev till Maria att något verkar fel i underlaget.
 nästa: X1.slut
 
 ### val gunnar: Sms:a Gunnar på resan och be honom rätta formeln
+detalj: Han skrev formeln och kan rätta den på en minut.
 tid: 3
 sätt: x1_vag = gunnar
 bedöm: F1.K1 delvis: Gunnar kan rätta formeln, men han kan inte stoppa fastställandet, och han är svår att nå.
@@ -113,6 +119,7 @@ logg: Du sms:ade Gunnar om formeln.
 nästa: X1.slut
 
 ### val mandag: Ta upp det på arbetslagsmötet på måndag
+detalj: Hela arbetslaget är där, och ni hinner titta mer.
 sätt: x1_vag = mandag
 bedöm: F1.K1 delvis: Arbetslaget kan se felet, men inte ändra betygen.
 bedöm: F1.K2 ej: Betygen fastställs på fredag. På måndag är de redan satta.

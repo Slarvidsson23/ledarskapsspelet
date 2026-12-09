@@ -2,7 +2,8 @@
 // och sortera. Varje tagg på en post går att klicka på för att visa bara det slaget.
 import { useMemo, useState } from "react";
 import { begrepp, course } from "@ledarskapsspelet/content";
-import { evidensText, klasser, poster, type Klass } from "@ledarskapsspelet/ramverk";
+import { klasser, poster, type Klass } from "@ledarskapsspelet/ramverk";
+import { evidensText } from "@ledarskapsspelet/ramverk/evidenstext";
 import { TYP, rader } from "./Kurser.tsx";
 import { AktivaFilter, KLASSFARG, SLAGFARG, Tagg, arenaFarg, kategoriFarg, omradeFarg } from "./Tagg.tsx";
 

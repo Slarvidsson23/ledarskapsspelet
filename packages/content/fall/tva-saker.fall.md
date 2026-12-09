@@ -52,6 +52,7 @@ notis: Oskar, 12.56: ”Vi ses 13.00 för genomgången av mina samtal? Jag har f
 tanke: Du lovade Oskar 13.00. Du flyttade det redan en gång.
 
 ### val fraga: Fråga Dalia hur säker hon är, och hur hon vill att det förs fram
+detalj: Två minuter. Klockan är tio i ett.
 tid: 2
 lär: du: m1_sms
 lär: du: m1_osaker
@@ -63,6 +64,7 @@ logg: Du frågade Dalia hur säker hon var och hur hon ville bli nämnd.
 nästa: M1.dalia
 
 ### val direkt: Tacka Dalia och ta det därifrån
+detalj: Dalia kan gå tillbaka till kön. Du vet inte hur säker hon är.
 lär: du: m1_sms
 lär: du: m1_lofte
 logg: Du tackade Dalia och tog det därifrån.
@@ -103,6 +105,7 @@ Väggskärmen ovanför kundtjänsten räknar kön.
 [om m1_oskar] Oskar har gått tillbaka till sin plats.
 
 ### val chef: Gå till Ulrika nu. Utskicket går 13.20.
+detalj: Utskicket går 13.20. Oskar har väntat på dig sedan i morse.
 om: inte m1_chef och inte m1_oskar
 tid: 5
 nästa: M1.ulrika
@@ -136,17 +139,20 @@ logg: Du gick in i kön först.
 nästa: M1.nav
 
 ### val chef_sent: Gå till Ulrika, fast utskicket redan har gått
+detalj: Utskicket har gått. Det kan fortfarande gå att rätta.
 om: inte m1_chef och m1_oskar
 tid: 5
 nästa: M1.sent
 
 ### val oskar: Sätt dig med Oskar
+detalj: Du lovade honom genomgången i dag.
 om: inte m1_oskar och m1_chef
 tid: 30
 sätt: m1_oskar
 nästa: M1.oskar
 
 ### val ko_efter: Gå in i kön en kvart
+detalj: Fjorton kunder väntar fortfarande.
 om: inte m1_ko och m1_chef
 tid: 15
 sätt: m1_ko
@@ -154,6 +160,7 @@ logg: Du hjälpte till i kön.
 nästa: M1.nav
 
 ### val klar: Det som återstår kan vänta till i morgon
+detalj: Du har gjort det som brann. Resten väntar.
 om: m1_chef och m1_oskar
 nästa: M1.slut
 
@@ -169,6 +176,7 @@ Ulrika äter en sallad framför skärmen. Utskicket ligger uppe i ett fönster m
 ulrika: ”Ja?”
 
 ### val saklig: ”Utskicket kan ha fel pris: 1,89 i stället för 1,98. Vi har inte jämfört med prislistan. Kan du pausa det tills vi har gjort det?”
+detalj: Säger både det ni vet och det ni inte vet.
 om: m1_fragat och inte m1_ko
 sätt: m1_chef
 sätt: m1_paus
@@ -180,6 +188,7 @@ logg: Du bad Ulrika pausa utskicket tills priset var kontrollerat, utan att näm
 nästa: M1.nav
 
 ### val saklig_ofragad: ”Utskicket kan ha fel pris: 1,89 i stället för 1,98. Vi har inte jämfört med prislistan. Kan du pausa det tills vi har gjort det?”
+detalj: Säger både det ni vet och det ni inte vet.
 om: inte m1_fragat och inte m1_ko
 sätt: m1_chef
 sätt: m1_paus
@@ -190,6 +199,7 @@ logg: Du bad Ulrika pausa utskicket tills priset var kontrollerat.
 nästa: M1.nav
 
 ### val saklig_ko: ”Utskicket kan ha fel pris: 1,89 i stället för 1,98. Vi har inte jämfört med prislistan. Kan du pausa det tills vi har gjort det?”
+detalj: Säger både det ni vet och det ni inte vet.
 om: m1_fragat och m1_ko
 sätt: m1_chef
 sätt: m1_paus
@@ -200,6 +210,7 @@ logg: Du bad Ulrika pausa utskicket, med fem minuter kvar.
 nästa: M1.nav
 
 ### val saklig_ko_ofragad: ”Utskicket kan ha fel pris: 1,89 i stället för 1,98. Vi har inte jämfört med prislistan. Kan du pausa det tills vi har gjort det?”
+detalj: Säger både det ni vet och det ni inte vet.
 om: inte m1_fragat och m1_ko
 sätt: m1_chef
 sätt: m1_paus
@@ -209,6 +220,7 @@ logg: Du bad Ulrika pausa utskicket, med fem minuter kvar.
 nästa: M1.nav
 
 ### val namn: ”Dalia säger att priset är fel. Du måste stoppa utskicket.”
+detalj: Dalia får äran, och det går fort.
 sätt: m1_chef
 sätt: m1_paus
 sätt: m1_namn
@@ -219,6 +231,7 @@ logg: Du sa till Ulrika att Dalia sa att priset var fel.
 nästa: M1.nav
 
 ### val tona: ”Det kanske är något med priset i utskicket, men det är säkert inget. Vill du titta efter lunch?”
+detalj: Ulrika slipper avbryta lunchen för något som kanske är inget.
 sätt: m1_chef
 sätt: m1_sent
 bedöm: F1.K2 ej: Du tonade ner något du inte visste var litet. ”Efter lunch” är efter 13.20, och Ulrika fick inget skäl att titta nu.
@@ -234,6 +247,7 @@ Fönstret på Ulrikas skärm är grått nu. Det står ”Skickat 13.20. 2 014 mo
 ulrika: ”Ja?”
 
 ### val saklig_sent: ”Utskicket kan ha haft fel pris. Vi har inte kontrollerat det än. Kan vi jämföra med prislistan nu, och förbereda en rättelse om det behövs?”
+detalj: Ärligt om läget, och ett förslag på nästa steg.
 sätt: m1_chef
 förtroende: ulrika +1 | Hon fick veta vad som var känt, och ett förslag för det som gick att göra nu.
 bedöm: F1.K3 visat: Ulrika fick sakfrågan och ett förslag, utan att Dalias namn kom upp innan det var kontrollerat.
@@ -241,6 +255,7 @@ logg: Du berättade för Ulrika om priset efter att utskicket gått.
 nästa: M1.nav
 
 ### val namn_sent: ”Dalia säger att priset var fel. Det har redan gått ut.”
+detalj: Kort, och Ulrika vet vem hon kan fråga.
 sätt: m1_chef
 sätt: m1_namn
 förtroende: dalia -1 | Hennes namn kom upp innan det var kontrollerat.

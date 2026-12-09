@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Grundramverket: kompetensmodellen (16 nivåer), evidensgraderingen och berättelsebibeln som data. Allt innehåll kopplas hit.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./evidenstext": "./src/evidenstext/index.ts"
   },
   "scripts": {
     "test": "vitest run",

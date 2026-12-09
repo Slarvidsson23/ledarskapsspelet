@@ -89,6 +89,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "bada",
           label: "Svara båda kort: Mira att ni pratar på träningen, Jonna att ni tar det efteråt",
+          detail: "Fem minuter innan du ens har druckit kaffe. Båda vet att du sett det.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -105,6 +106,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "jonna",
           label: "Svara bara Jonna: ”Bra sett. Vi tar det efter träningen.”",
+          detail: "Jonna får svar direkt. Mira får vänta lite till.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -120,6 +122,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "vanta",
           label: "Lägg undan telefonen tills du är mer vaken",
+          detail: "Du svarar bättre om en timme. Telefonen fortsätter plinga.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "i1_lofte_mira" },
@@ -152,6 +155,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "fraga",
           label: "Gå fram till Alva i pausen, när ingen annan är nära, och fråga hur hon har det",
+          detail: "Hon kan vilja vara ifred, och de andra ser att du går dit.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -166,11 +170,13 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "lat",
           label: "Låt henne vara. Hon är nog bara trött i dag.",
+          detail: "Hon slipper uppmärksamheten. Du vet inte varför hon står där.",
           resolve: () => ({ next: "I1.mira", log: "Du lät Alva vara." }),
         },
         {
           id: "skarp",
           label: "Ropa att alla ska vara med på uppvärmningen nu, Alva också",
+          detail: "Träningen kommer igång, och ingen får särbehandling.",
           resolve: () => ({
             effects: [
               { t: "set", k: "i1_alva_skarp", v: true },
@@ -228,6 +234,7 @@ export const fall_nivagrupperna: FallFil = {
           id: "namnge",
           label:
             "”Jag lovade att ringa dig i fredags om cupen, och det gjorde jag inte. Det var fel av mig.”",
+          detail: "Inga ursäkter. Mira får det rakt.",
           resolve: () => ({
             effects: [
               { t: "trust", who: "mira", d: 1 },
@@ -248,6 +255,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "forlat",
           label: "”Förlåt om du fick vänta.”",
+          detail: "En ursäkt, utan att göra det större än det är.",
           resolve: () => ({
             observe: [
               {
@@ -264,6 +272,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "vecka",
           label: "”Det har varit en helt galen vecka, du vet hur det är.”",
+          detail: "Sant. Mira har också barn och vet hur en vecka kan bli.",
           resolve: () => ({
             effects: [{ t: "trust", who: "mira", d: -1 }],
             observe: [
@@ -295,6 +304,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad det har ställt till med att hon inte fick besked, och vänta på svaret",
+          detail: "Det kan ta en stund, och hon är fortfarande arg.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -317,6 +327,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "svar",
           label: "Gå direkt till svaret: Alva får vara med i cupen",
+          detail: "Hon får det hon kom för, på en gång.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -335,6 +346,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "nar",
           label: "Fråga när hon behöver beskedet senast, och säg att du ordnar det",
+          detail: "Praktiskt. Du tar ansvar för nästa steg.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -377,6 +389,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "ikvall",
           label: "Lova att skicka tider och samlingsplats senast i kväll klockan 20",
+          detail: "Konkret, och du har fyra timmar på dig. Kvällen är redan full.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -388,6 +401,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "mandag_vet",
           label: "Säg att alla får tiderna på föräldramötet på måndag",
+          detail: "Alla får samma information samtidigt, och du slipper ett extra mejl.",
           when: (c) => c.knows("du", "i1_mira_chef"),
           resolve: () => ({
             observe: [
@@ -405,6 +419,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "mandag",
           label: "Säg att alla får tiderna på föräldramötet på måndag",
+          detail: "Alla får samma information samtidigt, och du slipper ett extra mejl.",
           when: (c) => !c.knows("du", "i1_mira_chef"),
           resolve: () => ({
             observe: [
@@ -455,6 +470,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "fraga_jonna",
           label: "Fråga Jonna hur hon vill att det här förs fram",
+          detail: "Tre minuter. Hon är nitton och kanske inte vill bli tillfrågad inför andra.",
           minutes: 3,
           when: (c) => !c.is("i1_jonna_fragad"),
           resolve: () => ({
@@ -471,6 +487,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "ring",
           label: "Ring Henrik i eftermiddag, före utskicket",
+          detail: "Ett samtal på lördagseftermiddagen, om listor han gjort själv.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -493,6 +510,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "chatt",
           label: "Skriv i tränarnas chatt, där Henrik också är med",
+          detail: "Snabbt, och alla tränare ser det. Henrik också.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -527,6 +545,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "mote",
           label: "Ta upp det på föräldramötet på måndag, när alla är där",
+          detail: "Alla föräldrar är där, och du hinner kolla fler listor först.",
           resolve: () => ({
             effects: [{ t: "set", k: "i1_namn", v: "mote" }],
             observe: [
@@ -568,6 +587,7 @@ export const fall_nivagrupperna: FallFil = {
           id: "tillsammans",
           label:
             "”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”",
+          detail: "Saklig, och du låter Jonna stå bredvid när du säger det.",
           when: (c) => c.is("i1_jonna_fragad"),
           resolve: () => ({
             effects: [{ t: "set", k: "i1_namn", v: "tillsammans" }],
@@ -593,6 +613,7 @@ export const fall_nivagrupperna: FallFil = {
           id: "tillsammans_ofragad",
           label:
             "”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat? Jonna och jag såg det tillsammans.”",
+          detail: "Saklig, och du låter Jonna stå bredvid när du säger det.",
           when: (c) => !c.is("i1_jonna_fragad"),
           resolve: () => ({
             effects: [{ t: "set", k: "i1_namn", v: "tillsammans" }],
@@ -618,6 +639,7 @@ export const fall_nivagrupperna: FallFil = {
           id: "utan_namn",
           label:
             "”Tre barn var sjuka på testdagen och hamnade i grupp 3. Vi vet inte om fler saknar resultat. Kan utskicket vänta tills vi kollat?”",
+          detail: "Saklig. Henrik vet inte var det kommer ifrån.",
           resolve: () => ({
             effects: [{ t: "set", k: "i1_namn", v: "inget" }],
             observe: [
@@ -641,6 +663,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "jonna_hittade",
           label: "”Jonna har hittat ett fel i dina listor. Tre barn var sjuka på testdagen.”",
+          detail: "Rakt och ärligt. Jonna får äran för det hon såg.",
           resolve: () => ({
             effects: [{ t: "set", k: "i1_namn", v: "pekat" }],
             observe: [
@@ -664,6 +687,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "vagt",
           label: "”Listorna kanske inte stämmer helt. Kan du kolla dem någon gång?”",
+          detail: "Mjukt. Henrik slipper känna sig ifrågasatt.",
           resolve: () => ({
             effects: [{ t: "set", k: "i1_namn", v: "vagt" }],
             observe: [
@@ -719,6 +743,7 @@ export const fall_nivagrupperna: FallFil = {
           id: "bakom",
           label:
             "”Ja. Jag har frågor om upplägget, men jag tar dem med dig. På mötet förklarar jag beslutet som det är.”",
+          detail: "Du står för beslutet utåt och tar dina frågor med Henrik.",
           resolve: () => ({
             effects: [{ t: "set", k: "i1_beslut", v: "bakom" }],
             next: "I1.kvall",
@@ -728,6 +753,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "arlig",
           label: "”Jag förklarar beslutet, men om någon frågar säger jag att jag själv har frågor om det.”",
+          detail: "Ärligt mot föräldrarna. Henrik kan uppleva det som att du går emot honom.",
           resolve: () => ({
             effects: [{ t: "set", k: "i1_beslut", v: "arlig" }],
             next: "I1.kvall",
@@ -738,6 +764,7 @@ export const fall_nivagrupperna: FallFil = {
           id: "styrelsen",
           label:
             "”Det är bättre att någon från styrelsen förklarar det. Jag kan inte stå för något jag inte var med om att besluta.”",
+          detail: "Det är styrelsens beslut. Föräldrarna får höra det från dem som tog det.",
           resolve: () => ({
             effects: [{ t: "set", k: "i1_beslut", v: "styrelsen" }],
             next: "I1.kvall",
@@ -765,6 +792,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "skicka",
           label: "Öppna mejlet och skicka tider och samlingsplats till Mira nu",
+          detail: "Tio minuter av lördagskvällen. Du lovade klockan 20.",
           minutes: 10,
           when: (c) => c.is("i1_lofte_ikvall"),
           resolve: () => ({
@@ -788,6 +816,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "imorgon",
           label: "Skicka det i morgon bitti i stället. Hon klarar sig.",
+          detail: "Du är trött, och mejlet blir bättre i morgon.",
           when: (c) => c.is("i1_lofte_ikvall"),
           resolve: () => ({
             effects: [{ t: "trust", who: "mira", d: -1 }],
@@ -806,6 +835,7 @@ export const fall_nivagrupperna: FallFil = {
         {
           id: "vila",
           label: "Gå och lägg dig",
+          detail: "Det har varit en lång dag.",
           when: (c) => !c.is("i1_lofte_ikvall"),
           resolve: () => ({ next: "I1.jonna_kvall", log: "Du gick och lade dig." }),
         },

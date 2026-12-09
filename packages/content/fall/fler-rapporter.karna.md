@@ -77,6 +77,7 @@ klocka: {{klocka_fraga}}
 {{a_fornamn}} {{a_lage}}
 
 ### val fraga: Fråga {{a_fornamn}} och två till som rapporterar varför de skriver oftare nu
+detalj: Tar en halvtimme och tre samtal.
 tid: 30
 lär: du: {{id_lc}}_varfor
 bedöm: F3.U2 visat: Du frågade dem som använder rutinen innan något ändras. Det var de som visste vad som ändrats.
@@ -84,12 +85,14 @@ logg: Du frågade dem som rapporterar.
 nästa: {{id}}.forslag
 
 ### val skicka: Skicka ut en enkät till alla om rapporteringen
+detalj: Alla får säga något. Svaren kommer om en vecka.
 tid: 20
 bedöm: F3.U2 delvis: Alla får svara, men en enkät om rapportering får ofta svar från dem som redan rapporterar, och ingen kan följa upp ett svar.
 logg: Du skickade ut en enkät.
 nästa: {{id}}.forslag
 
 ### val chef: Låt {{b_fornamn}} bestämma, hon har mandatet
+detalj: Hon har mandatet och vill ha det klart.
 tid: 5
 bedöm: F3.U2 ej: {{b_fornamn}} kan besluta, men ingen av dem som ska följa rutinen har fått säga något.
 logg: Du lät {{b_fornamn}} bestämma.
@@ -104,6 +107,7 @@ klocka: {{klocka_forslag}}
 {{b_fornamn}} vill ha förslaget till {{forum}}.
 
 ### val behall: {{val_behall}}
+detalj: Mer arbete varje månad, för dig och för dem som rapporterar.
 om: vet du {{id_lc}}_matt
 tid: 30
 sätt: {{id_lc}}_beslut = behall
@@ -112,6 +116,7 @@ logg: Du föreslog att behålla rutinen och svara på varje rapport inom en veck
 nästa: {{id}}.slut
 
 ### val behall_ovetande: {{val_behall}}
+detalj: Mer arbete varje månad, för dig och för dem som rapporterar.
 om: inte vet du {{id_lc}}_matt
 tid: 30
 sätt: {{id_lc}}_beslut = behall
@@ -120,6 +125,7 @@ logg: Du föreslog att behålla rutinen och svara på varje rapport inom en veck
 nästa: {{id}}.slut
 
 ### val skarp: {{val_skarp}}
+detalj: Visar att ni tar det på allvar.
 tid: 30
 sätt: {{id_lc}}_beslut = skarp
 bedöm: F3.U3 ej: En extra kontroll och ett krav på förklaring gör rapporten dyrare att skriva. Det som ökat är viljan att säga till, och den är det första som försvinner.
@@ -127,6 +133,7 @@ logg: Du föreslog en skärpt rutin med extra kontroll.
 nästa: {{id}}.slut
 
 ### val minska: {{val_minska}}
+detalj: Färre rapporter och mindre jobb för alla.
 tid: 10
 sätt: {{id_lc}}_beslut = minska
 bedöm: F3.U3 ej: Färre rapporter betyder inte färre händelser. Att bara rapportera de allvarliga tar bort det som gör att man ser mönster i tid.

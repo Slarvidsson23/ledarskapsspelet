@@ -37,12 +37,14 @@ Hon tar sin laptop och går mot dörren.
 [om ps1_beslut = tystnaden] Innan hon fäller ihop locket stänger hon ett dokument som du inte hinner se.
 
 ### val prata: Be om tio minuter på tu man hand
+detalj: Tio minuter i en vecka som redan är full. Hon kan uppfatta det som allvarligt.
 tid: 10
 lär: du: sq1_tyst
 logg: Du bad Samira om tio minuter.
 nästa: SQ1.samtal
 
 ### val chatt: Skriv i chatten: ”Allt bra? Du var tyst i dag.”
+detalj: Två minuter och lågmält. Hon kan svara när hon vill.
 tid: 2
 lär: du: sq1_tyst
 följd: Samira svarar efter en timme: ”Japp, allt bra.”
@@ -50,6 +52,7 @@ logg: Du skrev till Samira i chatten.
 nästa: SQ1.chatt
 
 ### val vanta: Låt det vara. Det brukar gå över.
+detalj: Det brukar gå över, och hon har inte sagt något.
 logg: Du lät det vara.
 nästa: SQ1.slut
 
@@ -61,11 +64,13 @@ samira: ”Japp, allt bra.”
 tanke: Svaret säger inget. Frågan gjorde det lätt för henne att inte säga något.
 
 ### val prata: Gå bort till henne och be om tio minuter ändå
+detalj: Hon har sagt att allt är bra. Du går dit ändå.
 tid: 10
 logg: Du bad Samira om tio minuter efter chattsvaret.
 nästa: SQ1.samtal
 
 ### val lat: Ta svaret för vad det är
+detalj: Hon har svarat. Du respekterar det.
 logg: Du tog svaret för vad det var.
 nästa: SQ1.slut
 
@@ -78,6 +83,7 @@ Ni sätter er i det lilla mötesrummet. Samira lägger händerna platt på borde
 samira: ”Vad gäller det?”
 
 ### val namnge: ”I torsdags lät jag Erik ta upp ditt fynd inför alla innan du hunnit kontrollera det. Det borde jag ha stoppat.”
+detalj: Obekvämt. Du säger vad du själv lät hända.
 sätt: sq1_namngav
 förtroende: samira +1
 bedöm: F2.R1 visat: Du sa vad du själv gjorde, när och inför vilka, utan att förklara bort det. Samira behövde inte gissa vad du menade.
@@ -85,11 +91,13 @@ logg: Du sa vad du gjorde i torsdags.
 nästa: SQ1.lyssna
 
 ### val ledsen: ”Jag är ledsen om torsdagen blev jobbig för dig.”
+detalj: Varmt, och du slipper gå in på detaljerna.
 bedöm: F2.R1 delvis: Ursäkten handlar om hur hon tog det, inte om vad du gjorde. Det lämnar åt Samira att peka ut din del.
 logg: Du sa att du var ledsen om det blev jobbigt.
 nästa: SQ1.lyssna
 
 ### val erik: ”Erik borde inte ha tagit upp det där inför alla.”
+detalj: Sant. Det var Erik som sa det.
 förtroende: samira -1
 bedöm: F2.R1 ej: Det kan stämma att Erik gjorde fel, men du var den som kunde ha stoppat det. Nu ligger ansvaret hos någon som inte är i rummet.
 logg: Du sa att Erik borde ha låtit bli.
@@ -103,6 +111,7 @@ läge: övning
 [om inte sq1_namngav] Samira nickar långsamt men säger inget.
 
 ### val fraga: Fråga vad torsdagen har betytt för henne sedan dess, och vänta på svaret
+detalj: Tio minuter, och du kan få höra något du inte vill.
 tid: 10
 lär: du: sq1_foljd
 sätt: sq1_lyssnade
@@ -112,12 +121,14 @@ logg: Du frågade vad torsdagen har betytt och väntade.
 nästa: SQ1.forslag
 
 ### val forklara: Förklara hur pressad du var i torsdags, så att hon förstår
+detalj: Hon får veta att det inte var personligt.
 tid: 5
 bedöm: F2.R2 ej: Förklaringen tog samtalet tillbaka till dig. Samira fick ingen möjlighet att berätta vad som hände sedan.
 logg: Du förklarade hur pressad du var i torsdags.
 nästa: SQ1.forslag
 
 ### val gissa: Säg att du förstår om hon känt sig utpekad, och fråga om det stämmer
+detalj: Visar att du har förstått, utan att hon måste säga det själv.
 tid: 5
 bedöm: F2.R2 delvis: Du öppnade för henne, men med en färdig tolkning. Samira höll med om att det var obehagligt, men berättade inte vad hon gjort sedan dess.
 logg: Du sa att du förstod om hon känt sig utpekad.
@@ -137,6 +148,7 @@ reflektion: Vilket förslag valde du, och vad offrade du med det?
 Du behöver föreslå något som gör nästa gång annorlunda. Två förslag är rimliga, och de ger olika saker.
 
 ### val sjalv: Föreslå att hon tar upp nästa avvikelse själv på måndagsmötet, och att ni går igenom den en kvart innan
+detalj: Hon får synas med det hon ser. Det kräver en kvart varje gång.
 tid: 3
 sätt: sq1_forslag = sjalv
 lär: du, samira: sq1_overens
@@ -144,6 +156,7 @@ logg: Du föreslog att Samira tar upp nästa avvikelse själv, med en genomgång
 nästa: SQ1.veckan
 
 ### val via_dig: Föreslå att hon skickar avvikelser till dig först, så tar du upp dem och säger att de är hennes
+detalj: Tryggt för henne. Allt går genom dig.
 tid: 3
 sätt: sq1_forslag = via_dig
 lär: du, samira: sq1_overens
@@ -151,6 +164,7 @@ logg: Du föreslog att Samira skickar avvikelser till dig, och att du tar upp de
 nästa: SQ1.veckan
 
 ### val inget: ”Säg till om det är något, så löser vi det.”
+detalj: Öppet och utan krav på henne.
 bedöm: F2.R3 ej: Erbjudandet låter generöst men lägger allt på Samira. Det finns inget att hålla.
 logg: Du sa att Samira kan säga till.
 nästa: SQ1.slut
@@ -168,6 +182,7 @@ notis: Samira, 16.08: ”Jag har hittat något i novemberunderlaget. Tre kunder 
 Du har två timmars arbete kvar innan helgen, och offerten till Hallbergs måste ut i kväll.
 
 ### val hall: Svara att det blir som ni sa, och boka kvarten på måndag nu
+detalj: Tre minuter nu, mitt i offerten.
 tid: 3
 sätt: sq1_holl
 förtroende: samira +1
@@ -176,12 +191,14 @@ logg: Du bokade kvarten på måndag direkt.
 nästa: SQ1.slut
 
 ### val senare: Svara ”Bra! Vi tar det när det lugnat sig.”
+detalj: Offerten brinner. Hon förstår.
 förtroende: samira -1
 bedöm: F2.R3 ej: Överenskommelsen gällde precis det här tillfället. Att skjuta upp utan tid gör den till ett löfte som inte hölls.
 logg: Du skrev att ni tar det när det lugnat sig.
 nästa: SQ1.slut
 
 ### val kvall: Svara att du läser underlaget i kväll efter offerten och återkommer i morgon
+detalj: Du hinner läsa ordentligt. Kvällen är redan full.
 tid: 3
 bedöm: F2.R3 delvis: Du svarade samma dag och tog hennes fynd på allvar. Men överenskommelsen var en kvart före måndagsmötet, och den bokade du inte. Samira vet inte om det gäller längre.
 logg: Du skrev att du läser underlaget i kväll.

@@ -24,6 +24,7 @@ import {
   relations,
   type Course,
   type GameEvent,
+  vagkarta,
 } from "../src/index.ts";
 
 // En liten kurs som bara finns för att pröva motorns regler.
@@ -808,5 +809,32 @@ describe("säkerhet och vardagsexperiment", () => {
       { id: "x-r2", start: 0, steg: [true, false, true], reflektion: "Hon sa mer än vanligt.", klar: 2 },
     ]);
     expect(g.state.observations).toEqual([]);
+  });
+});
+
+describe("vägkartan", () => {
+  it("visar vilken väg som räknas och vilka som är okända, utan bedömning", () => {
+    const b = course.scenes.b!;
+    const med: Course = {
+      ...course,
+      scenes: {
+        ...course.scenes,
+        b: {
+          ...b,
+          choices: b.choices!.map((c) => ({
+            ...c,
+            resolve: (x: Parameters<typeof c.resolve>[0]) => ({ ...c.resolve(x), log: c.label }),
+          })),
+        },
+      },
+    };
+    const g = replay(med, [choose(0, "lova"), choose(1, "dröj")]);
+    expect(g.state.log.find((l) => l.scene === "b")?.val).toBe("dröj");
+    const k = vagkarta(med, g, "S1");
+    expect(k).toHaveLength(1);
+    expect(k[0]!.vagar.map((v) => [v.id, v.status])).toEqual([
+      ["hall", "okand"],
+      ["dröj", "din"],
+    ]);
   });
 });
