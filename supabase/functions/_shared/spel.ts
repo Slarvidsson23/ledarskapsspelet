@@ -111,6 +111,8 @@ export type StepResult =
       finished: boolean;
       summary: Record<string, unknown> | null;
       item: RatingItem | null;
+      /** Valet räknas in i "Så valde andra": första försöket i fallet, inte i ett utforskande omspel. */
+      val: { scene: string; choice: string } | null;
     }
   | { ok: false; code: "CONFLICT" | "DENIED" | "VERSION"; detail: string };
 
@@ -154,7 +156,27 @@ export function tryStep(course: Course, events: GameEvent[], ev: GameEvent): Ste
     finished,
     summary: finished ? profileSummary(course, next) : null,
     item: ev.kind === "choose" ? ratingItem(course, game, next, ev) : null,
+    val: valForStatistik(course, game, ev),
   };
+}
+
+/**
+ * Valet som räknas in i fördelningen för "Så valde andra", eller null. Bara val i en scen med flera
+ * alternativ, i första försöket i fallet och utanför utforskande omspel. Databasen behåller spelarens första
+ * val i scenen.
+ */
+export function valForStatistik(
+  course: Course,
+  game: Game,
+  ev: GameEvent,
+): { scene: string; choice: string } | null {
+  if (ev.kind !== "choose") return null;
+  const s = game.state;
+  const scene = course.scenes[s.scene];
+  if (!scene || scene.knot || scene.case === "knut" || (scene.choices?.length ?? 0) < 2) return null;
+  if (!scene.choices?.some((c) => c.id === ev.choice)) return null;
+  if (s.utforskar || (s.attempts[scene.case] ?? 1) !== 1) return null;
+  return { scene: scene.id, choice: ev.choice };
 }
 
 /** Läge per kriterium när omgången avslutas. Inga fritextsvar. */

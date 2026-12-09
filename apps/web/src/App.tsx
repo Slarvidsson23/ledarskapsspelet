@@ -461,7 +461,7 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
               {status.kind === "playing" && tab === "aterblick" && (
                 <section className="rum resan">
                   <ResanHuvud aktiv="aterblick" />
-                  <Retro game={status.game} dispatch={dispatch} goto={goto} />
+                  <Retro game={status.game} dispatch={dispatch} goto={goto} konto={konto} />
                 </section>
               )}
               {status.kind === "playing" && tab === "minne" && route.seq !== undefined && (

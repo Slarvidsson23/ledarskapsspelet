@@ -16,6 +16,8 @@ import {
 } from "@ledarskapsspelet/engine";
 import { useState } from "react";
 import { KortLista } from "./Kort.tsx";
+import { SaValdeAndra, useFordelning } from "./Andra.tsx";
+import type { Konto } from "../lib/konto.ts";
 import { Term } from "./Term.tsx";
 import { course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
 import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
@@ -109,12 +111,16 @@ export function Retro({
   game,
   dispatch,
   goto,
+  konto,
 }: {
   game: Game;
   dispatch: (ev: EventInput) => Promise<string | null>;
   goto: (hash: string) => void;
+  /** I molnläget: för "Så valde andra". */
+  konto?: Konto;
 }) {
   const [tagg, setTagg] = useState<string | null>(null);
+  const fordelning = useFordelning(konto, game);
   const alla = retrospect(course, game);
   const critLabel = (k: string) => {
     const [s, c] = k.split(".");
@@ -221,6 +227,7 @@ export function Retro({
                 </li>
               ))}
           </ol>
+          <SaValdeAndra game={game} caseId={c} fordelning={fordelning} />
           <KortLista
             ids={[
               ...new Set(
@@ -636,7 +643,7 @@ export function About({ mode }: { mode: "lokal" | "moln" }) {
       <p>
         {mode === "lokal"
           ? "Omgången sparas bara i den här webbläsaren. Ingenting skickas någonstans."
-          : "Du spelar som gäst med ett anonymt id, eller med e-post om du sparat din profil. Dina val och frivilliga fritextsvar sparas i en databas i EU. Fritextsvar kan läsas av två bedömare utan att de ser vem du är. Pilotens forskargrupp ser dina val och tider för att förbättra spelet, och om du samtyckt även vilka vyer du öppnar och vad du klickar på. Du kan ta tillbaka samtycket och radera allt när som helst i Ex libris."}{" "}
+          : "Du spelar som gäst med ett anonymt id, eller med e-post om du sparat din profil. Dina val och frivilliga fritextsvar sparas i en databas i EU. Fritextsvar kan läsas av två bedömare utan att de ser vem du är. Ditt första val i varje scen räknas utan namn in i ”Så valde andra”, som bara visar antal och bara när minst fem har valt. Pilotens forskargrupp ser dina val och tider för att förbättra spelet, och om du samtyckt även vilka vyer du öppnar och vad du klickar på. Du kan ta tillbaka samtycket och radera allt när som helst i Ex libris."}{" "}
         Skriv inga verkliga namn eller personuppgifter i fritextsvaren.
       </p>
       <h3>Evidenskort</h3>

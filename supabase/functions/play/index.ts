@@ -90,6 +90,15 @@ Deno.serve(async (req) => {
       p_item: res.item,
     });
     if (error) return dbError(error);
+    // Fördelningen för "Så valde andra". Ett fel här ska inte stoppa spelet.
+    if (res.val) {
+      const { error: e2 } = await db.rpc("spara_val", {
+        p_user: user,
+        p_scene: res.val.scene,
+        p_choice: res.val.choice,
+      });
+      if (e2) console.error("spara_val", e2.message);
+    }
     return json({ events: [...events, ev] });
   }
 

@@ -6,7 +6,7 @@ function assert(v: unknown): asserts v {
 }
 import { course } from "@ledarskapsspelet/content";
 import { type GameEvent, replay, view } from "@ledarskapsspelet/engine";
-import { kanFlyttas, poangForLogg, sanitize, tryStep } from "./spel.ts";
+import { kanFlyttas, poangForLogg, sanitize, tryStep, valForStatistik } from "./spel.ts";
 
 Deno.test("sanitize tar bort okända fält och avvisar konstiga värden", () => {
   assertEquals(sanitize({ kind: "choose", seq: 0, choice: "fraga", extra: "x" }), {
@@ -187,4 +187,22 @@ Deno.test("servern räknar poängen ur loggen och avvisar en logg som inte går 
   assertEquals(tom.total, tom.val + tom.engagemang);
   assertEquals(tom.utveckling, null);
   assertEquals(poangForLogg(course, [{ kind: "choose", seq: 7, choice: "finns-inte" } as GameEvent]), null);
+});
+
+Deno.test("ett val i första försöket räknas in i fördelningen, men inte ett val som inte finns", () => {
+  const g = replay(course, []);
+  const sc = course.scenes[g.state.scene]!;
+  const forsta = view(course, g).choices[0]!;
+  const v = valForStatistik(course, g, { kind: "choose", seq: 0, choice: forsta.id } as GameEvent);
+  if ((sc.choices?.length ?? 0) >= 2) assertEquals(v, { scene: sc.id, choice: forsta.id });
+  assertEquals(
+    valForStatistik(course, g, { kind: "choose", seq: 0, choice: "finns-inte" } as GameEvent),
+    null,
+  );
+  assertEquals(valForStatistik(course, g, { kind: "hint", seq: 0 } as GameEvent), null);
+  const omtag = { ...g, state: { ...g.state, attempts: { [sc.case]: 2 } } };
+  assertEquals(
+    valForStatistik(course, omtag, { kind: "choose", seq: 0, choice: forsta.id } as GameEvent),
+    null,
+  );
 });

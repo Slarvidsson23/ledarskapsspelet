@@ -5,6 +5,7 @@
 //   POST /konto/profil/spara  { alias?, topplista? }                    → { profil }
 //   POST /konto/poang         {}   → { poang }  räknas ur spelarens senaste omgång och sparas
 //   POST /konto/topplista     { grupp? } → { rader: [{ plats, alias, utveckling, total, fall, du }], antal, din_plats }
+//   POST /konto/valfordelning { scener: string[] } → { fordelning: { [scen]: { n, val: { [val]: antal } } } }
 //   POST /konto/spar          { session, rader: [{ kind, target?, scene?, ms?, at? }] } → { sparade }
 import { corsHeaders, json, problem, readJson, subpath } from "../_shared/http.ts";
 import { dbError, requireUser, serviceClient } from "../_shared/supabase.ts";
@@ -101,6 +102,19 @@ Deno.serve(async (req) => {
     const { data, error } = await db.rpc("las_topplista", { p_user: user, p_grupp: body.grupp === true });
     if (error) return dbError(error);
     return json(data);
+  }
+
+  if (path === "/valfordelning") {
+    const scener = body.scener;
+    if (
+      !Array.isArray(scener) ||
+      scener.length > 100 ||
+      !scener.every((x) => typeof x === "string" && x.length <= 120 && course.scenes[x])
+    )
+      return problem("BAD_REQUEST", "Ogiltiga scener.");
+    const { data, error } = await db.rpc("las_valfordelning", { p_scenes: scener });
+    if (error) return dbError(error);
+    return json({ fordelning: data ?? {} });
   }
 
   if (path === "/spar") {
