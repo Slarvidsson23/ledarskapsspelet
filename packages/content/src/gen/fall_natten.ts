@@ -54,8 +54,18 @@ export const fall_natten: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "g2_dok" }],
       body: (c) => [
         {
+          text: "Morgonrapporten är över. Nattpersonalen har gått hem, och i expeditionen hänger deras koftor kvar på stolsryggarna som om de bara gått ut en stund. Någon har ställt en burk pepparkakor bredvid datorn med en lapp: ”Tack för i natt”.",
+        },
+        {
+          text: "Britt kommer in med avvikelserapporten utskriven, vilket hon bara gör när hon vill att någon ska läsa den på riktigt. Hon lägger den framför dig och knackar två gånger med pekfingret på raden om klockslaget.",
+        },
+        {
           who: "britt",
-          text: "”I natt gavs en dos en och en halv timme för sent igen. Kan du ta fram ett förslag på en rutin till arbetsplatsträffen?”",
+          text: "”I natt gavs en dos en och en halv timme för sent. Igen.” Hon drar fram en stol men sätter sig inte. ”Patienten mår bra, det är inte det. Men jag vill ha något att visa på arbetsplatsträffen. Kan du ta fram ett förslag på en rutin?”",
+        },
+        { who: "britt", text: "”Du är ju ombud. Och du är bra på sånt här.”" },
+        {
+          text: "Hon säger det vänligt, och hon är redan på väg ut när hon säger det. I korridoren ringer en patientklocka.",
         },
         ...(c.attempt() > 1
           ? [
@@ -71,9 +81,30 @@ export const fall_natten: FallFil = {
       ],
       choices: [
         {
+          id: "paminnelse",
+          label: "Sätt upp en tydlig påminnelse i läkemedelsrummet om nattdoserna redan i dag",
+          detail:
+            "Fem minuter. Den syns för alla som går in, också nattpersonalen i kväll, och Britt ser att något har hänt direkt.",
+          minutes: 5,
+          resolve: () => ({
+            minutes: 5,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "ej",
+                why: "Lappen svarar på det senaste fallet. Den säger inget om varför doserna blir sena, och därför inte om den hjälper.",
+              },
+            ],
+            next: "G2.forslag",
+            log: "Du satte upp en lapp i läkemedelsrummet.",
+          }),
+        },
+        {
           id: "monster",
           label: "Gå igenom avvikelserna och journalerna för den senaste månaden",
-          detail: "Kostar en eftermiddag.",
+          detail:
+            "En eftermiddag, och den måste tas från något annat; du har två patienter som ska skrivas ut. Du får se mer än nattens händelse.",
           minutes: 240,
           resolve: () => ({
             minutes: 240,
@@ -92,8 +123,9 @@ export const fall_natten: FallFil = {
         },
         {
           id: "senaste",
-          label: "Fråga nattsjuksköterskan som jobbade i natt vad som hände",
-          detail: "Kostar tio minuter.",
+          label: "Ring nattsjuksköterskan som jobbade i natt och fråga vad som hände",
+          detail:
+            "Tio minuter. Hon vet precis hur det var, och det är bättre att fråga medan hon minns. Hon har just somnat.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -109,25 +141,6 @@ export const fall_natten: FallFil = {
             log: "Du frågade om nattens dos.",
           }),
         },
-        {
-          id: "paminnelse",
-          label: "Sätt upp en lapp i läkemedelsrummet: ”Glöm inte nattdoserna!”",
-          detail: "Kostar fem minuter.",
-          minutes: 5,
-          resolve: () => ({
-            minutes: 5,
-            observe: [
-              {
-                skill: "F3",
-                crit: "U1",
-                level: "ej",
-                why: "Lappen svarar på det senaste fallet. Den säger inget om varför doserna blir sena, och därför inte om den hjälper.",
-              },
-            ],
-            next: "G2.forslag",
-            log: "Du satte upp en lapp i läkemedelsrummet.",
-          }),
-        },
       ],
     },
     {
@@ -137,48 +150,34 @@ export const fall_natten: FallFil = {
       mode: "prov",
       setClock: 15240,
       body: (c) => [
+        {
+          text: "Torsdag eftermiddag, i personalrummet. Mikrovågsugnen piper för någon som har glömt sin lunch i den. Du har en halvtimme och ett block.",
+        },
         ...(c.knows("du", "g2_monster")
           ? [
               {
                 kind: "tanke" as const,
-                text: "Det är alltid natten mellan två skift. Ingen från natten är någonsin med på arbetsplatsträffarna.",
+                text: "Det är alltid natten mellan två skift. Ingen från natten är någonsin med på arbetsplatsträffarna; de har sovit i fem timmar när träffen börjar.",
               },
             ]
           : []),
-        { text: "Arbetsplatsträffen är på fredag nästa vecka." },
+        ...(c.knows("du", "g2_monster")
+          ? [
+              {
+                text: "Omar sitter vid fönstret med en kopp te. Han har kommit in för att hämta sitt schema. Han jobbar natt tre veckor av fyra och har aldrig varit på en arbetsplatsträff.",
+              },
+            ]
+          : []),
+        {
+          text: "Arbetsplatsträffen är på fredag nästa vecka. Britt har gett dig tio minuter på dagordningen.",
+        },
       ],
       choices: [
         {
-          id: "natt_med",
-          label:
-            "Gör förslaget tillsammans med Omar och en till från natten, på deras tid, och visa Britt innan träffen. Förslaget: en kort överlämning klockan 21.30 med en rad för nattdoserna, som Britt följer upp om en månad.",
-          detail: "Kostar två nattpass med extra tid, och Britt behöver godkänna övertid.",
-          minutes: 30,
-          resolve: () => ({
-            minutes: 30,
-            effects: [{ t: "learn", who: ["du"], fact: "g2_natt" }],
-            observe: [
-              {
-                skill: "F3",
-                crit: "U2",
-                level: "visat",
-                why: "De som ska använda rutinen formade den, på en tid när de kunde vara med, och Britt såg den innan hon ska besluta.",
-              },
-              {
-                skill: "F3",
-                crit: "U3",
-                level: "visat",
-                why: "En rad i en överlämning som redan finns, vid den tid då felet uppstår, och en bestämd uppföljning om en månad.",
-              },
-            ],
-            next: "G2.slut",
-            log: "Du gjorde förslaget med nattpersonalen och visade Britt.",
-          }),
-        },
-        {
           id: "apt",
-          label: "Lägg fram ett förslag på arbetsplatsträffen och låt alla tycka till där",
-          detail: "Kostar ingenting extra.",
+          label: "Lägg fram förslaget på arbetsplatsträffen och låt alla tycka till där",
+          detail:
+            "Inget extra arbete, och alla får chansen att påverka i samma rum. Britt beslutar på plats, så det blir av.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -202,8 +201,9 @@ export const fall_natten: FallFil = {
         },
         {
           id: "checklista",
-          label: "Skriv en checklista med femton punkter för nattens läkemedel och be Britt besluta den",
-          detail: "Kostar en timme av din tid.",
+          label: "Skriv en grundlig checklista för nattens läkemedel och be Britt besluta den",
+          detail:
+            "En timme av din tid. Den täcker allt som kan gå fel, och den går att granska vid en inspektion. Den blir lång.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -225,6 +225,34 @@ export const fall_natten: FallFil = {
             log: "Du skrev en checklista och bad Britt besluta den.",
           }),
         },
+        {
+          id: "natt_med",
+          label:
+            "Gör förslaget med Omar och en till från natten: en rad om nattdoserna i överlämningen 21.30, som Britt följer upp om en månad",
+          detail:
+            "Två nattpass med extra tid, och Britt måste godkänna övertid hon inte har budget för. Förslaget blir klart först dagen före träffen.",
+          minutes: 30,
+          resolve: () => ({
+            minutes: 30,
+            effects: [{ t: "learn", who: ["du"], fact: "g2_natt" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "visat",
+                why: "De som ska använda rutinen formade den, på en tid när de kunde vara med, och Britt såg den innan hon ska besluta.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "visat",
+                why: "En rad i en överlämning som redan finns, vid den tid då felet uppstår, och en bestämd uppföljning om en månad.",
+              },
+            ],
+            next: "G2.slut",
+            log: "Du gjorde förslaget med nattpersonalen och visade Britt.",
+          }),
+        },
       ],
     },
     {
@@ -235,10 +263,18 @@ export const fall_natten: FallFil = {
       cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
       body: (c) => [
         ...(c.knows("du", "g2_natt")
-          ? [{ text: "Avvikelserapporten för månaden visar en sen nattdos i stället för fyra." }]
+          ? [
+              {
+                text: "Avvikelserapporten för månaden visar en sen nattdos i stället för fyra. I expeditionen sitter en lapp i Omars handstil vid datorn: ”21.30 – nattdoser? ✓”. Någon har ritat en liten sol bredvid.",
+              },
+            ]
           : []),
         ...(!c.knows("du", "g2_natt")
-          ? [{ text: "Avvikelserapporten för månaden ser ut ungefär som förra." }]
+          ? [
+              {
+                text: "Avvikelserapporten för månaden ser ut ungefär som förra. Britt läser den utan att säga något och lägger den överst i högen.",
+              },
+            ]
           : []),
         {
           kind: "tanke" as const,

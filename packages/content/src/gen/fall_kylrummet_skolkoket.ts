@@ -52,8 +52,20 @@ export const fall_kylrummet_skolkoket: FallFil = {
       freshCase: true,
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "g6_dok" }],
       body: (c) => [
-        { text: "Kylrummet höll elva grader i morse. Varor för sex tusen kronor fick slängas." },
-        { who: "malin", text: "”Det här får inte hända igen. Kan du ta fram en ny rutin redan i dag?”" },
+        {
+          text: "Måndag morgon, kvart i sju. Skolköket är tyst på det sätt som bara stora kök är innan någon har slagit på fläktarna. Lysrören blinkar till innan de tänds. På bänken står fyrahundra portionsformar staplade, redo för dagens lunch: köttbullar, potatis, sås.",
+        },
+        {
+          text: "Termometern på kylrummets dörr visar elva grader. Mjölken, grädden och köttfärsen får slängas, varor för sex tusen kronor, och lunchen måste göras om på en timme med det som finns i frysen.",
+        },
+        { text: "Malin ringer tio minuter efter att du skickat sms:et. Hon kör bil; du hör blinkersen." },
+        {
+          who: "malin",
+          text: "”Sex tusen. Och fyrahundra barn som ska ha mat.” En kort tystnad. ”Det här får inte hända igen. Kan du ta fram en ny rutin redan i dag? Jag har förvaltningen på mig om det här kommer ut.”",
+        },
+        {
+          text: "Hon lägger på innan du hinner fråga något. Yusuf kommer in genom bakdörren, sätter på sig förklädet och stannar när han ser sopsäckarna.",
+        },
         ...(c.attempt() > 1
           ? [
               {
@@ -70,7 +82,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
         {
           id: "regel_nu",
           label: "Skriv en ny regel för alla redan i dag",
-          detail: "Kostar en halvtimme.",
+          detail:
+            "En halvtimme. Malin får något redan före lunch, och alla som jobbar i köket i eftermiddag vet vad som gäller.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -90,7 +103,7 @@ export const fall_kylrummet_skolkoket: FallFil = {
           id: "kolla",
           label:
             "Titta i temperaturloggen och avvikelserna för det senaste året, och fråga Yusuf vad som hände",
-          detail: "Kostar en timme. Malin vill gärna ha något beslutat i dag.",
+          detail: "En timme, samma morgon som lunchen ska göras om från grunden. Malin får vänta på besked.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -113,7 +126,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
         {
           id: "bara_fraga",
           label: "Fråga Yusuf vad som hände",
-          detail: "Kostar en kvart.",
+          detail:
+            "En kvart. Han står ju här, och det är bättre att fråga medan han minns än att låta det bli ett förhör sen.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -133,7 +147,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
         {
           id: "engang",
           label: "Säg att det nog var en engångsgrej",
-          detail: "Kostar ingenting.",
+          detail:
+            "Ingen tid, och det lugnar en kostchef som oroar sig för förvaltningen. Köket har aldrig haft det här problemet så vitt du vet.",
           resolve: () => ({
             observe: [
               {
@@ -156,10 +171,13 @@ export const fall_kylrummet_skolkoket: FallFil = {
       mode: "prov",
       body: (c) => [
         ...(c.knows("du", "g6_berord")
+          ? [{ text: "Yusuf vrider på förklädesbandet medan han pratar." }]
+          : []),
+        ...(c.knows("du", "g6_berord")
           ? [
               {
                 who: "yusuf",
-                text: "”Vi ställer alltid upp dörren när mattorna torkar. Det har man alltid gjort.”",
+                text: "”Vi ställer alltid upp dörren när mattorna torkar. Det har man alltid gjort.” Han ser på sopsäckarna. ”Det var Gun som visade mig. Hon gjorde så i tjugo år.”",
               },
             ]
           : []),
@@ -178,7 +196,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
           id: "tillfallig",
           label:
             "En tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer",
-          detail: "Kostar ett lånat larm och fem minuter per dag.",
+          detail:
+            "Ett lånat larm och fem minuter per dag. Det går att ha på plats i eftermiddag, och det kostar nästan ingenting.",
           minutes: 10,
           when: (c) => c.knows("du", "g6_logg"),
           resolve: () => ({
@@ -200,7 +219,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
           id: "tillfallig_ovetande",
           label:
             "En tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer",
-          detail: "Kostar ett lånat larm och fem minuter per dag.",
+          detail:
+            "Ett lånat larm och fem minuter per dag. Det går att ha på plats i eftermiddag, och det kostar nästan ingenting.",
           minutes: 10,
           when: (c) => !c.knows("du", "g6_logg"),
           resolve: () => ({
@@ -222,7 +242,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
           id: "rutin",
           label:
             "Ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad",
-          detail: "Kostar tre veckor och två möten.",
+          detail:
+            "Tre veckor och två möten med personal som redan har fullt. Malin får vänta på en färdig rutin.",
           minutes: 10,
           when: (c) => c.knows("du", "g6_logg"),
           resolve: () => ({
@@ -244,7 +265,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
           id: "rutin_ovetande",
           label:
             "Ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad",
-          detail: "Kostar tre veckor och två möten.",
+          detail:
+            "Tre veckor och två möten med personal som redan har fullt. Malin får vänta på en färdig rutin.",
           minutes: 10,
           when: (c) => !c.knows("du", "g6_logg"),
           resolve: () => ({
@@ -265,7 +287,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
         {
           id: "tung",
           label: "Skriv en utförlig rutin för hela kylkedjan och be Malin besluta den",
-          detail: "Kostar en dag av din tid.",
+          detail:
+            "En dag av din tid. Den täcker allt från leverans till servering, och Malin kan visa förvaltningen att köket har kontroll.",
           minutes: 10,
           when: (c) => c.knows("du", "g6_logg"),
           resolve: () => ({
@@ -286,7 +309,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
         {
           id: "tung_ovetande",
           label: "Skriv en utförlig rutin för hela kylkedjan och be Malin besluta den",
-          detail: "Kostar en dag av din tid.",
+          detail:
+            "En dag av din tid. Den täcker allt från leverans till servering, och Malin kan visa förvaltningen att köket har kontroll.",
           minutes: 10,
           when: (c) => !c.knows("du", "g6_logg"),
           resolve: () => ({
@@ -311,12 +335,16 @@ export const fall_kylrummet_skolkoket: FallFil = {
       case: "G6",
       title: "Vem som är med",
       mode: "prov",
-      body: () => [{ text: "Innan det gäller ska det bestämmas vilka som ska vara med." }],
+      body: () => [
+        {
+          text: "Lunchen gick, sent men den gick. Köttbullarna blev fiskpinnar, och ingen förälder har hört av sig. Malin har kommit förbi och står vid diskbänken med kappan på. Innan något gäller ska det bestämmas vilka som ska vara med.",
+        },
+      ],
       choices: [
         {
           id: "stam_av",
           label: "Stäm av förslaget med Yusuf och de andra som berörs, och låt Malin besluta",
-          detail: "Kostar en halvtimme till.",
+          detail: "En halvtimme till, och Malin får vänta en dag. Yusuf vet inte om han får skulden.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -335,7 +363,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
         {
           id: "chefen",
           label: "Låt Malin besluta direkt",
-          detail: "Kostar ingenting.",
+          detail:
+            "Hon är kostchef och vill ha det gjort. Ingen behöver hålla ett möte en dag när allt redan har gått snett.",
           resolve: () => ({
             observe: [
               {
@@ -351,8 +380,9 @@ export const fall_kylrummet_skolkoket: FallFil = {
         },
         {
           id: "sjalv",
-          label: "Sätt igång själv. Det är bråttom.",
-          detail: "Snabbast. Det är bråttom, och du vet vad som behövs.",
+          label: "Sätt igång själv redan i dag",
+          detail:
+            "Snabbast. Det är ditt kök, du vet vad som behövs, och Malin har bett om att det händer något.",
           resolve: () => ({
             observe: [
               {
@@ -378,7 +408,7 @@ export const fall_kylrummet_skolkoket: FallFil = {
         ...(c.flag("g6_val") === "rutin"
           ? [
               {
-                text: "Rutinen för fredagsstädningen följs, och kylrummet har inte haft fel temperatur en enda måndag.",
+                text: "Rutinen för fredagsstädningen följs: mattorna torkar nu på en ställning utanför, och dörren är stängd. Kylrummet har inte haft fel temperatur en enda måndag. Yusuf har skrivit ”DÖRREN!” på en lapp i dörrfickan.",
               },
             ]
           : []),

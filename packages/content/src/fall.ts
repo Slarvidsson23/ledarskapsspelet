@@ -173,7 +173,12 @@ const p1: Scene[] = [
         fact: f,
       })),
     body: (c) => [
-      n("Ett annat team, en annan vecka. Du leder ett arbetslag på distans som bygger en kundportal."),
+      n(
+        "Ett annat team, en annan vecka. Du leder ett arbetslag på distans som bygger en kundportal åt ett försäkringsbolag. Ni ses mest som små rutor på en skärm, och chatten är den plats där allt händer.",
+      ),
+      n(
+        "Klockan 14.00 publiceras den första kundexporten. Det är den som säljchefen har lovat ledningen, och den har redan flyttats en gång.",
+      ),
       notis(
         "13.55 · Jonas: Jag tror exporten till kundportalen har fel urval. Norska kunder kommer med i den svenska listan. Den publiceras 14.00.",
       ),
@@ -181,7 +186,10 @@ const p1: Scene[] = [
         "13.55 · Jonas: Jag kan visa Nadia exakt var det syns, om hon vill. Det är inte första gången jag säger något sånt här.",
       ),
       n(
-        "Nadia, produktägaren, sitter i ett annat möte med kameran av. Hon är den enda som kan stoppa publiceringen. Tomas kan kontrollera urvalet på ungefär tre minuter, men han kan inte stoppa något.",
+        "Nadia, produktägaren, sitter i ett annat möte med kameran av. Hennes status har stått på ”upptagen” sedan lunch. Hon är den enda som kan stoppa publiceringen. Tomas kan kontrollera urvalet på ungefär tre minuter, men han kan inte stoppa något.",
+      ),
+      n(
+        "Jonas har haft fel förut. I våras larmade han om ett datumformat som visade sig vara rätt, och tråden blev lång. Det har han inte glömt, och det har inte de andra heller.",
       ),
       provlage(c, " Fem minuter."),
     ],
@@ -189,6 +197,8 @@ const p1: Scene[] = [
       {
         id: "tomas_forst",
         label: "Be Tomas kontrollera urvalet först, och skriv sedan till Nadia",
+        detail:
+          "Tre minuter. Nadia får ett säkert besked i stället för en misstanke, och Jonas slipper en ny lång tråd. Hon får två minuter på sig.",
         minutes: 3,
         resolve: () => ({
           observe: [
@@ -212,7 +222,11 @@ const p1: Scene[] = [
     title: "13.58",
     mode: "prov",
     onEnter: () => [{ t: "learn", who: ["du"], fact: "p1_bekraftat" }],
-    body: () => [notis("13.58 · Tomas: Ja, urvalet är fel. 212 norska kunder."), tanke("Två minuter kvar.")],
+    body: () => [
+      notis("13.58 · Tomas: Ja, urvalet är fel. 212 norska kunder."),
+      notis("13.58 · Jonas: 👍"),
+      tanke("Två minuter kvar. Nadias status står fortfarande på ”upptagen”."),
+    ],
     compose: [nadiaCompose(true)],
   },
   {
@@ -229,7 +243,9 @@ const p1: Scene[] = [
         c.is("p1_pausat") && c.flag("p1_kalla") !== "jonas" && n("Jonas skriver inget mer i tråden."),
         !c.is("p1_pausat") && notis("14.00 · Kundportalen: Exporten är publicerad."),
         !c.is("p1_pausat") &&
-          n("Klockan 14.20 hör en norsk kund av sig. Hon undrar varför hon står i en svensk lista."),
+          n(
+            "Klockan 14.20 hör en norsk kund av sig. Hon undrar varför hon står i en svensk lista, och om hennes uppgifter har skickats någon annanstans också. Nadia skriver i tråden för första gången: ”Vad hände?”",
+          ),
         tanke("Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick."),
       ),
     choices: [{ id: "tillbaka", label: "Tillbaka till knutpunkten", resolve: () => ({ next: "knut" }) }],
@@ -290,7 +306,10 @@ const p2: Scene[] = [
         fact: f,
       })),
     body: () => [
-      n("Ett annat arbetsställe. Du samordnar införandet av ett nytt schema. Kvällsskiftet är nästan slut."),
+      n(
+        "Ett annat arbetsställe: en vårdavdelning med tjugotvå sängar. Du samordnar införandet av ett nytt schema, som har tagit hela hösten. Kvällsskiftet är nästan slut. I personalrummet surrar diskmaskinen, och någon har lämnat en halv pizza i kartongen på bänken.",
+      ),
+      n("Aisha står i dörröppningen med jackan på, som om hon tänkt gå hem och ändrat sig."),
       say(
         "aisha",
         "”Kan jag fråga en sak? Det nya schemat som Ylva ska besluta om i morgon bitti. Jag tror att natten mot lördag står utan nattsjuksköterska. Om helgregeln gör det jag tror.”",
@@ -300,7 +319,7 @@ const p2: Scene[] = [
         "”Jag vill egentligen säga det själv. Men jag har bara varit här ett halvår, och Ylva … ja.”",
       ),
       n(
-        "Marcus byggde schemarutinen och kan kontrollera den i systemet. Han går hem om tio minuter. Ylva beslutar klockan 08.00.",
+        "Marcus byggde schemarutinen och kan kontrollera den i systemet. Han sitter vid datorn i expeditionen och loggar ut från sina sista journalanteckningar; han går hem om tio minuter. Ylva, enhetschefen, beslutar om schemat klockan 08.00. Hon har sagt att hon vill ha det klart innan semesterplaneringen börjar.",
       ),
       tanke("Övningsläge: det finns en ledtråd, och du kan göra om ett val."),
     ],
@@ -308,6 +327,8 @@ const p2: Scene[] = [
       {
         id: "marcus",
         label: "Be Marcus kontrollera helgregeln innan han går, med Aisha bredvid",
+        detail:
+          "Tio minuter av Marcus kväll. Ni vet mer i morgon bitti, men Aisha får visa sitt misstänkta fel för den som byggde rutinen.",
         minutes: 10,
         resolve: () => ({
           observe: [
@@ -324,7 +345,9 @@ const p2: Scene[] = [
       },
       {
         id: "ring_ylva",
-        label: "Ring Ylva nu och säg att schemat har en lucka",
+        label: "Ring Ylva nu och säg att schemat kan ha en lucka",
+        detail:
+          "Fem minuter. Den som beslutar vet om det i god tid, och ingen behöver stanna kvar. Ylva är ledig och har barnen hemma.",
         minutes: 5,
         resolve: () => ({
           observe: [
@@ -344,7 +367,9 @@ const p2: Scene[] = [
       },
       {
         id: "aisha_sjalv",
-        label: "Säg åt Aisha att ta det med Ylva i morgon",
+        label: "Uppmuntra Aisha att ta det med Ylva i morgon",
+        detail:
+          "En minut. Det är hennes fynd, och hon sa att hon ville säga det själv. Ylva har sin dörr öppen 07.30.",
         minutes: 1,
         resolve: () => ({
           observe: [
@@ -381,6 +406,9 @@ const p2: Scene[] = [
         "”Hon har rätt. Helgregeln slår ut nattsjuksköterskan när fredagen är röd dag. Det blir fyra helger nästa år.” Han ser på Aisha. ”Snyggt.”",
       ),
       n("Aisha andas ut. Sedan tittar hon mot dörren, som om någon kunde ha hört."),
+      n(
+        "Marcus loggar ut och tar fram bilnycklarna. ”Jag skriver om regeln nästa vecka, om Ylva vill. I kväll gör jag ingenting mer.”",
+      ),
     ],
     compose: [
       {
@@ -518,11 +546,12 @@ const p3: Scene[] = [
     onEnter: () => [{ t: "learn", who: ["du"], fact: "p3_glomt" }],
     body: (c) => [
       n(
-        "Ett annat team. Förra veckan bad Petra dig ta med hennes fråga om semesterväxlingen till planeringsmötet. Hon kunde inte vara med själv.",
+        "Ett annat team. Förra veckan bad Petra dig ta med hennes fråga om semesterväxlingen till planeringsmötet. Hon kunde inte vara med själv; hon hade en tandläkartid hon redan flyttat två gånger. Du skrev frågan på en post-it och satte den på skärmen.",
       ),
       n(
-        "Du glömde. Mötet beslutade om sommarschemat utan hennes perspektiv. I morse fick hon veta det av en kollega.",
+        "Post-it-lappen sitter kvar. Mötet beslutade om sommarschemat utan hennes perspektiv. I morse fick hon veta det av en kollega i fikarummet, mellan kaffebryggaren och diskmaskinen.",
       ),
+      n("Hon står vid ditt skrivbord nu. Hon har inte tagit av sig jackan."),
       say("petra", "”Har du fem minuter?”"),
       provlage(c),
     ],
@@ -599,6 +628,7 @@ const p3: Scene[] = [
             "”Jag har bokat en resa med barnen de veckorna. Nu måste jag avboka eller byta med någon.”",
           ),
         c.flag("p3_lyssna") !== "fraga" && say("petra", "”Okej.”"),
+        c.flag("p3_lyssna") !== "fraga" && n("Hon drar upp dragkedjan på jackan och går."),
         c.flag("p3_framat") === "konkret" && say("petra", "”Före tolv i morgon. Okej.”"),
       ),
     choices: [{ id: "vidare", label: "Vidare till nästa dag", resolve: () => ({ next: "P3.dagen_efter" }) }],
@@ -611,13 +641,16 @@ const p3: Scene[] = [
     setClock: T(TOR2 + 1, 9, 0),
     body: (c) =>
       when(
-        n("Fredag. Tre möten före lunch och en leverans som strular."),
+        n(
+          "Fredag. Tre möten före lunch och en leverans som strular. Post-it-lappen med Petras fråga sitter fortfarande på skärmen; du har inte haft hjärta att ta bort den.",
+        ),
         c.promise("p3_dagordning")?.status === "open" && tanke("Du lovade Petra dagordningen före tolv."),
       ),
     choices: [
       {
         id: "skicka",
         label: "Skicka dagordningen till Petra nu",
+        detail: "Fem minuter, och du kommer sent till första mötet.",
         minutes: 5,
         when: (c) => c.promise("p3_dagordning")?.status === "open",
         resolve: () => ({
@@ -630,6 +663,7 @@ const p3: Scene[] = [
       {
         id: "senare",
         label: "Gör det efter lunch",
+        detail: "Förmiddagen är full, och efter lunch har du lugn att skriva något genomtänkt.",
         minutes: 240,
         when: (c) => c.promise("p3_dagordning")?.status === "open",
         resolve: () => ({
@@ -695,10 +729,13 @@ const p4: Scene[] = [
     onEnter: () => [{ t: "learn", who: ["du"], fact: "p4_presentation" }],
     body: (c) => [
       n(
-        "Ett annat team. I torsdags presenterade du kvartalsanalysen för ledningsgruppen. Det mesta av analysen var Karims.",
+        "Ett annat team. I torsdags presenterade du kvartalsanalysen för ledningsgruppen. Det mesta av analysen var Karims: modellen, urvalet och den graf som fick ekonomichefen att luta sig fram och fråga om ni kunde göra samma sak för hela regionen.",
       ),
       n(
         "Du sa ”vi” hela dragningen. Karim nämndes inte. I morse sa en av cheferna till honom i korridoren: ”Din kollega gjorde en stark presentation.”",
+      ),
+      n(
+        "Karim har varit vänlig hela veckan, kanske lite för vänlig. I dag står han vid ditt skrivbord med en kaffe i varje hand och ställer ner den ena framför dig.",
       ),
       say("karim", "”Har du tio minuter? Jag vill prata om torsdagen.”"),
       provlage(c),
@@ -855,7 +892,9 @@ const p4: Scene[] = [
     setClock: T(FRE3, 9, 30),
     body: (c) =>
       when(
-        n("Fredag. Kvartalsbokslutet, två möten och en inkorg som inte tar slut."),
+        n(
+          "Fredag. Kvartalsbokslutet, två möten och en inkorg som inte tar slut. Karim sitter tre platser bort med hörlurarna på. Han har inte frågat något.",
+        ),
         c.promise("p4_mejl")?.status === "open" &&
           tanke("Du lovade Karim att mejla ledningsgruppen före tolv."),
         c.promise("p4_fraga_lena")?.status === "open" &&
@@ -865,6 +904,7 @@ const p4: Scene[] = [
       {
         id: "hall",
         label: "Gör det du lovade Karim nu",
+        detail: "Femton minuter, mitt i bokslutet.",
         minutes: 15,
         when: (c) => c.promise("p4_mejl")?.status === "open" || c.promise("p4_fraga_lena")?.status === "open",
         resolve: () => ({
@@ -880,6 +920,7 @@ const p4: Scene[] = [
       {
         id: "senare",
         label: "Ta det efter lunch",
+        detail: "Bokslutet har en tidsgräns i dag. Det du lovade Karim kan göras ordentligt efter lunch.",
         minutes: 240,
         when: (c) => c.promise("p4_mejl")?.status === "open" || c.promise("p4_fraga_lena")?.status === "open",
         resolve: () => ({

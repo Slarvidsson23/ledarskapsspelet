@@ -50,8 +50,21 @@ export const fall_kylrummet_restaurang: FallFil = {
       freshCase: true,
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "g5_dok" }],
       body: (c) => [
-        { text: "Kylrummet höll tolv grader i morse. Varor för åtta tusen kronor fick slängas." },
-        { who: "daniel", text: "”Det här får inte hända igen. Kan du ta fram en ny rutin redan i dag?”" },
+        {
+          text: "Det första du känner när du öppnar bakdörren är lukten. Inte stark, men fel: sötaktig, som mjölk som stått framme. Kylrummets dörr står på glänt, och på golvet utanför står fyra svarta sopsäckar och en back med fiskfiléer som någon har ställt åt sidan, som om de kanske kunde räddas.",
+        },
+        {
+          text: "Termometern på dörren visar tolv grader. Varor för åtta tusen kronor fick slängas, och lunchen i dag är bokad för ett konferenssällskap på trettio personer.",
+        },
+        { text: "Daniel står i köket i kostym, på väg till banken. Han har inte tagit av sig rocken." },
+        {
+          who: "daniel",
+          text: "”Åtta tusen.” Han säger siffran som om den smakade illa. ”Det här får inte hända igen. Jag vill att du tar fram en ny rutin. Redan i dag, om det går.”",
+        },
+        { who: "daniel", text: "”Och jag vill veta vem som stängde.”" },
+        {
+          text: "Han tittar på klockan och går innan du har svarat. Genom fönstret ser du honom stanna vid bilen och ringa någon.",
+        },
         ...(c.attempt() > 1
           ? [
               {
@@ -66,9 +79,31 @@ export const fall_kylrummet_restaurang: FallFil = {
       ],
       choices: [
         {
+          id: "bara_fraga",
+          label: "Ring Hanna och fråga vad som hände när hon stängde",
+          detail:
+            "En kvart. Hon vet hur det såg ut i går kväll, och det är bättre att hon hör det från dig än från Daniel.",
+          minutes: 15,
+          resolve: () => ({
+            minutes: 15,
+            effects: [{ t: "learn", who: ["du"], fact: "g5_berord" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "delvis",
+                why: "Du vet vad som hände den här gången, men inte om det har hänt förut.",
+              },
+            ],
+            next: "G5.val",
+            log: "Du frågade Hanna vad som hände.",
+          }),
+        },
+        {
           id: "regel_nu",
-          label: "Skriv en ny regel för alla redan i dag",
-          detail: "Kostar en halvtimme.",
+          label: "Skriv en ny regel för alla redan i dag, så att Daniel har den när han kommer tillbaka",
+          detail:
+            "En halvtimme. Daniel får det han bad om, och personalen ser redan i kväll att det tas på allvar.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -85,10 +120,28 @@ export const fall_kylrummet_restaurang: FallFil = {
           }),
         },
         {
+          id: "engang",
+          label: "Säg till Daniel att det nog var en engångsgrej",
+          detail:
+            "Ingen tid, och du lugnar en ägare som är upprörd en morgon när du behöver köket för lunchen.",
+          resolve: () => ({
+            observe: [
+              {
+                skill: "F3",
+                crit: "U1",
+                level: "ej",
+                why: "Det kan vara sant, men du vet inte. Loggen finns och tar en timme att gå igenom.",
+              },
+            ],
+            next: "G5.val",
+            log: "Du sa att det nog var en engångsgrej.",
+          }),
+        },
+        {
           id: "kolla",
-          label:
-            "Titta i temperaturloggen och avvikelserna för det senaste året, och fråga Hanna vad som hände",
-          detail: "Kostar en timme. Daniel vill gärna ha något beslutat i dag.",
+          label: "Gå igenom temperaturloggen och avvikelserna för det senaste året, och ring Hanna",
+          detail:
+            "En timme, mitt i förberedelserna för trettio personers lunch. Daniel får inget besked förrän i eftermiddag.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -108,43 +161,6 @@ export const fall_kylrummet_restaurang: FallFil = {
             log: "Du gick igenom loggen och frågade Hanna.",
           }),
         },
-        {
-          id: "bara_fraga",
-          label: "Fråga Hanna vad som hände",
-          detail: "Kostar en kvart.",
-          minutes: 15,
-          resolve: () => ({
-            minutes: 15,
-            effects: [{ t: "learn", who: ["du"], fact: "g5_berord" }],
-            observe: [
-              {
-                skill: "F3",
-                crit: "U1",
-                level: "delvis",
-                why: "Du vet vad som hände den här gången, men inte om det har hänt förut.",
-              },
-            ],
-            next: "G5.val",
-            log: "Du frågade Hanna vad som hände.",
-          }),
-        },
-        {
-          id: "engang",
-          label: "Säg att det nog var en engångsgrej",
-          detail: "Kostar ingenting.",
-          resolve: () => ({
-            observe: [
-              {
-                skill: "F3",
-                crit: "U1",
-                level: "ej",
-                why: "Det kan vara sant, men du vet inte. Loggen finns och tar en timme att gå igenom.",
-              },
-            ],
-            next: "G5.val",
-            log: "Du sa att det nog var en engångsgrej.",
-          }),
-        },
       ],
     },
     {
@@ -154,113 +170,38 @@ export const fall_kylrummet_restaurang: FallFil = {
       mode: "prov",
       body: (c) => [
         ...(c.knows("du", "g5_berord")
-          ? [{ who: "hanna_k", text: "”Det var tre grader när jag gick. Jag kollade.”" }]
+          ? [
+              {
+                text: "Hanna svarar på andra signalen. Hon låter som om hon har sovit dåligt, eller inte alls.",
+              },
+            ]
+          : []),
+        ...(c.knows("du", "g5_berord")
+          ? [
+              {
+                who: "hanna_k",
+                text: "”Det var tre grader när jag gick. Jag kollade. Jag skrev det i pärmen.” En paus. ”Har Daniel sagt något?”",
+              },
+            ]
           : []),
         ...(c.knows("du", "g5_logg")
           ? [
               {
                 kind: "tanke" as const,
-                text: "Kylrummet har inte haft fel temperatur på åtta år. I natt var det strömavbrott i hela kvarteret i fyra timmar.",
+                text: "Pärmen vid kylrummet går åtta år tillbaka, i olika handstilar. Kylrummet har aldrig haft fel temperatur tidigare. I natt var det strömavbrott i hela kvarteret i fyra timmar; det står i ett sms från elbolaget som du inte hade läst.",
               },
             ]
           : []),
         {
-          text: "Daniel står kvar i dörren till kylrummet med temperaturpärmen under armen. Han vill ha ett förslag.",
+          text: "Daniel kommer tillbaka strax efter tolv. Han står kvar i dörren till kylrummet med temperaturpärmen under armen och vill ha ett förslag.",
         },
       ],
       choices: [
         {
-          id: "tillfallig",
-          label:
-            "En tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer",
-          detail: "Kostar ett lånat larm och fem minuter per dag.",
-          minutes: 10,
-          when: (c) => c.knows("du", "g5_logg"),
-          resolve: () => ({
-            minutes: 10,
-            effects: [{ t: "set", k: "g5_val", v: "tillfallig" }],
-            observe: [
-              {
-                skill: "F3",
-                crit: "U3",
-                level: "visat",
-                why: "Det har inte hänt på åtta år och orsaken låg utanför. En enkel tillfällig åtgärd med ett slutdatum räcker, och den följs upp.",
-              },
-            ],
-            next: "G5.med",
-            log: "Du föreslog: en tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer.",
-          }),
-        },
-        {
-          id: "tillfallig_ovetande",
-          label:
-            "En tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer",
-          detail: "Kostar ett lånat larm och fem minuter per dag.",
-          minutes: 10,
-          when: (c) => !c.knows("du", "g5_logg"),
-          resolve: () => ({
-            minutes: 10,
-            effects: [{ t: "set", k: "g5_val", v: "tillfallig" }],
-            observe: [
-              {
-                skill: "F3",
-                crit: "U3",
-                level: "delvis",
-                why: "Förslaget kan passa, men du visste inte om det hänt förut. Det är det som avgör om en tillfällig åtgärd räcker.",
-              },
-            ],
-            next: "G5.med",
-            log: "Du föreslog: en tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer.",
-          }),
-        },
-        {
-          id: "rutin",
-          label:
-            "Ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad",
-          detail: "Kostar tre veckor och två möten.",
-          minutes: 10,
-          when: (c) => c.knows("du", "g5_logg"),
-          resolve: () => ({
-            minutes: 10,
-            effects: [{ t: "set", k: "g5_val", v: "rutin" }],
-            observe: [
-              {
-                skill: "F3",
-                crit: "U3",
-                level: "delvis",
-                why: "Tre veckors arbete och en ny rutin för något som hänt en gång. Rutiner för sådant som sällan händer följs sällan.",
-              },
-            ],
-            next: "G5.med",
-            log: "Du föreslog: ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad.",
-          }),
-        },
-        {
-          id: "rutin_ovetande",
-          label:
-            "Ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad",
-          detail: "Kostar tre veckor och två möten.",
-          minutes: 10,
-          when: (c) => !c.knows("du", "g5_logg"),
-          resolve: () => ({
-            minutes: 10,
-            effects: [{ t: "set", k: "g5_val", v: "rutin" }],
-            observe: [
-              {
-                skill: "F3",
-                crit: "U3",
-                level: "delvis",
-                why: "Förslaget kan passa, men du visste inte om det hänt förut. Det är det som avgör om en tillfällig åtgärd räcker.",
-              },
-            ],
-            next: "G5.med",
-            log: "Du föreslog: ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad.",
-          }),
-        },
-        {
           id: "tung",
           label: "Skriv en utförlig rutin för hela kylkedjan och be Daniel besluta den",
-          detail: "Kostar en dag av din tid.",
+          detail:
+            "En dag av din tid. Den täcker allt från leverans till servering och klarar en inspektion från kommunen. Daniel ser att du tar det på allvar.",
           minutes: 10,
           when: (c) => c.knows("du", "g5_logg"),
           resolve: () => ({
@@ -281,7 +222,8 @@ export const fall_kylrummet_restaurang: FallFil = {
         {
           id: "tung_ovetande",
           label: "Skriv en utförlig rutin för hela kylkedjan och be Daniel besluta den",
-          detail: "Kostar en dag av din tid.",
+          detail:
+            "En dag av din tid. Den täcker allt från leverans till servering och klarar en inspektion från kommunen. Daniel ser att du tar det på allvar.",
           minutes: 10,
           when: (c) => !c.knows("du", "g5_logg"),
           resolve: () => ({
@@ -299,6 +241,98 @@ export const fall_kylrummet_restaurang: FallFil = {
             log: "Du föreslog: skriv en utförlig rutin för hela kylkedjan och be Daniel besluta den.",
           }),
         },
+        {
+          id: "tillfallig",
+          label:
+            "Från i dag ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer",
+          detail:
+            "Ett lånat larm och fem minuter per dag. Det kan se litet ut för en ägare som just slängt åtta tusen kronor.",
+          minutes: 10,
+          when: (c) => c.knows("du", "g5_logg"),
+          resolve: () => ({
+            minutes: 10,
+            effects: [{ t: "set", k: "g5_val", v: "tillfallig" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "visat",
+                why: "Det har inte hänt på åtta år och orsaken låg utanför. En enkel tillfällig åtgärd med ett slutdatum räcker, och den följs upp.",
+              },
+            ],
+            next: "G5.med",
+            log: "Du föreslog: en tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer.",
+          }),
+        },
+        {
+          id: "tillfallig_ovetande",
+          label:
+            "Från i dag ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer",
+          detail:
+            "Ett lånat larm och fem minuter per dag. Det kan se litet ut för en ägare som just slängt åtta tusen kronor.",
+          minutes: 10,
+          when: (c) => !c.knows("du", "g5_logg"),
+          resolve: () => ({
+            minutes: 10,
+            effects: [{ t: "set", k: "g5_val", v: "tillfallig" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "delvis",
+                why: "Förslaget kan passa, men du visste inte om det hänt förut. Det är det som avgör om en tillfällig åtgärd räcker.",
+              },
+            ],
+            next: "G5.med",
+            log: "Du föreslog: en tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer.",
+          }),
+        },
+        {
+          id: "rutin",
+          label:
+            "Ta fram en ny rutin för stängningen tillsammans med dem som stänger, under tre veckor, och följ upp efter en månad",
+          detail:
+            "Tre veckor och två möten med personal som redan jobbar sent. Det blir grundligt, och alla är med.",
+          minutes: 10,
+          when: (c) => c.knows("du", "g5_logg"),
+          resolve: () => ({
+            minutes: 10,
+            effects: [{ t: "set", k: "g5_val", v: "rutin" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "delvis",
+                why: "Tre veckors arbete och en ny rutin för något som hänt en gång. Rutiner för sådant som sällan händer följs sällan.",
+              },
+            ],
+            next: "G5.med",
+            log: "Du föreslog: ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad.",
+          }),
+        },
+        {
+          id: "rutin_ovetande",
+          label:
+            "Ta fram en ny rutin för stängningen tillsammans med dem som stänger, under tre veckor, och följ upp efter en månad",
+          detail:
+            "Tre veckor och två möten med personal som redan jobbar sent. Det blir grundligt, och alla är med.",
+          minutes: 10,
+          when: (c) => !c.knows("du", "g5_logg"),
+          resolve: () => ({
+            minutes: 10,
+            effects: [{ t: "set", k: "g5_val", v: "rutin" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "delvis",
+                why: "Förslaget kan passa, men du visste inte om det hänt förut. Det är det som avgör om en tillfällig åtgärd räcker.",
+              },
+            ],
+            next: "G5.med",
+            log: "Du föreslog: ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad.",
+          }),
+        },
       ],
     },
     {
@@ -306,31 +340,17 @@ export const fall_kylrummet_restaurang: FallFil = {
       case: "G5",
       title: "Vem som är med",
       mode: "prov",
-      body: () => [{ text: "Innan det gäller ska det bestämmas vilka som ska vara med." }],
-      choices: [
+      body: () => [
         {
-          id: "stam_av",
-          label: "Stäm av förslaget med Hanna och de andra som berörs, och låt Daniel besluta",
-          detail: "Kostar en halvtimme till.",
-          minutes: 30,
-          resolve: () => ({
-            minutes: 30,
-            observe: [
-              {
-                skill: "F3",
-                crit: "U2",
-                level: "visat",
-                why: "De som ska följa det fick säga sitt, och Daniel, som beslutar, fick förslaget med deras synpunkter.",
-              },
-            ],
-            next: "G5.slut",
-            log: "Du stämde av med Hanna och de andra och lät Daniel besluta.",
-          }),
+          text: "Daniel nickar långsamt. Han har ställt ifrån sig pärmen på diskbänken, bredvid en hög med nydiskade kastruller. Innan något gäller ska det bestämmas vilka som ska vara med.",
         },
+      ],
+      choices: [
         {
           id: "chefen",
           label: "Låt Daniel besluta direkt",
-          detail: "Kostar ingenting.",
+          detail:
+            "Han äger restaurangen och vill ha det gjort i dag. Ingen behöver hålla ett möte en tisdag med full bokning.",
           resolve: () => ({
             observe: [
               {
@@ -346,8 +366,9 @@ export const fall_kylrummet_restaurang: FallFil = {
         },
         {
           id: "sjalv",
-          label: "Sätt igång själv. Det är bråttom.",
-          detail: "Snabbast. Det är bråttom, och du vet vad som behövs.",
+          label: "Sätt igång själv redan i kväll",
+          detail:
+            "Snabbast. Du är köksmästare, du vet vad som behövs, och Daniel har sagt att han vill att det händer något.",
           resolve: () => ({
             observe: [
               {
@@ -359,6 +380,26 @@ export const fall_kylrummet_restaurang: FallFil = {
             ],
             next: "G5.slut",
             log: "Du satte igång själv.",
+          }),
+        },
+        {
+          id: "stam_av",
+          label: "Stäm av förslaget med Hanna och de andra som stänger, och låt Daniel besluta i morgon",
+          detail:
+            "En halvtimme till, och Daniel får vänta en dag. Hanna är fortfarande skakad och vet inte om hon får skulden.",
+          minutes: 30,
+          resolve: () => ({
+            minutes: 30,
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "visat",
+                why: "De som ska följa det fick säga sitt, och Daniel, som beslutar, fick förslaget med deras synpunkter.",
+              },
+            ],
+            next: "G5.slut",
+            log: "Du stämde av med Hanna och de andra och lät Daniel besluta.",
           }),
         },
       ],
@@ -373,14 +414,14 @@ export const fall_kylrummet_restaurang: FallFil = {
         ...(c.flag("g5_val") === "tillfallig"
           ? [
               {
-                text: "Det lånade larmet har inte gått en enda gång. Efter en månad tas det bort, och ingen har behövt lära sig något nytt.",
+                text: "Det lånade larmet har inte gått en enda gång. Efter en månad tas det bort, och ingen har behövt lära sig något nytt. Hanna stänger tre kvällar i veckan, som förut.",
               },
             ]
           : []),
         ...(!(c.flag("g5_val") === "tillfallig")
           ? [
               {
-                text: "Det har inte hänt något mer, men den nya rutinen tar tid varje kväll och följs allt mindre.",
+                text: "Det har inte hänt något mer, men den nya rutinen tar tid varje kväll och följs allt mindre. Pärmen vid kylrummet har några tomma rader.",
               },
             ]
           : []),

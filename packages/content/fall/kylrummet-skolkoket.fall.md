@@ -35,23 +35,29 @@ klocka: måndag 06.45
 nytt fall: ja
 underlag: g6_dok
 
-Kylrummet höll elva grader i morse. Varor för sex tusen kronor fick slängas.
+Måndag morgon, kvart i sju. Skolköket är tyst på det sätt som bara stora kök är innan någon har slagit på fläktarna. Lysrören blinkar till innan de tänds. På bänken står fyrahundra portionsformar staplade, redo för dagens lunch: köttbullar, potatis, sås.
 
-malin: ”Det här får inte hända igen. Kan du ta fram en ny rutin redan i dag?”
+Termometern på kylrummets dörr visar elva grader. Mjölken, grädden och köttfärsen får slängas, varor för sex tusen kronor, och lunchen måste göras om på en timme med det som finns i frysen.
+
+Malin ringer tio minuter efter att du skickat sms:et. Hon kör bil; du hör blinkersen.
+
+malin: ”Sex tusen. Och fyrahundra barn som ska ha mat.” En kort tystnad. ”Det här får inte hända igen. Kan du ta fram en ny rutin redan i dag? Jag har förvaltningen på mig om det här kommer ut.”
+
+Hon lägger på innan du hinner fråga något. Yusuf kommer in genom bakdörren, sätter på sig förklädet och stannar när han ser sopsäckarna.
 
 [om omspel] tanke: Omspel: du känner redan fallet, så det räknas som övning. Inga ledtrådar eller omval.
 
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val regel_nu: Skriv en ny regel för alla redan i dag
-detalj: Kostar en halvtimme.
+detalj: En halvtimme. Malin får något redan före lunch, och alla som jobbar i köket i eftermiddag vet vad som gäller.
 tid: 30
 bedöm: F3.U1 ej: Du skrev en regel innan du visste om det hänt förut. Det är det som avgör hur stor ändringen behöver vara.
 logg: Du skrev en ny regel direkt.
 nästa: G6.val
 
 ### val kolla: Titta i temperaturloggen och avvikelserna för det senaste året, och fråga Yusuf vad som hände
-detalj: Kostar en timme. Malin vill gärna ha något beslutat i dag.
+detalj: En timme, samma morgon som lunchen ska göras om från grunden. Malin får vänta på besked.
 tid: 60
 lär: du: g6_logg
 lär: du: g6_berord
@@ -60,7 +66,7 @@ logg: Du gick igenom loggen och frågade Yusuf.
 nästa: G6.val
 
 ### val bara_fraga: Fråga Yusuf vad som hände
-detalj: Kostar en kvart.
+detalj: En kvart. Han står ju här, och det är bättre att fråga medan han minns än att låta det bli ett förhör sen.
 tid: 15
 lär: du: g6_berord
 bedöm: F3.U1 delvis: Du vet vad som hände den här gången, men inte om det har hänt förut.
@@ -68,7 +74,7 @@ logg: Du frågade Yusuf vad som hände.
 nästa: G6.val
 
 ### val engang: Säg att det nog var en engångsgrej
-detalj: Kostar ingenting.
+detalj: Ingen tid, och det lugnar en kostchef som oroar sig för förvaltningen. Köket har aldrig haft det här problemet så vitt du vet.
 bedöm: F3.U1 ej: Det kan vara sant, men du vet inte. Loggen finns och tar en timme att gå igenom.
 logg: Du sa att det nog var en engångsgrej.
 nästa: G6.val
@@ -76,7 +82,9 @@ nästa: G6.val
 ## G6.val: Vad som ska gälla
 läge: prov
 
-[om vet du g6_berord] yusuf: ”Vi ställer alltid upp dörren när mattorna torkar. Det har man alltid gjort.”
+[om vet du g6_berord] Yusuf vrider på förklädesbandet medan han pratar.
+
+[om vet du g6_berord] yusuf: ”Vi ställer alltid upp dörren när mattorna torkar. Det har man alltid gjort.” Han ser på sopsäckarna. ”Det var Gun som visade mig. Hon gjorde så i tjugo år.”
 
 [om vet du g6_logg] tanke: Kylrummet har haft för hög temperatur fyra gånger i år. Alla gånger efter fredagsstädningen, när dörren ställs upp för att mattorna ska torka.
 
@@ -84,7 +92,7 @@ Malin vill ha ett förslag.
 
 ### val tillfallig: En tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer
 om: vet du g6_logg
-detalj: Kostar ett lånat larm och fem minuter per dag.
+detalj: Ett lånat larm och fem minuter per dag. Det går att ha på plats i eftermiddag, och det kostar nästan ingenting.
 tid: 10
 sätt: g6_val = tillfallig
 bedöm: F3.U3 delvis: Den tillfälliga åtgärden hjälper nu, men det har hänt fyra gånger, alltid vid samma moment. Den tas bort innan orsaken är åtgärdad.
@@ -93,7 +101,7 @@ nästa: G6.med
 
 ### val tillfallig_ovetande: En tillfällig åtgärd från i dag: ett temperaturlarm som skickar sms och en kontroll vid stängning, som tas bort om en månad om inget mer händer
 om: inte vet du g6_logg
-detalj: Kostar ett lånat larm och fem minuter per dag.
+detalj: Ett lånat larm och fem minuter per dag. Det går att ha på plats i eftermiddag, och det kostar nästan ingenting.
 tid: 10
 sätt: g6_val = tillfallig
 bedöm: F3.U3 delvis: Förslaget kan passa, men du visste inte om det hänt förut. Det är det som avgör om en tillfällig åtgärd räcker.
@@ -102,7 +110,7 @@ nästa: G6.med
 
 ### val rutin: Ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad
 om: vet du g6_logg
-detalj: Kostar tre veckor och två möten.
+detalj: Tre veckor och två möten med personal som redan har fullt. Malin får vänta på en färdig rutin.
 tid: 10
 sätt: g6_val = rutin
 bedöm: F3.U3 visat: Det har hänt fyra gånger vid samma moment. En rutin som tas fram med dem som gör momentet, och följs upp, ändrar det som återkommer.
@@ -111,7 +119,7 @@ nästa: G6.med
 
 ### val rutin_ovetande: Ta fram en ny rutin för momentet tillsammans med dem som gör det, under tre veckor, och följ upp efter en månad
 om: inte vet du g6_logg
-detalj: Kostar tre veckor och två möten.
+detalj: Tre veckor och två möten med personal som redan har fullt. Malin får vänta på en färdig rutin.
 tid: 10
 sätt: g6_val = rutin
 bedöm: F3.U3 delvis: Förslaget kan passa, men du visste inte om det hänt förut. Det är det som avgör om en tillfällig åtgärd räcker.
@@ -120,7 +128,7 @@ nästa: G6.med
 
 ### val tung: Skriv en utförlig rutin för hela kylkedjan och be Malin besluta den
 om: vet du g6_logg
-detalj: Kostar en dag av din tid.
+detalj: En dag av din tid. Den täcker allt från leverans till servering, och Malin kan visa förvaltningen att köket har kontroll.
 tid: 10
 sätt: g6_val = tung
 bedöm: F3.U3 ej: En utförlig rutin skriven över huvudet på dem som gör momentet följs sällan, och den har ingen uppföljning.
@@ -129,7 +137,7 @@ nästa: G6.med
 
 ### val tung_ovetande: Skriv en utförlig rutin för hela kylkedjan och be Malin besluta den
 om: inte vet du g6_logg
-detalj: Kostar en dag av din tid.
+detalj: En dag av din tid. Den täcker allt från leverans till servering, och Malin kan visa förvaltningen att köket har kontroll.
 tid: 10
 sätt: g6_val = tung
 bedöm: F3.U3 ej: En utförlig rutin utan att veta om det hänt förut är tung och saknar uppföljning.
@@ -139,23 +147,23 @@ nästa: G6.med
 ## G6.med: Vem som är med
 läge: prov
 
-Innan det gäller ska det bestämmas vilka som ska vara med.
+Lunchen gick, sent men den gick. Köttbullarna blev fiskpinnar, och ingen förälder har hört av sig. Malin har kommit förbi och står vid diskbänken med kappan på. Innan något gäller ska det bestämmas vilka som ska vara med.
 
 ### val stam_av: Stäm av förslaget med Yusuf och de andra som berörs, och låt Malin besluta
-detalj: Kostar en halvtimme till.
+detalj: En halvtimme till, och Malin får vänta en dag. Yusuf vet inte om han får skulden.
 tid: 30
 bedöm: F3.U2 visat: De som ska följa det fick säga sitt, och Malin, som beslutar, fick förslaget med deras synpunkter.
 logg: Du stämde av med Yusuf och de andra och lät Malin besluta.
 nästa: G6.slut
 
 ### val chefen: Låt Malin besluta direkt
-detalj: Kostar ingenting.
+detalj: Hon är kostchef och vill ha det gjort. Ingen behöver hålla ett möte en dag när allt redan har gått snett.
 bedöm: F3.U2 delvis: Malin kan besluta, men de som ska följa det har inte varit med.
 logg: Du lät Malin besluta direkt.
 nästa: G6.slut
 
-### val sjalv: Sätt igång själv. Det är bråttom.
-detalj: Snabbast. Det är bråttom, och du vet vad som behövs.
+### val sjalv: Sätt igång själv redan i dag
+detalj: Snabbast. Det är ditt kök, du vet vad som behövs, och Malin har bett om att det händer något.
 bedöm: F3.U2 ej: Du har inget mandat att besluta, och de som berörs har inte varit med.
 logg: Du satte igång själv.
 nästa: G6.slut
@@ -164,7 +172,7 @@ nästa: G6.slut
 läge: prov
 kort: jamforelse_snabbt_forankrat, kalla_rutiner
 
-[om g6_val = rutin] Rutinen för fredagsstädningen följs, och kylrummet har inte haft fel temperatur en enda måndag.
+[om g6_val = rutin] Rutinen för fredagsstädningen följs: mattorna torkar nu på en ställning utanför, och dörren är stängd. Kylrummet har inte haft fel temperatur en enda måndag. Yusuf har skrivit ”DÖRREN!” på en lapp i dörrfickan.
 
 [om inte g6_val = rutin] Kylrummet har varit för varmt en måndag till under månaden.
 

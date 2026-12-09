@@ -49,8 +49,14 @@ export const fall_rutinen: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "dok_kalender" }],
       body: (c) => [
         {
+          text: "Hallbergsrapporten är rättad sedan länge. Kunden förnyade avtalet i alla fall, med ett tillägg om att siffrorna ska kontrolleras av två personer. Det tillägget står nu i Lins mejlsignatur, som en påminnelse till alla som får hennes mejl.",
+        },
+        {
+          text: "Lin fångar dig vid kaffemaskinen innan måndagsmötet. Hon har en kopp i ena handen och telefonen i den andra, och hon tittar på telefonen medan hon pratar.",
+        },
+        {
           who: "lin",
-          text: "”Det där med oktoberfelet. Jag vill inte att det hänger på tur nästa gång. Kan du ta fram ett förslag till fredag?”",
+          text: "”Det där med oktoberfelet. Jag vill inte att det hänger på tur nästa gång.” Hon låter telefonen sjunka. ”Kan du ta fram ett förslag till fredag? Något som faktiskt används.”",
         },
         ...(c.flag("pl1_beslut") === "kontroll"
           ? [{ who: "lin", text: "”Och jag vill se förslaget innan det gäller. Allt går via mig just nu.”" }]
@@ -64,15 +70,19 @@ export const fall_rutinen: FallFil = {
             ]
           : []),
         {
+          text: "Hon väntar inte på svaret. På väg mot mötesrummet säger hon över axeln att det inte behöver vara stort.",
+        },
+        {
           kind: "tanke" as const,
-          text: "Kalendern är redan full. Du ser den framför dig medan hon pratar, ruta för ruta.",
+          text: "Kalendern är redan full. Du ser den framför dig medan hon pratar, ruta för ruta. ”Inte stort” brukar betyda att det ska vara klart fort.",
         },
       ],
       choices: [
         {
           id: "monster",
           label: "Gå igenom det senaste halvårets leveranser och se hur avvikelser kom fram",
-          detail: "Kostar en förmiddag.",
+          detail:
+            "En förmiddag som du egentligen inte har. Du får veta mer än vad som hände i oktober, men leveransplanen blir sen och Lin undrar vad du håller på med.",
           minutes: 180,
           resolve: () => ({
             minutes: 180,
@@ -92,7 +102,8 @@ export const fall_rutinen: FallFil = {
         {
           id: "samira",
           label: "Fråga Samira hur det borde ha gått till",
-          detail: "Kostar en halvtimme.",
+          detail:
+            "En halvtimme. Hon var där och vet hur det kändes inifrån. Det är också ett sätt att visa att oktober inte var hennes fel.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -111,8 +122,9 @@ export const fall_rutinen: FallFil = {
         },
         {
           id: "regel",
-          label: "Skriv en regel direkt: alla avvikelser mejlas till Lin samma dag",
-          detail: "Kostar tio minuter.",
+          label: "Skriv en tydlig regel direkt: alla avvikelser mejlas till Lin samma dag",
+          detail:
+            "Tio minuter. Lin får det hon bad om redan i dag, och ingen kan säga att de inte visste var de skulle vända sig.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -139,15 +151,18 @@ export const fall_rutinen: FallFil = {
       hint: "Vilka ska använda det här, och vem beslutar?",
       pausable: true,
       body: (c) => [
+        {
+          text: "Onsdagens halvtimme utan möten. Du har bokat ett av de små rummen för att få vara ifred, men någon har lämnat en whiteboardpenna utan lock på bordet, och rummet luktar sprit.",
+        },
         ...(c.knows("du", "g1_monster")
           ? [
               {
                 kind: "tanke" as const,
-                text: "Alla tre gångerna fanns det någon som hade sett felet. Ingen av dem var med på måndagsmötet när det var dags.",
+                text: "Alla tre gångerna fanns det någon som hade sett felet. Ingen av dem var med på måndagsmötet när det var dags. Två av gångerna var det någon på kvällsskiftet.",
               },
             ]
           : []),
-        { text: "Du har ett utkast i huvudet. Fredag är om två dagar." },
+        { text: "Du har ett utkast i huvudet, och halva på en lapp. Fredag är om två dagar." },
         ...(c.flag("ps1_beslut") === "rosten"
           ? [
               {
@@ -156,8 +171,15 @@ export const fall_rutinen: FallFil = {
               },
             ]
           : []),
+        ...(c.flag("ps1_beslut") === "rosten"
+          ? [{ text: "Hon lägger papperet på bordet och drar tillbaka handen, som om det var varmt." }]
+          : []),
         ...(c.flag("ps1_beslut") === "tystnaden"
-          ? [{ text: "Samira säger att hon inte har något att tillägga. Hon säger det lite för fort." }]
+          ? [
+              {
+                text: "Samira säger att hon inte har något att tillägga. Hon säger det lite för fort, och hon tittar på skärmen medan hon säger det.",
+              },
+            ]
           : []),
         ...(c.flag("pe1_beslut") === "dela"
           ? [
@@ -170,7 +192,7 @@ export const fall_rutinen: FallFil = {
         ...(c.flag("pe1_beslut") === "grind"
           ? [
               {
-                text: "Erik sitter med armarna i kors. Han har inte sagt något om källdatan sedan i oktober.",
+                text: "Erik sitter med armarna i kors. Han har inte sagt något om källdatan sedan i oktober. När du nämner rutinen säger han att han har en leverans i morgon.",
               },
             ]
           : []),
@@ -180,7 +202,8 @@ export const fall_rutinen: FallFil = {
           id: "tillsammans",
           label:
             "Bjud in Samira, Erik och Nils från kvällsskiftet till en halvtimme, och visa Lin förslaget innan fredag",
-          detail: "Kostar två timmars samlad arbetstid, och Erik tycker att det är onödigt.",
+          detail:
+            "Två timmars samlad arbetstid mitt i veckan. Erik tycker att det är onödigt, Nils måste komma in tidigare, och det blir svårare att hålla förslaget kort.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -205,7 +228,8 @@ export const fall_rutinen: FallFil = {
         {
           id: "remiss",
           label: "Skriv förslaget själv och skicka det till alla för synpunkter",
-          detail: "Kostar en timme av din tid. Ingen annans.",
+          detail:
+            "En timme av din tid och ingen annans. Alla får läsa och tycka till när det passar dem, också kvällsskiftet.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -224,7 +248,8 @@ export const fall_rutinen: FallFil = {
         {
           id: "lin",
           label: "Skicka ditt utkast till Lin och be henne besluta direkt",
-          detail: "Kostar tio minuter. Snabbast.",
+          detail:
+            "Tio minuter. Hon bad om det, hon beslutar, och gruppen slipper ett möte till en vecka när alla har fullt.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -254,39 +279,29 @@ export const fall_rutinen: FallFil = {
         ...(c.is("g1_tillsammans")
           ? [
               {
+                text: "Mötet i onsdags drog över med tio minuter. Erik gick först. Nils stannade kvar och hjälpte dig ställa tillbaka stolarna, och sa en sak till i dörren.",
+              },
+            ]
+          : []),
+        ...(c.is("g1_tillsammans")
+          ? [
+              {
                 who: "nils",
                 text: "”Jag är aldrig med på måndagsmötet. Om det bara finns där når det inte mig.”",
               },
             ]
           : []),
-        { text: "Lin har tio minuter för förslaget. Överst på hennes block står ”rutin?”, med frågetecken." },
+        {
+          text: "Lin har tio minuter för förslaget. Hon sitter med benen i kors och ett block i knät. Överst på blocket står ”rutin?”, med frågetecken, och under det något som är överstruket.",
+        },
+        { who: "lin", text: "”Kort. Vad är det du föreslår?”" },
       ],
       choices: [
         {
-          id: "punkt",
-          label:
-            "En fast fråga först på måndagsmötet, ”Har någon sett något som inte stämmer?”, och en delad lista där man kan skriva även om man är osäker. Lin går igenom listan varje fredag.",
-          detail: "Kostar fem minuter i veckan för Lin.",
-          minutes: 10,
-          resolve: () => ({
-            minutes: 10,
-            effects: [{ t: "set", k: "g1_rutin", v: "enkel" }],
-            observe: [
-              {
-                skill: "F3",
-                crit: "U3",
-                level: "visat",
-                why: "Rutinen är kort, når också den som inte är på mötet och har en bestämd uppföljning varje fredag. Den passar hur gruppen redan arbetar.",
-              },
-            ],
-            next: "G1.senare",
-            log: "Du föreslog en fast fråga på måndagsmötet och en delad lista som Lin går igenom varje fredag.",
-          }),
-        },
-        {
           id: "formular",
-          label: "Ett avvikelseformulär med tolv fält i kvalitetssystemet",
-          detail: "Kostar inget nu. Kostar tid för den som ska fylla i.",
+          label: "Ett avvikelseformulär i kvalitetssystemet, med fält för vad, när, var och trolig orsak",
+          detail:
+            "Tolv fält, och allt hamnar på ett ställe där det går att följa upp och räkna på. Revisorerna kommer att gilla det. Det tar några minuter att fylla i.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -304,9 +319,32 @@ export const fall_rutinen: FallFil = {
           }),
         },
         {
+          id: "punkt",
+          label:
+            "En fast fråga först på måndagsmötet och en delad lista för det man är osäker på, som Lin går igenom varje fredag",
+          detail:
+            "Fem minuter i veckan för Lin, varje vecka. Listan kan bli full av saker som inte är något, och någon måste hålla i frågan på mötet.",
+          minutes: 10,
+          resolve: () => ({
+            minutes: 10,
+            effects: [{ t: "set", k: "g1_rutin", v: "enkel" }],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "visat",
+                why: "Rutinen är kort, når också den som inte är på mötet och har en bestämd uppföljning varje fredag. Den passar hur gruppen redan arbetar.",
+              },
+            ],
+            next: "G1.senare",
+            log: "Du föreslog en fast fråga på måndagsmötet och en delad lista som Lin går igenom varje fredag.",
+          }),
+        },
+        {
           id: "princip",
-          label: "En mening i gruppens riktlinjer: ”Vi uppmuntrar alla att säga ifrån.”",
-          detail: "Kostar ingenting.",
+          label: "En mening i gruppens riktlinjer om att alla ska säga ifrån när något inte stämmer",
+          detail:
+            "Ingen extra administration. Det sätter en norm som gäller i alla lägen, och det går att hänvisa till när någon har tigit.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -334,13 +372,16 @@ export const fall_rutinen: FallFil = {
       perspective: "nils",
       body: (c) => [
         {
-          text: "Nils sitter ensam kvar på kontoret. Siffrorna för november ser konstiga ut: samma kund finns två gånger.",
+          text: "Nils sitter ensam kvar på kontoret. Lysrören över de tomma platserna har släckts av rörelsevakten, så det är bara hans skrivbord som är ljust, som en ö. Städaren har redan varit förbi och ställt papperskorgarna upp och ner.",
+        },
+        {
+          text: "Siffrorna för november ser konstiga ut. Samma kund finns två gånger, med olika kundnummer, och den ena raden har en adress han inte känner igen. Det kan vara en ny filial. Det kan vara ett fel. Han vet inte vilket, och det finns ingen att fråga.",
         },
         ...(c.flag("g1_rutin") === "enkel"
           ? [
               {
                 kind: "tanke" as const,
-                text: "Han öppnar den delade listan och skriver: ”Kanske dubbletter i novemberexporten. Osäker. /Nils.” Det tar en minut. På fredagen tar Lin upp det, och felet rättas innan rapporten går ut.",
+                text: "Han öppnar den delade listan och skriver: ”Kanske dubbletter i novemberexporten. Osäker. /Nils.” Det tar en minut. Han ser att någon annan skrivit något liknande i förra veckan, och att Lin har svarat: ”Bra. Kollat, var inget.” På fredagen tar Lin upp hans rad, och felet rättas innan rapporten går ut.",
               },
             ]
           : []),
@@ -348,7 +389,7 @@ export const fall_rutinen: FallFil = {
           ? [
               {
                 kind: "tanke" as const,
-                text: "Han öppnar formuläret. Fält tre frågar efter ”bekräftad orsak”. Han stänger det och tänker att han tar det på måndag. På måndag har han glömt det.",
+                text: "Han öppnar formuläret. Fält tre frågar efter ”trolig orsak”, och det är obligatoriskt. Han vet inte orsaken; det är därför han undrar. Han stänger det och tänker att han tar det på måndag. På måndag har han glömt det.",
               },
             ]
           : []),
@@ -356,7 +397,7 @@ export const fall_rutinen: FallFil = {
           ? [
               {
                 kind: "tanke" as const,
-                text: "Han vet att man ska säga ifrån. Han vet inte till vem, klockan kvart över åtta en onsdag. Han skriver en lapp till sig själv.",
+                text: "Han vet att man ska säga ifrån. Det står i riktlinjerna, han läste dem när han började. Han vet inte till vem, klockan kvart över åtta en onsdag, om något han inte är säker på. Han skriver en lapp till sig själv och sätter den på skärmen.",
               },
             ]
           : []),
@@ -378,7 +419,7 @@ export const fall_rutinen: FallFil = {
       body: () => [
         {
           kind: "tanke" as const,
-          text: "Den här gången ändrade du inte vad en person gjorde, utan vägen som alla kan använda. Det var nästa skift som visade om den fungerade.",
+          text: "Den här gången ändrade du inte vad en person gjorde, utan vägen som alla kan använda. Det var nästa skift som visade om den fungerade, en kväll när du inte var där.",
         },
       ],
       choices: [

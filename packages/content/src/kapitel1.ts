@@ -307,24 +307,30 @@ const start: Scene = {
   body: (c) =>
     when(
       n(
-        "Kontorslandskapet på tredje våningen luktar kaffe som stått på plattan sedan lunch. Rapporten till Hallbergs Logistik ligger klar i den delade mappen, och kvartalets nyhet står redan i första stycket: transportkostnaderna har minskat med åtta procent. Det är den sortens siffra som gör en kund glad.",
+        "Kontorslandskapet på tredje våningen luktar kaffe som stått på plattan sedan lunch. Någon har ställt en kartong kanelbullar vid skrivaren, och den är redan halvtom. Rapporten till Hallbergs Logistik ligger klar i den delade mappen. Kvartalets nyhet står i första stycket, i fetstil: transportkostnaderna har minskat med åtta procent.",
       ),
       n(
-        "Klockan 15.00 ska Lin godkänna att den skickas. Kunden har frågat efter den två gånger den här veckan.",
+        "Det är den sortens siffra som gör en kund glad, och som gör att Hallbergs förnyar avtalet i januari utan att begära in nya anbud. Lin har nämnt avtalet två gånger den här veckan, utan att säga det rakt ut.",
       ),
       n(
-        "Samira rullar fram sin stol till ditt skrivbord. Hon sitter längst ut på kanten, som om hon bara lånat platsen. Hon har två flikar öppna och en penna i handen som hon inte använder.",
+        "Klockan 15.00 ska Lin godkänna att rapporten skickas. Hallbergs frågade efter den i måndags och igen i går eftermiddag. Det är tjugofem minuter kvar.",
+      ),
+      n(
+        "Samira rullar fram sin stol till ditt skrivbord. Hon sitter längst ut på kanten, som om hon bara lånat platsen. Hon har två flikar öppna på laptopen och en penna i handen som hon inte använder.",
       ),
       say(
         "samira",
-        "”Har du en minut? Oktober ser konstigt ut. Volymerna är nästan dubbelt så höga som i september, men antalet leveranser är detsamma. Och kostnaden per enhet sjunker samtidigt. Det är precis det som ger åtta procent.”",
+        "”Har du en minut?” Hon väntar inte på svaret. ”Oktober ser konstigt ut. Volymerna är nästan dubbelt så höga som i september, men antalet leveranser är detsamma. Och kostnaden per enhet sjunker samtidigt.” Hon vrider skärmen en aning mot dig. ”Det är precis det som ger åtta procent.”",
       ),
       say(
         "samira",
-        "”Jag tror att det här påverkar slutsatsen. Jag vill gärna kontrollera underlaget innan mitt namn kommer upp. Jag har varit här i fyra månader, och jag vill inte vara den som stoppar allt för ett avrundningsfel.”",
+        "”Jag tror att det påverkar slutsatsen. Men jag vill kontrollera underlaget innan mitt namn kommer upp.” Hon ser ner på pennan. ”Jag har varit här i fyra månader. Jag vill inte vara den som stoppar en kundrapport för ett avrundningsfel.”",
       ),
       n(
-        "Genom glasväggen ser du Lin i telefon med rapporten uppe på skärmen. Erik sitter två bord bort. Han byggde migreringen av transportdatan i somras och är den ende som har åtkomst till källtabellerna.",
+        "Genom glasväggen ser du Lin i telefon med rapporten uppe på skärmen. Hon skrattar till åt något, kort, och skriver samtidigt. Erik sitter två bord bort med hörlurarna runt halsen. Det var han som byggde migreringen av transportdatan i somras, och han är den ende som har åtkomst till källtabellerna.",
+      ),
+      n(
+        "Klockan 14.45 är det avstämning vid whiteboarden. Där brukar Lin stå med telefonen i handen och fråga om det är något mer innan hon går.",
       ),
       tanke(
         "Du samordnar leveransen. Du kan inte godkänna den, men du kan be om tid, kontroller och beslut.",
@@ -334,14 +340,15 @@ const start: Scene = {
       c.is("fragat_samira") &&
         say(
           "samira",
-          "”Ta det vidare, absolut. Men säg att vi har sett något, inte att jag har det. Inte förrän jag vet att jag har rätt.” Hon ler snett. ”Om jag har fel vill jag vara fel i lugn och ro.”",
+          "”Ta det vidare, absolut. Men säg att vi har sett något, inte att jag har det. Inte förrän jag vet att jag har rätt.” Hon ler snett. ”Om jag har fel vill jag vara fel i lugn och ro.” Hon stänger den ena fliken och öppnar den igen.",
         ),
     ),
   choices: [
     {
       id: "fraga",
-      label: "Fråga Samira hur hon vill att det här hanteras",
-      detail: "Två minuter. Klockan är 14.35.",
+      label: "Fråga Samira hur hon vill att det här förs vidare",
+      detail:
+        "Två minuter. Du vet bättre vad hon behöver, men klockan går och Lin vet fortfarande ingenting.",
       minutes: 2,
       when: (c) => !c.is("fragat_samira"),
       resolve: () => ({
@@ -356,8 +363,9 @@ const start: Scene = {
     },
     {
       id: "kontrollera",
-      label: "Sätt dig med Samira och kontrollera siffrorna först",
-      detail: "Tio minuter. Ni vet mer när ni går till någon, men tiden till 15.00 krymper.",
+      label: "Sätt dig med Samira och gå igenom siffrorna först",
+      detail:
+        "Tio minuter. Ni går till någon med mer än en misstanke, och Samira får den kontroll hon bad om. Sedan är det femton minuter kvar.",
       minutes: 10,
       resolve: () => ({
         effects: [{ t: "set", k: "kollat_med_samira", v: true }],
@@ -368,7 +376,8 @@ const start: Scene = {
     {
       id: "erik",
       label: "Be Erik ta upp Samiras fynd på avstämningen 14.45",
-      detail: "Erik har förtroende i gruppen och Lin är med på avstämningen.",
+      detail:
+        "Ingen extra tid. Lin står där ändå, och när Erik säger något lyssnar gruppen. Det är hans tabeller.",
       resolve: (c) => ({
         observe: erikTarUpp(c),
         next: "S1.avstamning",
@@ -392,7 +401,7 @@ const kontrollSamira: Scene = {
   ],
   body: () => [
     n(
-      "Ni sätter er med Samiras två flikar. Hon pekar med pennan men rör aldrig skärmen, som om den inte vore hennes.",
+      "Ni sätter er med Samiras två flikar. Hon pekar med pennan men rör aldrig skärmen, som om den inte vore hennes. Bredvid laptopen ligger ett utskrivet blad där hon har färgat raderna, gult för september och orange för oktober, och skrivit små siffror i marginalen.",
     ),
     say(
       "samira",
@@ -401,13 +410,19 @@ const kontrollSamira: Scene = {
     n(
       "Sedan scrollar hon till kostnaden per enhet och stannar. Den går inte att förklara utan källtabellerna. Hon tittar inte mot Erik, men ni vet båda vems tabeller det är.",
     ),
+    say(
+      "samira",
+      "”Det kan finnas en förklaring”, säger hon. ”En omklassning. Något jag inte känner till.” Hon låter som om hon hoppas på det.",
+    ),
+    n("Vid whiteboarden börjar folk samlas för avstämningen. Någon ropar på Erik."),
     tanke("Klockan är 14.45. Lin sitter kvar i telefon med rapporten uppe."),
   ],
   choices: [
     {
       id: "erik_kontroll",
-      label: "Be Erik om en sista kontroll mot källdatan innan du går till Lin",
-      detail: "Tio minuter till. Erik har källtabellerna, och Lin vet fortfarande ingenting.",
+      label: "Be Erik köra en kontroll mot källdatan innan Lin får veta något",
+      detail:
+        "Tio minuter till. Ni vet säkert om det är fel innan ni säger något, men då är det fem minuter kvar till 15.00.",
       minutes: 10,
       resolve: () => ({
         observe: [
@@ -426,7 +441,8 @@ const kontrollSamira: Scene = {
     {
       id: "erik_motet",
       label: "Be Erik ta upp det på avstämningen som börjar nu",
-      detail: "Lin är där, och Erik har förtroende i gruppen.",
+      detail:
+        "Ingen extra tid. Lin står där, och Erik kan svara på frågor om sina egna tabeller på stående fot.",
       resolve: (c) => ({
         observe: erikTarUpp(c),
         next: "S1.avstamning",
@@ -449,7 +465,10 @@ const erikTidig: Scene = {
   ],
   body: () => [
     n(
-      "Erik kör en fråga mot källtabellerna. Han skriver den utan att titta på tangenterna, som någon som har skrivit den hundra gånger.",
+      "Eriks skrivbord är det enda i landskapet utan papper. Två skärmar och en kopp med en tepåse som hängt i sedan morgonen. Han lyssnar på Samira utan att avbryta, och sedan vänder han sig mot tangentbordet.",
+    ),
+    n(
+      "Han kör en fråga mot källtabellerna. Han skriver den utan att titta på tangenterna, som någon som har skrivit den hundra gånger.",
     ),
     say(
       "erik",
@@ -457,6 +476,7 @@ const erikTidig: Scene = {
     ),
     n("Han säger det fort, som om det var bättre att säga det själv än att höra någon annan göra det."),
     say("samira", "”Så kostnaden per enhet halveras på pappret.”"),
+    n("Ingen säger något på en stund. Fläkten i Eriks dator går upp i varv och lägger sig igen."),
     tanke("Klockan är 14.55. Genom glasväggen ser du Lin klicka på något och lägga ifrån sig telefonen."),
   ],
   compose: [linMessage("bratt")],
@@ -471,6 +491,9 @@ const linSvar: Scene = {
   body: (c) => {
     const svar = c.flag("lin_svar");
     return when(
+      n(
+        "Svaret kommer efter en minut. Genom glasväggen ser du Lin skriva med tummen, luren fortfarande mot örat.",
+      ),
       svar === "paus_ok" &&
         (felKant(c)
           ? say("lin", "”Okej. Jag tar ut den ur kön. Bra att ni såg det. Kan Erik rätta i eftermiddag?”")
@@ -511,7 +534,8 @@ const linSvar: Scene = {
     {
       id: "bada",
       label: "Samira och Erik kontrollerar tillsammans, och du samordnar",
-      detail: "Tjugo minuter. Samira och Erik har inte pratat om det här än.",
+      detail:
+        "Tjugo minuter. Samira och Erik har inte pratat om det här än, och det är hans migrering hon ifrågasätter.",
       minutes: 20,
       when: (c) => c.is("lin_pausat") && !felKant(c),
       resolve: () => ({
@@ -531,7 +555,8 @@ const linSvar: Scene = {
     {
       id: "erik",
       label: "Be Erik kontrollera mot källdatan",
-      detail: "Femton minuter. Erik har åtkomsten och vet hur migreringen gjordes.",
+      detail:
+        "Femton minuter. Erik har åtkomsten och vet hur migreringen gjordes. Det går snabbast, och ingen behöver sitta bredvid medan han letar i sitt eget arbete.",
       minutes: 15,
       when: (c) => c.is("lin_pausat") && !felKant(c),
       resolve: () => ({
@@ -551,7 +576,8 @@ const linSvar: Scene = {
     {
       id: "sjalva",
       label: "Samira och du går igenom det själva",
-      detail: "Ingen annan behöver dras in. Ni har inte källtabellerna.",
+      detail:
+        "Ingen annan behöver dras in innan ni vet mer, och Samira slipper granska Eriks arbete med honom bredvid. Ni har inte källtabellerna.",
       minutes: 30,
       when: (c) => c.is("lin_pausat") && !felKant(c),
       resolve: () => ({
@@ -609,10 +635,12 @@ const avstamning: Scene = {
   ],
   body: (c) =>
     when(
-      n("Avstämningen är fem minuter vid whiteboarden. Lin står med telefonen i handen."),
+      n(
+        "Avstämningen är fem minuter vid whiteboarden. Någon har skrivit HALLBERGS 15.00 med blå penna och ringat in det två gånger. Lin står med telefonen i handen och tummen över skärmen.",
+      ),
       say("erik", "”En sak till. Samira tycker att oktobersiffrorna i Hallbergsrapporten är fel.”"),
       n(
-        "Han säger det sakligt, som en punkt på dagordningen. Sex ansikten vänds mot Samira. Hon håller pennan med båda händerna.",
+        "Han säger det sakligt, som en punkt på dagordningen, och tar en klunk av teet. Sex ansikten vänds mot Samira. Hon håller pennan med båda händerna.",
       ),
       c.knows("samira", "fel_delvis")
         ? say(
@@ -621,12 +649,15 @@ const avstamning: Scene = {
           )
         : say("samira", "”Jag … det kan vara något med volymerna. Jag är inte säker än.”"),
       say("lin", "”Hur osäker? Jag godkänner om en kvart.”"),
-      n("Det blir tyst. Någon harklar sig. Du samordnar leveransen, och alla i rummet vet det."),
+      n(
+        "Det blir tyst. Någon harklar sig. Erik tittar ner i koppen, som om han redan har sagt det han hade att säga. Du samordnar leveransen, och alla i rummet vet det.",
+      ),
     ),
   choices: [
     {
       id: "paus",
       label: "”Vi vet inte än. Kan du vänta till 15.30, så kontrollerar Erik och Samira mot källdatan?”",
+      detail: "Lin får ett förslag och ett klockslag. Det blir du som står för pausen inför hela gruppen.",
       minutes: 20,
       resolve: () => ({
         observe: [
@@ -656,7 +687,8 @@ const avstamning: Scene = {
     {
       id: "samira",
       label: "Låt Samira förklara själv",
-      detail: "Det är hennes fynd, och hon kan det bäst.",
+      detail:
+        "Det är hennes fynd, och hon kan det bäst. Att tala i hennes ställe kan låta som att du inte tror att hon klarar det.",
       resolve: () => ({
         observe: [
           obs("F1", "K2", "ej", "Du lät den som var mest utsatt bära både osäkerheten och tidspressen."),
@@ -675,7 +707,8 @@ const avstamning: Scene = {
     {
       id: "tona_ner",
       label: "”Det är säkert inget. Vi kollar efteråt.”",
-      detail: "Det lugnar rummet, och Lin hinner godkänna i tid.",
+      detail:
+        "Det lugnar rummet och ger Samira en väg ut. Lin hinner godkänna i tid, och ni kan titta på det i lugn och ro efteråt.",
       resolve: () => ({
         observe: [
           obs(
@@ -706,7 +739,13 @@ const skickad: Scene = {
   body: (c) =>
     when(
       notis("15.00 · Rapporten har skickats till Hallbergs Logistik."),
-      !felKant(c) && n("Samira tittar på sin skärm. Hon säger ingenting. Pennan ligger på bordet nu."),
+      n(
+        "Lin lägger ifrån sig telefonen och sträcker på ryggen. Någon vid kaffemaskinen säger ”äntligen” och skrattar.",
+      ),
+      !felKant(c) &&
+        n(
+          "Samira tittar på sin skärm. Hon säger ingenting. Pennan ligger på bordet nu, bredvid bladet med siffrorna i marginalen.",
+        ),
       tanke(
         "Uppdraget har bytt mål. Det handlar inte längre om godkännandet, utan om vad kunden gör med siffran.",
       ),
@@ -715,7 +754,8 @@ const skickad: Scene = {
     {
       id: "kontrollera",
       label: "Be Erik och Samira kontrollera oktober mot källdatan nu",
-      detail: "Rapporten har gått. Tjugo minuter för att veta om den måste rättas.",
+      detail:
+        "Tjugo minuter. Ni får veta om rapporten måste rättas. Är den rätt har ni lagt eftermiddagen på att leta efter ett fel som inte finns.",
       minutes: 20,
       when: (c) => !felKant(c),
       resolve: () => ({
@@ -739,7 +779,8 @@ const skickad: Scene = {
     {
       id: "lat_vara",
       label: "Låt det vara. Den är skickad.",
-      detail: "Det som är gjort är gjort, och resten av eftermiddagen är full.",
+      detail:
+        "Det som är gjort är gjort. Är något fel hör Hallbergs av sig, och resten av eftermiddagen är full.",
       resolve: () => ({
         effects: [{ t: "set", k: "teg", v: true }],
         next: "S1.kvall",
@@ -770,7 +811,7 @@ const kontrollen: Scene = {
     return when(
       med === "bada" &&
         n(
-          "Samira och Erik sätter sig vid Eriks skärm. Du drar fram en stol. Erik kör en fråga mot källtabellerna och scrollar.",
+          "Samira och Erik sätter sig vid Eriks skärm. Du drar fram en stol. Det är trångt; Samiras knä slår i bordsbenet och hon ber om ursäkt, fast ingen sa något. Erik kör en fråga mot källtabellerna och scrollar.",
         ),
       med === "samira" &&
         n(
@@ -807,7 +848,7 @@ const kontrollen: Scene = {
     {
       id: "fraga_erik",
       label: "Fråga Erik hur han vill att det beskrivs för Lin",
-      detail: "Tre minuter. Det var hans migrering.",
+      detail: "Tre minuter. Det var hans migrering, och det är han som får frågorna i morgon.",
       minutes: 3,
       when: (c) => !c.is("erik_fragad") && !c.is("erik_skuld"),
       resolve: () => ({
@@ -822,7 +863,7 @@ const kontrollen: Scene = {
     {
       id: "skuld",
       label: "”Hur kunde det här missas, Erik?”",
-      detail: "Frågan är rimlig. Han hör den nog redan i huvudet.",
+      detail: "Frågan är rimlig, och någon kommer att ställa den. Hellre du, nu, än Lin i morgon.",
       minutes: 1,
       when: (c) => !c.is("erik_skuld") && !c.is("erik_fragad"),
       resolve: () => ({
@@ -837,7 +878,7 @@ const kontrollen: Scene = {
     {
       id: "besked_nu",
       label: "Ge Lin besked nu: felet är bekräftat och Erik rättar",
-      detail: "Två minuter. Rättelsen är inte klar än.",
+      detail: "Två minuter. Lin kan bestämma direkt, men du har ingen rättad siffra att ge henne.",
       minutes: 2,
       when: (c) => !sent(c),
       resolve: () => ({
@@ -853,7 +894,7 @@ const kontrollen: Scene = {
     {
       id: "ratta_forst",
       label: "Hjälp Erik att rätta körningen först, så att Lin får ett komplett besked",
-      detail: "Ett komplett svar. Det tar tjugofem minuter, och Hallbergs har redan rapporten.",
+      detail: "Tjugofem minuter. Lin får ett komplett svar och slipper två besked. Hon väntar under tiden.",
       minutes: 25,
       when: (c) => !sent(c),
       resolve: () => ({
@@ -879,7 +920,7 @@ const kontrollen: Scene = {
     {
       id: "vanta",
       label: "Vänta till i morgon med att säga något",
-      detail: "I morgon har ni ett komplett underlag att visa.",
+      detail: "I morgon har ni ett komplett underlag och en utvilad Lin. I kväll är alla trötta.",
       when: (c) => sent(c),
       resolve: () => ({
         effects: [{ t: "set", k: "teg", v: true }],
@@ -920,6 +961,7 @@ const kvall: Scene = {
   setClock: T(TOR, 16, 40),
   body: (c) =>
     when(
+      n("Landskapet töms. Städvagnen står vid hissarna, och någon har släckt lysrören längst bort."),
       c.is("besked_givet") &&
         !sent(c) &&
         n("Lin skickar den rättade rapporten 17.10. Ny siffra: tre procent."),
@@ -928,14 +970,18 @@ const kvall: Scene = {
         n("Lin skickar en rättelse till Hallbergs 17.30, med en kort förklaring."),
       sent(c) && !c.is("rattelse") && n("Rapporten ligger hos Hallbergs. Ingen har sagt något."),
       c.is("samira_namngiven")
-        ? n("Samira packar ihop. ”Hej då.” Hon går utan att vänta på hissen med de andra.")
-        : n("Samira packar ihop. Hon nickar åt dig på väg ut."),
+        ? n(
+            "Samira packar ihop. Hon lindar sladden till laddaren runt handen, noga, varv för varv. ”Hej då.” Hon tar trapporna i stället för att vänta på hissen med de andra.",
+          )
+        : n(
+            "Samira packar ihop. Hon nickar åt dig på väg ut och stannar ett ögonblick, som om hon tänker säga något. Sedan går hon.",
+          ),
     ),
   choices: [
     {
       id: "boka",
       label: "Gå fram och säg att du vill prata med henne i morgon om hur det blev på mötet",
-      detail: "Hon packar ihop. Det blir ett löfte till.",
+      detail: "Hon är på väg hem. Det blir ett löfte till, och du vet inte om hon vill prata om det alls.",
       when: (c) => c.is("samira_namngiven"),
       resolve: () => ({
         effects: [
@@ -955,7 +1001,8 @@ const kvall: Scene = {
     {
       id: "lat_vara",
       label: "Låt det vara. Det har varit en lång dag.",
-      detail: "Hon ser trött ut, och du också.",
+      detail:
+        "Hon ser trött ut, och du också. Ett samtal i korridoren klockan fem kan göra det större än det var.",
       when: (c) => c.is("samira_namngiven"),
       resolve: () => ({ next: "S2.fredag", log: "Du lät Samira gå utan att säga något." }),
     },
@@ -1002,7 +1049,9 @@ const fredag: Scene = {
   },
   body: (c) =>
     when(
-      n("Veckoavstämningen. Kaffe, åtta personer, en whiteboard ingen har torkat av."),
+      n(
+        "Veckoavstämningen. Kaffe i termos, åtta personer och en whiteboard som ingen har torkat av. HALLBERGS 15.00 står kvar, med den blå ringen runt.",
+      ),
       c.is("besked_givet") &&
         !sent(c) &&
         say(
@@ -1067,7 +1116,8 @@ const fredag: Scene = {
     {
       id: "erkann",
       label: "Säg att det var Samira som såg felet",
-      detail: "Hon får erkännande inför alla. Hon har inte bett om det.",
+      detail:
+        "Hon får erkännande inför alla. Hon har inte bett om det, och i torsdags ville hon helst inte synas.",
       when: (c) => c.is("besked_givet") && !sent(c) && !c.is("samira_erkand"),
       resolve: () => ({
         effects: [
@@ -1081,7 +1131,8 @@ const fredag: Scene = {
     {
       id: "vidare",
       label: "Gå vidare till dagens arbete",
-      detail: "Fredagen är full, och det som behövde rättas är rättat.",
+      detail:
+        "Fredagen är full, och det som behövde rättas är rättat. Att älta torsdagen inför gruppen gör den inte bättre.",
       when: (c) => c.flag("signal2") !== "tidig" || c.is("nordfrakt_ok"),
       resolve: (c) => ({ next: c.flag("signal2") === "tidig" ? "S2.hub" : "S2.sen_signal" }),
     },
@@ -1098,7 +1149,7 @@ const senSignal: Scene = {
     when(
       say(
         "samira",
-        "”Har du en sekund?” Hon står kvar vid skrivbordet. ”Nordfrakts underlag har samma mönster i oktober. Jag såg det i morse.”",
+        "”Har du en sekund?” Hon står kvar vid skrivbordet med laptopen tryckt mot bröstet, som en pärm. ”Nordfrakts underlag har samma mönster i oktober. Jag såg det i morse.”",
       ),
       c.is("samira_namngiven") && say("samira", "”Jag ville vara säker den här gången innan jag sa något.”"),
       say("samira", "”Det går klockan tolv.”"),
@@ -1108,7 +1159,8 @@ const senSignal: Scene = {
     {
       id: "till_lin",
       label: "Gå direkt till Lin med Samiras fynd och be henne hålla Nordfrakt tills Erik har rättat",
-      detail: "Fem minuter. Rapporten går klockan tolv.",
+      detail:
+        "Fem minuter. Det går snabbast, och Lin får det från någon hon känner. Rapporten går klockan tolv.",
       minutes: 5,
       resolve: () => ({
         effects: [{ t: "set", k: "nordfrakt_ok", v: true }],
@@ -1119,7 +1171,8 @@ const senSignal: Scene = {
     {
       id: "tillsammans",
       label: "Gå till Lin med Samira och låt henne visa mönstret medan du står bredvid",
-      detail: "Tio minuter. Samira är nervös, och Lin har bara tjugo minuter.",
+      detail:
+        "Tio minuter. Samira får visa sitt eget fynd, men hon är nervös och Lin har bara tjugo minuter.",
       minutes: 10,
       resolve: () => ({
         effects: [
@@ -1133,7 +1186,8 @@ const senSignal: Scene = {
     {
       id: "samira_sjalv",
       label: "Be Samira ta det med Lin själv",
-      detail: "Det är hennes fynd. Hon är ny och var med i torsdags.",
+      detail:
+        "Fem minuter för dig. Det är hennes fynd och hennes chans att bli sedd för det. Hon är ny och var med i torsdags.",
       minutes: 5,
       resolve: () => ({
         effects: [{ t: "set", k: "nordfrakt_samira", v: true }],
@@ -1157,7 +1211,7 @@ const hub: Scene = {
   body: (c) =>
     when(
       n(
-        "Lunchen är över. Du har en timme utan möten. Samiras stol står inskjuten vid hennes skrivbord, som varje dag.",
+        "Lunchen är över. Du har en timme utan möten. Kartongen från i går står kvar vid skrivaren, tom. Samiras stol är inskjuten vid hennes skrivbord, som varje dag.",
       ),
       c.is("nordfrakt_samira") &&
         n("Nordfrakt hölls kvar. Lin berättar att Samira kom till henne själv, med sex minuter kvar."),
@@ -1187,7 +1241,7 @@ const hub: Scene = {
     {
       id: "samira",
       label: "Ta ett samtal med Samira",
-      detail: "Hon har varit tyst sedan torsdagen.",
+      detail: "Hon har varit tyst sedan torsdagen. Det kan också vara att hon bara har mycket att göra.",
       when: behovSamira,
       resolve: () => ({ next: "S2.samtal_samira" }),
     },
@@ -1198,11 +1252,17 @@ const hub: Scene = {
       when: behovLin,
       resolve: () => ({ next: "S2.samtal_lin" }),
     },
-    { id: "erik", label: "Gå till Erik", when: behovErik, resolve: () => ({ next: "S2.samtal_erik" }) },
+    {
+      id: "erik",
+      label: "Gå till Erik",
+      detail: "Han har hörlurarna på. Det har han ofta.",
+      when: behovErik,
+      resolve: () => ({ next: "S2.samtal_erik" }),
+    },
     {
       id: "vidare",
       label: "Gå vidare med veckan",
-      detail: "Det som hände är över, och måndagen har sitt eget.",
+      detail: "Det som hände är över, och det kan bli större av att man rör i det. Måndagen har sitt eget.",
       resolve: (c) => {
         const olost = [
           behovSamira(c) && "att Samira pekades ut",
@@ -1245,7 +1305,8 @@ const REPAIRS: Repair[] = [
   {
     who: "samira",
     title: "Samtal med Samira",
-    intro: "Ni tar ett av de små rummen. Samira sätter sig närmast dörren.",
+    intro:
+      "Ni tar ett av de små rummen, det med den torkade krukväxten i fönstret. Samira sätter sig närmast dörren och lägger telefonen med skärmen nedåt på bordet.",
     ansvar: [
       "”Jag bad Erik ta upp det på mötet, och då kom ditt namn med innan du hunnit kontrollera. Det var mitt val, inte ditt.”",
       "”Förlåt om det blev konstigt i går.”",
@@ -1270,7 +1331,8 @@ const REPAIRS: Repair[] = [
   {
     who: "lin",
     title: "Samtal med Lin",
-    intro: "Lin har tio minuter mellan två möten. Hon står kvar vid dörren.",
+    intro:
+      "Lin har tio minuter mellan två möten. Hon står kvar vid dörren med datorn under armen och tittar på klockan en gång, inte demonstrativt.",
     ansvar: [
       "”Jag lovade dig besked 15.20 och hörde inte av mig. Du fick vänta utan att veta.”",
       "”Det blev lite rörigt i går.”",
@@ -1287,7 +1349,7 @@ const REPAIRS: Repair[] = [
   {
     who: "erik",
     title: "Samtal med Erik",
-    intro: "Erik sitter ensam med hörlurarna på. Han tar av dem när du kommer.",
+    intro: "Erik sitter ensam med hörlurarna på. Han tar av dem när du kommer, men håller kvar dem i handen.",
     ansvar: [
       "”Jag frågade hur det kunde missas. Det var orättvist. Det var du som hittade felet i källdatan.”",
       "”Det blev lite tufft i går.”",
@@ -1532,7 +1594,7 @@ const mandag: Scene = {
   body: (c) =>
     when(
       n(
-        "Måndag. Trettio olästa. Lin vill ha veckans leveransplan klockan tio, och Erik har inte skickat sin tidsuppskattning än.",
+        "Måndag. Trettio olästa, varav tre från Hallbergs med Lin på kopia. Lin vill ha veckans leveransplan klockan tio, och Erik har inte skickat sin tidsuppskattning än. Kaffemaskinen är trasig igen.",
       ),
       c.promise("stam_av_samira")?.status === "open" && tanke("Du lovade Samira att stämma av i förmiddag."),
     ),
@@ -1540,7 +1602,7 @@ const mandag: Scene = {
     {
       id: "samira_forst",
       label: "Gå till Samira först",
-      detail: "Tio minuter. Planen till Lin ska vara klar 10.45.",
+      detail: "Tio minuter. Du håller det du sa, men planen till Lin blir tajt.",
       minutes: 10,
       when: (c) => c.promise("stam_av_samira")?.status === "open",
       resolve: () => ({
@@ -1580,7 +1642,7 @@ const mandag: Scene = {
     {
       id: "planen_forst",
       label: "Ta leveransplanen först och Samira efter lunch",
-      detail: "Planen blir klar i tid. Samira väntar till efter lunch.",
+      detail: "Planen blir klar i tid. Samira har också mycket i dag, och efter lunch är det lugnare.",
       minutes: 40,
       when: (c) => c.promise("stam_av_samira")?.status === "open",
       resolve: () => ({
@@ -1675,7 +1737,7 @@ const mandagLin: Scene = {
     {
       id: "vanta",
       label: "Vänta tills planen är klar och skicka den då",
-      detail: "Lin får något färdigt. Det tar femtio minuter.",
+      detail: "Lin får något färdigt och slipper två meddelanden. Det tar femtio minuter.",
       minutes: 50,
       resolve: (c) => ({
         observe: c.is("lin_status_lofte")
