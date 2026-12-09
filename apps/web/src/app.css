@@ -3521,3 +3521,179 @@ button.tg:hover {
     z-index: 40;
   }
 }
+
+/* ——— Uppslaget: scenen som en uppslagen bok. Vänster sida prosan med fotnoter, höger sida det du redan vet
+   och vägarna härifrån. På smal skärm ligger sidorna efter varandra. */
+.uppslag {
+  display: grid;
+  gap: 0;
+  background: var(--surface);
+  border-radius: 8px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 10px 30px rgba(0, 0, 0, 0.06);
+}
+.uppslag > * {
+  min-width: 0;
+}
+.sida {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: clamp(1.4rem, 4vw, 3rem) clamp(1.2rem, 4vw, 3.25rem) 1.5rem;
+}
+.sida.vanster {
+  max-width: none;
+}
+.sida.vanster .bokmarke-band {
+  right: clamp(1.5rem, 3vw, 2.5rem);
+  height: 70px;
+}
+.sida .scene-head {
+  margin: 0;
+  padding-right: 2.5rem;
+}
+.sida .scene-meta {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.fall-namn,
+.sida .clock {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.sida .uppdrag {
+  font-size: 0.92rem;
+}
+.sida .story p {
+  margin-bottom: 1.1rem;
+}
+.sida .line {
+  grid-template-columns: 8rem 1fr;
+}
+.fotnot-ref {
+  font-size: 0.7rem;
+  margin-left: 0.15rem;
+}
+.fotnot-ref a {
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 600;
+}
+.sid-fot {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.fotnoter {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+  display: grid;
+  gap: 0.3rem;
+}
+.fotnoter li:target {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+.sidnr {
+  align-self: center;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.sida.hoger .sidnr {
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+.sida.hoger .side {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.sida.hoger .du-vet {
+  background: var(--bg);
+}
+.sida.hoger .actions {
+  margin: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.sida.hoger .actions-title {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink);
+  margin: 0.4rem 0 0.7rem;
+}
+.sida.hoger .choice {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+}
+.sida.hoger .choice-label {
+  font-weight: 600;
+}
+.sida.hoger .choice:not(:disabled):hover {
+  background: var(--accent-soft);
+}
+.i-registret {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.i-registret a {
+  flex: 1 1 10rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  background: var(--sunk);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.i-registret a:hover {
+  background: var(--accent-soft);
+}
+@media (min-width: 960px) {
+  .uppslag {
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 7.5rem);
+  }
+  .sida.vanster {
+    box-shadow: inset -22px 0 26px -24px rgba(0, 0, 0, 0.35);
+  }
+  .sida.hoger {
+    box-shadow: inset 22px 0 26px -24px rgba(0, 0, 0, 0.35);
+  }
+  .uppslag .ga-till-valen {
+    display: none;
+  }
+}
+@media (max-width: 959px) {
+  .sida.hoger {
+    border-top: 1px dashed var(--line);
+  }
+  .sida .line {
+    grid-template-columns: 1fr;
+  }
+}

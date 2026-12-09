@@ -107,12 +107,39 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
     </li>
   );
 
+  // Personerna som talar i scenen får en fotnot vid första repliken, med roll och mandat längst ner på sidan.
+  const talare = [
+    ...new Set(v.paragraphs.map((p) => p.who).filter((w): w is string => Boolean(w) && w !== "du")),
+  ].filter((w) => course.characters[w]);
+  const sedda = new Set<string>();
+  const fotnot = (who: string) => {
+    if (sedda.has(who) || !talare.includes(who)) return null;
+    sedda.add(who);
+    const n = talare.indexOf(who) + 1;
+    return (
+      <sup className="fotnot-ref">
+        <a href={`#fotnot-${n}`} aria-label={`Fotnot ${n}`}>
+          {n}
+        </a>
+      </sup>
+    );
+  };
+  // Sidnumret: hur många av fallets scener som lästs. Vänster sida udda, höger jämn, som i en bok.
+  const lastaSidor = new Set(game.state.visited.filter((id) => course.scenes[id]?.case === v.caseId)).size;
+  const sidaV = Math.max(1, lastaSidor * 2 - 1);
+  const ORD = ["Ingen väg", "En väg", "Två vägar", "Tre vägar", "Fyra vägar", "Fem vägar", "Sex vägar"];
+  const antalVagar = huvud.length + v.compose.length;
+  const uppslag = !v.knot && !v.finished;
+
   const berattelse = (
     <div className="story" aria-live="polite" ref={story}>
       {v.paragraphs.map((p, i) =>
         p.who ? (
           <p key={i} className="line" tabIndex={-1}>
-            <span className="who">{p.name}</span>
+            <span className="who">
+              {p.name}
+              {fotnot(p.who)}
+            </span>
             <span className="said">{p.text}</span>
           </p>
         ) : p.kind === "notis" ? (
@@ -137,7 +164,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
       {!v.finished && (
         <section className="actions" aria-label={v.knot ? "Nästa steg" : "Vad gör du?"}>
           <h3 className="actions-title" id="valen" tabIndex={-1}>
-            {v.knot ? "Fler vägar" : "Vad gör du?"}
+            {v.knot ? "Fler vägar" : `${ORD[antalVagar] ?? `${antalVagar} vägar`} härifrån`}
           </h3>
 
           {fragaSakerhet && (
@@ -347,10 +374,14 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
   );
 
   return (
-    <div className={v.knot || v.finished ? "bok knut" : "bok"}>
-      <article className="scene" aria-labelledby="scene-title">
+    <div className={uppslag ? "uppslag" : "bok knut"}>
+      <article className={uppslag ? "scene sida vanster" : "scene"} aria-labelledby="scene-title">
+        {uppslag && <span className="bokmarke-band" aria-hidden="true" />}
         <header className="scene-head">
           <div className="scene-meta">
+            {uppslag && course.cases?.[v.caseId] && (
+              <span className="fall-namn">{course.cases[v.caseId]!.title} ·</span>
+            )}
             <span className="clock">{v.clock}</span>
             <span className={`badge mode-${v.mode === "prov" && v.attempt > 1 ? "ovning" : v.mode}`}>
               {v.mode === "prov" ? (v.attempt > 1 ? "Omspel · övning" : "Prov") : "Övning"}
@@ -472,11 +503,39 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
             </button>
           </div>
         )}
-        {(v.knot || v.finished) && valen}
+        {uppslag && (
+          <footer className="sid-fot">
+            {talare.length > 0 && (
+              <ol className="fotnoter" aria-label="Fotnoter">
+                {talare.map((w, i) => {
+                  const c = course.characters[w]!;
+                  return (
+                    <li key={w} id={`fotnot-${i + 1}`} value={i + 1}>
+                      <a href={`#person-${w}`}>{c.name}</a>, {c.role}. {c.mandate}
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+            <span className="sidnr">{sidaV}</span>
+          </footer>
+        )}
+        {!uppslag && valen}
       </article>
-      <div className="bok-hoger">
-        {marginal}
-        {!v.knot && !v.finished && valen}
+      <div className={uppslag ? "sida hoger" : "bok-hoger"}>
+        {uppslag && marginal}
+        {uppslag && valen}
+        {uppslag && talare.length > 0 && (
+          <nav className="i-registret" aria-label="Personerna i registret">
+            {talare.map((w) => (
+              <a key={w} href={`#person-${w}`}>
+                <span className="small">I registret</span>
+                <strong>{course.characters[w]!.name}</strong>
+              </a>
+            ))}
+          </nav>
+        )}
+        {uppslag && <span className="sidnr">{sidaV + 1}</span>}
       </div>
     </div>
   );

@@ -17,7 +17,7 @@ import {
 import { useState } from "react";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
-import { castOrder, course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
+import { course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
 import { EvidensLiten, posterFor } from "./Evidens.tsx";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
@@ -35,9 +35,6 @@ const RELATION = { anstrangd: "Ansträngd", stabil: "Stabil", stark: "Stark" };
 
 export function Sidebar({ game }: { game: Game }) {
   const v = view(course, game);
-  const inChapter = v.caseId === "S1";
-  const present = new Set(v.paragraphs.map((p) => p.who).filter((x): x is string => Boolean(x)));
-  const cast = inChapter ? castOrder : ["du", ...present];
   // Bara det aktuella fallets kunskap. Tidigare fall finns i återblicken.
   const known = knownBy(course, game, "du", v.caseId);
   const vet = known.filter((k) => !/^(lofte|hallet|brutet):/.test(k));
@@ -70,23 +67,6 @@ export function Sidebar({ game }: { game: Game }) {
           </ul>
         </section>
       )}
-      <details className="i-rummet">
-        <summary>I rummet ({cast.filter((id) => course.characters[id]).length})</summary>
-        <dl className="cast">
-          {cast.map((id) => {
-            const c = course.characters[id];
-            if (!c) return null;
-            return (
-              <div key={id}>
-                <dt>
-                  {c.name} <span className="small">{c.role}</span>
-                </dt>
-                <dd>{c.mandate}</dd>
-              </div>
-            );
-          })}
-        </dl>
-      </details>
     </aside>
   );
 }
