@@ -84,9 +84,9 @@ export const del1: Record<string, EvidensText> = {
     missforstand:
       "Att LMX handlar om favorisering. Det beskriver att relationer skiljer sig, och att skillnaderna får följder.",
     referenser: [
-      "Graen, G. B. & Uhl-Bien, M. (1995). Relationship-based approach to leadership. The Leadership Quarterly, 6(2), 219–247.",
-      "Gerstner, C. R. & Day, D. V. (1997). Meta-analytic review of leader–member exchange theory. Journal of Applied Psychology, 82(6), 827–844.",
-      "Dulebohn, J. H. m.fl. (2012). A meta-analysis of antecedents and consequences of leader–member exchange. Journal of Management, 38(6), 1715–1759.",
+      "Graen, G. B. & Uhl-Bien, M. (1995). Relationship-based approach to leadership: Development of leader–member exchange (LMX) theory of leadership over 25 years: Applying a multi-level multi-domain perspective. The Leadership Quarterly, 6(2), 219–247.",
+      "Gerstner, C. R. & Day, D. V. (1997). Meta-analytic review of leader–member exchange theory: Correlates and construct issues. Journal of Applied Psychology, 82(6), 827–844.",
+      "Dulebohn, J. H. m.fl. (2012). A meta-analysis of antecedents and consequences of leader–member exchange: Integrating the past with an eye toward the future. Journal of Management, 38(6), 1715–1759.",
     ],
   },
   "7": {
@@ -128,7 +128,7 @@ export const del1: Record<string, EvidensText> = {
       "Formulera nästa förslag utifrån vad gruppen vill uppnå, och kontrollera med några att du har uppfattat det rätt.",
     referenser: [
       "Haslam, S. A., Reicher, S. D. & Platow, M. J. (2011). The new psychology of leadership: Identity, influence and power. Psychology Press.",
-      "Barreto, N. B. & Hogg, M. A. (2017). Evaluation of and support for group prototypical leaders: A meta-analysis. Social Influence, 12(1), 41–55.",
+      "Barreto, N. B. & Hogg, M. A. (2017). Evaluation of and support for group prototypical leaders: A meta-analysis of twenty years of empirical research. Social Influence, 12(1), 41–55.",
     ],
   },
   "10": {
@@ -240,7 +240,7 @@ export const del1: Record<string, EvidensText> = {
   "18": {
     kort: "När människor känner att deras frihet hotas gör de gärna motstånd, även mot goda råd.",
     beskrivning:
-      "Brehm beskrev reaktans som en motivation att återta hotad frihet. Starka, kontrollerande budskap som ”du måste” väcker mer motstånd än budskap som lämnar valet öppet. Metaanalyser bekräftar att kontrollerande språk ökar reaktansen och kan göra ett budskap mindre övertygande.",
+      "Brehm beskrev reaktans som en motivation att återta hotad frihet. Starka, kontrollerande budskap som ”du måste” väcker mer motstånd än budskap som lämnar valet öppet. En metaanalys av 20 studier (Rains 2013) visar att reaktans bäst förstås som ilska och negativa tankar som flätas samman. Att kontrollerande språk väcker mer reaktans visas i enskilda experiment, inte i metaanalysen.",
     exempel:
       "”Du måste stoppa hela schemat” får Ylva att försvara schemat. ”Kan du vänta med helgregeln tills vi visat dig?” lämnar beslutet hos henne.",
     fraga: "När blev du senast mer bestämd av att någon försökte bestämma åt dig?",

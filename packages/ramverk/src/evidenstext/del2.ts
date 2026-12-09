@@ -125,7 +125,7 @@ export const del2: Record<string, EvidensText> = {
   "30": {
     kort: "Människor bedömer rättvisa i utfall, i hur beslut fattas och i hur de blir bemötta, och alla tre spelar roll.",
     beskrivning:
-      "Forskningen skiljer på distributiv rättvisa (vem får vad), processrättvisa (hur beslutet fattas) och interaktionell rättvisa (respekt och information). Metaanalyser visar att processrättvisa och bemötande hänger starkt ihop med förtroende och acceptans, även när utfallet är ogynnsamt.",
+      "Forskningen skiljer på distributiv rättvisa (vem får vad), processrättvisa (hur beslutet fattas) och interaktionell rättvisa (respekt och information). En metaanalys av 183 studier (Colquitt m.fl. 2001) visar att de olika formerna av rättvisa går att skilja åt och att processrättvisa och bemötande hänger ihop med bland annat förtroende, nöjdhet och åtagande.",
     exempel:
       "En ny rutin som formats med dem som ska använda den accepteras lättare än en som kommer uppifrån, även om innehållet är detsamma.",
     fraga: "När accepterade du senast ett beslut du inte gillade, och varför?",
@@ -227,7 +227,7 @@ export const del2: Record<string, EvidensText> = {
   "38": {
     kort: "Den som är ansvarig för ett beslut som går dåligt satsar ofta mer, inte mindre.",
     beskrivning:
-      "Staw visade i experiment att personer som själva fattat ett beslut satsade mer resurser när det gick dåligt, jämfört med personer som tog över beslutet. Behovet att rättfärdiga beslutet och undvika att framstå som fel driver eskaleringen. Metaanalyser bekräftar effekten.",
+      "Staw visade i experiment att personer som själva fattat ett beslut satsade mer resurser när det gick dåligt, jämfört med personer som tog över beslutet. Behovet att rättfärdiga beslutet och undvika att framstå som fel driver eskaleringen. En metaanalys (Sleesman m.fl. 2012) bekräftar att eskalering förekommer och vad som påverkar den. Senare replikationer av Staws upplägg har gett blandade resultat.",
     exempel: "Den som infört ett avvikelseformulär med tolv fält försvarar det länge, även när det är tomt.",
     fraga: "Vilket av dina egna beslut skulle du ha avbrutit om någon annan hade fattat det?",
     prova: "Bestäm i förväg vid vilken punkt ni ska stanna upp och pröva ett beslut igen.",

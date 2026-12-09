@@ -570,7 +570,7 @@ const tillagg: Tillagg[] = [
     "Kluger och DeNisi (1996)",
     "Samtal, samordning och överlämningar",
     "A",
-    "Metaanalys: återkoppling förbättrar i genomsnitt, men i ungefär en tredjedel av fallen försämrar den. Riktad mot uppgiften snarare än personen.",
+    "Metaanalys: återkoppling förbättrar i genomsnitt, men i drygt en tredjedel av fallen försämrar den. Riktad mot uppgiften snarare än personen.",
   ],
   [
     "T02",
@@ -625,7 +625,7 @@ const tillagg: Tillagg[] = [
   [
     "T08",
     "Ödmjukt ledarskap",
-    "Owens och Hekman; Luo m.fl. (2022)",
+    "Owens och Hekman (2012); Luo m.fl. (2022)",
     "Mänskliga kvaliteter",
     "A",
     "Metaanalys: Luo m.fl. (2022), 53 studier, N = 16 534. Samband med bl.a. förtroende och röst. Korrelationella studier.",
@@ -741,7 +741,7 @@ const tillagg: Tillagg[] = [
     "Leicht-Deobald m.fl. (2025)",
     "Samtal, samordning och överlämningar",
     "A",
-    "Metaanalys, 85 studier och 10 848 team: gränsarbete hänger ihop med teamprestation, starkast för samordning och informationssökning.",
+    "Metaanalys, 85 studier och 10 848 team: gränsarbete hänger ihop med teamprestation, starkast mot omvärlden utanför organisationen och när den formella ledaren sköter det.",
   ],
   [
     "T24",

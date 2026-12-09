@@ -90,6 +90,256 @@ export const granskade: Record<string, Granskning> = {
     anmarkning:
       "Ramverket utvecklades av Mislevy, Steinberg och Almond. Deras huvudartikel är tillagd; Mislevy, Almond och Lukas är en introduktion.",
   },
+  "2": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.1037/a0034531", "10.1177/0149206314525205"],
+  },
+  "6": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1016/1048-9843(95)90036-5", "10.1037/0021-9010.82.6.827", "10.1177/0149206311415280"],
+    anmarkning: "Tre titlar var avkortade och har fått sina undertitlar.",
+  },
+  "9": {
+    datum: D,
+    status: "rattad",
+    doi: [null, "10.1080/15534510.2017.1316771"],
+    anmarkning: "Titeln på Barreto och Hogg (2017) saknade undertiteln.",
+  },
+  "18": {
+    datum: D,
+    status: "rattad",
+    doi: [null, "10.1111/j.1468-2958.2012.01443.x"],
+    anmarkning:
+      "Rains (2013) prövar vad reaktans består av, inte kontrollerande språk. Texten säger nu det metaanalysen visar.",
+  },
+  "28": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.1037/a0023304"],
+  },
+  "30": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1037/0021-9010.86.3.425", "10.1177/014920639001600208"],
+    anmarkning:
+      "Påståendet att sambanden gäller även när utfallet är ogynnsamt fanns inte i metaanalysens sammanfattning och är borttaget.",
+  },
+  "38": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1016/0030-5073(76)90005-2", "10.5465/amj.2010.0696"],
+    anmarkning: "Tillagt att senare replikationer av Staws upplägg har gett blandade resultat.",
+  },
+  "44": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.1037/a0017328"],
+  },
+  "45": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1007/978-1-4612-4634-3_9", "10.1037/a0017328"],
+  },
+  "46": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.5465/amr.2001.4845785", "10.1111/j.1744-6570.2008.00114.x"],
+    anmarkning: "Titeln på LePine m.fl. (2008) saknade undertiteln.",
+  },
+  "53": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1177/001872674900200204", "10.3200/MONO.131.4.285-358"],
+  },
+  "55": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.2307/2393638", "10.1037/a0024844"],
+    anmarkning:
+      "Påståendet att sakkonflikter är positiva när förtroendet är högt fanns inte i metaanalysen. Texten anger nu de villkor den fann.",
+  },
+  "61": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null],
+    anmarkning: "Bokkapitel utan DOI; uppgifterna stämmer mot förlagsuppgifterna.",
+  },
+  "63": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1037/0033-295X.109.3.573", "10.1037/a0023557"],
+  },
+  "64": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, null],
+  },
+  "66": {
+    datum: D,
+    status: "rattad",
+    doi: [null, "10.1037/0021-9010.92.3.707"],
+    anmarkning: "Titeln på Bauer m.fl. (2007) saknade undertiteln.",
+  },
+  "67": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.2307/258189", "10.1016/j.jvb.2004.05.005"],
+  },
+  "70": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.1037/0022-3514.90.5.751"],
+  },
+  "71": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1207/S15327965PLI1104_01", "10.1177/0149206316632058"],
+  },
+  "72": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1037/0033-295X.84.2.191", null],
+  },
+  "73": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1037/0003-066X.57.9.705"],
+    anmarkning: "Titeln på Locke och Latham (2002) saknade undertiteln.",
+  },
+  "75": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1037/0003-066X.54.7.493", "10.1016/S0065-2601(06)38002-1"],
+  },
+  "77": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1037/1089-2680.2.3.271", "10.1037/a0027600"],
+    anmarkning:
+      "Påståendet att undertryckande påverkar relationer kommer inte från metaanalysen. Texten anger nu de effektstorlekar den fann.",
+  },
+  "80": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1038/nrn2648", "10.1016/j.neubiorev.2016.06.038"],
+  },
+  "84": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1037/0021-9010.86.3.499", "10.1037/ocp0000056"],
+  },
+  "85": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1007/BF01384942", "10.1111/j.1744-6570.2007.00087.x"],
+  },
+  "86": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1037/0021-9010.71.3.500", "10.1177/0149206315575554"],
+  },
+  "92": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null],
+  },
+  "95": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1111/j.1467-9280.2006.01693.x", "10.3102/0034654316689306"],
+  },
+  "96": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1037/0033-2909.132.3.354"],
+  },
+  "97": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1111/j.1744-6570.1988.tb00632.x"],
+  },
+  "99": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.3102/00346543060002265"],
+  },
+  T01: {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1037/0033-2909.119.2.254"],
+    anmarkning:
+      "Andelen insatser som försämrade prestationen är drygt en tredjedel (38 %), inte ungefär en tredjedel.",
+  },
+  T02: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1177/0018720812448394"],
+  },
+  T03: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1177/0149206309352880"],
+  },
+  T04: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1037/a0031311"],
+  },
+  T05: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1007/s10648-019-09498-w"],
+  },
+  T06: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.3102/00346543211019105"],
+  },
+  T08: {
+    datum: D,
+    status: "rattad",
+    doi: ["10.5465/amj.2010.0441", "10.3389/fpsyg.2022.980322"],
+    anmarkning: "Årtalet för Owens och Hekman (2012) saknades i upphovet.",
+  },
+  T09: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1016/j.jvb.2007.04.005"],
+  },
+  T10: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1111/joop.12119"],
+  },
+  T17: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1111/j.1744-6570.2011.01190.x"],
+  },
+  T20: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1111/j.1464-0597.2012.00514.x"],
+  },
+  T21: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1348/096317910X502359"],
+  },
+  T23: {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1177/01492063231206107", null],
+    anmarkning:
+      "Platshållarreferensen ersattes med Leicht-Deobald m.fl. (2025), Journal of Management 51(2). Påståendet om vilka former av gränsarbete som ger mest skrevs om efter abstraktet.",
+  },
+  T27: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1037/0033-2909.125.6.627"],
+  },
 };
 
 export function granskning(id: string): { status: Granskningsstatus; g?: Granskning } {

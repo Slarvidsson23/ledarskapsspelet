@@ -74,7 +74,7 @@ export const del4: Record<string, EvidensText> = {
     prova: "Fråga den senast anställda vad som var svårast att förstå de första månaderna.",
     referenser: [
       "Van Maanen, J. & Schein, E. H. (1979). Toward a theory of organizational socialization. Research in Organizational Behavior, 1, 209–264.",
-      "Bauer, T. N., Bodner, T., Erdogan, B., Truxillo, D. M. & Tucker, J. S. (2007). Newcomer adjustment during organizational socialization: A meta-analytic review. Journal of Applied Psychology, 92(3), 707–721.",
+      "Bauer, T. N., Bodner, T., Erdogan, B., Truxillo, D. M. & Tucker, J. S. (2007). Newcomer adjustment during organizational socialization: A meta-analytic review of antecedents, outcomes, and methods. Journal of Applied Psychology, 92(3), 707–721.",
     ],
   },
   "67": {
@@ -163,7 +163,7 @@ export const del4: Record<string, EvidensText> = {
     fraga: "Vilket av dina mål för den här månaden är för vagt för att du ska veta om du nått det?",
     prova: "Skriv om ett vagt mål så att det säger vad, till vem och när.",
     referenser: [
-      "Locke, E. A. & Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation. American Psychologist, 57(9), 705–717.",
+      "Locke, E. A. & Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation: A 35-year odyssey. American Psychologist, 57(9), 705–717.",
     ],
   },
   "74": {
@@ -205,7 +205,7 @@ export const del4: Record<string, EvidensText> = {
   "77": {
     kort: "Känslor kan regleras i olika skeden, och att ändra tolkningen fungerar ofta bättre än att trycka undan känslan.",
     beskrivning:
-      "Gross beskrev en processmodell för emotionsreglering: man kan välja eller ändra situationen, flytta uppmärksamheten, tolka om läget eller dämpa reaktionen. Metaanalyser visar att omtolkning i regel ger bättre resultat än undertryckande, som kostar kraft och påverkar relationer.",
+      "Gross beskrev en processmodell för emotionsreglering: man kan välja eller ändra situationen, flytta uppmärksamheten, tolka om läget eller dämpa reaktionen. En metaanalys av 306 experimentella jämförelser (Webb m.fl. 2012) visar att kognitiv omtolkning hade en liten till måttlig effekt på känslan, att dämpa reaktionen (till exempel undertryckande) en liten effekt och att flytta uppmärksamheten ingen effekt i genomsnitt.",
     exempel:
       "Att tänka ”Lin är stressad över kunden, inte över mig” ändrar känslan i samtalet mer än att bita ihop.",
     fraga: "Vilken känsla brukar du trycka undan på jobbet, och vad kostar det?",

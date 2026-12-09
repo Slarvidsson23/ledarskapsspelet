@@ -3,9 +3,9 @@ import type { EvidensText } from "./typ.ts";
 
 export const del6: Record<string, EvidensText> = {
   T01: {
-    kort: "Återkoppling förbättrar i genomsnitt prestationen, men i ungefär en tredjedel av fallen gör den den sämre.",
+    kort: "Återkoppling förbättrar i genomsnitt prestationen, men i drygt en tredjedel av fallen gör den den sämre.",
     beskrivning:
-      "Kluger och DeNisi sammanställde över hundra år av studier om återkopplingsinsatser. Effekten var i genomsnitt positiv men varierade kraftigt, och i omkring en tredjedel av jämförelserna försämrades prestationen. Återkoppling som riktar uppmärksamheten mot uppgiften och hur den görs hjälper; återkoppling som riktar den mot jaget riskerar att stjälpa.",
+      "Kluger och DeNisi sammanställde över hundra år av studier om återkopplingsinsatser. Effekten var i genomsnitt positiv men varierade kraftigt, och i drygt en tredjedel av jämförelserna (38 %) försämrades prestationen. Återkoppling som riktar uppmärksamheten mot uppgiften och hur den görs hjälper; återkoppling som riktar den mot jaget riskerar att stjälpa.",
     exempel:
       "Spelet säger ”frågan nådde Lin, men genom någon utan mandat”, inte ”du är dålig på att påverka”.",
     fraga: "Handlade den senaste återkoppling du gav om uppgiften eller om personen?",
@@ -268,15 +268,15 @@ export const del6: Record<string, EvidensText> = {
     ],
   },
   T23: {
-    kort: "Team som arbetar aktivt över sina gränser presterar bättre, särskilt när uppgiften kräver det.",
+    kort: "Team som arbetar aktivt över sina gränser presterar i genomsnitt bättre.",
     beskrivning:
-      "En metaanalys av gränsarbete i team (boundary spanning) sammanfattar forskningen om hur team hämtar information, representerar sig och samordnar med andra. Sambandet med prestation är positivt och beror på uppgiftens beroende av omgivningen. Posten bygger på en nyare sammanställning som ska kontrolleras mot källan.",
+      "En metaanalys av gränsarbete i team (boundary spanning) sammanfattar forskningen om hur team hämtar information, representerar sig och samordnar med andra. En metaanalys av 85 studier med 10 848 team (Leicht-Deobald m.fl. 2025) fann ett positivt samband med prestation. Det var starkare när gränsarbetet riktades utanför den egna organisationen, när det handlade om att söka kontakt snarare än att skydda teamet och när den formella ledaren skötte det.",
     exempel:
       "Leveransgruppen som pratar med kunden om vad som är kritiskt kan prioritera rätt när något dyker upp.",
     fraga: "Vilken grupp utanför er påverkar mest ert arbete, och hur ofta pratar ni?",
     prova: "Boka ett kort samtal med en grupp ni är beroende av, bara för att förstå deras läge.",
     referenser: [
-      "Leicht-Deobald, U. m.fl. (2025). Metaanalys om gränsarbete i team (boundary spanning). Fullständig referens ska kontrolleras.",
+      "Leicht-Deobald, U., Backmann, J., de Vries, T. A., Weiss, M., Hohmann, S., Walter, F., van der Vegt, G. S. & Hoegl, M. (2025). A contingency framework for the performance consequences of team boundary management: A meta-analysis of 30 years of research. Journal of Management, 51(2), 704–747.",
       "Marrone, J. A. (2010). Team boundary spanning: A multilevel review of past research and proposals for the future. Journal of Management, 36(4), 911–940.",
     ],
   },

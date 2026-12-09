@@ -76,7 +76,7 @@ export const del3: Record<string, EvidensText> = {
     prova: "Lägg till en minut i slutet av nästa avstämning: vad kan gå fel i det vi just bestämt?",
     referenser: [
       "Marks, M. A., Mathieu, J. E. & Zaccaro, S. J. (2001). A temporally based framework and taxonomy of team processes. Academy of Management Review, 26(3), 356–376.",
-      "LePine, J. A., Piccolo, R. F., Jackson, C. L., Mathieu, J. E. & Saul, J. R. (2008). A meta-analysis of teamwork processes. Personnel Psychology, 61(2), 273–307.",
+      "LePine, J. A., Piccolo, R. F., Jackson, C. L., Mathieu, J. E. & Saul, J. R. (2008). A meta-analysis of teamwork processes: Tests of a multidimensional model and relationships with team effectiveness criteria. Personnel Psychology, 61(2), 273–307.",
     ],
   },
   "47": {
@@ -181,7 +181,7 @@ export const del3: Record<string, EvidensText> = {
   "55": {
     kort: "Konflikter om sak, om arbetssätt och om relationer får olika följder; relationskonflikter skadar mest.",
     beskrivning:
-      "Jehn skilde på sakkonflikt (oenighet om innehåll), processkonflikt (om hur arbetet ska göras) och relationskonflikt (personliga spänningar). Metaanalyser visar att relationskonflikter hänger ihop med sämre prestation och trivsel, medan sakkonflikter kan vara neutrala eller positiva när förtroendet är högt.",
+      "Jehn skilde på sakkonflikt (oenighet om innehåll), processkonflikt (om hur arbetet ska göras) och relationskonflikt (personliga spänningar). Metaanalyser visar att relationskonflikter hänger ihop med sämre prestation och trivsel, medan sakkonflikter i genomsnitt saknar samband med prestation. Sakkonflikter hänger mer positivt ihop med prestation när de bara svagt hänger ihop med relationskonflikt, i ledningsgrupper och när beslutskvalitet eller ekonomiskt resultat mäts (de Wit m.fl. 2012).",
     exempel:
       "Om siffrorna är fel är en sakfråga. Om Samira borde ha sagt det tidigare blir lätt en relationsfråga. Att hålla isär dem gör samtalet möjligt.",
     fraga: "Vilken av era konflikter började som en sakfråga och blev personlig?",

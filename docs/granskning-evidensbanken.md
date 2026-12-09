@@ -1,6 +1,6 @@
 # Granskning av evidensbanken
 
-Status 2026-12-09: 12 av 128 poster granskade. Listan genereras ur
+Status 2026-12-09: 58 av 128 poster granskade. Listan genereras ur
 `packages/ramverk/src/granskning.ts`; ändra där, inte här.
 
 ## Vad granskningen omfattar
@@ -17,7 +17,7 @@ pröva om överföringen till vardagsledarskap håller.
 
 ## Ordning
 
-Först de poster som bär kriterier i piloten (klara), sedan A-poster, B, C, D och V.
+Först de poster som bär kriterier i piloten (klara), sedan A-poster (klara), därefter B, C, D och V.
 
 ## Listan
 
@@ -35,52 +35,52 @@ Först de poster som bär kriterier i piloten (klara), sedan A-poster, B, C, D o
 | 12 | Makt och beroende | C | ja | 1 | ☑ kontrollerad |  |
 | 34 | Organisatoriskt meningsskapande | C | ja | 2 | ☑ kontrollerad |  |
 | 100 | Evidence-Centered Design | C | ja | 2 | ☑ rättad | Ramverket utvecklades av Mislevy, Steinberg och Almond. Deras huvudartikel är tillagd; Mislevy, Almond och Lukas är en introduktion. |
-| 2 | Delat ledarskap | A |  | 3 | ☐ ej granskad |  |
-| 6 | Leader–Member Exchange | A |  | 3 | ☐ ej granskad |  |
-| 9 | Identitetsbaserat ledarskap | A |  | 2 | ☐ ej granskad |  |
-| 18 | Psykologisk reaktans | A |  | 2 | ☐ ej granskad |  |
-| 28 | Ansvarsspridning | A |  | 2 | ☐ ej granskad |  |
-| 30 | Organisatorisk rättvisa | A |  | 2 | ☐ ej granskad |  |
-| 38 | Eskalerande engagemang | A |  | 2 | ☐ ej granskad |  |
-| 44 | Gemensamma mentala modeller | A |  | 2 | ☐ ej granskad |  |
-| 45 | Transaktivt minne | A |  | 2 | ☐ ej granskad |  |
-| 46 | Teamprocesser över tid | A |  | 2 | ☐ ej granskad |  |
-| 53 | Samarbete och konkurrens | A |  | 2 | ☐ ej granskad |  |
-| 55 | Sak-, process- och relationskonflikt | A |  | 2 | ☐ ej granskad |  |
-| 61 | Social identitetsteori | A |  | 1 | ☐ ej granskad |  |
-| 63 | Rollkongruensteori | A |  | 2 | ☐ ej granskad |  |
-| 64 | Organisatorisk rollteori | A |  | 2 | ☐ ej granskad |  |
-| 66 | Organisatorisk socialisering | A |  | 2 | ☐ ej granskad |  |
-| 67 | Organisatorisk identifikation | A |  | 2 | ☐ ej granskad |  |
-| 70 | Kontakthypotesen | A |  | 2 | ☐ ej granskad |  |
-| 71 | Självbestämmandeteorin | A |  | 2 | ☐ ej granskad |  |
-| 72 | Socialkognitiv teori och tilltro till egen förmåga | A |  | 2 | ☐ ej granskad |  |
-| 73 | Målsättningsteori | A |  | 1 | ☐ ej granskad |  |
-| 75 | Implementeringsintentioner | A |  | 2 | ☐ ej granskad |  |
-| 77 | Processmodellen för emotionsreglering | A |  | 2 | ☐ ej granskad |  |
-| 80 | Stress och prefrontala funktioner | A |  | 2 | ☐ ej granskad |  |
-| 84 | Krav–resursmodellen | A |  | 2 | ☐ ej granskad |  |
-| 85 | Psykologiska kontrakt | A |  | 2 | ☐ ej granskad |  |
-| 86 | Upplevt organisatoriskt stöd | A |  | 2 | ☐ ej granskad |  |
-| 92 | Kognitiv teori om multimedialt lärande | A |  | 1 | ☐ ej granskad |  |
-| 95 | Återkallningsövning | A |  | 2 | ☐ ej granskad |  |
-| 96 | Utspridd övning | A |  | 1 | ☐ ej granskad |  |
-| 97 | Överföring av träning | A |  | 1 | ☐ ej granskad |  |
-| 99 | Mastery learning | A |  | 2 | ☐ ej granskad |  |
-| T01 | Återkopplingsinsatser | A |  | 1 | ☐ ej granskad |  |
-| T02 | Genomgång efter övning (debrief) | A |  | 1 | ☐ ej granskad |  |
-| T03 | Överföring av träning | A |  | 1 | ☐ ej granskad |  |
-| T04 | Seriösa spel | A |  | 1 | ☐ ej granskad |  |
-| T05 | Spelifiering | A |  | 1 | ☐ ej granskad |  |
-| T06 | Produktivt misslyckande | A |  | 1 | ☐ ej granskad |  |
-| T08 | Ödmjukt ledarskap | A |  | 2 | ☐ ej granskad |  |
-| T09 | Mentorskap | A |  | 1 | ☐ ej granskad |  |
-| T10 | Arbetsplatscoaching | A |  | 1 | ☐ ej granskad |  |
-| T17 | Simuleringsspel för lärande | A |  | 1 | ☐ ej granskad |  |
-| T20 | Proaktivitet i arbetet | A |  | 1 | ☐ ej granskad |  |
-| T21 | Proaktiva begrepp jämförda | A |  | 1 | ☐ ej granskad |  |
-| T23 | Gränsarbete i team | A |  | 2 | ☐ ej granskad |  |
-| T27 | Belöningar och inre motivation | A |  | 1 | ☐ ej granskad |  |
+| 2 | Delat ledarskap | A |  | 3 | ☑ kontrollerad |  |
+| 6 | Leader–Member Exchange | A |  | 3 | ☑ rättad | Tre titlar var avkortade och har fått sina undertitlar. |
+| 9 | Identitetsbaserat ledarskap | A |  | 2 | ☑ rättad | Titeln på Barreto och Hogg (2017) saknade undertiteln. |
+| 18 | Psykologisk reaktans | A |  | 2 | ☑ rättad | Rains (2013) prövar vad reaktans består av, inte kontrollerande språk. Texten säger nu det metaanalysen visar. |
+| 28 | Ansvarsspridning | A |  | 2 | ☑ kontrollerad |  |
+| 30 | Organisatorisk rättvisa | A |  | 2 | ☑ rättad | Påståendet att sambanden gäller även när utfallet är ogynnsamt fanns inte i metaanalysens sammanfattning och är borttaget. |
+| 38 | Eskalerande engagemang | A |  | 2 | ☑ rättad | Tillagt att senare replikationer av Staws upplägg har gett blandade resultat. |
+| 44 | Gemensamma mentala modeller | A |  | 2 | ☑ kontrollerad |  |
+| 45 | Transaktivt minne | A |  | 2 | ☑ kontrollerad |  |
+| 46 | Teamprocesser över tid | A |  | 2 | ☑ rättad | Titeln på LePine m.fl. (2008) saknade undertiteln. |
+| 53 | Samarbete och konkurrens | A |  | 2 | ☑ kontrollerad |  |
+| 55 | Sak-, process- och relationskonflikt | A |  | 2 | ☑ rättad | Påståendet att sakkonflikter är positiva när förtroendet är högt fanns inte i metaanalysen. Texten anger nu de villkor den fann. |
+| 61 | Social identitetsteori | A |  | 1 | ☑ kontrollerad | Bokkapitel utan DOI; uppgifterna stämmer mot förlagsuppgifterna. |
+| 63 | Rollkongruensteori | A |  | 2 | ☑ kontrollerad |  |
+| 64 | Organisatorisk rollteori | A |  | 2 | ☑ kontrollerad |  |
+| 66 | Organisatorisk socialisering | A |  | 2 | ☑ rättad | Titeln på Bauer m.fl. (2007) saknade undertiteln. |
+| 67 | Organisatorisk identifikation | A |  | 2 | ☑ kontrollerad |  |
+| 70 | Kontakthypotesen | A |  | 2 | ☑ kontrollerad |  |
+| 71 | Självbestämmandeteorin | A |  | 2 | ☑ kontrollerad |  |
+| 72 | Socialkognitiv teori och tilltro till egen förmåga | A |  | 2 | ☑ kontrollerad |  |
+| 73 | Målsättningsteori | A |  | 1 | ☑ rättad | Titeln på Locke och Latham (2002) saknade undertiteln. |
+| 75 | Implementeringsintentioner | A |  | 2 | ☑ kontrollerad |  |
+| 77 | Processmodellen för emotionsreglering | A |  | 2 | ☑ rättad | Påståendet att undertryckande påverkar relationer kommer inte från metaanalysen. Texten anger nu de effektstorlekar den fann. |
+| 80 | Stress och prefrontala funktioner | A |  | 2 | ☑ kontrollerad |  |
+| 84 | Krav–resursmodellen | A |  | 2 | ☑ kontrollerad |  |
+| 85 | Psykologiska kontrakt | A |  | 2 | ☑ kontrollerad |  |
+| 86 | Upplevt organisatoriskt stöd | A |  | 2 | ☑ kontrollerad |  |
+| 92 | Kognitiv teori om multimedialt lärande | A |  | 1 | ☑ kontrollerad |  |
+| 95 | Återkallningsövning | A |  | 2 | ☑ kontrollerad |  |
+| 96 | Utspridd övning | A |  | 1 | ☑ kontrollerad |  |
+| 97 | Överföring av träning | A |  | 1 | ☑ kontrollerad |  |
+| 99 | Mastery learning | A |  | 2 | ☑ kontrollerad |  |
+| T01 | Återkopplingsinsatser | A |  | 1 | ☑ rättad | Andelen insatser som försämrade prestationen är drygt en tredjedel (38 %), inte ungefär en tredjedel. |
+| T02 | Genomgång efter övning (debrief) | A |  | 1 | ☑ kontrollerad |  |
+| T03 | Överföring av träning | A |  | 1 | ☑ kontrollerad |  |
+| T04 | Seriösa spel | A |  | 1 | ☑ kontrollerad |  |
+| T05 | Spelifiering | A |  | 1 | ☑ kontrollerad |  |
+| T06 | Produktivt misslyckande | A |  | 1 | ☑ kontrollerad |  |
+| T08 | Ödmjukt ledarskap | A |  | 2 | ☑ rättad | Årtalet för Owens och Hekman (2012) saknades i upphovet. |
+| T09 | Mentorskap | A |  | 1 | ☑ kontrollerad |  |
+| T10 | Arbetsplatscoaching | A |  | 1 | ☑ kontrollerad |  |
+| T17 | Simuleringsspel för lärande | A |  | 1 | ☑ kontrollerad |  |
+| T20 | Proaktivitet i arbetet | A |  | 1 | ☑ kontrollerad |  |
+| T21 | Proaktiva begrepp jämförda | A |  | 1 | ☑ kontrollerad |  |
+| T23 | Gränsarbete i team | A |  | 2 | ☑ rättad | Platshållarreferensen ersattes med Leicht-Deobald m.fl. (2025), Journal of Management 51(2). Påståendet om vilka former av gränsarbete som ger mest skrevs om efter abstraktet. |
+| T27 | Belöningar och inre motivation | A |  | 1 | ☑ kontrollerad |  |
 | 5 | Implicita ledarskapsteorier | B |  | 2 | ☐ ej granskad |  |
 | 13 | Statuskarakteristiker och förväntningstillstånd | B |  | 2 | ☐ ej granskad |  |
 | 14 | De svaga bandens styrka | B |  | 2 | ☐ ej granskad |  |
