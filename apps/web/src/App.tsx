@@ -3,6 +3,10 @@ import { course } from "@ledarskapsspelet/content";
 import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
 import { supabase } from "./lib/supabase.ts";
 import { useGame } from "./lib/useGame.ts";
+import { lokaltKonto, molnKonto, useKonto, type Konto } from "./lib/konto.ts";
+import { klickMal, skapaSparare, skarmklass } from "./lib/spar.ts";
+import { lasTema } from "./lib/tema.ts";
+import { KontoKort, SamtyckeFraga } from "./components/Konto.tsx";
 import { SceneView } from "./components/SceneView.tsx";
 import { About, Retro, Sidebar } from "./components/Panels.tsx";
 import { MinneVy } from "./components/Minne.tsx";
@@ -18,6 +22,7 @@ const EvidensSida = lazy(() => import("./components/Evidens.tsx").then((m) => ({
 const Register = lazy(() => import("./components/Register.tsx").then((m) => ({ default: m.Register })));
 const BegreppBank = lazy(() => import("./components/Begrepp.tsx").then((m) => ({ default: m.BegreppBank })));
 const BegreppSida = lazy(() => import("./components/Begrepp.tsx").then((m) => ({ default: m.BegreppSida })));
+const Admin = lazy(() => import("./components/Admin.tsx").then((m) => ({ default: m.Admin })));
 import { AllaVal, ResanHuvud, ResanOversikt } from "./components/Resan.tsx";
 import { ExLibris } from "./components/ExLibris.tsx";
 import { Losblad } from "./components/Losblad.tsx";
@@ -38,7 +43,8 @@ type Tab =
   | "register"
   | "losblad"
   | "allaval"
-  | "begrepp";
+  | "begrepp"
+  | "admin";
 
 const TABS: Tab[] = [
   "hem",
@@ -55,6 +61,7 @@ const TABS: Tab[] = [
   "losblad",
   "allaval",
   "begrepp",
+  "admin",
 ];
 
 /** De fyra rummen i menyn. Varje vy hör till ett rum, så att menyn visar var man är. */
@@ -105,13 +112,103 @@ function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean } {
   return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela", tom: h === "" };
 }
 
-export function App({ backend: injected }: { backend?: Backend }) {
+export function App({ backend: injected, konto: injKonto }: { backend?: Backend; konto?: Konto }) {
   const backend = useMemo(() => injected ?? (supabase ? cloudBackend(supabase) : localBackend()), [injected]);
+  const konto = useMemo(
+    () => injKonto ?? (injected ? lokaltKonto : supabase ? molnKonto(supabase) : lokaltKonto),
+    [injKonto, injected],
+  );
   const { status, busy, start, dispatch, abandon, deleteAll, reload, sparfel, flyttad, glomFlytt } =
     useGame(backend);
+  const { lage, uppdatera, sattProfil } = useKonto(konto);
   const [route, setRoute] = useState(lasRoute);
+
+  // Byts inloggningen (inloggning, utloggning, länken i mejlet) läses omgången och kontot in på nytt.
+  useEffect(
+    () =>
+      konto.vidByte(() => {
+        reload();
+        uppdatera();
+      }),
+    [konto, reload, uppdatera],
+  );
+
+  // Gruppkoden i en inbjudningslänk (?grupp=KOD) och koden från inloggningslänken (?code=…) tas bort ur
+  // adressen när de är använda.
+  const [gruppBesked, setGruppBesked] = useState<string | null>(null);
+  const gruppKod = useRef<string | null>(
+    typeof location === "undefined" ? null : new URLSearchParams(location.search).get("grupp"),
+  );
+  useEffect(() => {
+    if (lage.kind !== "moln") return;
+    const q = new URLSearchParams(location.search);
+    const kod = gruppKod.current;
+    if (kod) {
+      gruppKod.current = null;
+      konto
+        .sparaProfil({ gruppkod: kod })
+        .then((p) => {
+          sattProfil(p);
+          setGruppBesked(`Du är med i testgruppen ${p.grupp?.namn ?? kod}.`);
+        })
+        .catch((e: unknown) => setGruppBesked(e instanceof Error ? e.message : String(e)));
+    }
+    if (q.has("grupp") || q.has("code"))
+      history.replaceState(null, "", `${location.pathname}${location.hash}`);
+  }, [lage.kind, konto, sattProfil]);
+
+  // Användningsspåret, bara med samtycke.
+  const sparare = useMemo(() => skapaSparare((sid, rader) => konto.skickaSpar(sid, rader)), [konto]);
+  const samtycke = lage.kind === "moln" && lage.profil?.samtycke === true;
+  const scenRef = useRef<string | null>(null);
+  useEffect(() => {
+    sparare.satt(samtycke);
+    if (!samtycke) return;
+    sparare.logga("session", skarmklass(window.innerWidth));
+    sparare.logga("tema", lasTema());
+    const klick = (e: MouseEvent) => {
+      const mal = klickMal(e.target as Element | null);
+      if (mal) sparare.logga("klick", mal, scenRef.current);
+    };
+    const oppna = (e: Event) => {
+      const d = e.target as HTMLDetailsElement;
+      if (d.tagName !== "DETAILS" || !d.open) return;
+      const mal = d.getAttribute("data-spar") ?? `detalj:${d.querySelector("summary")?.textContent ?? ""}`;
+      sparare.logga("oppna", mal, scenRef.current);
+    };
+    const fel = (e: ErrorEvent) => sparare.logga("fel", e.message || "okänt fel", scenRef.current);
+    const avvisat = (e: PromiseRejectionEvent) =>
+      sparare.logga("fel", e.reason instanceof Error ? e.reason.message : String(e.reason), scenRef.current);
+    const dold = () => {
+      if (document.visibilityState === "hidden") sparare.tomma();
+    };
+    document.addEventListener("click", klick, true);
+    document.addEventListener("toggle", oppna, true);
+    window.addEventListener("error", fel);
+    window.addEventListener("unhandledrejection", avvisat);
+    document.addEventListener("visibilitychange", dold);
+    window.addEventListener("pagehide", sparare.tomma);
+    return () => {
+      sparare.tomma();
+      document.removeEventListener("click", klick, true);
+      document.removeEventListener("toggle", oppna, true);
+      window.removeEventListener("error", fel);
+      window.removeEventListener("unhandledrejection", avvisat);
+      document.removeEventListener("visibilitychange", dold);
+      window.removeEventListener("pagehide", sparare.tomma);
+    };
+  }, [samtycke, sparare]);
   // Den som kommer tillbaka till en påbörjad omgång utan en adress landar i hemvyn.
   const tab: Tab = route.tom && status.kind === "playing" && status.game.state.seq > 0 ? "hem" : route.tab;
+  useEffect(() => {
+    sparare.logga("vy", tab);
+    if (route.post) sparare.logga("oppna", `${tab}:${route.post}`);
+  }, [sparare, tab, route.post, samtycke]);
+  const aktuellScen = status.kind === "playing" ? status.game.state.scene : null;
+  useEffect(() => {
+    scenRef.current = aktuellScen;
+    if (aktuellScen) sparare.logga("scen", null, aktuellScen);
+  }, [sparare, aktuellScen, samtycke]);
   // Antal vybyten inne i appen. Tillbaka använder webbläsarens historik bara så långt, så att knappen aldrig
   // leder ut ur tjänsten.
   const inne = useRef(0);
@@ -218,6 +315,17 @@ export function App({ backend: injected }: { backend?: Backend }) {
           </button>
         </p>
       )}
+      {lage.kind === "moln" && lage.profil && lage.profil.samtycke === null && tab !== "admin" && (
+        <SamtyckeFraga konto={konto} sattProfil={sattProfil} />
+      )}
+      {gruppBesked && (
+        <p className="banner" role="status">
+          {gruppBesked}{" "}
+          <button className="btn link small" onClick={() => setGruppBesked(null)}>
+            Stäng
+          </button>
+        </p>
+      )}
       <main id="main" tabIndex={-1} className={playing && tab === "spela" ? "main i-boken" : "main"}>
         {djup && (
           <button className="tillbaka" onClick={tillbaka} aria-label="Tillbaka till föregående vy">
@@ -227,6 +335,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         <Suspense fallback={<p className="center">Laddar …</p>}>
           {tab === "register" && <Register />}
+          {tab === "admin" && <Admin konto={konto} lage={lage} />}
           {tab === "begrepp" && (route.post ? <BegreppSida id={route.post} goto={goto} /> : <BegreppBank />)}
           {tab === "evidens" &&
             (route.post ? <EvidensSida id={route.post} goto={goto} /> : <EvidensBank goto={goto} />)}
@@ -275,6 +384,7 @@ export function App({ backend: injected }: { backend?: Backend }) {
           tab !== "person" &&
           tab !== "register" &&
           tab !== "losblad" &&
+          tab !== "admin" &&
           tab !== "begrepp" && (
             <>
               {status.kind === "loading" && <p className="center">Laddar …</p>}
@@ -317,11 +427,21 @@ export function App({ backend: injected }: { backend?: Backend }) {
                   </button>
                 </div>
               )}
-              {status.kind === "none" && (
+              {status.kind === "none" && tab === "profil" && (
+                <ExLibris
+                  dispatch={dispatch}
+                  goto={goto}
+                  konto={
+                    <KontoKort konto={konto} lage={lage} uppdatera={uppdatera} sattProfil={sattProfil} />
+                  }
+                />
+              )}
+              {status.kind === "none" && tab !== "profil" && (
                 <Start
                   onStart={(scene) => void start(scene).then(() => goto("spela"))}
                   busy={busy}
                   mode={backend.kind}
+                  inloggning={lage.kind === "moln" && lage.anonym}
                 />
               )}
               {status.kind === "playing" && tab === "spela" && (
@@ -361,6 +481,9 @@ export function App({ backend: injected }: { backend?: Backend }) {
                   game={status.game}
                   dispatch={dispatch}
                   goto={goto}
+                  konto={
+                    <KontoKort konto={konto} lage={lage} uppdatera={uppdatera} sattProfil={sattProfil} />
+                  }
                   omgangen={
                     <div className="row">
                       <Confirm
@@ -385,7 +508,9 @@ export function App({ backend: injected }: { backend?: Backend }) {
         <span>
           {backend.kind === "lokal"
             ? "Lokalt läge: sparas bara i den här webbläsaren."
-            : "Anonymt id. Data i EU."}
+            : lage.kind === "moln" && !lage.anonym
+              ? "Inloggad. Data i EU."
+              : "Gäst med anonymt id. Data i EU."}
         </span>
         <span>Pilot · innehåll {course.version}</span>
       </footer>
@@ -422,10 +547,12 @@ function Start({
   onStart,
   busy,
   mode,
+  inloggning,
 }: {
   onStart: (scene?: string) => void;
   busy: boolean;
   mode: "lokal" | "moln";
+  inloggning?: boolean;
 }) {
   return (
     <section className="start" aria-labelledby="start-title">
@@ -473,7 +600,7 @@ function Start({
           <strong>{mode === "lokal" ? "Sparas i webbläsaren." : "Anonymt."}</strong>{" "}
           {mode === "lokal"
             ? "Ingenting skickas någonstans."
-            : "Du får ett anonymt id. Du kan radera dina uppgifter när som helst."}{" "}
+            : "Du spelar som gäst med ett anonymt id, och kan spara profilen med e-post. Du kan radera dina uppgifter när som helst."}{" "}
           Skriv inga verkliga namn i fritextsvaren.
         </li>
       </ul>
@@ -487,6 +614,11 @@ function Start({
           </button>
         )}
       </div>
+      {inloggning && (
+        <p className="small">
+          Har du sparat din profil förut? <a href="#profil">Logga in</a> för att fortsätta där du var.
+        </p>
+      )}
       <p className="small">
         Startprovet tar ett par minuter och ger inga betyg. Det väljer hur tydliga signalerna ska vara i de
         första fallen.

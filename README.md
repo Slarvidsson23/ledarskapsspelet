@@ -42,7 +42,7 @@ packages/content/fall    Fall i skrivformatet för författare (se fall/README.m
 packages/ramverk         Grundramverket: kompetensmodellen (16 nivåer), evidensgraderingen, berättelsebibeln,
                          arenor, kategorier och regler för diplom, medaljer och kunskapslagret
 supabase/migrations      Databasschemat med RLS
-supabase/functions       Spelservern (Edge Functions, Deno): play, rate, health
+supabase/functions       Spelservern (Edge Functions, Deno): play, rate, konto, admin, health
 supabase/tests/database  pgTAP-tester för synlighet, händelseloggen och den blinda bedömningen
 scripts/smoke            Röktest mot en riktig Supabase
 scripts/db-local         Migrationer och pgTAP mot en vanlig Postgres utan Docker
@@ -101,7 +101,9 @@ Webbklienten läggs ut på https://slarvidsson23.github.io/ledarskapsspelet/ av 
 Pages*. Supabase driftsätts av *Driftsätt till Supabase* när CI har gått igenom för `main`.
 
 1. **Pages:** Settings → Pages → Source: GitHub Actions.
-2. **Supabase-projekt** i Frankfurt (eu-central-1). Slå på *Authentication → Sign In / Providers → Anonymous sign-ins*.
+2. **Supabase-projekt** i Frankfurt (eu-central-1). Slå på *Authentication → Sign In / Providers → Anonymous sign-ins*
+   och *Email*. Inloggning med e-post kräver dessutom några inställningar, se [docs/konto-och-admin.md](docs/konto-och-admin.md):
+   adressen till sajten under *URL Configuration*, `{{ .Token }}` i mejlmallarna och helst en egen SMTP-tjänst.
 3. **Hemligheter** i miljön `production` (Settings → Environments):
 
    | Hemlighet | Var den finns |
@@ -124,10 +126,24 @@ SQL-editorn:
 insert into public.rater (user_id, note) values ('<id>', 'Namn');
 ```
 
+### Administratörer
+
+Administrationen finns på `…/ledarskapsspelet/#admin`: användning, resultat, tider och klick på total-, grupp- och
+personnivå, avvikelser med förslag och utvecklingssteg. Administratören loggar in med e-post i Ex libris och läggs
+till i SQL-editorn. Den som är bedömare kan inte samtidigt vara administratör, så att bedömningen förblir blind.
+
+```sql
+insert into public.admin_user (user_id, note) select id, 'Namn' from auth.users where email = 'namn@exempel.se';
+```
+
+Reglerna för avvikelserna står i `supabase/functions/_shared/analys.ts` och visas under *Så bedöms det*.
+
 ## Integritet
 
-Deltagarna spelar med anonym inloggning. Val och frivilliga fritextsvar sparas i EU. Bedömarna ser aldrig vem som
-spelade. *Radera mina uppgifter* i profilen tar bort omgångar, händelser och bedömarunderlag om spelarens val. Piloten
+Deltagarna spelar som gäst med anonym inloggning, eller sparar profilen med e-post. Gästkontot blir då permanent med
+samma id, så omgången följer med. Vyer, klick och tider sparas bara med samtycke, och den som tar tillbaka samtycket
+får spåret raderat. Fritexter visas i administrationen bara för dem som samtyckt. Val och frivilliga fritextsvar sparas i EU. Bedömarna ser aldrig vem som
+spelade. *Radera mina uppgifter* i profilen tar bort omgångar, händelser, profil, spår och bedömarunderlag om spelarens val. Piloten
 är gjord för utbildning och utveckling. Användning för urval eller personalbeslut kräver en egen prövning av
 bedömningens lämplighet.
 

@@ -96,10 +96,12 @@ describe("en genomspelning i webbläsaren", () => {
     expect(await screen.findByRole("heading", { name: "Rapporten till Hallbergs" })).toHaveFocus();
   });
 
-  it("en ny omgång från en gammal länk till profilen landar i första scenen", async () => {
+  it("en ny omgång från en länk till profilen landar i första scenen", async () => {
     history.replaceState(null, "", "/#profil");
     const user = userEvent.setup();
     render(<App backend={localBackend()} />);
+    // Ex libris går att öppna innan man börjat, för att kunna logga in.
+    await user.click(await screen.findByRole("link", { name: "Börja läsa" }));
     await user.click(await screen.findByRole("button", { name: "Börja" }));
     expect(await screen.findByRole("button", { name: /Be Erik ta upp Samiras fynd/ })).toBeInTheDocument();
     expect(location.hash).toBe("#spela");
@@ -284,5 +286,20 @@ describe("register, begrepp och evidens", () => {
     expect(await screen.findByRole("heading", { name: "Vad det handlar om" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Referenser" })).toBeInTheDocument();
     expect(screen.getByText(/Edmondson, A\. \(1999\)/)).toBeInTheDocument();
+  });
+});
+
+describe("konto och administration", () => {
+  it("Ex libris går att öppna innan man börjat, med kontot överst", async () => {
+    history.replaceState(null, "", "/#profil");
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByRole("heading", { name: "Konto" })).toBeInTheDocument();
+    expect(screen.getByText(/lokalt läge/)).toBeInTheDocument();
+  });
+
+  it("administrationen kräver molnläget", async () => {
+    history.replaceState(null, "", "/#admin");
+    render(<App backend={localBackend()} />);
+    expect(await screen.findByText(/Administrationen kräver molnläget/)).toBeInTheDocument();
   });
 });

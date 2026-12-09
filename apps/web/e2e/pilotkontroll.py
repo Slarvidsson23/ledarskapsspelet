@@ -25,7 +25,7 @@ async def overflow(pg, namn, w):
         el = await pg.evaluate(f"[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > {w}+1).slice(0,3).map(e => e.tagName + '.' + e.className).join(', ')")
         f("bredd", f"{namn} vid {w}px: scrollWidth {sw}. Bredast: {el}")
 
-VYER = ["hem", "aterblick", "utveckling", "allaval", "profil", "register", "losblad", "kurser", "evidens", "evidens-22", "begrepp", "begrepp-mandat", "om"]
+VYER = ["hem", "aterblick", "utveckling", "allaval", "profil", "register", "losblad", "kurser", "evidens", "evidens-22", "begrepp", "begrepp-mandat", "om", "admin"]
 TEMAN = ["papper", "nattbla", "kvall"]
 
 async def vy(pg, h):
@@ -43,7 +43,11 @@ async def main():
         ctx = await b.new_context(viewport={"width":1280,"height":900}); pg = await ctx.new_page()
         fel=[]; pg.on("console", lambda m: fel.append(m.text) if m.type=="error" else None)
         await pg.goto(URL + "#profil"); await pg.wait_for_timeout(400)
-        if not await pg.get_by_role("button", name="Börja").count(): f("start", "Gammal länk utan omgång visar inte startsidan")
+        # Ex libris går att öppna utan omgång (för att logga in), med en väg till starten.
+        if not await pg.get_by_role("heading", name="Konto").count(): f("start", "Ex libris utan omgång visar inte kontot")
+        await axe(pg, "Ex libris utan omgång")
+        await pg.get_by_role("link", name="Börja läsa").click(); await pg.wait_for_timeout(300)
+        if not await pg.get_by_role("button", name="Börja").count(): f("start", "Börja läsa leder inte till startsidan")
         await axe(pg, "Startsidan")
         await click(pg, "Börja")
         if await pg.evaluate("location.hash") != "#spela": f("start", "Börja från gammal länk landar inte i #spela")

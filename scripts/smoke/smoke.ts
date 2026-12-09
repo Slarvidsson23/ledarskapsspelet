@@ -151,6 +151,49 @@ const levels = Object.fromEntries(next.data.item.criteria.map((c: { key: string 
 const sub = await fn(r, "rate/submit", { item_id: next.data.item.id, levels, note: "" });
 check(sub.status === 200, "bedömningen sparas", sub);
 
+// Profil, samtycke och spår
+const tyst = await fn(b, "konto/spar", { session: "smoke-besok-1", rader: [{ kind: "vy", target: "hem" }] });
+check(tyst.data?.sparade === 0, "utan samtycke sparas inget spår", tyst);
+const prof = await fn(b, "konto/profil/spara", { visningsnamn: "Röktest", samtycke: true });
+check(
+  prof.data?.profil?.samtycke === true && prof.data.profil.visningsnamn === "Röktest",
+  "B sparar sin profil",
+  prof,
+);
+const spar = await fn(b, "konto/spar", {
+  session: "smoke-besok-1",
+  rader: [
+    { kind: "vy", target: "hem" },
+    { kind: "scen", scene: "S1.start" },
+  ],
+});
+check(spar.data?.sparade === 2, "med samtycke sparas spåret", spar);
+const felkod = await fn(b, "konto/profil/spara", { gruppkod: "FINNSINTE" });
+check(felkod.status === 404, "en okänd gruppkod avvisas", felkod);
+const { data: syns } = await a.from("profil").select("user_id");
+check((syns ?? []).length === 0, "A ser inte B:s profil");
+
+// Administratören
+const inteAdmin = await fn(b, "admin/oversikt", {});
+check(inteAdmin.status === 404, "en spelare får ingen översikt", inteAdmin);
+const ad = await player();
+const adStatus = await fn(ad, "admin/status", {});
+await admin.from("admin_user").insert({ user_id: adStatus.data.user_id, note: "röktest" });
+const grupp = await fn(ad, "admin/grupp", { namn: "Röktest" });
+check(/^[A-Z2-9]{6}$/.test(grupp.data?.grupp?.kod ?? ""), "administratören skapar en grupp", grupp);
+const med = await fn(b, "konto/profil/spara", { gruppkod: grupp.data?.grupp?.kod });
+check(med.data?.profil?.grupp?.namn === "Röktest", "B går med i gruppen", med);
+const ov = await fn(ad, "admin/oversikt", { dagar: 7 });
+check(ov.status === 200 && ov.data.nyckeltal.spelare >= 2, "administratören får översikten", ov.status);
+check(!JSON.stringify(ov.data).includes("Ge Lin tid att välja."), "fritexter följer inte med i översikten");
+const bid = (await b.auth.getSession()).data.session?.user.id;
+const pers = await fn(ad, "admin/person", { user_id: bid });
+check(pers.status === 200 && pers.data.besok.length === 1, "administratören ser B:s besök", pers.status);
+const raterAdmin = await fn(r, "admin/status", {});
+await admin.from("admin_user").insert({ user_id: raterAdmin.data.user_id, note: "bedömare" });
+const blind = await fn(r, "admin/oversikt", {});
+check(blind.status === 404, "en bedömare kan inte vara administratör", blind.status);
+
 const del = await fn(a, "play/delete-mine", {});
 check(del.status === 200, "A raderar sina uppgifter");
 const { data: gone } = await a.from("playthrough").select("id");

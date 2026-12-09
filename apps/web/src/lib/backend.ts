@@ -4,6 +4,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { GameEvent } from "@ledarskapsspelet/engine";
 import { CONTENT_VERSION, course } from "@ledarskapsspelet/content";
+import { sakerstallSession } from "./supabase.ts";
 
 export interface Session {
   id: string;
@@ -114,12 +115,9 @@ async function invoke<T>(client: SupabaseClient, path: string, body: Record<stri
 
 export function cloudBackend(client: SupabaseClient): Backend {
   const ensure = async (): Promise<string> => {
-    const { data } = await client.auth.getSession();
-    if (data.session) return data.session.user.id;
-    const { data: d, error } = await client.auth.signInAnonymously();
-    if (error || !d.user)
-      throw new BackendError("UNAUTHENTICATED", "Det gick inte att starta en anonym session.");
-    return d.user.id;
+    const id = await sakerstallSession(client);
+    if (!id) throw new BackendError("UNAUTHENTICATED", "Det gick inte att starta en anonym session.");
+    return id;
   };
 
   return {

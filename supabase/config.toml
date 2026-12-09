@@ -27,15 +27,21 @@ port = 54323
 [auth]
 enabled = true
 site_url = "http://localhost:5173"
-additional_redirect_urls = ["http://localhost:5173/**"]
+additional_redirect_urls = ["http://localhost:5173/**", "https://slarvidsson23.github.io/ledarskapsspelet/**"]
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
 enable_signup = true
 # Deltagarna spelar utan konto. I molnprojektet slås samma sak på under Authentication → Sign In / Providers.
 enable_anonymous_sign_ins = true
 
+# Gäster kan spara sin profil med e-post och logga in med en engångskod eller länk. I molnprojektet:
+# Authentication → Sign In / Providers → Email på, och mallarna för Magic Link och Change Email med {{ .Token }}.
 [auth.email]
-enabled = false
+enable_signup = true
+double_confirm_changes = false
+enable_confirmations = false
+otp_length = 6
+otp_expiry = 3600
 
 [functions.health]
 verify_jwt = false
@@ -45,6 +51,12 @@ verify_jwt = false
 verify_jwt = true
 
 [functions.rate]
+verify_jwt = true
+
+[functions.konto]
+verify_jwt = true
+
+[functions.admin]
 verify_jwt = true
 
 # E-posttjänsten behövs inte och krockar ibland om port 54324 på CI-maskinen.

@@ -13,11 +13,13 @@ export function ExLibris({
   dispatch,
   goto,
   omgangen,
+  konto,
 }: {
   game?: Game;
   dispatch: (ev: EventInput) => Promise<string | null>;
   goto: (hash: string) => void;
   omgangen?: ReactNode;
+  konto?: ReactNode;
 }) {
   const s = game?.state;
   const harAtagaden = Object.values(s?.efterarbete ?? {}).some((e) => e.prova && tips[e.prova]);
@@ -32,6 +34,7 @@ export function ExLibris({
           </p>
         )}
       </div>
+      {konto && <div className="g-rad konto-rad">{konto}</div>}
       {!game && (
         <div className="g-kort">
           <p>Ledarfrågorna, diplom och medaljer syns här när du har börjat spela.</p>
@@ -81,7 +84,7 @@ export function ExLibris({
         <TemaVal />
         <section className="g-kort" aria-labelledby="omg-titel">
           <h2 id="omg-titel">Omgången och dina uppgifter</h2>
-          {omgangen}
+          {omgangen ?? <p className="small">Du har ingen omgång än.</p>}
           <p className="small">
             <a href="#om">Om spelet</a>, hur bedömningen fungerar och vad som sparas.
           </p>

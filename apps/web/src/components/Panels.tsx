@@ -75,7 +75,7 @@ export function Sidebar({ game }: { game: Game }) {
         <section className="underlag" aria-labelledby="underlag-titel">
           <h3 id="underlag-titel">Underlag</h3>
           {underlag.map((u) => (
-            <details key={u.titel} className="dokument">
+            <details key={u.titel} className="dokument" data-spar={`underlag:${u.titel}`}>
               <summary>{u.titel}</summary>
               <div className="dokument-text">
                 {u.rader.map((r, i) => (
@@ -626,7 +626,7 @@ export function About({ mode }: { mode: "lokal" | "moln" }) {
       <p>
         {mode === "lokal"
           ? "Omgången sparas bara i den här webbläsaren. Ingenting skickas någonstans."
-          : "Du spelar med ett anonymt id. Dina val och frivilliga fritextsvar sparas i en databas i EU. Fritextsvar kan läsas av två bedömare utan att de ser vem du är. Du kan radera allt när som helst."}{" "}
+          : "Du spelar som gäst med ett anonymt id, eller med e-post om du sparat din profil. Dina val och frivilliga fritextsvar sparas i en databas i EU. Fritextsvar kan läsas av två bedömare utan att de ser vem du är. Pilotens forskargrupp ser dina val och tider för att förbättra spelet, och om du samtyckt även vilka vyer du öppnar och vad du klickar på. Du kan ta tillbaka samtycket och radera allt när som helst i Ex libris."}{" "}
         Skriv inga verkliga namn eller personuppgifter i fritextsvaren.
       </p>
       <h3>Evidenskort</h3>
