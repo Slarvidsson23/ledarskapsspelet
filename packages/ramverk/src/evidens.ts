@@ -757,7 +757,7 @@ const tillagg: Tillagg[] = [
     "Swaryandini m.fl. (2025)",
     "Gruppbeslut under osäkerhet",
     "B",
-    "Metaanalys av 41 randomiserade studier: liten effekt (g = 0,26). Alla studier med oklar eller hög risk för bias, och överföring till verkliga beslut är obevisad.",
+    "Metaanalys av 41 randomiserade studier med studenter: liten effekt (g = 0,26) och stor variation. Överföring till verkliga beslut är obevisad.",
   ],
   [
     "T26",

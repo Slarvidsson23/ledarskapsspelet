@@ -69,8 +69,8 @@ export const del1: Record<string, EvidensText> = {
     fraga: "Vems ledarskap missar du för att det inte ser ut som du förväntar dig?",
     prova: "Lägg märke till vem som får ordet först i nästa möte, och fråga den som inte har sagt något.",
     referenser: [
-      "Lord, R. G., Foti, R. J. & De Vader, C. L. (1984). A test of leadership categorization theory. Organizational Behavior and Human Performance, 34(3), 343–378.",
-      "Epitropaki, O. & Martin, R. (2004). Implicit leadership theories in applied settings. Journal of Applied Psychology, 89(2), 293–310.",
+      "Lord, R. G., Foti, R. J. & De Vader, C. L. (1984). A test of leadership categorization theory: Internal structure, information processing, and leadership perceptions. Organizational Behavior and Human Performance, 34(3), 343–378.",
+      "Epitropaki, O. & Martin, R. (2004). Implicit leadership theories in applied settings: Factor structure, generalizability, and stability over time. Journal of Applied Psychology, 89(2), 293–310.",
     ],
   },
   "6": {
@@ -185,14 +185,14 @@ export const del1: Record<string, EvidensText> = {
   "14": {
     kort: "Ny information kommer ofta genom ytliga bekantskaper, inte genom de närmaste.",
     beskrivning:
-      "Granovetter visade att jobbsökande oftare fick tips genom bekanta än genom nära vänner. Svaga band kopplar ihop grupper som annars inte möts och för med sig sådant man inte redan vet. Resultatet har prövats i många studier, även i stora nätverksexperiment.",
+      "Granovetter visade att jobbsökande oftare fick tips genom bekanta än genom nära vänner. Svaga band kopplar ihop grupper som annars inte möts och för med sig sådant man inte redan vet. Ett stort experiment på LinkedIn med över 20 miljoner användare (Rajkumar m.fl. 2022) bekräftade effekten men nyanserade den: måttligt svaga band gav mest, och i mindre digitala branscher gav starka band mer.",
     exempel:
       "Den som har en bekant på kvällsskiftet får veta att listan aldrig når dit, långt innan det syns i någon rapport.",
     fraga: "Vem utanför din närmaste krets vet saker du borde veta?",
     prova: "Ta en kaffe med någon från en annan del av organisationen den här veckan.",
     referenser: [
       "Granovetter, M. S. (1973). The strength of weak ties. American Journal of Sociology, 78(6), 1360–1380.",
-      "Rajkumar, K. m.fl. (2022). A causal test of the strength of weak ties. Science, 377(6612), 1304–1310.",
+      "Rajkumar, K., Saint-Jacques, G., Bojinov, I., Brynjolfsson, E. & Aral, S. (2022). A causal test of the strength of weak ties. Science, 377(6612), 1304–1310.",
     ],
   },
   "15": {

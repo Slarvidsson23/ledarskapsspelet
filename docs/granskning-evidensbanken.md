@@ -1,6 +1,6 @@
 # Granskning av evidensbanken
 
-Status 2026-12-09: 58 av 128 poster granskade. Listan genereras ur
+Status 2026-12-09: 91 av 128 poster granskade. Listan genereras ur
 `packages/ramverk/src/granskning.ts`; ändra där, inte här.
 
 ## Vad granskningen omfattar
@@ -17,7 +17,7 @@ pröva om överföringen till vardagsledarskap håller.
 
 ## Ordning
 
-Först de poster som bär kriterier i piloten (klara), sedan A-poster (klara), därefter B, C, D och V.
+Först de poster som bär kriterier i piloten (klara), sedan A- och B-poster (klara), därefter C, D och V.
 
 ## Listan
 
@@ -81,39 +81,39 @@ Först de poster som bär kriterier i piloten (klara), sedan A-poster (klara), d
 | T21 | Proaktiva begrepp jämförda | A |  | 1 | ☑ kontrollerad |  |
 | T23 | Gränsarbete i team | A |  | 2 | ☑ rättad | Platshållarreferensen ersattes med Leicht-Deobald m.fl. (2025), Journal of Management 51(2). Påståendet om vilka former av gränsarbete som ger mest skrevs om efter abstraktet. |
 | T27 | Belöningar och inre motivation | A |  | 1 | ☑ kontrollerad |  |
-| 5 | Implicita ledarskapsteorier | B |  | 2 | ☐ ej granskad |  |
-| 13 | Statuskarakteristiker och förväntningstillstånd | B |  | 2 | ☐ ej granskad |  |
-| 14 | De svaga bandens styrka | B |  | 2 | ☐ ej granskad |  |
-| 15 | Strukturella hål | B |  | 2 | ☐ ej granskad |  |
-| 19 | Elaboration Likelihood Model | B |  | 1 | ☐ ej granskad |  |
-| 20 | Issue selling | B |  | 2 | ☐ ej granskad |  |
-| 23 | Ledarinkludering och professionell status | B |  | 1 | ☐ ej granskad |  |
-| 24 | Implicita regler för att säga ifrån | B |  | 1 | ☐ ej granskad |  |
-| 27 | Pluralistisk ignorans | B |  | 2 | ☐ ej granskad |  |
-| 32 | Normativ och informativ social påverkan | B |  | 1 | ☐ ej granskad |  |
-| 35 | Prospektteori | B |  | 2 | ☐ ej granskad |  |
-| 36 | Kognitiv dissonans | B |  | 1 | ☐ ej granskad |  |
-| 37 | Attribution genom samvariation | B |  | 2 | ☐ ej granskad |  |
-| 39 | Igenkänningsbaserade beslut | B |  | 2 | ☐ ej granskad |  |
-| 48 | Relationell samordning | B |  | 2 | ☐ ej granskad |  |
-| 50 | Gränsöverskridande arbete i team | B |  | 1 | ☐ ej granskad |  |
-| 54 | Dual Concern Model | B |  | 2 | ☐ ej granskad |  |
-| 62 | Självkategoriseringsteori | B |  | 1 | ☐ ej granskad |  |
-| 65 | Teorin om normers fokus | B |  | 1 | ☐ ej granskad |  |
-| 74 | Förväntansteori | B |  | 2 | ☐ ej granskad |  |
-| 76 | Kognitiv värdering och stresshantering | B |  | 1 | ☐ ej granskad |  |
-| 78 | Affective Events Theory | B |  | 1 | ☐ ej granskad |  |
-| 79 | Arbetsminnesmodellen | B |  | 2 | ☐ ej granskad |  |
-| 87 | Institutionsanalys och kollektivt handlande | B |  | 1 | ☐ ej granskad |  |
-| 90 | Innovationsspridning | B |  | 1 | ☐ ej granskad |  |
-| 91 | Kognitiv belastningsteori | B |  | 2 | ☐ ej granskad |  |
-| 98 | Formativ bedömning | B |  | 2 | ☐ ej granskad |  |
-| T15 | Hjälp under social press | B |  | 1 | ☐ ej granskad |  |
-| T18 | Social neurovetenskap om empati | B |  | 1 | ☐ ej granskad |  |
-| T22 | Träning i personligt initiativ | B |  | 1 | ☐ ej granskad |  |
-| T24 | Strukturerade överlämningar | B |  | 1 | ☐ ej granskad |  |
-| T25 | Utbildning mot tankefel | B |  | 2 | ☐ ej granskad |  |
-| T26 | Spel som minskar tankefel | B |  | 1 | ☐ ej granskad |  |
+| 5 | Implicita ledarskapsteorier | B |  | 2 | ☑ rättad | Titlarna på Lord m.fl. (1984) och Epitropaki och Martin (2004) saknade undertitlar. |
+| 13 | Statuskarakteristiker och förväntningstillstånd | B |  | 2 | ☑ kontrollerad |  |
+| 14 | De svaga bandens styrka | B |  | 2 | ☑ rättad | Tillagt att Rajkumar m.fl. (2022) fann ett icke-linjärt samband: måttligt svaga band gav mest, och i mindre digitala branscher gav starka band mer. |
+| 15 | Strukturella hål | B |  | 2 | ☑ kontrollerad |  |
+| 19 | Elaboration Likelihood Model | B |  | 1 | ☑ kontrollerad |  |
+| 20 | Issue selling | B |  | 2 | ☑ kontrollerad |  |
+| 23 | Ledarinkludering och professionell status | B |  | 1 | ☑ kontrollerad |  |
+| 24 | Implicita regler för att säga ifrån | B |  | 1 | ☑ kontrollerad |  |
+| 27 | Pluralistisk ignorans | B |  | 2 | ☑ rättad | Titeln på Prentice och Miller (1993) saknade undertiteln. Att alla anpassar sig efter normen var för starkt: i studien förflyttade sig männens attityder mot den felbedömda normen, kvinnornas inte. |
+| 32 | Normativ och informativ social påverkan | B |  | 1 | ☑ kontrollerad |  |
+| 35 | Prospektteori | B |  | 2 | ☑ kontrollerad |  |
+| 36 | Kognitiv dissonans | B |  | 1 | ☑ kontrollerad |  |
+| 37 | Attribution genom samvariation | B |  | 2 | ☑ rättad | Titeln på Ross (1977) saknade undertiteln. |
+| 39 | Igenkänningsbaserade beslut | B |  | 2 | ☑ kontrollerad |  |
+| 48 | Relationell samordning | B |  | 2 | ☑ kontrollerad |  |
+| 50 | Gränsöverskridande arbete i team | B |  | 1 | ☑ rättad | Texten sa att mer yttre arbete gav bättre prestation. Ancona och Caldwell (1992) fann att det var typen av yttre kontakter, inte bara mängden, som avgjorde. Texten säger nu det. |
+| 54 | Dual Concern Model | B |  | 2 | ☑ rättad | Villkoret från De Dreu m.fl. (2000) saknades: prosociala förhandlare nådde bättre gemensamma resultat bara när motståndet mot att ge efter var högt. |
+| 62 | Självkategoriseringsteori | B |  | 1 | ☑ kontrollerad |  |
+| 65 | Teorin om normers fokus | B |  | 1 | ☑ rättad | Titeln saknade undertiteln. Att budskap om att många gör fel kan öka beteendet visas inte i 1990 års artikel, som handlar om nedskräpning i nedskräpade och rena miljöer. Påståendet är borttaget och texten beskriver nu experimenten. |
+| 74 | Förväntansteori | B |  | 2 | ☑ kontrollerad |  |
+| 76 | Kognitiv värdering och stresshantering | B |  | 1 | ☑ kontrollerad |  |
+| 78 | Affective Events Theory | B |  | 1 | ☑ rättad | Titeln på Weiss och Cropanzano (1996) saknade undertiteln. |
+| 79 | Arbetsminnesmodellen | B |  | 2 | ☑ kontrollerad |  |
+| 87 | Institutionsanalys och kollektivt handlande | B |  | 1 | ☑ kontrollerad |  |
+| 90 | Innovationsspridning | B |  | 1 | ☑ kontrollerad |  |
+| 91 | Kognitiv belastningsteori | B |  | 2 | ☑ kontrollerad |  |
+| 98 | Formativ bedömning | B |  | 2 | ☑ kontrollerad |  |
+| T15 | Hjälp under social press | B |  | 1 | ☑ kontrollerad |  |
+| T18 | Social neurovetenskap om empati | B |  | 1 | ☑ kontrollerad |  |
+| T22 | Träning i personligt initiativ | B |  | 1 | ☑ kontrollerad |  |
+| T24 | Strukturerade överlämningar | B |  | 1 | ☑ kontrollerad |  |
+| T25 | Utbildning mot tankefel | B |  | 2 | ☑ rättad | Platshållarreferensen ersattes med Swaryandini m.fl. (2025), Nature Human Behaviour 9. Texten anger nu att studierna gällde studenter och att metaanalysen omfattade 41 av 54 studier. Påståendet att alla studier hade oklar eller hög risk för bias kunde inte bekräftas i sammanfattningen och togs bort. |
+| T26 | Spel som minskar tankefel | B |  | 1 | ☑ kontrollerad |  |
 | 3 | Konstruktion av ledaridentitet | C |  | 1 | ☐ ej granskad |  |
 | 4 | Followership | C |  | 1 | ☐ ej granskad |  |
 | 10 | Komplexitetsledarskap | C |  | 1 | ☐ ej granskad |  |

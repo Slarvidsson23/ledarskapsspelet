@@ -118,7 +118,7 @@ export const del3: Record<string, EvidensText> = {
   "50": {
     kort: "Team som aktivt söker information och stöd utanför sig själva lyckas oftare.",
     beskrivning:
-      "Ancona och Caldwell studerade produktutvecklingsteam och fann att de som ägnade sig åt gränsöverskridande arbete, att representera teamet uppåt, hämta information utifrån och samordna med andra grupper, presterade bättre än team som mest arbetade inåt. Resultaten har stöd i senare studier.",
+      "Ancona och Caldwell studerade produktutvecklingsteam och fann att de som ägnade sig åt gränsöverskridande arbete, att representera teamet uppåt, hämta information utifrån och samordna med andra grupper, presterade bättre än team som mest arbetade inåt. Det var vilken sorts kontakter teamet hade, inte bara hur många, som avgjorde. Resultaten har stöd i senare studier.",
     exempel:
       "Den som tar reda på vad kunden faktiskt behöver före klockan tre ger gruppen ett bättre underlag än den som bara ser till interna rutiner.",
     fraga: "Vem utanför er grupp borde ni prata mer med?",
@@ -168,7 +168,7 @@ export const del3: Record<string, EvidensText> = {
   "54": {
     kort: "Hur man hanterar konflikter beror på hur mycket man bryr sig om sitt eget resultat och om den andras.",
     beskrivning:
-      "Dual Concern-modellen beskriver fem strategier utifrån två dimensioner: omtanke om eget och om andras utfall. Hög omtanke om båda leder till problemlösning, som ofta ger bäst resultat i förhandlingar. Experiment stödjer modellen, även om verkliga konflikter sällan följer en enda strategi.",
+      "Dual Concern-modellen beskriver fem strategier utifrån två dimensioner: omtanke om eget och om andras utfall. Hög omtanke om båda leder till problemlösning. En metaanalys av 28 studier (De Dreu m.fl. 2000) visar att förhandlare med prosocialt motiv löste problem mer och nådde bättre gemensamma resultat, men bara när de samtidigt höll fast vid sina egna krav. Experiment stödjer modellen, även om verkliga konflikter sällan följer en enda strategi.",
     exempel:
       "”Kan du vänta till 15.30, så kontrollerar vi?” försöker tillgodose både Lins behov av ett snabbt beslut och gruppens behov av en korrekt rapport.",
     fraga: "Vilken strategi väljer du när du är stressad?",

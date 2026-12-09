@@ -295,13 +295,13 @@ export const del6: Record<string, EvidensText> = {
   T25: {
     kort: "Träning mot tankefel kan minska dem, men effekterna är ofta begränsade och förs inte alltid över.",
     beskrivning:
-      "Posten bygger på en nyare metaanalys om träning för att minska kognitiva bias. Sammanfattningsvis visar forskningen att träning kan minska vissa tankefel, men att effekterna varierar och att överföring till nya situationer är osäker. Den fullständiga referensen ska kontrolleras mot källan.",
+      "Swaryandini och kollegor fann 54 randomiserade studier av undervisning mot kognitiva bias bland studenter. Metaanalysen av 41 av dem visar en liten men säker effekt (g = 0,26) med stor variation mellan studierna. Hur väl effekten förs över till verkliga beslut är osäkert.",
     exempel:
       "Att lära sig om bekräftelsebias hjälper lite. Att ha en rutin där någon söker skäl emot hjälper mer.",
     fraga: "Vilket tankefel vet du att du har, men gör ändå?",
     prova: "Inför nästa beslut: skriv ner vad som skulle få dig att ändra dig.",
     referenser: [
-      "Swaryandini m.fl. (2025). Metaanalys om träning mot kognitiva bias. Fullständig referens ska kontrolleras.",
+      "Swaryandini, G., Graham, J., Griffith, S. m.fl. (2025). Systematic review and meta-analysis of educational approaches to reduce cognitive biases among students. Nature Human Behaviour, 9, 2510–2538.",
       "Morewedge, C. K. m.fl. (2015). Debiasing decisions: Improved decision making with a single training intervention. Policy Insights from the Behavioral and Brain Sciences, 2(1), 129–140.",
     ],
   },

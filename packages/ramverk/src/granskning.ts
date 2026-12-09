@@ -340,6 +340,186 @@ export const granskade: Record<string, Granskning> = {
     status: "kontrollerad",
     doi: ["10.1037/0033-2909.125.6.627"],
   },
+  "5": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1016/0030-5073(84)90043-6", "10.1037/0021-9010.89.2.293"],
+    anmarkning: "Titlarna på Lord m.fl. (1984) och Epitropaki och Martin (2004) saknade undertitlar.",
+  },
+  "13": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.1111/0022-4537.00233"],
+  },
+  "14": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1086/225469", "10.1126/science.abl4476"],
+    anmarkning:
+      "Tillagt att Rajkumar m.fl. (2022) fann ett icke-linjärt samband: måttligt svaga band gav mest, och i mindre digitala branscher gav starka band mer.",
+  },
+  "15": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.1086/421787"],
+  },
+  "19": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1016/S0065-2601(08)60214-2"],
+  },
+  "20": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.5465/amr.1993.9309035145", "10.5465/3069412"],
+  },
+  "23": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1002/job.413"],
+  },
+  "24": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.5465/amj.2011.61967925"],
+  },
+  "27": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1037/0022-3514.64.2.243", null],
+    anmarkning:
+      "Titeln på Prentice och Miller (1993) saknade undertiteln. Att alla anpassar sig efter normen var för starkt: i studien förflyttade sig männens attityder mot den felbedömda normen, kvinnornas inte.",
+  },
+  "32": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null],
+  },
+  "35": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.2307/1914185", "10.1126/science.7455683"],
+  },
+  "36": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null],
+  },
+  "37": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1037/h0034225", null],
+    anmarkning: "Titeln på Ross (1977) saknade undertiteln.",
+  },
+  "39": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.1037/a0016755"],
+  },
+  "48": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1287/mnsc.48.11.1408.268", "10.1177/0021886321991597"],
+  },
+  "50": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.2307/2393475"],
+    anmarkning:
+      "Texten sa att mer yttre arbete gav bättre prestation. Ancona och Caldwell (1992) fann att det var typen av yttre kontakter, inte bara mängden, som avgjorde. Texten säger nu det.",
+  },
+  "54": {
+    datum: D,
+    status: "rattad",
+    doi: [null, "10.1037/0022-3514.78.5.889"],
+    anmarkning:
+      "Villkoret från De Dreu m.fl. (2000) saknades: prosociala förhandlare nådde bättre gemensamma resultat bara när motståndet mot att ge efter var högt.",
+  },
+  "62": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null],
+  },
+  "65": {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1037/0022-3514.58.6.1015"],
+    anmarkning:
+      "Titeln saknade undertiteln. Att budskap om att många gör fel kan öka beteendet visas inte i 1990 års artikel, som handlar om nedskräpning i nedskräpade och rena miljöer. Påståendet är borttaget och texten beskriver nu experimenten.",
+  },
+  "74": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.1037/0021-9010.81.5.575"],
+  },
+  "76": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null],
+  },
+  "78": {
+    datum: D,
+    status: "rattad",
+    doi: [null],
+    anmarkning: "Titeln på Weiss och Cropanzano (1996) saknade undertiteln.",
+  },
+  "79": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null, "10.1146/annurev-psych-120710-100422"],
+  },
+  "87": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null],
+  },
+  "90": {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null],
+  },
+  "91": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1016/0364-0213(88)90023-7", "10.1007/s10648-019-09465-5"],
+  },
+  "98": {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1080/0969595980050102", "10.1111/j.1745-3992.2011.00220.x"],
+  },
+  T15: {
+    datum: D,
+    status: "kontrollerad",
+    doi: [null],
+  },
+  T18: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1016/j.cub.2014.06.054"],
+  },
+  T22: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1126/science.aan5329"],
+  },
+  T24: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1056/NEJMsa1405556"],
+  },
+  T25: {
+    datum: D,
+    status: "rattad",
+    doi: ["10.1038/s41562-025-02253-y", "10.1177/2372732215600886"],
+    anmarkning:
+      "Platshållarreferensen ersattes med Swaryandini m.fl. (2025), Nature Human Behaviour 9. Texten anger nu att studierna gällde studenter och att metaanalysen omfattade 41 av 54 studier. Påståendet att alla studier hade oklar eller hög risk för bias kunde inte bekräftas i sammanfattningen och togs bort.",
+  },
+  T26: {
+    datum: D,
+    status: "kontrollerad",
+    doi: ["10.1177/2372732215600886"],
+  },
 };
 
 export function granskning(id: string): { status: Granskningsstatus; g?: Granskning } {

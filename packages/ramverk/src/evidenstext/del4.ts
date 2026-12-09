@@ -55,13 +55,13 @@ export const del4: Record<string, EvidensText> = {
   "65": {
     kort: "Normer styr beteende när de är i fokus, och det spelar roll om man visar vad folk gör eller vad de borde göra.",
     beskrivning:
-      "Cialdini och kollegor skilde på deskriptiva normer (vad folk faktiskt gör) och injunktiva normer (vad som gillas). Experiment visar att en norm påverkar mest när uppmärksamheten riktas mot den, och att budskap om att många gör fel kan öka det felaktiga beteendet.",
+      "Cialdini och kollegor skilde på deskriptiva normer (vad folk faktiskt gör) och injunktiva normer (vad som gillas). Experimenten om nedskräpning visar att en norm påverkar mest när uppmärksamheten riktas mot den: att se någon skräpa ner i en redan skräpig miljö ökade nedskräpningen, i en ren miljö minskade den.",
     exempel:
       "”Nästan ingen skriver i listan” kan av misstag säga att det är normalt att låta bli. ”De flesta som sett något har skrivit det här” säger motsatsen.",
     fraga: "Vilken norm förstärker ni utan att mena det, genom hur ni pratar om problemet?",
     prova: "Lyft ett gott exempel i stället för att klaga på hur få som gör rätt.",
     referenser: [
-      "Cialdini, R. B., Reno, R. R. & Kallgren, C. A. (1990). A focus theory of normative conduct. Journal of Personality and Social Psychology, 58(6), 1015–1026.",
+      "Cialdini, R. B., Reno, R. R. & Kallgren, C. A. (1990). A focus theory of normative conduct: Recycling the concept of norms to reduce littering in public places. Journal of Personality and Social Psychology, 58(6), 1015–1026.",
     ],
   },
   "66": {
@@ -224,7 +224,7 @@ export const del4: Record<string, EvidensText> = {
     fraga: "Vilken liten händelse i veckan har påverkat dig mer än den borde?",
     prova: "Lägg märke till hur du hälsar på folk på morgonen. Det är också en händelse för dem.",
     referenser: [
-      "Weiss, H. M. & Cropanzano, R. (1996). Affective events theory. Research in Organizational Behavior, 18, 1–74.",
+      "Weiss, H. M. & Cropanzano, R. (1996). Affective events theory: A theoretical discussion of the structure, causes and consequences of affective experiences at work. Research in Organizational Behavior, 18, 1–74.",
     ],
   },
   "79": {

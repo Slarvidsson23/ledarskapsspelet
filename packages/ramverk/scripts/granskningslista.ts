@@ -28,7 +28,7 @@ pröva om överföringen till vardagsledarskap håller.
 
 ## Ordning
 
-Först de poster som bär kriterier i piloten (klara), sedan A-poster (klara), därefter B, C, D och V.
+Först de poster som bär kriterier i piloten (klara), sedan A- och B-poster (klara), därefter C, D och V.
 
 ## Listan
 

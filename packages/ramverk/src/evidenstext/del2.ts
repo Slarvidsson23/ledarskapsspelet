@@ -86,13 +86,13 @@ export const del2: Record<string, EvidensText> = {
   "27": {
     kort: "När alla tvivlar men tror att de andra är övertygade, upprätthåller gruppen en norm som få står bakom.",
     beskrivning:
-      "Prentice och Miller visade att studenter trodde att andra var mer bekväma med alkoholvanor än de själva var. Den här missuppfattningen styr beteendet: var och en anpassar sig efter en norm som i själva verket är svag. Fenomenet är väl dokumenterat i flera sammanhang.",
+      "Prentice och Miller visade att studenter trodde att andra var mer bekväma med alkoholvanor än de själva var. Missuppfattningen fick följder: männen i studien förflyttade sina attityder mot den norm de felaktigt trodde gällde, och de som kände sig avvikande kände sig också mer utanför. Fenomenet är väl dokumenterat i flera sammanhang.",
     exempel:
       "Ingen tror att listan för avvikelser fungerar, men alla tror att de andra tycker att den gör det. Därför säger ingen något.",
     fraga: "Vilken norm hos er tror du att alla står bakom, men har aldrig hört någon säga det?",
     prova: "Ställ en anonym fråga i gruppen om något alla verkar vara överens om, och jämför svaren.",
     referenser: [
-      "Prentice, D. A. & Miller, D. T. (1993). Pluralistic ignorance and alcohol use on campus. Journal of Personality and Social Psychology, 64(2), 243–256.",
+      "Prentice, D. A. & Miller, D. T. (1993). Pluralistic ignorance and alcohol use on campus: Some consequences of misperceiving the social norm. Journal of Personality and Social Psychology, 64(2), 243–256.",
       "Miller, D. T. & McFarland, C. (1987). Pluralistic ignorance: When similarity is interpreted as dissimilarity. Journal of Personality and Social Psychology, 53(2), 298–305.",
     ],
   },
@@ -221,7 +221,7 @@ export const del2: Record<string, EvidensText> = {
       "När något gått fel: lista tre förklaringar i situationen innan du väljer en som handlar om en person.",
     referenser: [
       "Kelley, H. H. (1973). The processes of causal attribution. American Psychologist, 28(2), 107–128.",
-      "Ross, L. (1977). The intuitive psychologist and his shortcomings. Advances in Experimental Social Psychology, 10, 173–220.",
+      "Ross, L. (1977). The intuitive psychologist and his shortcomings: Distortions in the attribution process. Advances in Experimental Social Psychology, 10, 173–220.",
     ],
   },
   "38": {
