@@ -7,6 +7,7 @@ import {
   preview,
   summarize,
   view,
+  veckansFall,
   type EventInput,
   type Game,
 } from "@ledarskapsspelet/engine";
@@ -16,6 +17,7 @@ import { Besked } from "./Panels.tsx";
 import { KortLista } from "./Kort.tsx";
 import { Term } from "./Term.tsx";
 import { senasteLedarsyfte } from "./Ledarsyfte.tsx";
+import { isoVecka } from "../lib/vecka.ts";
 
 interface Props {
   game: Game;
@@ -113,7 +115,9 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
   };
 
   // Säkerhet före valet frågas i proven, där valen är avgörande. Den används bara för kalibreringen i statistiken.
-  const fragaSakerhet = v.mode === "prov" && !v.knot && v.choices.length + v.compose.length > 1;
+  // I utmaningsläget frågas säkerheten före varje val, också i övningarna.
+  const fragaSakerhet =
+    (v.mode === "prov" || v.utmaning) && !v.knot && v.choices.length + v.compose.length > 1;
 
   const huvud = v.choices.filter(
     (c) => !/^(sq|om|utforska|hoppa|ateruppta|fortsatt|valj)-|^pausa$/.test(c.id),
@@ -292,6 +296,24 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
             </label>
           )}
 
+          {v.knot && <VeckansFallRuta game={game} busy={busy} send={send} />}
+          {v.knot && (
+            <div className="utmaningslage">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={v.utmaningValt}
+                  disabled={busy}
+                  onChange={(e) => void send({ kind: "utmaning", pa: e.target.checked })}
+                />{" "}
+                Utmaningsläge för kommande fall
+              </label>
+              <p className="small">
+                Inga ledtrådar, och du anger hur säker du är före varje val. Fall som har en svårare version
+                spelas i den. Det ger inga extra poäng, men en medalj för att du valde det.
+              </p>
+            </div>
+          )}
           {v.knot && huvud.length === 0 && (
             <HoppNotis game={game} busy={busy} send={send} choices={v.choices} />
           )}
@@ -479,7 +501,15 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
             <span className={`badge mode-${v.mode === "prov" && v.attempt > 1 ? "ovning" : v.mode}`}>
               {v.mode === "prov" ? (v.attempt > 1 ? "Omspel · övning" : "Prov") : "Övning"}
             </span>
-            {v.svarighet !== "normal" && course.cases?.[v.caseId]?.anpassad && (
+            {v.utmaning && (
+              <span
+                className="badge svar-utmaning"
+                title="Du valde utmaningsläget: inga ledtrådar, och säkerheten före varje val."
+              >
+                Utmaningsläge
+              </span>
+            )}
+            {!v.utmaning && v.svarighet !== "normal" && course.cases?.[v.caseId]?.anpassad && (
               <span className={`badge svar-${v.svarighet}`} title={v.svarighetText}>
                 <Term>{v.svarighet === "stod" ? "Stöd" : "Utmaning"}</Term>
               </span>
@@ -1063,5 +1093,49 @@ function Vagkarta({
         </button>
       )}
     </section>
+  );
+}
+
+/** Veckans fall: ett fall spelaren spelat för en tid sedan, att gå tillbaka till. Samma förslag hela veckan. */
+function VeckansFallRuta({
+  game,
+  busy,
+  send,
+}: {
+  game: Game;
+  busy: boolean;
+  send: (ev: EventInput) => Promise<void>;
+}) {
+  const f = veckansFall(course, game, isoVecka());
+  if (!f) return null;
+  return (
+    <div className="veckans-fall">
+      <p className="rek-etikett">Veckans fall</p>
+      <p>
+        <strong>{f.title}</strong>. Det var ett tag sedan. Att gå tillbaka till ett fall efter en tid är ett
+        av de säkraste sätten att minnas det man lärt sig.
+      </p>
+      <div className="row">
+        {f.utforska && (
+          <button
+            className="btn ghost small"
+            disabled={busy}
+            onClick={() => void send({ kind: "choose", choice: f.utforska! })}
+          >
+            Prova en annan väg
+          </button>
+        )}
+        {f.om && (
+          <button
+            className="btn link small"
+            disabled={busy}
+            onClick={() => void send({ kind: "choose", choice: f.om! })}
+          >
+            Ta om fallet
+          </button>
+        )}
+      </div>
+      <p className="small">En annan väg räknas inte. Ett omtag ersätter ditt försök.</p>
+    </div>
   );
 }

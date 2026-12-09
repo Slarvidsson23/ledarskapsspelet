@@ -8,7 +8,7 @@ import { CONTENT_VERSION, course } from "@ledarskapsspelet/content";
 import type { GameEvent } from "@ledarskapsspelet/engine";
 import { corsHeaders, json, problem, readJson, subpath, UUID_RE } from "../_shared/http.ts";
 import { dbError, requireUser, serviceClient } from "../_shared/supabase.ts";
-import { kanFlyttas, sanitize, tryStep } from "../_shared/spel.ts";
+import { kanFlyttas, poangForState, sanitize, tryStep } from "../_shared/spel.ts";
 
 const KEY_RE = /^[A-Za-z0-9-]{8,80}$/;
 
@@ -98,6 +98,15 @@ Deno.serve(async (req) => {
         p_choice: res.val.choice,
       });
       if (e2) console.error("spara_val", e2.message);
+    }
+    // Ett fall blev klart: poängen sparas, så att topplistan och gruppmålet följer med utan att spelaren
+    // behöver öppna Ex libris.
+    if (res.klartFall) {
+      const { error: e3 } = await db.rpc("spara_poang", {
+        p_user: user,
+        p_poang: poangForState(course, res.next.state),
+      });
+      if (e3) console.error("spara_poang", e3.message);
     }
     return json({ events: [...events, ev] });
   }

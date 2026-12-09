@@ -3,6 +3,7 @@
 //   POST /admin/oversikt { dagar?, grupp? }               → Oversikt (se _shared/analys.ts)
 //   POST /admin/person   { user_id }                      → PersonDetalj
 //   POST /admin/grupp    { namn }                         → { grupp }
+//   POST /admin/gruppmal { kod, mal }                      → { ok }
 //   POST /admin/notera   { nyckel, status, notering? }    → { ok }
 import { course } from "@ledarskapsspelet/content";
 import { analysera, personDetalj, type Grupp, type Indata } from "../_shared/analys.ts";
@@ -72,6 +73,24 @@ Deno.serve(async (req) => {
     const { data, error } = await db.rpc("admin_skapa_grupp", { p_admin: user, p_namn: body.namn });
     if (error) return dbError(error);
     return json({ grupp: data });
+  }
+
+  if (path === "/gruppmal") {
+    const mal = body.mal;
+    if (
+      typeof body.kod !== "string" ||
+      typeof mal !== "number" ||
+      !Number.isInteger(mal) ||
+      mal < 1 ||
+      mal > 100000
+    )
+      return problem("BAD_REQUEST", "Ange en gruppkod och ett mål mellan 1 och 100 000.");
+    const { error } = await db.rpc("admin_satt_gruppmal", { p_admin: user, p_kod: body.kod, p_mal: mal });
+    if (error) {
+      if ((error.message ?? "").includes("NOT_FOUND")) return problem("NOT_FOUND", "Gruppkoden finns inte.");
+      return dbError(error);
+    }
+    return json({ ok: true });
   }
 
   if (path === "/notera") {

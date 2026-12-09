@@ -283,13 +283,13 @@ function Kurva({ game }: { game: Game }) {
  * Stämmer säkerheten med besluten? Andelen visat per nivå av säkerhet, för de val där spelaren angav den.
  * Påverkar aldrig bedömningen.
  */
-function Kalibrering({ obs }: { obs: Observation[] }) {
+export function Kalibrering({ obs }: { obs: Observation[] }) {
   const med = obs.filter((o) => typeof o.sakerhet === "number");
   if (med.length < 3)
     return (
       <p className="small">
-        I proven kan du ange hur säker du är innan du väljer. Efter några sådana val visar spelet här om din
-        säkerhet stämmer med dina beslut.
+        I proven, och i alla val i utmaningsläget, kan du ange hur säker du är innan du väljer. Efter några
+        sådana val visar spelet här om din säkerhet stämmer med dina beslut.
       </p>
     );
   const band: [string, (n: number) => boolean][] = [
@@ -331,7 +331,7 @@ function Kalibrering({ obs }: { obs: Observation[] }) {
           ? "När du är säker visar du kriteriet i mindre än hälften av fallen. Det kan vara värt att stanna upp och fråga en gång till just när du känner dig säker."
           : undermod
             ? "När du känner dig osäker väljer du ofta bra. Du kan lita lite mer på ditt omdöme."
-            : "Underlaget är litet. Mönstret blir tydligare efter fler prov."}{" "}
+            : "Underlaget är litet. Mönstret blir tydligare efter fler val där du angett säkerheten."}{" "}
         Säkerheten påverkar aldrig bedömningen eller intygen.
       </p>
     </div>

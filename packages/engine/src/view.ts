@@ -1,5 +1,5 @@
 // Vad spelaren ser. Räknas fram ur tillståndet, både i webbläsaren och på servern.
-import { availableChoices, availableCompose, ctx, sceneOf, type Game } from "./state.ts";
+import { availableChoices, availableCompose, ctx, iUtmaning, sceneOf, type Game } from "./state.ts";
 import { SVARIGHET_TEXT } from "./assess.ts";
 import { PLAYER, type Svarighet, type Course, type Mode, type Observation, type Paragraph } from "./types.ts";
 
@@ -28,6 +28,10 @@ export interface SceneView {
     slots: { id: string; label: string; options: { id: string; label: string }[] }[];
   }[];
   hintAvailable: boolean;
+  /** Fallet spelas i utmaningsläget som spelaren valt: inga ledtrådar, säkerheten frågas före varje val. */
+  utmaning: boolean;
+  /** Spelaren har valt utmaningsläget för kommande fall. */
+  utmaningValt: boolean;
   /** Visas först när spelaren bett om den. */
   hint?: string;
   reflect?: string;
@@ -96,7 +100,9 @@ export function view(course: Course, game: Game): SceneView {
         ),
       })),
     })),
-    hintAvailable: scene.mode === "ovning" && Boolean(scene.hint),
+    hintAvailable: scene.mode === "ovning" && Boolean(scene.hint) && !iUtmaning(s, scene.case),
+    utmaning: iUtmaning(s, scene.case),
+    utmaningValt: Boolean(s.utmaning),
     hint: s.supported.includes(scene.id) ? scene.hint : undefined,
     reflect: scene.reflect,
     canUndo: Boolean(
@@ -276,4 +282,34 @@ export function vagkarta(course: Course, game: Game, caseId: string): VagkartaSt
     if (vagar.length > 1) ut.push({ scene: l.scene, title: sc.title, vagar });
   }
   return ut;
+}
+
+export interface VeckansFall {
+  case: string;
+  title: string;
+  /** Valet vid knutpunkten för en annan väg utan risk, och för ett omtag som ersätter försöket. */
+  utforska?: string;
+  om?: string;
+}
+
+/**
+ * Veckans fall: ett fall spelaren spelat för en tid sedan, att gå tillbaka till (spridd övning). Samma förslag
+ * hela veckan. Det senast spelade fallet föreslås inte, så att det blir ett avstånd. Veckan skickas in av
+ * den som anropar, eftersom motorn inte läser klockan. Null utanför knutpunkten eller när inget fall passar.
+ */
+export function veckansFall(course: Course, game: Game, vecka: string): VeckansFall | null {
+  const s = game.state;
+  if (!sceneOf(course, s.scene).knot) return null;
+  const val = new Set(view(course, game).choices.map((c) => c.id));
+  const klara = s.klara ?? [];
+  const nyligen = new Set(klara.slice(-1));
+  const kandidater = klara.filter((c) => !nyligen.has(c) && (val.has(`utforska-${c}`) || val.has(`om-${c}`)));
+  if (kandidater.length === 0) return null;
+  const c = [...kandidater].sort((a, b) => hash(`${vecka}/${a}`) - hash(`${vecka}/${b}`))[0]!;
+  return {
+    case: c,
+    title: course.cases?.[c]?.title ?? c,
+    ...(val.has(`utforska-${c}`) ? { utforska: `utforska-${c}` } : {}),
+    ...(val.has(`om-${c}`) ? { om: `om-${c}` } : {}),
+  };
 }

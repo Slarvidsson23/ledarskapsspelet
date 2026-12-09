@@ -219,6 +219,8 @@ export const poangregler = [
   "Utvecklingen är snittet i de tre senaste försöken minus snittet i de tre första, och räknas från fyra försök.",
   "Poängen räknas av spelservern ur spelarens egen logg. De påverkar inte intyg eller diplom.",
   "Den som är med i en testgrupp kan också se gruppens lista, med samma regler och bara alias.",
+  "Utmaningsläget ger inga extra poäng. Det belönas med en medalj för valet, eftersom valet är det spelaren gör.",
+  "Gruppmålet visar bara gruppens summa av klara fall, och först när minst tre är med i gruppen.",
 ];
 
 // ———————————————————————————————————————————— Kunskapslagret

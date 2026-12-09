@@ -4348,3 +4348,88 @@ button.tg:hover {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+
+/* Gruppmål */
+.gruppmal-matare {
+  position: relative;
+  height: 0.9rem;
+  background: var(--none-soft);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 0.4rem 0;
+}
+.gruppmal-matare .fylld {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.gruppmal-matare .milstolpe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--surface);
+  opacity: 0.8;
+}
+
+/* Utmaningsläget */
+.utmaningslage {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  margin: 0.75rem 0;
+}
+.utmaningslage p {
+  margin: 0.25rem 0 0;
+}
+
+/* Veckans fall */
+.veckans-fall {
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  margin: 0.75rem 0;
+}
+.veckans-fall p {
+  margin: 0.2rem 0;
+}
+
+/* Persongalleriet */
+.galleri {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.5rem;
+}
+.galleri li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.4rem 0.5rem;
+}
+.galleri li button {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+}
+.galleri li button > span {
+  display: flex;
+  flex-direction: column;
+}
+.galleri li.rel-stark {
+  border-color: var(--accent);
+}
+.galleri li.tom {
+  border-style: dashed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.2rem;
+}
+.galleri .tom-ruta {
+  color: var(--muted);
+  font-size: 1.2rem;
+}

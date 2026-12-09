@@ -135,6 +135,11 @@ export interface MedalFacts {
   kedja: number;
   /** Val där spelaren angav hur säker hon var. */
   sakerhet: number;
+  /** Fall spelaren påbörjat i utmaningsläget hon valt själv, och av dem de som spelats klart. */
+  utmaningar: number;
+  utmaningarKlara: number;
+  /** Personer spelaren haft att göra med. */
+  personer: number;
 }
 
 export interface Medal {
@@ -433,6 +438,10 @@ export interface WorldState {
   utforskar?: { case: string; fore: WorldState };
   /** Vardagsexperiment spelaren påbörjat, med det som bockats av. Saknas i omgångar från före fas 4c. */
   experiment?: { id: string; start: number; steg: boolean[]; reflektion?: string; klar?: number }[];
+  /** Spelaren har valt utmaningsläget för kommande fall. */
+  utmaning?: boolean;
+  /** Fall som påbörjades i utmaningsläget som spelaren valt själv. */
+  utmaningsfall?: string[];
   /** Fall som spelats klart, fram till knutpunkten. Saknas i omgångar från före robusthetsfasen. */
   klara?: string[];
   /** Fall som spelaren lämnat för nu, med scenen och klockan att fortsätta på. */
@@ -520,7 +529,9 @@ export type GameEvent =
    * reflektion. Självrapporterat. Bedöms aldrig och påverkar inga intyg.
    */
   | { kind: "experiment"; seq: number; id: string; steg?: boolean[]; reflektion?: string; klar?: boolean }
-  | { kind: "undo"; seq: number };
+  | { kind: "undo"; seq: number }
+  /** Spelaren väljer utmaningsläget för kommande fall, eller lämnar det. */
+  | { kind: "utmaning"; seq: number; pa: boolean };
 
 /** En händelse innan den fått sitt nummer. */
 export type EventInput = GameEvent extends infer E ? (E extends GameEvent ? Omit<E, "seq"> : never) : never;

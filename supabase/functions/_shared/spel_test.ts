@@ -186,6 +186,7 @@ Deno.test("servern räknar poängen ur loggen och avvisar en logg som inte går 
   ok(tom);
   assertEquals(tom.total, tom.val + tom.engagemang);
   assertEquals(tom.utveckling, null);
+  assertEquals(tom.klara, 0);
   assertEquals(poangForLogg(course, [{ kind: "choose", seq: 7, choice: "finns-inte" } as GameEvent]), null);
 });
 
@@ -205,4 +206,13 @@ Deno.test("ett val i första försöket räknas in i fördelningen, men inte ett
     valForStatistik(course, omtag, { kind: "choose", seq: 0, choice: forsta.id } as GameEvent),
     null,
   );
+});
+
+Deno.test("utmaningsläget tas emot som ja eller nej, inget annat", () => {
+  assertEquals(sanitize({ kind: "utmaning", seq: 3, pa: true, extra: 1 }), {
+    kind: "utmaning",
+    seq: 3,
+    pa: true,
+  });
+  assertEquals(sanitize({ kind: "utmaning", seq: 3, pa: "ja" }), null);
 });

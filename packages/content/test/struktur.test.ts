@@ -121,6 +121,9 @@ describe("sidouppdrag", () => {
       delade: 2,
       kedja: 4,
       sakerhet: 20,
+      utmaningar: 5,
+      utmaningarKlara: 5,
+      personer: 40,
     };
     for (const m of course.medals ?? []) expect(m.earned(full), m.id).toBe(true);
     const ids = (course.medals ?? []).map((m) => m.id);

@@ -3,7 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { replay } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
-import { PoangKort } from "./Poang.tsx";
+import { GruppMal, PoangKort } from "./Poang.tsx";
 import { lokaltKonto, type Konto, type KontoLage, type Profil } from "../lib/konto.ts";
 
 afterEach(cleanup);
@@ -63,5 +63,17 @@ describe("poängen", () => {
     await user.click(screen.getByRole("button", { name: "Pilot höst" }));
     expect(anropa).toHaveBeenCalledWith("konto/topplista", { grupp: true });
     expect(await screen.findByText("Ingen i Pilot höst har valt att synas på listan än.")).toBeTruthy();
+  });
+
+  it("gruppmålet visar summan från tre spelare och annars bara antalet", async () => {
+    const med = (gruppmal: unknown) =>
+      ({ ...lokaltKonto, kind: "moln", anropa: vi.fn(async () => ({ gruppmal })) }) as unknown as Konto;
+    render(<GruppMal konto={med({ grupp: "Pilot höst", mal: 40, spelare: 4, klara: 10 })} />);
+    expect(await screen.findByText("10 av 40")).toBeTruthy();
+    expect(screen.getByRole("meter")).toBeTruthy();
+    cleanup();
+    render(<GruppMal konto={med({ grupp: "Pilot höst", mal: 40, spelare: 2, klara: null })} />);
+    expect(await screen.findByText(/minst tre är med i gruppen\. Nu är ni 2/)).toBeTruthy();
+    expect(screen.queryByRole("meter")).toBeNull();
   });
 });

@@ -70,6 +70,7 @@ export function PoangKort({
           ))}
         </ul>
       </details>
+      {lage.kind === "moln" && lage.profil?.grupp && <GruppMal konto={konto} />}
       {lage.kind === "moln" ? (
         <ToppListan konto={konto} profil={lage.profil} sattProfil={sattProfil} />
       ) : (
@@ -206,6 +207,70 @@ function ToppListan({
               : "Ingen har valt att synas på listan än."}
           </p>
         )
+      )}
+    </div>
+  );
+}
+
+export interface Gruppmal {
+  grupp: string;
+  mal: number;
+  spelare: number;
+  /** Null när gruppen har färre än tre spelare. */
+  klara: number | null;
+}
+
+/** Gruppens gemensamma mål: summan av alla klara fall, aldrig vem som spelat vad. */
+export function GruppMal({ konto }: { konto: Konto }) {
+  const [g, setG] = useState<Gruppmal | null>(null);
+  useEffect(() => {
+    let aktiv = true;
+    konto
+      .anropa<{ gruppmal: Gruppmal | null }>("konto/gruppmal", {})
+      .then((r) => aktiv && setG(r.gruppmal))
+      .catch(() => aktiv && setG(null));
+    return () => {
+      aktiv = false;
+    };
+  }, [konto]);
+  if (!g) return null;
+  const andel = g.klara === null ? 0 : Math.min(1, g.klara / g.mal);
+  return (
+    <div className="gruppmal">
+      <h3>Gruppens mål</h3>
+      <p className="small">
+        {g.grupp} spelar tillsammans mot {g.mal} klara fall. Mätaren visar bara gruppens summa, aldrig vem som
+        spelat vad.
+      </p>
+      {g.klara === null ? (
+        <p className="small">Mätaren visas när minst tre är med i gruppen. Nu är ni {g.spelare}.</p>
+      ) : (
+        <>
+          <div
+            className="gruppmal-matare"
+            role="meter"
+            aria-label="Gruppens klara fall"
+            aria-valuemin={0}
+            aria-valuemax={g.mal}
+            aria-valuenow={Math.min(g.klara, g.mal)}
+          >
+            <span className="fylld" style={{ width: `${andel * 100}%` }} />
+            {[0.25, 0.5, 0.75].map((m) => (
+              <span
+                key={m}
+                className={andel >= m ? "milstolpe nadd" : "milstolpe"}
+                style={{ left: `${m * 100}%` }}
+              />
+            ))}
+          </div>
+          <p>
+            <strong>
+              {g.klara} av {g.mal}
+            </strong>{" "}
+            fall · {g.spelare} spelare
+            {g.klara >= g.mal && " · Målet är nått. Bra jobbat, allihop."}
+          </p>
+        </>
       )}
     </div>
   );

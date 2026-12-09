@@ -11,9 +11,11 @@ import {
   step,
   summarize,
   view,
+  veckansFall,
   diplomas,
   utveckling,
   medalFacts,
+  mottaPersoner,
   minne,
   paverkan,
   poang,
@@ -875,5 +877,86 @@ describe("poäng", () => {
     const a = replay(meta, godkandVag).state;
     const b = { ...a, trust: { lin: -5 }, flags: { ...a.flags, nagot: true } };
     expect(poang(meta, b)).toEqual(poang(meta, a));
+  });
+});
+
+describe("välj utmaningen", () => {
+  const medLedtrad: Course = {
+    ...meta,
+    scenes: { ...meta.scenes, sq: { ...meta.scenes.sq!, hint: "Tänk på Lin." } },
+  };
+  // Relationen till Lin blir ansträngd, så sidouppdraget (en övning) erbjuds vid knutpunkten.
+  const tillKnut = [choose(0, "lova"), choose(1, "ignorera")];
+  const tillSq = view(medLedtrad, replay(medLedtrad, tillKnut)).choices.find((c) => c.id === "sq-lin");
+
+  it("ett fall som påbörjas i utmaningsläget saknar ledtrådar och ger en medalj för valet, inte poäng", () => {
+    expect(tillSq).toBeDefined();
+    const vanlig = replay(medLedtrad, [...tillKnut, choose(2, tillSq!.id)]);
+    expect(view(medLedtrad, vanlig).hintAvailable).toBe(true);
+    const utm = replay(medLedtrad, [
+      ...tillKnut,
+      { kind: "utmaning", seq: 2, pa: true },
+      choose(3, tillSq!.id),
+    ]);
+    const v = view(medLedtrad, utm);
+    expect(v.svarighet).toBe("utmaning");
+    expect(v.utmaning).toBe(true);
+    expect(v.hintAvailable).toBe(false);
+    expect(() => step(medLedtrad, utm, { kind: "hint", seq: 4 })).toThrow(/utmaningsläget/);
+    expect(medalFacts(medLedtrad, utm.state).utmaningar).toBe(1);
+    // Utmaningen ger inga extra poäng: samma val ger samma poäng.
+    const a = efterVal(vanlig, "be");
+    const b = efterVal(utm, "be");
+    expect(poang(medLedtrad, b.state).val).toBe(poang(medLedtrad, a.state).val);
+  });
+
+  it("att lämna utmaningsläget gäller kommande fall", () => {
+    const g = replay(medLedtrad, [
+      ...tillKnut,
+      { kind: "utmaning", seq: 2, pa: true },
+      { kind: "utmaning", seq: 3, pa: false },
+      choose(4, tillSq!.id),
+    ]);
+    expect(view(medLedtrad, g).utmaning).toBe(false);
+    expect(view(medLedtrad, g).utmaningValt).toBe(false);
+  });
+
+  function efterVal(g: ReturnType<typeof replay>, id: string) {
+    return step(medLedtrad, g, choose(g.state.seq, id));
+  }
+});
+
+describe("veckans fall", () => {
+  it("föreslår ett fall som spelats för en tid sedan, samma hela veckan, och aldrig utanför knutpunkten", () => {
+    const g = replay(meta, godkandVag);
+    expect(g.state.scene).toBe("knut");
+    // S1, O1 och P1 är klara. Startfallet går inte att ta om, och P1 spelades senast: kvar är O1.
+    const v = veckansFall(meta, g, "2026-v50");
+    expect(v).toEqual({ case: "O1", title: "Övning", utforska: "utforska-O1", om: "om-O1" });
+    expect(veckansFall(meta, g, "2026-v51")).toEqual(v);
+    expect(veckansFall(meta, replay(meta, []), "2026-v50")).toBeNull();
+  });
+
+  it("väljer bland flera fall utifrån veckan, så att förslaget skiftar", () => {
+    const g = replay(meta, godkandVag);
+    const s = { ...g.state, klara: ["S1", "O1", "P1", "X", "Y"] };
+    const veckor = Array.from(
+      { length: 20 },
+      (_, i) => veckansFall(meta, { ...g, state: s }, `2026-v${i}`)?.case,
+    );
+    // O1 och P1 går att ta om, och Y spelades senast: förslaget växlar mellan O1 och P1.
+    for (const c of veckor) expect(["O1", "P1"]).toContain(c);
+    expect(new Set(veckor).size).toBe(2);
+  });
+});
+
+describe("persongalleriet", () => {
+  it("räknar dem spelaren haft att göra med, en gång var, och aldrig spelaren själv", () => {
+    const g = replay(meta, [choose(0, "lova"), choose(1, "ignorera")]);
+    const m = mottaPersoner(meta, g.state);
+    expect(m).toContain("lin");
+    expect(m).not.toContain("du");
+    expect(new Set(m).size).toBe(m.length);
+    expect(mottaPersoner(meta, replay(meta, []).state)).toEqual([]);
   });
 });

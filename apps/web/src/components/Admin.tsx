@@ -1172,6 +1172,7 @@ function GruppVy({ data, hamta, efter }: { data: Data; hamta: Hamta; efter: () =
           en grupp åt gången.
         </p>
       </form>
+      <GruppMalForm hamta={hamta} />
     </>
   );
 }
@@ -1293,5 +1294,47 @@ function ReglerVy({ data }: { data: Data }) {
         </table>
       </div>
     </>
+  );
+}
+
+function GruppMalForm({ hamta }: { hamta: Hamta }) {
+  const [kod, setKod] = useState("");
+  const [mal, setMal] = useState(100);
+  const [besked, setBesked] = useState<{ text: string; fel: boolean } | null>(null);
+  return (
+    <form
+      className="g-kort"
+      onSubmit={(e) => {
+        e.preventDefault();
+        hamta("admin/gruppmal", { kod, mal })
+          .then(() => setBesked({ text: `Målet för ${kod.toUpperCase()} är ${mal} fall.`, fel: false }))
+          .catch((err: unknown) =>
+            setBesked({ text: err instanceof Error ? err.message : String(err), fel: true }),
+          );
+      }}
+    >
+      <h2>Gruppmål</h2>
+      <p className="small">
+        Hur många klara fall gruppen ska nå tillsammans. Spelarna ser bara gruppens summa, och först när minst
+        tre är med. Förvalt är 100.
+      </p>
+      <label className="falt">
+        <span>Gruppkod</span>
+        <input value={kod} maxLength={12} onChange={(e) => setKod(e.target.value.toUpperCase())} required />
+      </label>
+      <label className="falt">
+        <span>Mål (antal klara fall)</span>
+        <input
+          type="number"
+          min={1}
+          max={100000}
+          value={mal}
+          onChange={(e) => setMal(Number(e.target.value))}
+          required
+        />
+      </label>
+      <button className="btn ghost small">Sätt målet</button>
+      {besked && <p role={besked.fel ? "alert" : "status"}>{besked.text}</p>}
+    </form>
   );
 }

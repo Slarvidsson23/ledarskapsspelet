@@ -17,6 +17,7 @@ import {
 import { useState } from "react";
 import { KortLista } from "./Kort.tsx";
 import { SaValdeAndra, useFordelning } from "./Andra.tsx";
+import { Kalibrering } from "./Statistik.tsx";
 import type { Konto } from "../lib/konto.ts";
 import { Term } from "./Term.tsx";
 import { course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
@@ -159,6 +160,13 @@ export function Retro({
           )}
         </div>
       )}
+      {(() => {
+        // Kalibreringen syns här när spelaren angett säkerheten före minst tre val i de gällande försöken.
+        const obs = game.state.observations.filter(
+          (o) => o.attempt === (game.state.attempts[o.case] ?? 1) && typeof o.sakerhet === "number",
+        );
+        return obs.length >= 3 ? <Kalibrering obs={obs} /> : null;
+      })()}
       {cases.length === 0 && <p>Inget har hänt än.</p>}
       {cases.map((c) => (
         <div key={c} className="retro-case">

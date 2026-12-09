@@ -1,5 +1,12 @@
 import { useState } from "react";
-import { paverkan, personHistorik, relations, summarize, type Game } from "@ledarskapsspelet/engine";
+import {
+  mottaPersoner,
+  paverkan,
+  personHistorik,
+  relations,
+  summarize,
+  type Game,
+} from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
 import { diplomniva, kategorier, nivaer, post } from "@ledarskapsspelet/ramverk";
 import { Statistik } from "./Statistik.tsx";
@@ -32,6 +39,7 @@ export function UtvecklingVy({ game, goto }: { game: Game; goto: (hash: string) 
       <Statistik game={game} goto={goto} />
       <Relationskurva game={game} />
       <Personer game={game} goto={goto} />
+      <Persongalleri game={game} goto={goto} />
     </section>
   );
 }
@@ -337,3 +345,46 @@ export function Personer({ game, goto }: { game: Game; goto: (hash: string) => v
     </div>
   );
 }
+
+/** Alla personer i kursen: de spelaren haft att göra med, och tomma platser för dem hon ännu inte mött. */
+export function Persongalleri({ game, goto }: { game: Game; goto: (hash: string) => void }) {
+  const motta = mottaPersoner(course, game.state);
+  const alla = Object.keys(course.characters).filter((id) => id !== "du");
+  const rel = new Map(relations(course, game.state).map((r) => [r.who, r.label]));
+  const kvar = alla.length - motta.length;
+  return (
+    <div className="chart persongalleri">
+      <h3>Persongalleriet</h3>
+      <p className="small">
+        {motta.length} av {alla.length} personer. Här samlas alla du haft att göra med. De tomma platserna är
+        personer du ännu inte mött.
+      </p>
+      <ul className="galleri">
+        {motta.map((id) => {
+          const c = course.characters[id]!;
+          const r = rel.get(id);
+          return (
+            <li key={id} className={r ? `rel-${r}` : undefined}>
+              <button className="btn link" onClick={() => goto(`person-${id}`)}>
+                <Portratt id={id} namn={c.name} storlek={36} />
+                <span>
+                  <strong>{c.name}</strong>
+                  <span className="small">{c.role}</span>
+                  {r && <span className="small">{GALLERI_REL[r]}</span>}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+        {Array.from({ length: Math.min(kvar, 12) }, (_, i) => (
+          <li key={`tom-${i}`} className="tom" aria-hidden="true">
+            <span className="tom-ruta">?</span>
+          </li>
+        ))}
+      </ul>
+      {kvar > 12 && <p className="small">Och {kvar - 12} till att möta.</p>}
+    </div>
+  );
+}
+
+const GALLERI_REL = { anstrangd: "Ansträngd relation", stabil: "Stabil relation", stark: "Stark relation" };

@@ -30,6 +30,8 @@ export function sanitize(raw: unknown): GameEvent | null {
   const e = raw as Record<string, unknown>;
   if (typeof e.seq !== "number" || !Number.isInteger(e.seq) || e.seq < 0 || e.seq > 10_000) return null;
   if (e.kind === "hint" || e.kind === "undo") return { kind: e.kind, seq: e.seq };
+  if (e.kind === "utmaning")
+    return typeof e.pa === "boolean" ? { kind: "utmaning", seq: e.seq, pa: e.pa } : null;
   if (e.kind === "start")
     return e.seq === 0 && typeof e.scene === "string" && ID.test(e.scene)
       ? { kind: "start", seq: 0, scene: e.scene }
@@ -111,6 +113,8 @@ export type StepResult =
       finished: boolean;
       summary: Record<string, unknown> | null;
       item: RatingItem | null;
+      /** Händelsen gjorde ett fall klart. Då sparar servern poängen, som gruppmålet räknar med. */
+      klartFall: boolean;
       /** Valet räknas in i "Så valde andra": första försöket i fallet, inte i ett utforskande omspel. */
       val: { scene: string; choice: string } | null;
     }
@@ -157,6 +161,7 @@ export function tryStep(course: Course, events: GameEvent[], ev: GameEvent): Ste
     summary: finished ? profileSummary(course, next) : null,
     item: ev.kind === "choose" ? ratingItem(course, game, next, ev) : null,
     val: valForStatistik(course, game, ev),
+    klartFall: (next.state.klara ?? []).length > (game.state.klara ?? []).length,
   };
 }
 
@@ -230,14 +235,33 @@ export function ratingItem(
   };
 }
 
+/** Poängen som sparas i profilen: det topplistan och gruppmålet behöver. */
+export interface SparadPoang {
+  val: number;
+  engagemang: number;
+  total: number;
+  utveckling: number | null;
+  fall: number;
+  klara: number;
+}
+
+/** Poängen ur ett tillstånd som servern själv spelat fram. */
+export function poangForState(course: Course, s: Game["state"]): SparadPoang {
+  const p = poang(course, s);
+  return {
+    val: p.val,
+    engagemang: p.engagemang,
+    total: p.total,
+    utveckling: p.utveckling,
+    fall: p.fall,
+    klara: (s.klara ?? []).length,
+  };
+}
+
 /** Poängen ur spelarens egen logg, räknade av servern. Null om loggen inte går att spela om. */
-export function poangForLogg(
-  course: Course,
-  events: GameEvent[],
-): { val: number; engagemang: number; total: number; utveckling: number | null; fall: number } | null {
+export function poangForLogg(course: Course, events: GameEvent[]): SparadPoang | null {
   try {
-    const p = poang(course, replay(course, events).state);
-    return { val: p.val, engagemang: p.engagemang, total: p.total, utveckling: p.utveckling, fall: p.fall };
+    return poangForState(course, replay(course, events).state);
   } catch {
     return null;
   }

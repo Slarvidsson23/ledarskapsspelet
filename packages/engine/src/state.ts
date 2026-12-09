@@ -130,6 +130,8 @@ function restart(course: Course, s: WorldState, caseId: string): void {
   delete s.caseState[caseId];
   // Svårigheten bestäms på nytt när fallet börjar om, utifrån allt spelaren visat sedan dess.
   delete s.caseLevel[caseId];
+  s.utmaningsfall = (s.utmaningsfall ?? []).filter((c) => c !== caseId);
+  if (s.utmaningsfall.length === 0) delete s.utmaningsfall;
   const scenes = new Set(
     Object.values(course.scenes)
       .filter((x) => x.case === caseId)
@@ -289,8 +291,11 @@ function enter(course: Course, s: WorldState, id: string): void {
   const scene = sceneOf(course, id);
   if (scene.knot && s.utforskar) avslutaUtforskning(course, s);
   s.scene = id;
-  if (scene.case !== "knut" && !(scene.case in s.caseLevel))
-    s.caseLevel[scene.case] = svarighetFor(course, s);
+  if (scene.case !== "knut" && !(scene.case in s.caseLevel)) {
+    // Utmaningsläget som spelaren valt går före anpassningen.
+    s.caseLevel[scene.case] = s.utmaning ? "utmaning" : svarighetFor(course, s);
+    if (s.utmaning && !s.utforskar) s.utmaningsfall = [...new Set([...(s.utmaningsfall ?? []), scene.case])];
+  }
   if (scene.setClock !== undefined && (scene.freshCase || scene.setClock > s.clock)) s.clock = scene.setClock;
   if (!s.visited.includes(id)) s.visited.push(id);
   settle(course, s);
@@ -684,9 +689,17 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
 
   if (s.finished) throw new EngineError("FINISHED", "Omgången är avslutad.");
 
+  if (ev.kind === "utmaning") {
+    s.utmaning = ev.pa;
+    s.seq += 1;
+    return { state: s, stack: game.stack };
+  }
+
   if (ev.kind === "hint") {
     if (scene.mode !== "ovning" || !scene.hint)
       throw new EngineError("NO_HINT", "Det finns ingen ledtråd här.");
+    if (iUtmaning(s, scene.case))
+      throw new EngineError("NO_HINT", "Ledtrådar är avstängda i utmaningsläget.");
     if (!s.supported.includes(scene.id)) s.supported.push(scene.id);
     s.seq += 1;
     return { state: s, stack: game.stack };
@@ -722,4 +735,9 @@ export function replay(course: Course, events: GameEvent[]): Game {
   let g = newGame(course);
   for (const ev of events) g = step(course, g, ev);
   return g;
+}
+
+/** Fallet spelas i utmaningsläget som spelaren valt själv: inga ledtrådar, och säkerheten frågas före varje val. */
+export function iUtmaning(s: WorldState, caseId: string): boolean {
+  return (s.utmaningsfall ?? []).includes(caseId) && s.caseLevel[caseId] === "utmaning";
 }

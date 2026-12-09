@@ -2,7 +2,15 @@
 // Medaljer räknas fram ur MedalFacts, som bara innehåller vad spelaren gjorde. Diplom bygger på summarize och
 // kräver dessutom att förmågan visats i flera arenor med intyg.
 import { caseArena, countsForCertificate, summarize } from "./assess.ts";
-import type { Course, Diploma, Medal, MedalFacts, Quest, WorldState } from "./types.ts";
+import {
+  PLAYER,
+  type Course,
+  type Diploma,
+  type Medal,
+  type MedalFacts,
+  type Quest,
+  type WorldState,
+} from "./types.ts";
 
 export interface Relation {
   who: string;
@@ -33,6 +41,23 @@ function playedCases(course: Course, s: WorldState): string[] {
     const c = course.scenes[id]?.case;
     if (c && c !== "knut" && !out.includes(c)) out.push(c);
   }
+  return out;
+}
+
+/**
+ * Personerna spelaren haft att göra med: de vars förtroende ändrats, de som talade när det hände och de som
+ * fått veta något. I den ordning de dök upp. Spelaren själv räknas inte.
+ */
+export function mottaPersoner(course: Course, s: WorldState): string[] {
+  const out: string[] = [];
+  const lagg = (who: string) => {
+    if (who !== PLAYER && course.characters[who] && !out.includes(who)) out.push(who);
+  };
+  const handelser = [
+    ...s.trustLog.filter((t) => !t.ersatt).map((t) => ({ seq: t.seq, vem: [t.who, ...t.present] })),
+    ...s.knownLog.map((k) => ({ seq: k.seq, vem: [k.who] })),
+  ].sort((a, b) => a.seq - b.seq);
+  for (const h of handelser) for (const w of h.vem) lagg(w);
   return out;
 }
 
@@ -74,6 +99,9 @@ export function medalFacts(course: Course, s: WorldState): MedalFacts {
     delade: cases.filter((c) => course.cases?.[c]?.typ === "delat").length,
     kedja: langstaKedja(course, cases),
     sakerhet: s.observations.filter((o) => o.sakerhet !== undefined).length,
+    utmaningar: (s.utmaningsfall ?? []).length,
+    personer: mottaPersoner(course, s).length,
+    utmaningarKlara: (s.utmaningsfall ?? []).filter((c) => (s.klara ?? []).includes(c)).length,
   };
 }
 

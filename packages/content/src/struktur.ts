@@ -245,6 +245,20 @@ export const medals: Medal[] = [
     earned: (m) => m.perspektiv >= 3,
   },
   {
+    id: "tio_personer",
+    kind: "relation",
+    label: "Tio personer",
+    text: "Du har haft att göra med tio personer i spelet.",
+    earned: (m) => m.personer >= 10,
+  },
+  {
+    id: "galleri",
+    kind: "relation",
+    label: "Ett helt galleri",
+    text: "Du har haft att göra med trettio personer i spelet.",
+    earned: (m) => m.personer >= 30,
+  },
+  {
     id: "bada_uppdrag",
     kind: "relation",
     label: "Lagade och byggde",
@@ -286,6 +300,20 @@ export const medals: Medal[] = [
     label: "Kalibrerar",
     text: "Du sa hur säker du var före fem val.",
     earned: (m) => m.sakerhet >= 5,
+  },
+  {
+    id: "valde_utmaningen",
+    kind: "utforskande",
+    label: "Valde utmaningen",
+    text: "Du valde själv utmaningsläget: inga ledtrådar och säkerheten före varje val.",
+    earned: (m) => m.utmaningar >= 1,
+  },
+  {
+    id: "tre_utmaningar",
+    kind: "uthallighet",
+    label: "Tre fall i motvind",
+    text: "Du spelade tre fall till slut i utmaningsläget du valt.",
+    earned: (m) => m.utmaningarKlara >= 3,
   },
   {
     id: "forsta_fallet",

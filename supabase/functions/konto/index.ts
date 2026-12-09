@@ -6,6 +6,7 @@
 //   POST /konto/poang         {}   → { poang }  räknas ur spelarens senaste omgång och sparas
 //   POST /konto/topplista     { grupp? } → { rader: [{ plats, alias, utveckling, total, fall, du }], antal, din_plats }
 //   POST /konto/valfordelning { scener: string[] } → { fordelning: { [scen]: { n, val: { [val]: antal } } } }
+//   POST /konto/gruppmal      {}   → { gruppmal: { grupp, mal, spelare, klara } | null }
 //   POST /konto/spar          { session, rader: [{ kind, target?, scene?, ms?, at? }] } → { sparade }
 import { corsHeaders, json, problem, readJson, subpath } from "../_shared/http.ts";
 import { dbError, requireUser, serviceClient } from "../_shared/supabase.ts";
@@ -115,6 +116,12 @@ Deno.serve(async (req) => {
     const { data, error } = await db.rpc("las_valfordelning", { p_scenes: scener });
     if (error) return dbError(error);
     return json({ fordelning: data ?? {} });
+  }
+
+  if (path === "/gruppmal") {
+    const { data, error } = await db.rpc("las_gruppmal", { p_user: user });
+    if (error) return dbError(error);
+    return json({ gruppmal: data ?? null });
   }
 
   if (path === "/spar") {
