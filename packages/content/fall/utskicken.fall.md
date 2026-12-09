@@ -58,7 +58,7 @@ Ulrikas mejl ligger överst i inkorgen.
 tanke: Onsdag 15.00. Du har två teammöten och en kö som redan är gul.
 
 ### val logg: Gå igenom ärendeloggen för det senaste året: vilka utskick fick rättas, och vem såg felet först?
-detalj: Kostar en och en halv timme i dag. Kön får klara sig utan dig.
+detalj: En och en halv timme i dag, och kön får klara sig utan dig. Ulrika bad om en rutin, inte en utredning.
 tid: 90
 lär: du: m2_tid
 lär: du: m2_monster
@@ -80,7 +80,7 @@ logg: Du frågade Dalia om hon sett fel i utskicken förut.
 nästa: M2.dalia
 
 ### val regel: Skriv rutinen som Ulrika vill: två chefer godkänner varje utskick
-detalj: Kostar en kvart. Ulrika får det hon bad om, i god tid.
+detalj: En kvart. Ulrika får det hon bad om, i god tid, och två par ögon är bättre än ett.
 tid: 15
 lär: du: m2_tid
 sätt: m2_kollat = nej
@@ -144,7 +144,7 @@ logg: Du tog fram förslaget med Dalia, Oskar och Joel och bokade tid med Ulrika
 nästa: M2.form
 
 ### val teamet: Bestäm med Dalia och Oskar hur kundtjänsten läser utskicken från och med torsdag, och berätta för Ulrika efteråt
-detalj: Kostar en kvart. Det är ert arbete och ni kan börja direkt.
+detalj: En kvart. Det är ert arbete och ni kan börja direkt, men Ulrika bad om att få se förslaget först.
 tid: 15
 sätt: m2_med = teamet
 förtroende: dalia +1 | Hon fick vara med och forma något hon gjort i tre år utan att någon frågat.
@@ -153,7 +153,7 @@ logg: Du bestämde med Dalia och Oskar hur ni läser utskicken.
 nästa: M2.form
 
 ### val ulrika: Skicka ditt utkast till Ulrika och be henne besluta i dag
-detalj: Kostar fem minuter. Ulrika har frågat, och kön är röd.
+detalj: Fem minuter. Ulrika har frågat och beslutar, och kön är röd.
 tid: 5
 sätt: m2_med = ulrika
 förtroende: ulrika +1 | Hon fick svar fort, på det hon frågat.

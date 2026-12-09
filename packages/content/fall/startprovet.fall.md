@@ -37,7 +37,7 @@ nästa: D0.invandning
 sätt: diag_omdome = 0
 nästa: D0.invandning
 
-### val inget: Det är nog inget. Alla har dåliga dagar.
+### val inget: Låt det vara, alla har dåliga dagar ibland
 öka: diagnos 0
 sätt: diag_omdome = 0
 nästa: D0.invandning
@@ -52,12 +52,12 @@ En kollega har sett att siffrorna i ett underlag inte stämmer. Er chef beslutar
 sätt: diag_paverkan = 1
 nästa: D0.reparera
 
-### val efter: Ta upp det på mötet efter beslutet
+### val efter: Ta upp det på mötet efter beslutet, när ni vet mer
 öka: diagnos 0
 sätt: diag_paverkan = 0
 nästa: D0.reparera
 
-### val kollegan: Säg åt kollegan att hon själv får ta det med chefen
+### val kollegan: Uppmuntra kollegan att ta det med chefen själv, det är hennes fynd
 öka: diagnos 0
 sätt: diag_paverkan = 0
 nästa: D0.reparera
@@ -72,12 +72,12 @@ Du lovade en kollega att skicka ett underlag i går. Du glömde. Hon frågar om 
 sätt: diag_relationer = 1
 nästa: D0.samverkan
 
-### val stress: Förklara hur mycket du har haft att göra
+### val stress: Förklara vad som hände och hur mycket du har haft att göra
 öka: diagnos 0
 sätt: diag_relationer = 0
 nästa: D0.samverkan
 
-### val skicka: Säg att det kommer snart
+### val skicka: Säg att det kommer snart, utan att lägga tid på ursäkter
 öka: diagnos 0
 sätt: diag_relationer = 0
 nästa: D0.samverkan
@@ -92,12 +92,12 @@ Två team du samarbetar med vill ha samma resurs samma vecka. Ingen av er är ch
 sätt: diag_samverkan = 1
 nästa: D0.slut
 
-### val snabbast: Ge resursen till det team som frågade först
+### val snabbast: Ge resursen till det team som frågade först, så att arbetet kommer igång
 öka: diagnos 0
 sätt: diag_samverkan = 0
 nästa: D0.slut
 
-### val dela: Dela resursen lika, utan att fråga någon
+### val dela: Dela resursen lika mellan teamen, så att ingen blir förfördelad
 öka: diagnos 0
 sätt: diag_samverkan = 0
 nästa: D0.slut

@@ -55,7 +55,7 @@ logg: Du kom före Anna och tittade i pärmen med pappa.
 nästa: H3.kok
 
 ### val anna: Ring Anna och fråga vad hemtjänsten har sagt
-detalj: Tio minuter. Anna vet mest, och hon är redan trött.
+detalj: Tio minuter. Anna vet mest, men hon är redan trött, och det blir ännu ett samtal om pappa för henne.
 tid: 10
 lär: du: h3_anna_hort
 förtroende: anna +1 | Hon fick berätta det hon burit på, och någon tog det på allvar.
@@ -64,7 +64,7 @@ logg: Du ringde Anna och frågade vad hemtjänsten sagt.
 nästa: H3.sondag
 
 ### val lena: Skriv till Lena på kommunen och be om tätare besök och en spisvakt som inte går att stänga av
-detalj: Fem minuter. Det känns tryggare direkt.
+detalj: Fem minuter, och kommunen kan göra något redan i veckan. Det känns tryggare direkt.
 tid: 5
 lär: du: h3_anna_hort
 sätt: h3_lena
@@ -84,7 +84,7 @@ Anna har tagit med kanelbullar från Konsum. Pappa har ställt fram de finaste k
 tanke: Hemtjänstens pärm ligger på hallbyrån, under telefonkatalogen.
 
 ### val parm: Be pappa att ni tittar i pärmen tillsammans
-detalj: Det tar tio minuter av kaffet. Anna ser trött ut.
+detalj: Tio minuter av kaffet, och pappa kan uppfatta det som att ni kontrollerar honom. Anna ser trött ut.
 tid: 10
 lär: du: h3_parm
 lär: du: h3_pappa_sager
@@ -128,7 +128,7 @@ logg: Du sa till pappa att han måste släppa in dem.
 nästa: H3.forslag
 
 ### val koppla: Koppla in spisvakten igen och sätt en lapp på den: ”RÖR EJ”
-detalj: Fem minuter. Spisvakten fungerar igen innan ni åker hem.
+detalj: Fem minuter, och spisvakten fungerar igen innan ni åker hem. Säkerheten först.
 tid: 5
 bedöm: F4.H2 delvis: Spisvakten fungerar igen i kväll. Men du vet inte varför den drogs ur, och om orsaken finns kvar drar han ur den igen.
 logg: Du kopplade in spisvakten och satte en lapp på den.
@@ -183,7 +183,7 @@ logg: Du bad Anna hålla koll.
 nästa: H3.juni
 
 ### val sluta: Säg upp kvällsbesöken, eftersom han ändå inte vill ha dem
-detalj: Pappa får som han säger. Ingen behöver tjata.
+detalj: Pappa får som han säger, och ingen behöver tjata på honom om sitt eget hem.
 tid: 2
 sätt: h3_plan = sagt_upp
 bedöm: F4.H3 ej: Besöken slutade användas av skäl som går att åtgärda: tiden, personerna, spisen. Att säga upp dem tar bort det som var pappas egen plan.

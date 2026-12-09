@@ -72,7 +72,8 @@ export const fall_protokollet_variant_md: FallFil = {
           id: "namnge",
           label:
             "”Jag lovade dig besked i fredags om din punkt, och jag hörde inte av mig. Det var fel av mig.”",
-          detail: "Obekvämt. Inga förmildrande omständigheter.",
+          detail:
+            "Obekvämt, och det blir du som sätter ord på det innan hon har sagt något. Det kan låta som en bekännelse hon inte bett om.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v13_lofte" },
@@ -99,7 +100,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "miss",
           label: "”Det blev rörigt med dagordningen i fredags.”",
-          detail: "Ett erkännande utan att älta.",
+          detail: "Ett erkännande utan att älta, så att ni kan gå vidare till det som behöver lösas.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v13_lofte" }],
             observe: [
@@ -117,7 +118,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "forklara",
           label: "”Jag satt i budgetmöten hela fredagen. Det var inte så att jag glömde dig.”",
-          detail: "Skälen är sanna, och hon borde få höra dem.",
+          detail: "Skälen är sanna, och utan dem kan det se ut som att du inte brydde dig.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v13_lofte" },
@@ -144,7 +145,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "gottgor",
           label: "Börja med att erbjuda något som gör det bättre nu",
-          detail: "Konkret, och visar att du menar allvar.",
+          detail: "Konkret, och hon får något i handen direkt i stället för ord.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v13_lofte" }],
             observe: [
@@ -175,7 +176,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad väntan ledde till för henne, och vänta på svaret",
-          detail: "Hon kan bli arg. Det tar den tid det tar.",
+          detail: "Hon kan bli arg, och du har inget svar att ge på det hon säger. Det tar den tid det tar.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -195,7 +196,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "lova",
           label: "Säg att det inte ska hända igen",
-          detail: "Det hon vill höra, och det går fort.",
+          detail: "Tydligt och kort, och hon vet var hon har dig.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -214,7 +215,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår att väntan ställde till det, och fråga om det stämmer",
-          detail: "Visar att du förstår, utan att hon måste förklara.",
+          detail: "Visar att du har tänkt på det, och hon slipper förklara något som är obehagligt att säga.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -254,7 +255,8 @@ export const fall_protokollet_variant_md: FallFil = {
           id: "fast_tid",
           label:
             "Föreslå att du skickar ett besked till Siri varje onsdag före ett möte, även när dagordningen inte är klar",
-          detail: "Förutsägbart, även dagar när inget är klart.",
+          detail:
+            "Förutsägbart, även dagar när inget är klart. Det är ett nytt löfte, och det första höll du inte.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -266,7 +268,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "direkt",
           label: "Föreslå att Siri får fråga sekreteraren Lotta direkt, och att du säger till Lotta i dag",
-          detail: "Hon slipper gå via dig. Du släpper kontrollen.",
+          detail: "Hon slipper gå via dig. Du släpper kontrollen över vad hon får veta och när.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -303,7 +305,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "hall_fast_ovetande",
           label: "Skicka Siri ett kort besked nu: ”Dagordningen är inte klar. Din punkt står kvar.”",
-          detail: "Några minuter mitt i allt annat.",
+          detail: "Några minuter mitt i allt annat, och svaret är fortfarande inte klart.",
           minutes: 3,
           when: (c) => c.flag("v13_forslag") === "fast_tid" && !c.knows("du", "v13_behov"),
           resolve: () => ({
@@ -327,7 +329,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "hall_fast",
           label: "Skicka Siri ett kort besked nu: ”Dagordningen är inte klar. Din punkt står kvar.”",
-          detail: "Några minuter mitt i allt annat.",
+          detail: "Några minuter mitt i allt annat, och svaret är fortfarande inte klart.",
           minutes: 3,
           when: (c) => c.flag("v13_forslag") === "fast_tid" && c.knows("du", "v13_behov"),
           resolve: () => ({
@@ -348,7 +350,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "hall_direkt",
           label: "Svara Lotta nu: ”Ja, svara henne direkt, nu och framöver.”",
-          detail: "Några minuter, och sedan klarar hon sig utan dig.",
+          detail: "Några minuter, mitt i allt annat.",
           minutes: 5,
           when: (c) => c.flag("v13_forslag") === "direkt",
           resolve: () => ({
@@ -377,7 +379,7 @@ export const fall_protokollet_variant_md: FallFil = {
         {
           id: "senare",
           label: "Vänta tills du har ett riktigt svar att ge",
-          detail: "Då har du något riktigt att säga.",
+          detail: "Ett halvt besked kan skapa mer oro än inget. Då har du något riktigt att säga.",
           resolve: () => ({
             effects: [{ t: "trust", who: "siri", d: -1, why: "Det andra löftet hölls inte heller." }],
             observe: [

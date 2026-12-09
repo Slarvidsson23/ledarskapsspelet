@@ -119,7 +119,8 @@ export const fall_varen: FallFil = {
         {
           id: "anna",
           label: "Ring Anna och fråga vad hemtjänsten har sagt",
-          detail: "Tio minuter. Anna vet mest, och hon är redan trött.",
+          detail:
+            "Tio minuter. Anna vet mest, men hon är redan trött, och det blir ännu ett samtal om pappa för henne.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -148,7 +149,7 @@ export const fall_varen: FallFil = {
           id: "lena",
           label:
             "Skriv till Lena på kommunen och be om tätare besök och en spisvakt som inte går att stänga av",
-          detail: "Fem minuter. Det känns tryggare direkt.",
+          detail: "Fem minuter, och kommunen kan göra något redan i veckan. Det känns tryggare direkt.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -195,7 +196,8 @@ export const fall_varen: FallFil = {
         {
           id: "parm",
           label: "Be pappa att ni tittar i pärmen tillsammans",
-          detail: "Det tar tio minuter av kaffet. Anna ser trött ut.",
+          detail:
+            "Tio minuter av kaffet, och pappa kan uppfatta det som att ni kontrollerar honom. Anna ser trött ut.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -299,7 +301,7 @@ export const fall_varen: FallFil = {
         {
           id: "koppla",
           label: "Koppla in spisvakten igen och sätt en lapp på den: ”RÖR EJ”",
-          detail: "Fem minuter. Spisvakten fungerar igen innan ni åker hem.",
+          detail: "Fem minuter, och spisvakten fungerar igen innan ni åker hem. Säkerheten först.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -438,7 +440,7 @@ export const fall_varen: FallFil = {
         {
           id: "sluta",
           label: "Säg upp kvällsbesöken, eftersom han ändå inte vill ha dem",
-          detail: "Pappa får som han säger. Ingen behöver tjata.",
+          detail: "Pappa får som han säger, och ingen behöver tjata på honom om sitt eget hem.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,

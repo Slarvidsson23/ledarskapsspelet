@@ -71,7 +71,8 @@ export const fall_sommaren_igen_variant_md: FallFil = {
           id: "kolla",
           label:
             "Gå igenom sommarens felanmälningar och när de åtgärdades, och fråga två som felanmält hur det gick",
-          detail: "Kostar en timme.",
+          detail:
+            "En timme, och ingen har bett dig om det. Det kan se ut som att du inte litar på det ni byggde.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -91,7 +92,7 @@ export const fall_sommaren_igen_variant_md: FallFil = {
         {
           id: "anta",
           label: "Hålla med Gun om att det verkar ha fungerat, eftersom ingen har klagat",
-          detail: "Kostar ingenting.",
+          detail: "Ingen tid. Det har fungerat hittills, och ni byggde det tillsammans.",
           resolve: () => ({
             observe: [
               {
@@ -108,7 +109,7 @@ export const fall_sommaren_igen_variant_md: FallFil = {
         {
           id: "paminn",
           label: "Skriv i nyhetsbrevet att man ska felanmäla som vanligt",
-          detail: "Kostar fem minuter.",
+          detail: "Fem minuter, och alla ser att det fortfarande gäller.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -144,7 +145,7 @@ export const fall_sommaren_igen_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Ali, som är ny i styrelsen, vad han visste om sommarens felanmälningar",
-          detail: "Kostar en kvart.",
+          detail: "En kvart, och svaret kan vara att det inte fungerar alls. Då har du ett problem till.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -164,7 +165,7 @@ export const fall_sommaren_igen_variant_md: FallFil = {
         {
           id: "skarp",
           label: "Föreslå att styrelsen beslutar att felanmälningar alltid ska åtgärdas inom en vecka",
-          detail: "Kostar tio minuter.",
+          detail: "Tio minuter. Tydligt, och ingen kan missförstå vad som gäller.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -183,7 +184,7 @@ export const fall_sommaren_igen_variant_md: FallFil = {
         {
           id: "kontroll",
           label: "Föreslå att Gun går igenom felanmälningarna varje vecka på sommaren",
-          detail: "Kostar Gun en kväll i veckan under semestern.",
+          detail: "Kostar Gun en kväll i veckan under semestern. Det blir gjort, av någon som har mandatet.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -225,7 +226,7 @@ export const fall_sommaren_igen_variant_md: FallFil = {
           id: "lamna",
           label:
             "Skriv in rutinen i styrelsens årshjul, låt Ali äga den nästa sommar och bestäm en genomgång på styrelsemötet i september",
-          detail: "Kostar två timmar nu.",
+          detail: "Två timmar nu, och den du lämnar över till har inte bett om det.",
           minutes: 120,
           resolve: () => ({
             minutes: 120,
@@ -245,7 +246,8 @@ export const fall_sommaren_igen_variant_md: FallFil = {
         {
           id: "sjalv",
           label: "Lova Gun att du själv tar felanmälningarna varje sommar",
-          detail: "Kostar dig semesterveckorna varje år.",
+          detail:
+            "Kostar dig semesterveckorna varje år. Du vet att det blir gjort, och ingen annan behöver belastas.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -265,7 +267,7 @@ export const fall_sommaren_igen_variant_md: FallFil = {
           id: "stang",
           label:
             "Föreslå att styrelsen lämnar felanmälningar helt till fastighetsskötaren, också på semestern",
-          detail: "Kostar ingenting nu.",
+          detail: "Ingenting nu, och ni har gjort det ni skulle. Allt behöver inte följas upp för alltid.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,

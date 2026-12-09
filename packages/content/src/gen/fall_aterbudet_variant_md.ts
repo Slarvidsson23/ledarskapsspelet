@@ -72,7 +72,8 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "namnge",
           label: "”Jag lovade att ringa dig efter ronden i går, och jag ringde inte. Det var fel av mig.”",
-          detail: "Obekvämt. Inga förmildrande omständigheter.",
+          detail:
+            "Obekvämt, och det blir du som sätter ord på det innan hon har sagt något. Det kan låta som en bekännelse hon inte bett om.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v14_lofte" },
@@ -99,7 +100,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "miss",
           label: "”Det blev en rörig dag i går, tyvärr.”",
-          detail: "Ett erkännande utan att älta.",
+          detail: "Ett erkännande utan att älta, så att ni kan gå vidare till det som behöver lösas.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v14_lofte" }],
             observe: [
@@ -117,7 +118,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "forklara",
           label: "”Ronden drog ut, och vi hade två akuta inläggningar. Det var inte så att vi glömde dig.”",
-          detail: "Skälen är sanna, och hon borde få höra dem.",
+          detail: "Skälen är sanna, och utan dem kan det se ut som att du inte brydde dig.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v14_lofte" },
@@ -144,7 +145,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "gottgor",
           label: "Börja med att erbjuda något som gör det bättre nu",
-          detail: "Konkret, och visar att du menar allvar.",
+          detail: "Konkret, och hon får något i handen direkt i stället för ord.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v14_lofte" }],
             observe: [
@@ -175,7 +176,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad väntan ledde till för henne, och vänta på svaret",
-          detail: "Hon kan bli arg. Det tar den tid det tar.",
+          detail: "Hon kan bli arg, och du har inget svar att ge på det hon säger. Det tar den tid det tar.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -195,7 +196,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "lova",
           label: "Säg att det inte ska hända igen",
-          detail: "Det hon vill höra, och det går fort.",
+          detail: "Tydligt och kort, och hon vet var hon har dig.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -214,7 +215,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår att väntan ställde till det, och fråga om det stämmer",
-          detail: "Visar att du förstår, utan att hon måste förklara.",
+          detail: "Visar att du har tänkt på det, och hon slipper förklara något som är obehagligt att säga.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -254,7 +255,8 @@ export const fall_aterbudet_variant_md: FallFil = {
           id: "fast_tid",
           label:
             "Föreslå att avdelningen ringer Agneta klockan elva varje dag tills mamman är utskriven, även om inget är klart",
-          detail: "Förutsägbart, även dagar när inget är klart.",
+          detail:
+            "Förutsägbart, även dagar när inget är klart. Det är ett nytt löfte, och det första höll du inte.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -267,7 +269,7 @@ export const fall_aterbudet_variant_md: FallFil = {
           id: "direkt",
           label:
             "Föreslå att Agneta får det direkta numret till dagens ansvariga sjuksköterska, och att du skriver det i journalens anhöriganteckning",
-          detail: "Hon slipper gå via dig. Du släpper kontrollen.",
+          detail: "Hon slipper gå via dig. Du släpper kontrollen över vad hon får veta och när.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -304,7 +306,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "hall_fast_ovetande",
           label: "Ring Agneta nu, två minuter: ”Inget är klart än. Utskrivningen är fortfarande i dag.”",
-          detail: "Några minuter mitt i allt annat.",
+          detail: "Några minuter mitt i allt annat, och svaret är fortfarande inte klart.",
           minutes: 3,
           when: (c) => c.flag("v14_forslag") === "fast_tid" && !c.knows("du", "v14_behov"),
           resolve: () => ({
@@ -328,7 +330,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "hall_fast",
           label: "Ring Agneta nu, två minuter: ”Inget är klart än. Utskrivningen är fortfarande i dag.”",
-          detail: "Några minuter mitt i allt annat.",
+          detail: "Några minuter mitt i allt annat, och svaret är fortfarande inte klart.",
           minutes: 3,
           when: (c) => c.flag("v14_forslag") === "fast_tid" && c.knows("du", "v14_behov"),
           resolve: () => ({
@@ -349,7 +351,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "hall_direkt",
           label: "Skriv in numret och Agnetas namn i anhöriganteckningen nu, innan du går på ronden",
-          detail: "Några minuter, och sedan klarar hon sig utan dig.",
+          detail: "Några minuter, mitt i allt annat.",
           minutes: 5,
           when: (c) => c.flag("v14_forslag") === "direkt",
           resolve: () => ({
@@ -378,7 +380,7 @@ export const fall_aterbudet_variant_md: FallFil = {
         {
           id: "senare",
           label: "Vänta tills du har ett riktigt svar att ge",
-          detail: "Då har du något riktigt att säga.",
+          detail: "Ett halvt besked kan skapa mer oro än inget. Då har du något riktigt att säga.",
           resolve: () => ({
             effects: [{ t: "trust", who: "agneta", d: -1, why: "Det andra löftet hölls inte heller." }],
             observe: [

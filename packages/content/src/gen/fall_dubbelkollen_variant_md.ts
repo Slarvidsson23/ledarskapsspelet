@@ -84,7 +84,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
         {
           id: "kolla",
           label: "Jämför signeringarna månad för månad och fråga dag- och kvällspersonal hur de gör",
-          detail: "Tar en timme. Ingen har klagat.",
+          detail: "En timme, och ingen har klagat. Det kan se ut som att du letar efter problem.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -107,7 +107,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
         {
           id: "lugnt",
           label: "Konstatera att det inte har skett några läkemedelsfel sedan i våras",
-          detail: "Inga klagomål. Det finns annat som brinner.",
+          detail: "Inga klagomål, och det finns annat som brinner. Det som fungerar ska man inte röra.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -127,7 +127,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
         {
           id: "paminn",
           label: "Sätt upp en påminnelse vid läkemedelsrummet om att dubbelkontrollen gäller",
-          detail: "Snabbt och synligt för alla.",
+          detail: "Snabbt och synligt för alla, och det visar att ni fortfarande bryr er.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -165,7 +165,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Hamid varför det används mindre nu, och vänta på svaret",
-          detail: "Tar en kvart, och svaret kan vara obekvämt.",
+          detail: "En kvart, och svaret kan handla om dig eller om saker du inte kan ändra.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -185,7 +185,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
         {
           id: "skarp",
           label: "Inför att varje osignerad dos ska rapporteras som avvikelse",
-          detail: "Tydligt. Ingen kan säga att de inte visste.",
+          detail: "Tydligt. Ingen kan säga att de inte visste, och det tar en minut.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -204,7 +204,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
         {
           id: "anta",
           label: "Utgå från att det är stress och be alla prioritera dubbelkollen",
-          detail: "Troligt, och snabbt att åtgärda.",
+          detail: "Troligt, och det går att åtgärda redan i dag.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -247,7 +247,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
           id: "agare",
           label:
             "Låt Hamid äga dubbelkollen på kvällen, med en undersköterska utbildad för kontrollen och en genomgång med Tuva första fredagen varje månad",
-          detail: "Tar en timme att sätta upp. Någon annan får ansvaret.",
+          detail: "En timme att sätta upp, och någon annan får ett ansvar hon inte bett om.",
           minutes: 60,
           when: (c) => c.flag("v22_kvar") === "kvar" && c.knows("du", "v22_orsak"),
           resolve: () => ({
@@ -269,7 +269,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
           id: "agare_ovetande",
           label:
             "Låt Hamid äga dubbelkollen på kvällen, med en undersköterska utbildad för kontrollen och en genomgång med Tuva första fredagen varje månad",
-          detail: "Tar en timme att sätta upp. Någon annan får ansvaret.",
+          detail: "En timme att sätta upp, och någon annan får ett ansvar hon inte bett om.",
           minutes: 60,
           when: (c) => c.flag("v22_kvar") === "kvar" && !c.knows("du", "v22_orsak"),
           resolve: () => ({
@@ -291,7 +291,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
           id: "agare_borta",
           label:
             "Låt Hamid äga dubbelkollen på kvällen, med en undersköterska utbildad för kontrollen och en genomgång med Tuva första fredagen varje månad",
-          detail: "Tar en timme att sätta upp. Någon annan får ansvaret.",
+          detail: "En timme att sätta upp, och någon annan får ett ansvar hon inte bett om.",
           minutes: 60,
           when: (c) => c.flag("v22_kvar") === "borta",
           resolve: () => ({
@@ -313,7 +313,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
           id: "avveckla",
           label:
             "Avveckla dubbelkollen formellt, berätta det för alla och kolla läkemedelsfelen igen om tre månader",
-          detail: "Ärligt om läget. Någon kan tycka att ni ger upp.",
+          detail: "Ärligt om läget, men någon har lagt år på det här, och det kan kännas som att ni ger upp.",
           minutes: 30,
           when: (c) => c.flag("v22_kvar") === "borta" && c.knows("du", "v22_orsak"),
           resolve: () => ({
@@ -335,7 +335,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
           id: "avveckla_ovetande",
           label:
             "Avveckla dubbelkollen formellt, berätta det för alla och kolla läkemedelsfelen igen om tre månader",
-          detail: "Ärligt om läget. Någon kan tycka att ni ger upp.",
+          detail: "Ärligt om läget, men någon har lagt år på det här, och det kan kännas som att ni ger upp.",
           minutes: 30,
           when: (c) => c.flag("v22_kvar") === "borta" && !c.knows("du", "v22_orsak"),
           resolve: () => ({
@@ -357,7 +357,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
           id: "avveckla_kvar",
           label:
             "Avveckla dubbelkollen formellt, berätta det för alla och kolla läkemedelsfelen igen om tre månader",
-          detail: "Ärligt om läget. Någon kan tycka att ni ger upp.",
+          detail: "Ärligt om läget, men någon har lagt år på det här, och det kan kännas som att ni ger upp.",
           minutes: 30,
           when: (c) => c.flag("v22_kvar") === "kvar",
           resolve: () => ({
@@ -378,7 +378,7 @@ export const fall_dubbelkollen_variant_md: FallFil = {
         {
           id: "sjalv",
           label: "Ta själv ansvar för att dubbelkollen följs, och kontrollera listan varje morgon",
-          detail: "Du vet att det blir gjort. Det blir ditt, varje vecka.",
+          detail: "Du vet att det blir gjort, och ingen annan behöver belastas. Det blir ditt, varje vecka.",
           minutes: 20,
           resolve: () => ({
             minutes: 20,

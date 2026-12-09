@@ -83,7 +83,7 @@ export const fall_felanmalan_variant_md: FallFil = {
         {
           id: "monster",
           label: "Gå igenom årets felanmälningar och när de åtgärdades",
-          detail: "Kostar en kväll.",
+          detail: "Kostar en kväll. Den tiden tas från något annat, och ingen har bett dig om det.",
           minutes: 120,
           resolve: () => ({
             minutes: 120,
@@ -103,7 +103,7 @@ export const fall_felanmalan_variant_md: FallFil = {
         {
           id: "senaste",
           label: "Fråga fastighetsskötaren vad som hände med porten",
-          detail: "Kostar tio minuter.",
+          detail: "Tio minuter. Den som var där vet bäst, och det är bättre att fråga medan hon minns.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -122,7 +122,7 @@ export const fall_felanmalan_variant_md: FallFil = {
         {
           id: "lapp",
           label: "Skriv i nyhetsbrevet: ”Glöm inte att felanmäla!”",
-          detail: "Kostar fem minuter.",
+          detail: "Fem minuter, och alla ser redan i dag att det tas på allvar.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -165,7 +165,8 @@ export const fall_felanmalan_variant_md: FallFil = {
           id: "med",
           label:
             "Fråga Tove och två andra som felanmält vad de behöver, i trappuppgången en kväll, och visa Gun förslaget innan mötet. Förslaget: en styrelseledamot har felanmälningarna under semesterveckorna, och styrelsen går igenom listan i september.",
-          detail: "Kostar två kvällar, och någon i styrelsen måste ta semesterveckorna.",
+          detail:
+            "Kostar två kvällar, och någon i styrelsen måste ta semesterveckorna. Förslaget blir klart senare än det annars hade blivit.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -194,7 +195,7 @@ export const fall_felanmalan_variant_md: FallFil = {
         {
           id: "forum",
           label: "Lägg fram ett förslag på styrelsemötet och låt alla tycka till där",
-          detail: "Kostar ingenting extra.",
+          detail: "Inget extra arbete, och alla får chansen att påverka i samma rum.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -219,7 +220,7 @@ export const fall_felanmalan_variant_md: FallFil = {
         {
           id: "tung",
           label: "Skriv en felanmälningspolicy på tre sidor och be Gun ta upp den för beslut",
-          detail: "Kostar en helg av din tid.",
+          detail: "Kostar en helg av din tid. Den täcker allt som kan gå fel och klarar en granskning.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,

@@ -70,7 +70,8 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "namnge",
           label: "”I går presenterade jag din plan som tränarnas och nämnde inte dig. Det var fel av mig.”",
-          detail: "Kort och obekvämt. Du står för det inför henne.",
+          detail:
+            "Kort och obekvämt, och hon har inte sagt vad hon vill prata om. Det kanske inte ens är det.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v6_handelse" },
@@ -97,7 +98,8 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "miss",
           label: "”Det blev lite rörigt i går.”",
-          detail: "Mjukare. Ni kan gå vidare utan att älta.",
+          detail:
+            "Mjukare. Det erkänner att något hände, och ni kan gå vidare utan att det blir ett stort samtal.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v6_handelse" }],
             observe: [
@@ -115,7 +117,7 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "vet",
           label: "”Föräldrarna vet ju att du är med och planerar.”",
-          detail: "Stämmer troligen, och lugnar stämningen.",
+          detail: "Stämmer troligen, och det ger henne erkännande direkt.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v6_handelse" },
@@ -142,7 +144,7 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "berom",
           label: "Börja med att säga hur bra hennes arbete är, och att fler borde få se det",
-          detail: "Sant, och det värmer. Det är lättare att börja där.",
+          detail: "Sant, och hon har inte fått höra det. Det är lättare för er båda att börja där.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v6_handelse" }],
             observe: [
@@ -173,7 +175,8 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad det betydde för henne, och vänta på svaret",
-          detail: "Kan ta tid, och du vet inte vad som kommer.",
+          detail:
+            "Kan ta tid, och du vet inte vad som kommer. Hon kan säga saker om dig som är svåra att höra.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -193,7 +196,7 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "tack",
           label: "Tacka henne för arbetet",
-          detail: "Hon har gjort ett bra jobb, och det säger du gärna.",
+          detail: "Hon har gjort ett mycket bra jobb, och det har ingen sagt till henne. Du menar det.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -212,7 +215,7 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår om det kändes orättvist, och fråga om det stämmer",
-          detail: "Visar att du har tänkt på det, utan att hon behöver förklara.",
+          detail: "Visar att du har tänkt på det, och hon slipper säga något som är pinsamt att säga högt.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -252,7 +255,8 @@ export const fall_traningsplanen_variant_md: FallFil = {
           id: "ratta",
           label:
             "Föreslå att du skriver i lagchatten att säsongsplanen är Fridas, före söndagens veckoutskick",
-          detail: "Snabbt, och det står kvar i skrift.",
+          detail:
+            "Snabbt, och det står kvar i skrift. Det kan också se ut som en offentlig rättelse av dig själv.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -265,7 +269,8 @@ export const fall_traningsplanen_variant_md: FallFil = {
           id: "presentera",
           label:
             "Föreslå att Frida presenterar vårsäsongen på nästa föräldramöte, och att du sätter upp det på kallelsen",
-          detail: "Synligt för alla, men det dröjer.",
+          detail:
+            "Synligt för alla, men det dröjer, och hon måste stå framför alla. Det vet du inte om hon vill.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -297,7 +302,7 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "hall_ratta",
           label: "Skriv de tre meningarna i veckoutskicket nu",
-          detail: "Tar en kvart nu, när annat också väntar.",
+          detail: "En kvart nu, när annat också väntar.",
           minutes: 15,
           when: (c) => c.flag("v6_forslag") === "ratta" && c.knows("du", "v6_vill"),
           resolve: () => ({
@@ -318,7 +323,7 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "hall_ratta_ovetande",
           label: "Skriv de tre meningarna i veckoutskicket nu",
-          detail: "Tar en kvart nu, när annat också väntar.",
+          detail: "En kvart nu, när annat också väntar.",
           minutes: 15,
           when: (c) => c.flag("v6_forslag") === "ratta" && !c.knows("du", "v6_vill"),
           resolve: () => ({
@@ -342,7 +347,7 @@ export const fall_traningsplanen_variant_md: FallFil = {
         {
           id: "hall_presentera",
           label: "Skriv in Frida som presentatör i kallelsen nu",
-          detail: "Fem minuter. Sedan är det hennes.",
+          detail: "Fem minuter, och sedan är det hennes punkt inför alla. Hon har inte påmint dig.",
           minutes: 5,
           when: (c) => c.flag("v6_forslag") === "presentera",
           resolve: () => ({
@@ -370,8 +375,9 @@ export const fall_traningsplanen_variant_md: FallFil = {
         },
         {
           id: "senare",
-          label: "Det får bli nästa gång. Det har lagt sig nu.",
-          detail: "Stämningen är god igen. Varför riva upp det?",
+          label: "Låt det vila, det har lagt sig nu",
+          detail:
+            "Stämningen är god igen, och hon har inte tagit upp det. Att riva upp det kan göra det större.",
           resolve: () => ({
             effects: [
               { t: "trust", who: "frida", d: -1, why: "Det andra löftet om samma sak hölls inte heller." },

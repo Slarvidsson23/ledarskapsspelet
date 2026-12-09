@@ -48,8 +48,15 @@ export const fall_halvaret: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "l1_dok" }],
       body: (c) => [
         {
+          text: "Våren har kommit utan att någon riktigt märkte det. Någon har ställt en kruka med påskliljor på fönsterbänken vid kopiatorn, och de har redan börjat vissna i kanterna. Det är ett halvår sedan oktoberfelet, och de flesta pratar inte om det längre.",
+        },
+        { text: "Lin stannar vid ditt skrivbord på väg ut till lunch, med jackan över armen." },
+        {
           who: "lin",
-          text: "”Den där listan för avvikelser. Används den fortfarande? Jag har inte hört något klagomål.”",
+          text: "”Den där listan för avvikelser. Används den fortfarande?” Hon säger det lätt, som en fråga bland andra. ”Jag har inte hört något klagomål.”",
+        },
+        {
+          text: "Hon väntar inte på svaret; hon har redan vänt sig mot hissen. Det är en sådan fråga man kan svara på med en tumme upp.",
         },
         ...(c.flag("ps1_beslut") === "rosten"
           ? [
@@ -89,7 +96,8 @@ export const fall_halvaret: FallFil = {
           id: "kolla",
           label:
             "Titta på hur många rader listan fått per månad, och fråga två på kvällsskiftet om de använder den",
-          detail: "Kostar en timme.",
+          detail:
+            "En timme, och Lin bad bara om ett kort svar. Det kan se ut som att du letar efter problem.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -109,7 +117,7 @@ export const fall_halvaret: FallFil = {
         {
           id: "anta",
           label: "Svara Lin att den nog fungerar, eftersom ingen har klagat",
-          detail: "Kostar ingenting.",
+          detail: "Ingen tid. Ingen har klagat på ett halvår, och listan byggdes ordentligt i höstas.",
           resolve: () => ({
             observe: [
               {
@@ -126,7 +134,7 @@ export const fall_halvaret: FallFil = {
         {
           id: "paminn",
           label: "Skicka en påminnelse till alla om att använda listan",
-          detail: "Kostar fem minuter.",
+          detail: "Fem minuter, och alla ser att listan fortfarande gäller.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -163,14 +171,14 @@ export const fall_halvaret: FallFil = {
             ]
           : []),
         {
-          text: "Du är kvar en kväll. Vera, som är ny, sitter två bord bort med introduktionsdokumentet utskrivet och fullt av gula markeringar.",
+          text: "Du är kvar en kväll. Landskapet är nästan tomt, och fläktarna har gått ner på nattläge med ett lågt brummande. Vera, som är ny, sitter två bord bort med introduktionsdokumentet utskrivet och fullt av gula markeringar. Hon har skrivit frågor i marginalen med blyerts och suddat ut några av dem.",
         },
       ],
       choices: [
         {
           id: "fraga",
           label: "Fråga Vera hur hon gör när något ser konstigt ut, och vad hon vet om listan",
-          detail: "Kostar en kvart, och Vera blir förvånad.",
+          detail: "En kvart, och Vera blir förvånad. Hon kan uppfatta det som att du kontrollerar henne.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -190,7 +198,7 @@ export const fall_halvaret: FallFil = {
         {
           id: "skarp",
           label: "Skriv till alla att listan är obligatorisk och att den följs upp",
-          detail: "Kostar tio minuter.",
+          detail: "Tio minuter. Tydligt, och ingen kan säga att de inte visste.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -209,7 +217,8 @@ export const fall_halvaret: FallFil = {
         {
           id: "kontroll",
           label: "Lägg till en kontroll där Lin skriver under listan varje vecka",
-          detail: "Kostar Lin tjugo minuter i veckan.",
+          detail:
+            "Lin tjugo minuter i veckan. Det blir gjort, av den som har mandatet, och det syns att det tas på allvar.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -236,7 +245,9 @@ export const fall_halvaret: FallFil = {
       hint: "Vem finns där listan används, och när tittar ni nästa gång?",
       pausable: true,
       body: (c) => [
-        { text: "Lin har en kvart för listan på fredagens möte." },
+        {
+          text: "Fredag. Lin har en kvart för listan på mötet, mellan budgetuppföljningen och en punkt om parkeringen som alltid tar längre tid än planerat. Hon har ett glas vatten och listan utskriven framför sig, två sidor varav den andra är nästan tom.",
+        },
         ...(c.knows("du", "l1_orsak")
           ? [
               {
@@ -251,7 +262,8 @@ export const fall_halvaret: FallFil = {
           id: "lamna",
           label:
             "Justera listan med kvällsskiftet, gör den till en punkt i introduktionen för nya, och låt Vera äga den med en genomgång med Lin första fredagen varje månad",
-          detail: "Kostar två timmar nu, och Lin måste lita på att Vera håller i den.",
+          detail:
+            "Två timmar nu, och Lin måste lita på att Vera håller i den. Vera har inte bett om ett ansvar till.",
           minutes: 120,
           resolve: () => ({
             minutes: 120,
@@ -280,7 +292,7 @@ export const fall_halvaret: FallFil = {
         {
           id: "sjalv",
           label: "Lova Lin att du själv går igenom listan varje fredag från och med nu",
-          detail: "Kostar dig en halvtimme varje vecka, och du är inte på kvällsskiftet.",
+          detail: "En halvtimme varje vecka, och du vet att det blir gjort. Ingen annan behöver belastas.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -299,7 +311,8 @@ export const fall_halvaret: FallFil = {
         {
           id: "stang",
           label: "Föreslå att listan läggs ned, eftersom ingen använder den",
-          detail: "Kostar ingenting nu.",
+          detail:
+            "Ingenting nu, och en lista som ingen använder är bara ett dåligt samvete. Ärligt om läget.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,

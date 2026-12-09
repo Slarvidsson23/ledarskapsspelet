@@ -63,7 +63,7 @@ tanke: {{tanke_lage}}
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val fraga: Fråga {{k_fornamn}} hur hon vill att det förs fram
-detalj: Två minuter av tiden ni har.
+detalj: Två minuter av tiden ni har, och hon har redan sagt det hon kom för att säga.
 om: inte {{id_lc}}_fragad
 tid: 2
 sätt: {{id_lc}}_fragad
@@ -72,7 +72,7 @@ logg: Du frågade {{k_fornamn}} hur hon vill att det förs fram.
 nästa: {{id}}.start
 
 ### val tillsammans: {{val_tillsammans}}
-detalj: Tar en kvart, och hon får stå där när det sägs.
+detalj: En kvart, och hon står där när det sägs. Hon kan bli den som syns, vare sig hon vill eller inte.
 om: {{id_lc}}_fragad
 tid: 15
 lär: du: {{id_lc}}_risken
@@ -86,7 +86,7 @@ logg: Du och {{k_fornamn}} gick till {{b_fornamn}} tillsammans.
 nästa: {{id}}.slut
 
 ### val tillsammans_ofragad: {{val_tillsammans}}
-detalj: Tar en kvart, och hon får stå där när det sägs.
+detalj: En kvart, och hon står där när det sägs. Hon kan bli den som syns, vare sig hon vill eller inte.
 om: inte {{id_lc}}_fragad
 tid: 15
 lär: du: {{id_lc}}_risken
@@ -99,7 +99,7 @@ logg: Du och {{k_fornamn}} gick till {{b_fornamn}} tillsammans.
 nästa: {{id}}.slut
 
 ### val utan: {{val_utan}}
-detalj: Snabbare. Du tar samtalet själv.
+detalj: Snabbare. Du tar samtalet själv, och hon slipper stå i det.
 om: {{id_lc}}_fragad
 tid: 10
 lär: du: {{id_lc}}_risken
@@ -113,7 +113,7 @@ logg: Du gick ensam till {{b_fornamn}} och sa att det kommit fram i {{grupp}}.
 nästa: {{id}}.slut
 
 ### val utan_ofragad: {{val_utan}}
-detalj: Snabbare. Du tar samtalet själv.
+detalj: Snabbare. Du tar samtalet själv, och hon slipper stå i det.
 om: inte {{id_lc}}_fragad
 tid: 10
 lär: du: {{id_lc}}_risken
@@ -126,7 +126,7 @@ logg: Du gick ensam till {{b_fornamn}} och sa att det kommit fram i {{grupp}}.
 nästa: {{id}}.slut
 
 ### val skarpt: {{val_skarpt}}
-detalj: Kort och tydligt. Ingen kan missförstå.
+detalj: Kort och tydligt. Ingen kan missförstå, och det sparar tid för alla.
 tid: 5
 lär: du: {{id_lc}}_risken
 sätt: {{id_lc}}_vag = skarpt
@@ -137,7 +137,7 @@ logg: Du sa till {{b_fornamn}} att {{beslutet}} måste stoppas.
 nästa: {{id}}.slut
 
 ### val agare: {{val_agare}}
-detalj: Den som ändrade det kan ändra tillbaka. Ett meddelande tar en minut.
+detalj: Den som ändrade det kan ändra tillbaka, och det är henne det angår först. Ett meddelande tar en minut.
 tid: 3
 sätt: {{id_lc}}_vag = agare
 bedöm: F1.K1 delvis: {{a_fornamn}} planerade det men kan inte pausa {{beslutet}}, och {{a_pron}} är svår att nå.
@@ -147,7 +147,7 @@ logg: Du skrev till {{a_fornamn}}.
 nästa: {{id}}.slut
 
 ### val vanta: {{val_vanta}}
-detalj: Alla är på plats då, och du hinner förbereda dig.
+detalj: Alla är på plats då, du hinner förbereda dig, och ingen behöver gå bakom någon.
 sätt: {{id_lc}}_vag = vanta
 bedöm: F1.K1 delvis: Där kan risken diskuteras, men inte pausas i tid.
 bedöm: F1.K2 ej: Tidsgränsen är {{tidsgrans}}. Då gäller det redan.

@@ -83,7 +83,7 @@ export const fall_skyddsronden_variant_md: FallFil = {
         {
           id: "monster",
           label: "Gå igenom tillbudsrapporterna för den senaste månaden",
-          detail: "Kostar en förmiddag.",
+          detail: "Kostar en förmiddag. Den tiden tas från något annat, och ingen har bett dig om det.",
           minutes: 120,
           resolve: () => ({
             minutes: 120,
@@ -103,7 +103,7 @@ export const fall_skyddsronden_variant_md: FallFil = {
         {
           id: "senaste",
           label: "Fråga föraren som var inblandad i morse vad som hände",
-          detail: "Kostar tio minuter.",
+          detail: "Tio minuter. Den som var där vet bäst, och det är bättre att fråga medan hon minns.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -122,7 +122,7 @@ export const fall_skyddsronden_variant_md: FallFil = {
         {
           id: "lapp",
           label: "Sätt upp en skylt i gången: ”Se upp för truckar!”",
-          detail: "Kostar fem minuter.",
+          detail: "Fem minuter, och alla ser redan i dag att det tas på allvar.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -166,7 +166,7 @@ export const fall_skyddsronden_variant_md: FallFil = {
           label:
             "Ta fram förslaget med Dragan och en till från morgonskiftet, klockan sex när de är på plats, och visa Kim innan ronden. Förslaget: inga truckar i gången mellan 05.55 och 06.10, och en uppföljning om en månad.",
           detail:
-            "Kostar en tidig morgon för dig, och Kim behöver godkänna att truckarna står still en kvart.",
+            "Kostar en tidig morgon för dig, och Kim behöver godkänna att truckarna står still en kvart. Förslaget blir klart senare än det annars hade blivit.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -195,7 +195,7 @@ export const fall_skyddsronden_variant_md: FallFil = {
         {
           id: "forum",
           label: "Lägg fram ett förslag på skyddsronden och låt alla tycka till där",
-          detail: "Kostar ingenting extra.",
+          detail: "Inget extra arbete, och alla får chansen att påverka i samma rum.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -220,7 +220,7 @@ export const fall_skyddsronden_variant_md: FallFil = {
         {
           id: "tung",
           label: "Skriv en rutin på fyra sidor för all truckkörning och be Kim besluta den",
-          detail: "Kostar en dag av din tid.",
+          detail: "Kostar en dag av din tid. Den täcker allt som kan gå fel och klarar en granskning.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,

@@ -105,7 +105,7 @@ export const fall_matchschemat_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Malte hur hon vill att det förs fram",
-          detail: "Två minuter av tiden ni har.",
+          detail: "Två minuter av tiden ni har, och hon har redan sagt det hon kom för att säga.",
           minutes: 2,
           when: (c) => !c.is("v17_fragad"),
           resolve: () => ({
@@ -122,7 +122,8 @@ export const fall_matchschemat_variant_md: FallFil = {
           id: "tillsammans",
           label:
             "Ring Sofia med Malte i högtalaren: Malte visar de tre matcherna, du säger att ni inte vet vad en flytt gör för andra lag och ber henne vänta med att publicera",
-          detail: "Tar en kvart, och hon får stå där när det sägs.",
+          detail:
+            "En kvart, och hon står där när det sägs. Hon kan bli den som syns, vare sig hon vill eller inte.",
           minutes: 15,
           when: (c) => c.is("v17_fragad"),
           resolve: () => ({
@@ -166,7 +167,8 @@ export const fall_matchschemat_variant_md: FallFil = {
           id: "tillsammans_ofragad",
           label:
             "Ring Sofia med Malte i högtalaren: Malte visar de tre matcherna, du säger att ni inte vet vad en flytt gör för andra lag och ber henne vänta med att publicera",
-          detail: "Tar en kvart, och hon får stå där när det sägs.",
+          detail:
+            "En kvart, och hon står där när det sägs. Hon kan bli den som syns, vare sig hon vill eller inte.",
           minutes: 15,
           when: (c) => !c.is("v17_fragad"),
           resolve: () => ({
@@ -204,7 +206,7 @@ export const fall_matchschemat_variant_md: FallFil = {
           id: "utan",
           label:
             "Ring Sofia själv: ”Ledargruppen för tolvåringarna har sett att de får tre matcher i rad i värmen. Vi vet inte vad en flytt gör för andra lag. Kan du vänta med att publicera?”",
-          detail: "Snabbare. Du tar samtalet själv.",
+          detail: "Snabbare. Du tar samtalet själv, och hon slipper stå i det.",
           minutes: 10,
           when: (c) => c.is("v17_fragad"),
           resolve: () => ({
@@ -243,7 +245,7 @@ export const fall_matchschemat_variant_md: FallFil = {
           id: "utan_ofragad",
           label:
             "Ring Sofia själv: ”Ledargruppen för tolvåringarna har sett att de får tre matcher i rad i värmen. Vi vet inte vad en flytt gör för andra lag. Kan du vänta med att publicera?”",
-          detail: "Snabbare. Du tar samtalet själv.",
+          detail: "Snabbare. Du tar samtalet själv, och hon slipper stå i det.",
           minutes: 10,
           when: (c) => !c.is("v17_fragad"),
           resolve: () => ({
@@ -280,7 +282,7 @@ export const fall_matchschemat_variant_md: FallFil = {
         {
           id: "skarpt",
           label: "Ring Sofia: ”Schemat är farligt för barnen. Det måste göras om.”",
-          detail: "Kort och tydligt. Ingen kan missförstå.",
+          detail: "Kort och tydligt. Ingen kan missförstå, och det sparar tid för alla.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -310,7 +312,8 @@ export const fall_matchschemat_variant_md: FallFil = {
         {
           id: "agare",
           label: "Mejla Bertil och be honom ändra",
-          detail: "Den som ändrade det kan ändra tillbaka. Ett meddelande tar en minut.",
+          detail:
+            "Den som ändrade det kan ändra tillbaka, och det är henne det angår först. Ett meddelande tar en minut.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -342,7 +345,7 @@ export const fall_matchschemat_variant_md: FallFil = {
         {
           id: "vanta",
           label: "Ta upp det på ledarmötet på söndag",
-          detail: "Alla är på plats då, och du hinner förbereda dig.",
+          detail: "Alla är på plats då, du hinner förbereda dig, och ingen behöver gå bakom någon.",
           resolve: () => ({
             effects: [{ t: "set", k: "v17_vag", v: "vanta" }],
             observe: [

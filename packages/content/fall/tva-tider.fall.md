@@ -62,7 +62,7 @@ logg: Du tittade i appen och frågade två av de nya tränarna.
 nästa: I3.orsak
 
 ### val siffran: Be Henrik visa siffran, så att ni vet att den stämmer
-detalj: Fem minuter. Han har den i telefonen.
+detalj: Fem minuter. Han har den i telefonen, men han kan uppfatta det som att du inte tror honom.
 tid: 5
 lär: du: i3_henrik
 bedöm: F4.H1 delvis: Siffran stämmer, och det var rätt att se den. Men den säger hur många som använde det, inte vilka som inte gjorde det eller vad det kostade.
@@ -70,7 +70,7 @@ logg: Du bad Henrik visa siffran.
 nästa: I3.orsak
 
 ### val klagat: Säg att du inte hört några klagomål, och att det nog fungerar för dem som vill
-detalj: Sant. Ingen förälder har sagt något till dig.
+detalj: Sant. Ingen förälder har sagt något till dig, och det mesta i klubben fungerar.
 tid: 1
 lär: du: i3_henrik
 bedöm: F4.H1 ej: Att ingen klagar är vad man ser både när det fungerar och när ingen vet om det. Henriks siffra säger att sex lag inte använt det.
@@ -92,7 +92,7 @@ ledtråd: Vad har ändrats sedan i maj?
 notis: Henrik, 18.12: ”Torsdag 19.00 i klubbstugan. Du får fem minuter om två tider.”
 
 ### val rasmus: Ring Rasmus, ny tränare för P11, och fråga hur han gjorde sitt cupschema och vad han fick veta när han började
-detalj: En kvart. Rasmus har två barn och svarar sällan efter sex.
+detalj: En kvart, och Rasmus har två barn och svarar sällan efter sex. Han är ny och kanske inte vill verka okunnig.
 tid: 15
 lär: du: i3_orsak
 sätt: i3_orsak_kand
@@ -110,7 +110,7 @@ logg: Du skrev i ledarchatten att alla lag ska ha två tider.
 nästa: I3.motet
 
 ### val paminn: Be Henrik lägga in en påminnelse i appen varje gång någon gör ett schema för en cup
-detalj: En påminnelse kostar ingen något, och den når alla.
+detalj: En påminnelse kostar ingen något, den når alla och den glöms inte bort.
 tid: 5
 bedöm: F4.H2 delvis: Påminnelsen kan hjälpa, men du vet inte varför det glidit. Om orsaken finns kvar hjälper en påminnelse bara dem som redan förstår vad den gäller.
 logg: Du bad Henrik lägga in en påminnelse i appen.
@@ -151,7 +151,7 @@ logg: Du föreslog introduktion för nya tränare, två ägare och en uppföljni
 nästa: I3.april
 
 ### val jonna: Föreslå att Jonna fortsätter äga det och att styrelsen påminner tränarna inför varje cup
-detalj: Jonna kan det bäst, och hon vill. Hon bor i Umeå.
+detalj: Jonna kan det bäst, och hon vill. Hon bor i Umeå nu och är bara hemma på loven.
 tid: 5
 sätt: i3_plan = jonna
 bedöm: F4.H3 delvis: Det finns en ägare som bryr sig, men hon finns inte där schemana görs. Det var när hon flyttade som det slutade användas.

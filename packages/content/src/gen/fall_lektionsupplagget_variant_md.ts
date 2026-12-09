@@ -71,7 +71,8 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
           id: "namnge",
           label:
             "”I går presenterade jag ditt upplägg som ämneslagets och nämnde inte dig. Det var fel av mig.”",
-          detail: "Kort och obekvämt. Du står för det inför henne.",
+          detail:
+            "Kort och obekvämt, och hon har inte sagt vad hon vill prata om. Det kanske inte ens är det.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v4_handelse" },
@@ -98,7 +99,8 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         {
           id: "miss",
           label: "”Det blev visst lite otydligt i går.”",
-          detail: "Mjukare. Ni kan gå vidare utan att älta.",
+          detail:
+            "Mjukare. Det erkänner att något hände, och ni kan gå vidare utan att det blir ett stort samtal.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v4_handelse" }],
             observe: [
@@ -116,7 +118,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         {
           id: "vet",
           label: "”Alla i ämneslaget vet ju att det är ditt.”",
-          detail: "Stämmer troligen, och lugnar stämningen.",
+          detail: "Stämmer troligen, och det ger henne erkännande direkt.",
           resolve: () => ({
             effects: [
               { t: "learn", who: ["du"], fact: "v4_handelse" },
@@ -143,7 +145,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         {
           id: "berom",
           label: "Börja med att säga hur bra hennes arbete är, och att fler borde få se det",
-          detail: "Sant, och det värmer. Det är lättare att börja där.",
+          detail: "Sant, och hon har inte fått höra det. Det är lättare för er båda att börja där.",
           resolve: () => ({
             effects: [{ t: "learn", who: ["du"], fact: "v4_handelse" }],
             observe: [
@@ -174,7 +176,8 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga vad det betydde för henne, och vänta på svaret",
-          detail: "Kan ta tid, och du vet inte vad som kommer.",
+          detail:
+            "Kan ta tid, och du vet inte vad som kommer. Hon kan säga saker om dig som är svåra att höra.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -194,7 +197,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         {
           id: "tack",
           label: "Tacka henne för arbetet",
-          detail: "Hon har gjort ett bra jobb, och det säger du gärna.",
+          detail: "Hon har gjort ett mycket bra jobb, och det har ingen sagt till henne. Du menar det.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -213,7 +216,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         {
           id: "gissa",
           label: "Säg att du förstår om det kändes orättvist, och fråga om det stämmer",
-          detail: "Visar att du har tänkt på det, utan att hon behöver förklara.",
+          detail: "Visar att du har tänkt på det, och hon slipper säga något som är pinsamt att säga högt.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -253,7 +256,8 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
           id: "ratta",
           label:
             "Föreslå att du skriver till rektorn och kollegiet att upplägget är Leilas, före fredagens veckobrev",
-          detail: "Snabbt, och det står kvar i skrift.",
+          detail:
+            "Snabbt, och det står kvar i skrift. Det kan också se ut som en offentlig rättelse av dig själv.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -266,7 +270,8 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
           id: "presentera",
           label:
             "Föreslå att Leila presenterar upplägget på nästa studiedag, och att du säger det till rektorn",
-          detail: "Synligt för alla, men det dröjer.",
+          detail:
+            "Synligt för alla, men det dröjer, och hon måste stå framför alla. Det vet du inte om hon vill.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -308,7 +313,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         {
           id: "hall_ratta",
           label: "Skriv de tre meningarna till veckobrevet nu",
-          detail: "Tar en kvart nu, när annat också väntar.",
+          detail: "En kvart nu, när annat också väntar.",
           minutes: 15,
           when: (c) => c.flag("v4_forslag") === "ratta" && c.knows("du", "v4_vill"),
           resolve: () => ({
@@ -329,7 +334,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         {
           id: "hall_ratta_ovetande",
           label: "Skriv de tre meningarna till veckobrevet nu",
-          detail: "Tar en kvart nu, när annat också väntar.",
+          detail: "En kvart nu, när annat också väntar.",
           minutes: 15,
           when: (c) => c.flag("v4_forslag") === "ratta" && !c.knows("du", "v4_vill"),
           resolve: () => ({
@@ -353,7 +358,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         {
           id: "hall_presentera",
           label: "Skriv till rektorn nu att Leila håller i punkten om källkritik",
-          detail: "Fem minuter. Sedan är det hennes.",
+          detail: "Fem minuter, och sedan är det hennes punkt inför alla. Hon har inte påmint dig.",
           minutes: 5,
           when: (c) => c.flag("v4_forslag") === "presentera",
           resolve: () => ({
@@ -381,8 +386,9 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         },
         {
           id: "senare",
-          label: "Det får bli nästa gång. Det har lagt sig nu.",
-          detail: "Stämningen är god igen. Varför riva upp det?",
+          label: "Låt det vila, det har lagt sig nu",
+          detail:
+            "Stämningen är god igen, och hon har inte tagit upp det. Att riva upp det kan göra det större.",
           resolve: () => ({
             effects: [
               { t: "trust", who: "leila", d: -1, why: "Det andra löftet om samma sak hölls inte heller." },

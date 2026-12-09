@@ -72,7 +72,8 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
         {
           id: "kolla",
           label: "Gå igenom avvikelserna för de senaste månaderna, och fråga två på natten om överlämningen",
-          detail: "Kostar en timme.",
+          detail:
+            "En timme, och ingen har bett dig om det. Det kan se ut som att du inte litar på det ni byggde.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -92,7 +93,7 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
         {
           id: "anta",
           label: "Hålla med Britt om att det verkar fungera, eftersom inget rapporterats",
-          detail: "Kostar ingenting.",
+          detail: "Ingen tid. Det har fungerat hittills, och ni byggde det tillsammans.",
           resolve: () => ({
             observe: [
               {
@@ -109,7 +110,7 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
         {
           id: "paminn",
           label: "Skicka en påminnelse till alla om överlämningen klockan 21.30",
-          detail: "Kostar fem minuter.",
+          detail: "Fem minuter, och alla ser att det fortfarande gäller.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -145,7 +146,7 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Leo, som är ny, hur han gör med nattdoserna vid överlämningen",
-          detail: "Kostar en kvart.",
+          detail: "En kvart, och svaret kan vara att det inte fungerar alls. Då har du ett problem till.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -165,7 +166,7 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
         {
           id: "skarp",
           label: "Skriv till alla att överlämningen är obligatorisk och att avvikelser följs upp",
-          detail: "Kostar tio minuter.",
+          detail: "Tio minuter. Tydligt, och ingen kan missförstå vad som gäller.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -184,7 +185,7 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
         {
           id: "kontroll",
           label: "Be Britt kontrollera överlämningsprotokollen varje vecka",
-          detail: "Kostar Britt en timme i veckan.",
+          detail: "Kostar Britt en timme i veckan. Det blir gjort, av någon som har mandatet.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -226,7 +227,7 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
           id: "lamna",
           label:
             "Lägg tillbaka raden i mallen tillsammans med nattpersonalen, gör överlämningen till en punkt i introduktionen och låt Leo äga den, med en genomgång med Britt varje månad",
-          detail: "Kostar två timmar nu.",
+          detail: "Två timmar nu, och den du lämnar över till har inte bett om det.",
           minutes: 120,
           resolve: () => ({
             minutes: 120,
@@ -246,7 +247,8 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
         {
           id: "sjalv",
           label: "Lova Britt att du själv läser alla överlämningsprotokoll varje vecka",
-          detail: "Kostar dig två timmar i veckan, och du arbetar dag.",
+          detail:
+            "Kostar dig två timmar i veckan, och du arbetar dag. Du vet att det blir gjort, och ingen annan behöver belastas.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -265,7 +267,7 @@ export const fall_nattdoserna_igen_variant_md: FallFil = {
         {
           id: "stang",
           label: "Föreslå att överlämningen tas bort, eftersom den inte används",
-          detail: "Kostar ingenting nu.",
+          detail: "Ingenting nu, och ni har gjort det ni skulle. Allt behöver inte följas upp för alltid.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,

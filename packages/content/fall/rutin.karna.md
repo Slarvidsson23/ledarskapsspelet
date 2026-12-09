@@ -49,7 +49,7 @@ underlag: {{id_lc}}_dok
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val monster: {{val_monster}}
-detalj: {{kostnad_monster}}
+detalj: {{kostnad_monster}} Den tiden tas från något annat, och ingen har bett dig om det.
 tid: 120
 lär: du: {{id_lc}}_monster
 bedöm: F3.U1 visat: Du undersökte om det hänt förut och hittade mönstret. Det är mönstret, inte det senaste fallet, som rutinen ska ändra.
@@ -57,14 +57,14 @@ logg: Du undersökte om det hänt förut.
 nästa: {{id}}.forslag
 
 ### val senaste: {{val_senaste}}
-detalj: Kostar tio minuter.
+detalj: Tio minuter. Den som var där vet bäst, och det är bättre att fråga medan hon minns.
 tid: 10
 bedöm: F3.U1 delvis: Du får veta vad som hände senast, men inte om det har hänt förut eller när.
 logg: Du frågade om det senaste tillfället.
 nästa: {{id}}.forslag
 
 ### val lapp: {{val_lapp}}
-detalj: Kostar fem minuter.
+detalj: Fem minuter, och alla ser redan i dag att det tas på allvar.
 tid: 5
 bedöm: F3.U1 ej: Påminnelsen svarar på det senaste fallet. Den säger inget om varför det händer, och därför inte om den hjälper.
 logg: Du satte upp en påminnelse.
@@ -81,7 +81,7 @@ klocka: {{klocka_forslag}}
 {{b_fornamn}} vill ha förslaget till {{forum}}.
 
 ### val med: {{val_med}}
-detalj: {{kostnad_med}}
+detalj: {{kostnad_med}} Förslaget blir klart senare än det annars hade blivit.
 tid: 30
 lär: du: {{id_lc}}_franvaro
 sätt: {{id_lc}}_bra
@@ -91,7 +91,7 @@ logg: Du tog fram förslaget med {{grupp}} och visade {{b_fornamn}}.
 nästa: {{id}}.slut
 
 ### val forum: Lägg fram ett förslag på {{forum}} och låt alla tycka till där
-detalj: Kostar ingenting extra.
+detalj: Inget extra arbete, och alla får chansen att påverka i samma rum.
 tid: 10
 bedöm: F3.U2 delvis: Alla som är där kan tycka till, men {{grupp}} är aldrig med på {{forum}}. De som ska använda rutinen är inte med.
 bedöm: F3.U3 delvis: Förslaget kan bli bra, men det finns ingen bestämd uppföljning.
@@ -99,7 +99,7 @@ logg: Du lade fram förslaget på {{forum}}.
 nästa: {{id}}.slut
 
 ### val tung: {{val_tung}}
-detalj: {{kostnad_tung}}
+detalj: {{kostnad_tung}} Den täcker allt som kan gå fel och klarar en granskning.
 tid: 60
 bedöm: F3.U2 ej: {{b_fornamn}} kan besluta, men ingen av {{grupp}} har varit med, och det är de som ska följa rutinen.
 bedöm: F3.U3 ej: Rutinen är för tung för det enda tillfälle där problemet uppstår, och det finns ingen uppföljning.

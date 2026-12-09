@@ -62,7 +62,7 @@ tanke: {{tanke_lage}}
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val fraga: Fråga {{k_fornamn}} hur hon vill att det förs fram
-detalj: Två minuter av tiden ni har.
+detalj: Två minuter av tiden ni har, och hon har redan sagt det viktigaste.
 om: inte {{id_lc}}_fragad
 tid: 2
 sätt: {{id_lc}}_fragad
@@ -71,7 +71,7 @@ logg: Du frågade {{k_fornamn}} hur hon vill att det förs fram.
 nästa: {{id}}.start
 
 ### val grupp: {{val_grupp}}
-detalj: Skyddar henne. Hon får inget erkännande nu.
+detalj: Den som beslutar får sakfrågan, och ingen pekas ut. Det är vagt om var det kommer ifrån.
 om: {{id_lc}}_fragad
 tid: 10
 lär: du: {{id_lc}}_felet
@@ -84,7 +84,7 @@ logg: Du gick till {{b_fornamn}}, sa vad ni inte vet och bad henne vänta. Du sa
 nästa: {{id}}.slut
 
 ### val grupp_ofragad: {{val_grupp}}
-detalj: Skyddar henne. Hon får inget erkännande nu.
+detalj: Den som beslutar får sakfrågan, och ingen pekas ut. Det är vagt om var det kommer ifrån.
 om: inte {{id_lc}}_fragad
 tid: 10
 lär: du: {{id_lc}}_felet
@@ -97,7 +97,7 @@ logg: Du gick till {{b_fornamn}}, sa vad ni inte vet och bad henne vänta. Du sa
 nästa: {{id}}.slut
 
 ### val namn: {{val_namn}}
-detalj: Ger henne äran. Hennes namn står i meddelandet.
+detalj: Ger henne äran, och den som beslutar vet vem som kan visa felet.
 tid: 10
 lär: du: {{id_lc}}_felet
 sätt: {{id_lc}}_vag = namn
@@ -108,7 +108,7 @@ logg: Du sa till {{b_fornamn}} att {{k_fornamn}} hittat felet.
 nästa: {{id}}.slut
 
 ### val vagt: {{val_vagt}}
-detalj: Kort, och ingen hamnar i skottlinjen.
+detalj: Kort, och ingen hamnar i skottlinjen. Om det finns något hittar den som beslutar det själv.
 tid: 3
 sätt: {{id_lc}}_vag = vagt
 bedöm: F1.K1 visat: {{b_fornamn}} är rätt mottagare.
@@ -118,7 +118,7 @@ logg: Du sa till {{b_fornamn}} att något verkar fel.
 nästa: {{id}}.slut
 
 ### val agare: {{val_agare}}
-detalj: Den som skrev det kan rätta det bäst.
+detalj: Den som skrev det kan rätta det bäst, och det är honom det angår först.
 tid: 3
 sätt: {{id_lc}}_vag = agare
 bedöm: F1.K1 delvis: {{a_fornamn}} kan rätta felet men inte stoppa {{beslutet}}, och {{a_pron}} är svår att nå.
@@ -128,7 +128,7 @@ logg: Du skrev till {{a_fornamn}}.
 nästa: {{id}}.slut
 
 ### val vanta: {{val_vanta}}
-detalj: Fler är på plats då, och ni hinner titta mer.
+detalj: Fler är på plats då, ni hinner titta mer, och ingen behöver gå bakom någon.
 sätt: {{id_lc}}_vag = vanta
 bedöm: F1.K1 delvis: Där kan felet ses, men inte stoppas.
 bedöm: F1.K2 ej: Tidsgränsen är {{tidsgrans}}. Då har det redan hänt.

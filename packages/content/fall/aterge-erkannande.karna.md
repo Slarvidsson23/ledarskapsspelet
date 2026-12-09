@@ -45,7 +45,7 @@ underlag: {{id_lc}}_dok
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val namnge: {{val_namnge}}
-detalj: Kort och obekvämt. Du står för det inför henne.
+detalj: Kort och obekvämt, och hon har inte sagt vad hon vill prata om. Det kanske inte ens är det.
 lär: du: {{id_lc}}_handelse
 förtroende: {{p}} +1 | Hon fick höra exakt vad du gjorde, utan bortförklaring. | 60
 bedöm: F2.R1 visat: Du sa vad du gjorde, var och inför vilka, utan att förklara bort det.
@@ -53,14 +53,14 @@ logg: Du sa till {{p_fornamn}} vad du gjorde.
 nästa: {{id}}.lyssna
 
 ### val miss: {{val_miss}}
-detalj: Mjukare. Ni kan gå vidare utan att älta.
+detalj: Mjukare. Det erkänner att något hände, och ni kan gå vidare utan att det blir ett stort samtal.
 lär: du: {{id_lc}}_handelse
 bedöm: F2.R1 delvis: Du tar upp det, men säger inte vad du gjorde. {{p_fornamn}} får själv fylla i.
 logg: Du sa att det blev fel.
 nästa: {{id}}.lyssna
 
 ### val vet: {{val_vet}}
-detalj: Stämmer troligen, och lugnar stämningen.
+detalj: Stämmer troligen, och det ger henne erkännande direkt.
 lär: du: {{id_lc}}_handelse
 förtroende: {{p}} -1 | Det hon upplevde fick inget erkännande. | 60
 bedöm: F2.R1 ej: Det kan vara sant för några, men inte för dem som var där. Förklaringen tog platsen för ansvaret.
@@ -68,7 +68,7 @@ logg: Du sa att alla ändå vet att det var hennes arbete.
 nästa: {{id}}.lyssna
 
 ### val berom: Börja med att säga hur bra hennes arbete är, och att fler borde få se det
-detalj: Sant, och det värmer. Det är lättare att börja där.
+detalj: Sant, och hon har inte fått höra det. Det är lättare för er båda att börja där.
 lär: du: {{id_lc}}_handelse
 bedöm: F2.R1 ej: Berömmet är sant, men det tar platsen för det du själv gjorde. {{p_fornamn}} får tacka för komplimangen i stället för att höra att du såg vad som hände.
 logg: Du började med att berömma hennes arbete.
@@ -80,7 +80,7 @@ läge: prov
 {{p_lyssna}}
 
 ### val fraga: Fråga vad det betydde för henne, och vänta på svaret
-detalj: Kan ta tid, och du vet inte vad som kommer.
+detalj: Kan ta tid, och du vet inte vad som kommer. Hon kan säga saker om dig som är svåra att höra.
 tid: 5
 lär: du: {{id_lc}}_vill
 bedöm: F2.R2 visat: Du frågade efter följden och lät henne svara. Det var då hon sa vad hon egentligen vill.
@@ -88,14 +88,14 @@ logg: Du frågade {{p_fornamn}} vad det betydde för henne.
 nästa: {{id}}.forslag
 
 ### val tack: Tacka henne för arbetet
-detalj: Hon har gjort ett bra jobb, och det säger du gärna.
+detalj: Hon har gjort ett mycket bra jobb, och det har ingen sagt till henne. Du menar det.
 tid: 1
 bedöm: F2.R2 ej: Tacket är förtjänt, men det ersätter samtalet om vad som hände. {{p_fornamn}} får inte berätta vad det betydde för henne.
 logg: Du tackade {{p_fornamn}} för arbetet.
 nästa: {{id}}.forslag
 
 ### val gissa: Säg att du förstår om det kändes orättvist, och fråga om det stämmer
-detalj: Visar att du har tänkt på det, utan att hon behöver förklara.
+detalj: Visar att du har tänkt på det, och hon slipper säga något som är pinsamt att säga högt.
 tid: 3
 bedöm: F2.R2 delvis: Du gav henne en väg in, men med dina ord. Den som får en färdig tolkning håller ofta med i stället för att berätta, och {{p_fornamn}} sa inget om vad hon egentligen vill.
 logg: Du sa att du förstod om det kändes orättvist.
@@ -111,14 +111,14 @@ läge: prov
 Två förslag är rimliga.
 
 ### val ratta: {{val_ratta}}
-detalj: Snabbt, och det står kvar i skrift.
+detalj: Snabbt, och det står kvar i skrift. Det kan också se ut som en offentlig rättelse av dig själv.
 tid: 2
 sätt: {{id_lc}}_forslag = ratta
 logg: Du föreslog att rätta vem som gjorde arbetet.
 nästa: {{id}}.senare
 
 ### val presentera: {{val_presentera}}
-detalj: Synligt för alla, men det dröjer.
+detalj: Synligt för alla, men det dröjer, och hon måste stå framför alla. Det vet du inte om hon vill.
 tid: 2
 sätt: {{id_lc}}_forslag = presentera
 logg: Du föreslog att {{p_fornamn}} presenterar {{nasta}}.
@@ -135,7 +135,7 @@ klocka: {{klocka_senare}}
 {{stress}}
 
 ### val hall_ratta: {{hall_ratta}}
-detalj: Tar en kvart nu, när annat också väntar.
+detalj: En kvart nu, när annat också väntar.
 om: {{id_lc}}_forslag = ratta och vet du {{id_lc}}_vill
 tid: 15
 sätt: {{id_lc}}_holl
@@ -144,7 +144,7 @@ logg: Du höll det du lovade.
 nästa: {{id}}.slut
 
 ### val hall_ratta_ovetande: {{hall_ratta}}
-detalj: Tar en kvart nu, när annat också väntar.
+detalj: En kvart nu, när annat också väntar.
 om: {{id_lc}}_forslag = ratta och inte vet du {{id_lc}}_vill
 tid: 15
 sätt: {{id_lc}}_holl
@@ -154,7 +154,7 @@ logg: Du höll det du lovade.
 nästa: {{id}}.slut
 
 ### val hall_presentera: {{hall_presentera}}
-detalj: Fem minuter. Sedan är det hennes.
+detalj: Fem minuter, och sedan är det hennes punkt inför alla. Hon har inte påmint dig.
 om: {{id_lc}}_forslag = presentera
 tid: 5
 sätt: {{id_lc}}_holl
@@ -163,8 +163,8 @@ bedöm: F2.R3 visat: Du höll en konkret överenskommelse före tidsgränsen. De
 logg: Du höll det du lovade.
 nästa: {{id}}.slut
 
-### val senare: Det får bli nästa gång. Det har lagt sig nu.
-detalj: Stämningen är god igen. Varför riva upp det?
+### val senare: Låt det vila, det har lagt sig nu
+detalj: Stämningen är god igen, och hon har inte tagit upp det. Att riva upp det kan göra det större.
 förtroende: {{p}} -1 | Det andra löftet om samma sak hölls inte heller.
 bedöm: F2.R3 ej: Tidsgränsen var nu. Att skjuta upp gör överenskommelsen till ett löfte som inte hölls.
 logg: Du lät det vara till nästa gång.

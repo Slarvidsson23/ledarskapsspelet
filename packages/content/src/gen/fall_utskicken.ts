@@ -114,7 +114,8 @@ export const fall_utskicken: FallFil = {
           id: "logg",
           label:
             "Gå igenom ärendeloggen för det senaste året: vilka utskick fick rättas, och vem såg felet först?",
-          detail: "Kostar en och en halv timme i dag. Kön får klara sig utan dig.",
+          detail:
+            "En och en halv timme i dag, och kön får klara sig utan dig. Ulrika bad om en rutin, inte en utredning.",
           minutes: 90,
           resolve: () => ({
             minutes: 90,
@@ -164,7 +165,7 @@ export const fall_utskicken: FallFil = {
         {
           id: "regel",
           label: "Skriv rutinen som Ulrika vill: två chefer godkänner varje utskick",
-          detail: "Kostar en kvart. Ulrika får det hon bad om, i god tid.",
+          detail: "En kvart. Ulrika får det hon bad om, i god tid, och två par ögon är bättre än ett.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -328,7 +329,8 @@ export const fall_utskicken: FallFil = {
           id: "teamet",
           label:
             "Bestäm med Dalia och Oskar hur kundtjänsten läser utskicken från och med torsdag, och berätta för Ulrika efteråt",
-          detail: "Kostar en kvart. Det är ert arbete och ni kan börja direkt.",
+          detail:
+            "En kvart. Det är ert arbete och ni kan börja direkt, men Ulrika bad om att få se förslaget först.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -356,7 +358,7 @@ export const fall_utskicken: FallFil = {
         {
           id: "ulrika",
           label: "Skicka ditt utkast till Ulrika och be henne besluta i dag",
-          detail: "Kostar fem minuter. Ulrika har frågat, och kön är röd.",
+          detail: "Fem minuter. Ulrika har frågat och beslutar, och kön är röd.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,

@@ -120,7 +120,8 @@ export const fall_tva_tider: FallFil = {
         {
           id: "siffran",
           label: "Be Henrik visa siffran, så att ni vet att den stämmer",
-          detail: "Fem minuter. Han har den i telefonen.",
+          detail:
+            "Fem minuter. Han har den i telefonen, men han kan uppfatta det som att du inte tror honom.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -140,7 +141,7 @@ export const fall_tva_tider: FallFil = {
         {
           id: "klagat",
           label: "Säg att du inte hört några klagomål, och att det nog fungerar för dem som vill",
-          detail: "Sant. Ingen förälder har sagt något till dig.",
+          detail: "Sant. Ingen förälder har sagt något till dig, och det mesta i klubben fungerar.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -192,7 +193,8 @@ export const fall_tva_tider: FallFil = {
           id: "rasmus",
           label:
             "Ring Rasmus, ny tränare för P11, och fråga hur han gjorde sitt cupschema och vad han fick veta när han började",
-          detail: "En kvart. Rasmus har två barn och svarar sällan efter sex.",
+          detail:
+            "En kvart, och Rasmus har två barn och svarar sällan efter sex. Han är ny och kanske inte vill verka okunnig.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -248,7 +250,7 @@ export const fall_tva_tider: FallFil = {
         {
           id: "paminn",
           label: "Be Henrik lägga in en påminnelse i appen varje gång någon gör ett schema för en cup",
-          detail: "En påminnelse kostar ingen något, och den når alla.",
+          detail: "En påminnelse kostar ingen något, den når alla och den glöms inte bort.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -350,7 +352,7 @@ export const fall_tva_tider: FallFil = {
         {
           id: "jonna",
           label: "Föreslå att Jonna fortsätter äga det och att styrelsen påminner tränarna inför varje cup",
-          detail: "Jonna kan det bäst, och hon vill. Hon bor i Umeå.",
+          detail: "Jonna kan det bäst, och hon vill. Hon bor i Umeå nu och är bara hemma på loven.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,

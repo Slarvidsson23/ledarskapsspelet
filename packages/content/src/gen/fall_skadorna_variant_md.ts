@@ -84,7 +84,8 @@ export const fall_skadorna_variant_md: FallFil = {
         {
           id: "matt",
           label: "Jämför skaderapporterna med hur många barn som missat mer än en träning",
-          detail: "Kostar en förmiddag.",
+          detail:
+            "En förmiddag som du egentligen inte har, och det kan se ut som att du ifrågasätter dem som rapporterar.",
           minutes: 180,
           resolve: () => ({
             minutes: 180,
@@ -107,7 +108,7 @@ export const fall_skadorna_variant_md: FallFil = {
         {
           id: "rapporter",
           label: "Gå igenom alla skaderapporter sedan i fjol",
-          detail: "Kostar en timme.",
+          detail: "En timme. Du får en bild av vad som skrivs, men inte av vad som händer.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -127,7 +128,7 @@ export const fall_skadorna_variant_md: FallFil = {
         {
           id: "direkt",
           label: "Börja skriva ett förslag om förbud mot hoppövningar",
-          detail: "Kostar tio minuter.",
+          detail: "Tio minuter, och fler rapporter brukar betyda mer problem. Ett besked i dag lugnar.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -168,7 +169,7 @@ export const fall_skadorna_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Niklas och två till som rapporterar varför de skriver oftare nu",
-          detail: "Tar en halvtimme och tre samtal.",
+          detail: "En halvtimme och tre samtal. De kan tro att det är något fel med att de skriver.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -188,7 +189,7 @@ export const fall_skadorna_variant_md: FallFil = {
         {
           id: "skicka",
           label: "Skicka ut en enkät till alla om rapporteringen",
-          detail: "Alla får säga något. Svaren kommer om en vecka.",
+          detail: "Alla får säga något på samma villkor, anonymt. Svaren kommer om en vecka.",
           minutes: 20,
           resolve: () => ({
             minutes: 20,
@@ -207,7 +208,7 @@ export const fall_skadorna_variant_md: FallFil = {
         {
           id: "chef",
           label: "Låt Ann bestämma, hon har mandatet",
-          detail: "Hon har mandatet och vill ha det klart.",
+          detail: "Hon har mandatet och vill ha det klart, och det är hennes ansvar i slutändan.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -247,7 +248,8 @@ export const fall_skadorna_variant_md: FallFil = {
           id: "behall",
           label:
             "Föreslå att appen behålls, att tränarna får en sammanställning varje termin och att ni jämför med frånvaron igen till våren",
-          detail: "Mer arbete varje månad, för dig och för dem som rapporterar.",
+          detail:
+            "Mer arbete varje månad, för dig och för dem som rapporterar, och ingen ser något resultat än.",
           minutes: 30,
           when: (c) => c.knows("du", "v21_matt"),
           resolve: () => ({
@@ -269,7 +271,8 @@ export const fall_skadorna_variant_md: FallFil = {
           id: "behall_ovetande",
           label:
             "Föreslå att appen behålls, att tränarna får en sammanställning varje termin och att ni jämför med frånvaron igen till våren",
-          detail: "Mer arbete varje månad, för dig och för dem som rapporterar.",
+          detail:
+            "Mer arbete varje månad, för dig och för dem som rapporterar, och ingen ser något resultat än.",
           minutes: 30,
           when: (c) => !c.knows("du", "v21_matt"),
           resolve: () => ({
@@ -291,7 +294,7 @@ export const fall_skadorna_variant_md: FallFil = {
           id: "skarp",
           label:
             "Föreslå förbud mot hoppövningar under fjorton år och att varje skada ska godkännas av en styrelseledamot",
-          detail: "Visar att ni tar det på allvar.",
+          detail: "Visar att ni tar det på allvar, och den som ser siffrorna blir lugn.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -311,7 +314,7 @@ export const fall_skadorna_variant_md: FallFil = {
         {
           id: "minska",
           label: "Föreslå att bara skador där barnet missar träning ska rapporteras",
-          detail: "Färre rapporter och mindre jobb för alla.",
+          detail: "Färre rapporter och mindre jobb för alla. Det har varit mycket i höst.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,

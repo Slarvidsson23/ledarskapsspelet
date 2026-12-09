@@ -104,7 +104,7 @@ export const fall_leveransfonstret_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Elsa hur hon vill att det förs fram",
-          detail: "Två minuter av tiden ni har.",
+          detail: "Två minuter av tiden ni har, och hon har redan sagt det hon kom för att säga.",
           minutes: 2,
           when: (c) => !c.is("v16_fragad"),
           resolve: () => ({
@@ -121,7 +121,8 @@ export const fall_leveransfonstret_variant_md: FallFil = {
           id: "tillsammans",
           label:
             "Ring Agnes med Elsa bredvid: Elsa visar vad hon sett, du säger vad ni inte vet om kaj tre och ber Agnes pausa schemat en dag",
-          detail: "Tar en kvart, och hon får stå där när det sägs.",
+          detail:
+            "En kvart, och hon står där när det sägs. Hon kan bli den som syns, vare sig hon vill eller inte.",
           minutes: 15,
           when: (c) => c.is("v16_fragad"),
           resolve: () => ({
@@ -165,7 +166,8 @@ export const fall_leveransfonstret_variant_md: FallFil = {
           id: "tillsammans_ofragad",
           label:
             "Ring Agnes med Elsa bredvid: Elsa visar vad hon sett, du säger vad ni inte vet om kaj tre och ber Agnes pausa schemat en dag",
-          detail: "Tar en kvart, och hon får stå där när det sägs.",
+          detail:
+            "En kvart, och hon står där när det sägs. Hon kan bli den som syns, vare sig hon vill eller inte.",
           minutes: 15,
           when: (c) => !c.is("v16_fragad"),
           resolve: () => ({
@@ -203,7 +205,7 @@ export const fall_leveransfonstret_variant_md: FallFil = {
           id: "utan",
           label:
             "Ring Agnes själv: ”Kvällslaget har sett att två bilar ska till kaj fyra samtidigt. Vi vet inte om kaj tre kan ta den ena. Kan schemat pausas en dag?”",
-          detail: "Snabbare. Du tar samtalet själv.",
+          detail: "Snabbare. Du tar samtalet själv, och hon slipper stå i det.",
           minutes: 10,
           when: (c) => c.is("v16_fragad"),
           resolve: () => ({
@@ -242,7 +244,7 @@ export const fall_leveransfonstret_variant_md: FallFil = {
           id: "utan_ofragad",
           label:
             "Ring Agnes själv: ”Kvällslaget har sett att två bilar ska till kaj fyra samtidigt. Vi vet inte om kaj tre kan ta den ena. Kan schemat pausas en dag?”",
-          detail: "Snabbare. Du tar samtalet själv.",
+          detail: "Snabbare. Du tar samtalet själv, och hon slipper stå i det.",
           minutes: 10,
           when: (c) => !c.is("v16_fragad"),
           resolve: () => ({
@@ -279,7 +281,7 @@ export const fall_leveransfonstret_variant_md: FallFil = {
         {
           id: "skarpt",
           label: "Ring Agnes: ”Det nya schemat är fel. Ni måste stoppa det.”",
-          detail: "Kort och tydligt. Ingen kan missförstå.",
+          detail: "Kort och tydligt. Ingen kan missförstå, och det sparar tid för alla.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -309,7 +311,8 @@ export const fall_leveransfonstret_variant_md: FallFil = {
         {
           id: "agare",
           label: "Skicka ett sms till Mats och be honom ändra schemat",
-          detail: "Den som ändrade det kan ändra tillbaka. Ett meddelande tar en minut.",
+          detail:
+            "Den som ändrade det kan ändra tillbaka, och det är henne det angår först. Ett meddelande tar en minut.",
           minutes: 3,
           resolve: () => ({
             minutes: 3,
@@ -341,7 +344,7 @@ export const fall_leveransfonstret_variant_md: FallFil = {
         {
           id: "vanta",
           label: "Ta upp det på morgonmötet klockan sju",
-          detail: "Alla är på plats då, och du hinner förbereda dig.",
+          detail: "Alla är på plats då, du hinner förbereda dig, och ingen behöver gå bakom någon.",
           resolve: () => ({
             effects: [{ t: "set", k: "v16_vag", v: "vanta" }],
             observe: [

@@ -69,7 +69,7 @@ export const fall_startprovet: FallFil = {
         },
         {
           id: "inget",
-          label: "Det är nog inget. Alla har dåliga dagar.",
+          label: "Låt det vara, alla har dåliga dagar ibland",
           resolve: () => ({
             effects: [
               { t: "add", k: "diagnos", d: 0 },
@@ -104,7 +104,7 @@ export const fall_startprovet: FallFil = {
         },
         {
           id: "efter",
-          label: "Ta upp det på mötet efter beslutet",
+          label: "Ta upp det på mötet efter beslutet, när ni vet mer",
           resolve: () => ({
             effects: [
               { t: "add", k: "diagnos", d: 0 },
@@ -115,7 +115,7 @@ export const fall_startprovet: FallFil = {
         },
         {
           id: "kollegan",
-          label: "Säg åt kollegan att hon själv får ta det med chefen",
+          label: "Uppmuntra kollegan att ta det med chefen själv, det är hennes fynd",
           resolve: () => ({
             effects: [
               { t: "add", k: "diagnos", d: 0 },
@@ -150,7 +150,7 @@ export const fall_startprovet: FallFil = {
         },
         {
           id: "stress",
-          label: "Förklara hur mycket du har haft att göra",
+          label: "Förklara vad som hände och hur mycket du har haft att göra",
           resolve: () => ({
             effects: [
               { t: "add", k: "diagnos", d: 0 },
@@ -161,7 +161,7 @@ export const fall_startprovet: FallFil = {
         },
         {
           id: "skicka",
-          label: "Säg att det kommer snart",
+          label: "Säg att det kommer snart, utan att lägga tid på ursäkter",
           resolve: () => ({
             effects: [
               { t: "add", k: "diagnos", d: 0 },
@@ -197,7 +197,7 @@ export const fall_startprovet: FallFil = {
         },
         {
           id: "snabbast",
-          label: "Ge resursen till det team som frågade först",
+          label: "Ge resursen till det team som frågade först, så att arbetet kommer igång",
           resolve: () => ({
             effects: [
               { t: "add", k: "diagnos", d: 0 },
@@ -208,7 +208,7 @@ export const fall_startprovet: FallFil = {
         },
         {
           id: "dela",
-          label: "Dela resursen lika, utan att fråga någon",
+          label: "Dela resursen lika mellan teamen, så att ingen blir förfördelad",
           resolve: () => ({
             effects: [
               { t: "add", k: "diagnos", d: 0 },

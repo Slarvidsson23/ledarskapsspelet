@@ -51,7 +51,7 @@ underlag: {{id_lc}}_dok
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
 ### val matt: {{val_matt}}
-detalj: Kostar en förmiddag.
+detalj: En förmiddag som du egentligen inte har, och det kan se ut som att du ifrågasätter dem som rapporterar.
 tid: 180
 lär: du: {{id_lc}}_okning
 lär: du: {{id_lc}}_matt
@@ -60,7 +60,7 @@ logg: Du jämförde rapporterna med {{matt_kort}}.
 nästa: {{id}}.fraga
 
 ### val rapporter: {{val_rapporter}}
-detalj: Kostar en timme.
+detalj: En timme. Du får en bild av vad som skrivs, men inte av vad som händer.
 tid: 60
 lär: du: {{id_lc}}_okning
 bedöm: F3.U1 delvis: Du ser att rapporterna ökat och när. Men rapporterna säger inte om det händer mer eller om fler säger till.
@@ -68,7 +68,7 @@ logg: Du gick igenom rapporterna.
 nästa: {{id}}.fraga
 
 ### val direkt: {{val_direkt}}
-detalj: Kostar tio minuter.
+detalj: Tio minuter, och fler rapporter brukar betyda mer problem. Ett besked i dag lugnar.
 tid: 10
 bedöm: F3.U1 ej: Du utgick från att fler rapporter betyder fler händelser. Det kan vara tvärtom.
 logg: Du började på ett förslag om skärpning direkt.
@@ -83,7 +83,7 @@ klocka: {{klocka_fraga}}
 {{a_fornamn}} {{a_lage}}
 
 ### val fraga: Fråga {{a_fornamn}} och två till som rapporterar varför de skriver oftare nu
-detalj: Tar en halvtimme och tre samtal.
+detalj: En halvtimme och tre samtal. De kan tro att det är något fel med att de skriver.
 tid: 30
 lär: du: {{id_lc}}_varfor
 bedöm: F3.U2 visat: Du frågade dem som använder rutinen innan något ändras. Det var de som visste vad som ändrats.
@@ -91,14 +91,14 @@ logg: Du frågade dem som rapporterar.
 nästa: {{id}}.forslag
 
 ### val skicka: Skicka ut en enkät till alla om rapporteringen
-detalj: Alla får säga något. Svaren kommer om en vecka.
+detalj: Alla får säga något på samma villkor, anonymt. Svaren kommer om en vecka.
 tid: 20
 bedöm: F3.U2 delvis: Alla får svara, men en enkät om rapportering får ofta svar från dem som redan rapporterar, och ingen kan följa upp ett svar.
 logg: Du skickade ut en enkät.
 nästa: {{id}}.forslag
 
 ### val chef: Låt {{b_fornamn}} bestämma, hon har mandatet
-detalj: Hon har mandatet och vill ha det klart.
+detalj: Hon har mandatet och vill ha det klart, och det är hennes ansvar i slutändan.
 tid: 5
 bedöm: F3.U2 ej: {{b_fornamn}} kan besluta, men ingen av dem som ska följa rutinen har fått säga något.
 logg: Du lät {{b_fornamn}} bestämma.
@@ -113,7 +113,7 @@ klocka: {{klocka_forslag}}
 {{b_fornamn}} vill ha förslaget till {{forum}}.
 
 ### val behall: {{val_behall}}
-detalj: Mer arbete varje månad, för dig och för dem som rapporterar.
+detalj: Mer arbete varje månad, för dig och för dem som rapporterar, och ingen ser något resultat än.
 om: vet du {{id_lc}}_matt
 tid: 30
 sätt: {{id_lc}}_beslut = behall
@@ -122,7 +122,7 @@ logg: Du föreslog att behålla rutinen och svara på varje rapport inom en veck
 nästa: {{id}}.slut
 
 ### val behall_ovetande: {{val_behall}}
-detalj: Mer arbete varje månad, för dig och för dem som rapporterar.
+detalj: Mer arbete varje månad, för dig och för dem som rapporterar, och ingen ser något resultat än.
 om: inte vet du {{id_lc}}_matt
 tid: 30
 sätt: {{id_lc}}_beslut = behall
@@ -131,7 +131,7 @@ logg: Du föreslog att behålla rutinen och svara på varje rapport inom en veck
 nästa: {{id}}.slut
 
 ### val skarp: {{val_skarp}}
-detalj: Visar att ni tar det på allvar.
+detalj: Visar att ni tar det på allvar, och den som ser siffrorna blir lugn.
 tid: 30
 sätt: {{id_lc}}_beslut = skarp
 bedöm: F3.U3 ej: En extra kontroll och ett krav på förklaring gör rapporten dyrare att skriva. Det som ökat är viljan att säga till, och den är det första som försvinner.
@@ -139,7 +139,7 @@ logg: Du föreslog en skärpt rutin med extra kontroll.
 nästa: {{id}}.slut
 
 ### val minska: {{val_minska}}
-detalj: Färre rapporter och mindre jobb för alla.
+detalj: Färre rapporter och mindre jobb för alla. Det har varit mycket i höst.
 tid: 10
 sätt: {{id_lc}}_beslut = minska
 bedöm: F3.U3 ej: Färre rapporter betyder inte färre händelser. Att bara rapportera de allvarliga tar bort det som gör att man ser mönster i tid.

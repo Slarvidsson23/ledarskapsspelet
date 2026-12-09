@@ -151,7 +151,8 @@ export const fall_leveransen_april: FallFil = {
         {
           id: "lita",
           label: "Säg att du finns här om hon behöver, och låt henne arbeta klart",
-          detail: "Amina får lösa det själv, som hon vill. Du vet inte vad det gäller.",
+          detail:
+            "Amina får lösa det själv, som hon vill, och hon slipper känna sig övervakad. Du vet inte vad det gäller.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -243,7 +244,7 @@ export const fall_leveransen_april: FallFil = {
         {
           id: "tobias",
           label: "Fråga Tobias om den nya importen",
-          detail: "Tio minuter. Han äger importen, och han har ont om tid.",
+          detail: "Tio minuter. Han äger importen, men han har ont om tid och kan uppfatta det som kritik.",
           minutes: 10,
           when: (c) => !c.knows("du", "q1_tobias") && !c.is("q1_sent"),
           resolve: () => ({
@@ -256,7 +257,7 @@ export const fall_leveransen_april: FallFil = {
         {
           id: "erik_lapp",
           label: "Läs Eriks anteckning om källtabellerna",
-          detail: "Tre minuter. Han skrev den i vintras.",
+          detail: "Tre minuter. Han skrev den i vintras, och den kan vara inaktuell.",
           minutes: 3,
           when: (c) => c.flag("pe1_beslut") === "dela" && !c.knows("du", "q1_erik"),
           resolve: () => ({
@@ -269,7 +270,7 @@ export const fall_leveransen_april: FallFil = {
         {
           id: "erik_sms",
           label: "Skicka ett sms till Erik, som har semester",
-          detail: "En minut. Han kanske svarar, kanske inte.",
+          detail: "En minut. Han vet mer än alla andra om tabellerna, men han har semester.",
           minutes: 1,
           when: (c) => !(c.flag("pe1_beslut") === "dela") && !c.is("q1_erik_fragat"),
           resolve: () => ({
@@ -282,7 +283,7 @@ export const fall_leveransen_april: FallFil = {
         {
           id: "vanta_erik",
           label: "Vänta på Eriks svar innan du går till Lin",
-          detail: "Du vet mer när han svarar. Du vet inte när det blir.",
+          detail: "Du vet mer när han svarar, och Lin får ett säkrare besked. Du vet inte när det blir.",
           minutes: 45,
           when: (c) => c.is("q1_erik_fragat") && !c.knows("du", "q1_erik") && !c.is("q1_sent"),
           resolve: () => ({
@@ -298,7 +299,7 @@ export const fall_leveransen_april: FallFil = {
         {
           id: "lin",
           label: "Gå till Lin i glasrummet",
-          detail: "Rapporten är hennes beslut. Hon vill ha korta besked.",
+          detail: "Rapporten är hennes beslut, och hon vill ha korta besked. Du har inte allt klart än.",
           resolve: () => ({ next: "Q1.lin" }),
         },
         {
@@ -489,7 +490,7 @@ export const fall_leveransen_april: FallFil = {
         {
           id: "saker",
           label: "”Väst är fel i rapporten. Den kan inte gå 12.00.”",
-          detail: "Kort och tydligt. Lin behöver inte väga något.",
+          detail: "Kort och tydligt, och Lin behöver inte väga något. Du är säker nog för att säga det.",
           resolve: () => ({
             effects: [
               { t: "set", k: "q1_paus", v: true },
@@ -624,7 +625,7 @@ export const fall_leveransen_april: FallFil = {
         {
           id: "ingen",
           label: "”Det spelar ingen roll vem. Vi kontrollerar och återkommer.”",
-          detail: "Ingen pekas ut. Lin får inget namn att ringa.",
+          detail: "Ingen pekas ut, och fokus ligger på det som ska göras. Lin får inget namn att ringa.",
           resolve: () => ({
             effects: [{ t: "set", k: "q1_namn", v: "ingen" }],
             observe: [
@@ -642,7 +643,7 @@ export const fall_leveransen_april: FallFil = {
         {
           id: "hennes",
           label: "”Amina har kört importen den här gången. Vi rättar det.”",
-          detail: "Sant och kort. Lin vet vem hon ska fråga.",
+          detail: "Sant och kort. Lin vet vem hon ska fråga om detaljerna.",
           resolve: () => ({
             effects: [
               { t: "set", k: "q1_namn", v: "hennes" },

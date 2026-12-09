@@ -73,7 +73,8 @@ export const fall_truckarna_igen_variant_md: FallFil = {
           id: "kolla",
           label:
             "Gå igenom tillbudsrapporterna för de senaste månaderna, och fråga två truckförare på morgonskiftet om kvarten",
-          detail: "Kostar en timme.",
+          detail:
+            "En timme, och ingen har bett dig om det. Det kan se ut som att du inte litar på det ni byggde.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
@@ -93,7 +94,7 @@ export const fall_truckarna_igen_variant_md: FallFil = {
         {
           id: "anta",
           label: "Konstatera med Kim att det verkar fungera, eftersom ingen har klagat",
-          detail: "Kostar ingenting.",
+          detail: "Ingen tid. Det har fungerat hittills, och ni byggde det tillsammans.",
           resolve: () => ({
             observe: [
               {
@@ -110,7 +111,7 @@ export const fall_truckarna_igen_variant_md: FallFil = {
         {
           id: "paminn",
           label: "Sätt upp en ny skylt om den truckfria kvarten",
-          detail: "Kostar fem minuter.",
+          detail: "Fem minuter, och alla ser att det fortfarande gäller.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -146,7 +147,7 @@ export const fall_truckarna_igen_variant_md: FallFil = {
         {
           id: "fraga",
           label: "Fråga Jonna, som är ny, vad hon vet om kvarten",
-          detail: "Kostar en kvart.",
+          detail: "En kvart, och svaret kan vara att det inte fungerar alls. Då har du ett problem till.",
           minutes: 15,
           resolve: () => ({
             minutes: 15,
@@ -166,7 +167,7 @@ export const fall_truckarna_igen_variant_md: FallFil = {
         {
           id: "skarp",
           label: "Skriv till alla förare att kvarten är obligatorisk och att brott rapporteras",
-          detail: "Kostar tio minuter.",
+          detail: "Tio minuter. Tydligt, och ingen kan missförstå vad som gäller.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -185,7 +186,7 @@ export const fall_truckarna_igen_variant_md: FallFil = {
         {
           id: "kontroll",
           label: "Be arbetsledaren stå i gången varje morgon och kontrollera",
-          detail: "Kostar arbetsledaren en kvart varje morgon.",
+          detail: "Kostar arbetsledaren en kvart varje morgon. Det blir gjort, av någon som har mandatet.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -227,7 +228,7 @@ export const fall_truckarna_igen_variant_md: FallFil = {
           id: "lamna",
           label:
             "Justera kvarten med morgonskiftet, gör den till en punkt i introduktionen för nya förare och låt Jonna äga den, med en genomgång med Kim varje månad",
-          detail: "Kostar två timmar nu.",
+          detail: "Två timmar nu, och den du lämnar över till har inte bett om det.",
           minutes: 120,
           resolve: () => ({
             minutes: 120,
@@ -247,7 +248,8 @@ export const fall_truckarna_igen_variant_md: FallFil = {
         {
           id: "sjalv",
           label: "Lova Kim att du själv står i gången varje morgon",
-          detail: "Kostar dig en kvart varje morgon, och du arbetar dagtid.",
+          detail:
+            "Kostar dig en kvart varje morgon, och du arbetar dagtid. Du vet att det blir gjort, och ingen annan behöver belastas.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -266,7 +268,7 @@ export const fall_truckarna_igen_variant_md: FallFil = {
         {
           id: "stang",
           label: "Föreslå att kvarten tas bort, eftersom ingen följer den",
-          detail: "Kostar ingenting nu.",
+          detail: "Ingenting nu, och ni har gjort det ni skulle. Allt behöver inte följas upp för alltid.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,

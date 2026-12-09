@@ -80,7 +80,7 @@ logg: Du tog över Aminas filer och gick igenom dem själv.
 nästa: Q1.nav
 
 ### val lita: Säg att du finns här om hon behöver, och låt henne arbeta klart
-detalj: Amina får lösa det själv, som hon vill. Du vet inte vad det gäller.
+detalj: Amina får lösa det själv, som hon vill, och hon slipper känna sig övervakad. Du vet inte vad det gäller.
 tid: 1
 sätt: q1_sent
 logg: Du lät Amina arbeta klart.
@@ -130,7 +130,7 @@ reflektion: Vad visste du, vad visste du inte, och vem behövde få veta det fö
 [om q1_erik_fragat och inte vet du q1_erik] notis: Inget svar från Erik än. Han är sex timmar före.
 
 ### val tobias: Fråga Tobias om den nya importen
-detalj: Tio minuter. Han äger importen, och han har ont om tid.
+detalj: Tio minuter. Han äger importen, men han har ont om tid och kan uppfatta det som kritik.
 om: inte vet du q1_tobias och inte q1_sent
 tid: 10
 lär: du: q1_tobias
@@ -138,7 +138,7 @@ logg: Du frågade Tobias om importen.
 nästa: Q1.tobias
 
 ### val erik_lapp: Läs Eriks anteckning om källtabellerna
-detalj: Tre minuter. Han skrev den i vintras.
+detalj: Tre minuter. Han skrev den i vintras, och den kan vara inaktuell.
 om: pe1_beslut = dela och inte vet du q1_erik
 tid: 3
 lär: du: q1_erik
@@ -146,7 +146,7 @@ logg: Du läste Eriks anteckning om källtabellerna.
 nästa: Q1.lapp
 
 ### val erik_sms: Skicka ett sms till Erik, som har semester
-detalj: En minut. Han kanske svarar, kanske inte.
+detalj: En minut. Han vet mer än alla andra om tabellerna, men han har semester.
 om: inte pe1_beslut = dela och inte q1_erik_fragat
 tid: 1
 sätt: q1_erik_fragat
@@ -154,7 +154,7 @@ logg: Du skickade ett sms till Erik.
 nästa: Q1.nav
 
 ### val vanta_erik: Vänta på Eriks svar innan du går till Lin
-detalj: Du vet mer när han svarar. Du vet inte när det blir.
+detalj: Du vet mer när han svarar, och Lin får ett säkrare besked. Du vet inte när det blir.
 om: q1_erik_fragat och inte vet du q1_erik och inte q1_sent
 tid: 45
 lär: du: q1_erik
@@ -163,7 +163,7 @@ logg: Du väntade på Eriks svar.
 nästa: Q1.erik
 
 ### val lin: Gå till Lin i glasrummet
-detalj: Rapporten är hennes beslut. Hon vill ha korta besked.
+detalj: Rapporten är hennes beslut, och hon vill ha korta besked. Du har inte allt klart än.
 nästa: Q1.lin
 
 ### val ratta: Ta bort dubbletterna i Väst tillsammans med Amina, och låt rapporten gå 12.00 som vanligt
@@ -243,7 +243,7 @@ logg: Du bad Lin hålla rapporten till 12.45, tio minuter före utskicket.
 nästa: Q1.vem
 
 ### val saker: ”Väst är fel i rapporten. Den kan inte gå 12.00.”
-detalj: Kort och tydligt. Lin behöver inte väga något.
+detalj: Kort och tydligt, och Lin behöver inte väga något. Du är säker nog för att säga det.
 sätt: q1_paus
 förtroende: lin -1 | Hon stoppade en kundrapport på ett besked som visade sig vara mer osäkert än det lät.
 bedöm: F1.K1 delvis: Du gick till Lin, som kan hålla rapporten. Men ingen fick en uppgift, och Lin vet inte vem som ska ta reda på resten.
@@ -291,14 +291,14 @@ logg: Du sa till Lin att Amina såg felet och att det ser ut som importen.
 nästa: Q1.slut
 
 ### val ingen: ”Det spelar ingen roll vem. Vi kontrollerar och återkommer.”
-detalj: Ingen pekas ut. Lin får inget namn att ringa.
+detalj: Ingen pekas ut, och fokus ligger på det som ska göras. Lin får inget namn att ringa.
 sätt: q1_namn = ingen
 bedöm: F1.K3 delvis: Ingen pekades ut, och det är ett försvarbart skäl. Men Lin behövde veta vem som kan visa felet om Ingrid ringer, och Amina får aldrig höra att det var importen och inte hon.
 logg: Du sa till Lin att det inte spelade någon roll vem som sett felet.
 nästa: Q1.slut
 
 ### val hennes: ”Amina har kört importen den här gången. Vi rättar det.”
-detalj: Sant och kort. Lin vet vem hon ska fråga.
+detalj: Sant och kort. Lin vet vem hon ska fråga om detaljerna.
 sätt: q1_namn = hennes
 förtroende: amina -1 | Det lät som att felet var hennes.
 bedöm: F1.K3 ej: Lin vet nu vem hon ska fråga, men det låter som att Amina orsakade felet. Inget ni visste pekade åt det hållet, och det var just det hon var rädd för.

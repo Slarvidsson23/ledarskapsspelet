@@ -83,7 +83,7 @@ export const fall_matchdagen_variant_md: FallFil = {
         {
           id: "monster",
           label: "Gå igenom matchrapporterna för den senaste månaden",
-          detail: "Kostar en eftermiddag.",
+          detail: "Kostar en eftermiddag. Den tiden tas från något annat, och ingen har bett dig om det.",
           minutes: 120,
           resolve: () => ({
             minutes: 120,
@@ -103,7 +103,7 @@ export const fall_matchdagen_variant_md: FallFil = {
         {
           id: "senaste",
           label: "Fråga gårdagens matchvärd vad som hände",
-          detail: "Kostar tio minuter.",
+          detail: "Tio minuter. Den som var där vet bäst, och det är bättre att fråga medan hon minns.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -122,7 +122,7 @@ export const fall_matchdagen_variant_md: FallFil = {
         {
           id: "lapp",
           label: "Sätt upp en lapp på förrådsdörren: ”Glöm inte sjukvårdsväskan!”",
-          detail: "Kostar fem minuter.",
+          detail: "Fem minuter, och alla ser redan i dag att det tas på allvar.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -165,7 +165,7 @@ export const fall_matchdagen_variant_md: FallFil = {
           id: "med",
           label:
             "Ta fram förslaget med Peter och en annan matchvärd på söndagens match, och visa Sanna innan tränarmötet. Förslaget: en rad för sjukvårdsväskan i matchvärdens nyckelkvittens, och en uppföljning efter fyra söndagar.",
-          detail: "Kostar en söndagsmorgon för dig.",
+          detail: "Kostar en söndagsmorgon för dig. Förslaget blir klart senare än det annars hade blivit.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
@@ -194,7 +194,7 @@ export const fall_matchdagen_variant_md: FallFil = {
         {
           id: "forum",
           label: "Lägg fram ett förslag på tränarmötet och låt alla tycka till där",
-          detail: "Kostar ingenting extra.",
+          detail: "Inget extra arbete, och alla får chansen att påverka i samma rum.",
           minutes: 10,
           resolve: () => ({
             minutes: 10,
@@ -219,7 +219,7 @@ export const fall_matchdagen_variant_md: FallFil = {
         {
           id: "tung",
           label: "Skriv en matchvärdspärm på tjugo sidor och be Sanna besluta den",
-          detail: "Kostar två kvällar av din tid.",
+          detail: "Kostar två kvällar av din tid. Den täcker allt som kan gå fel och klarar en granskning.",
           minutes: 60,
           resolve: () => ({
             minutes: 60,
