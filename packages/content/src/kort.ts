@@ -284,4 +284,37 @@ export const cards: Record<string, Card> = {
     ],
     refs: ["17", "18", "19"],
   },
+  kalla_gruppbeslut: {
+    id: "kalla_gruppbeslut",
+    kind: "kalla",
+    title: "Det som inte sägs på mötet",
+    text: [
+      "Grupper pratar helst om det alla redan vet. Det en enda person vet kommer sällan fram av sig själv, och minst av allt när någon med status redan tagit ställning.",
+      "Tystnad i ett möte betyder sällan medhåll. Ofta tror var och en att de andra håller med, och ingen vill vara den som säger emot. Det kallas pluralistisk ignorans.",
+      "En fråga riktad till den som vet, och särskilt till den med lägst status, gör mer än en öppen fråga till alla. Efteråt behöver alla veta vad som beslutats, och av vem.",
+    ],
+    refs: ["31", "27", "22"],
+  },
+  kalla_malkonflikt: {
+    id: "kalla_malkonflikt",
+    kind: "kalla",
+    title: "När två goda mål krockar",
+    text: [
+      "Två rimliga mål går ofta inte att nå fullt ut samtidigt. Att låtsas att de gör det flyttar bara kostnaden till någon som inte är i rummet.",
+      "Beslut fattas alltid med begränsad tid och information. Det går ändå att ta reda på vem som bär kostnaden för varje val, innan man väljer.",
+      "Hur rättvist ett beslut upplevs beror inte bara på utfallet, utan också på om skälen och det som prioriteras bort sägs öppet till dem som berörs.",
+    ],
+    refs: ["53", "30", "33"],
+  },
+  kalla_eskalera: {
+    id: "kalla_eskalera",
+    kind: "kalla",
+    title: "Var mandatet tar slut",
+    text: [
+      "Tydliga roller hänger i metaanalyser ihop med bättre arbete och mindre stress. Att veta var ens eget mandat tar slut gör det lättare att säga nej utan att det blir personligt.",
+      "Att någon med högre status tar ansvaret ändrar inte vems beslut det är. Den formella vägen finns ofta just för de lägen där det är bråttom och någon har ett gott skäl.",
+      "En gräns håller bättre när den kommer med ett alternativ: vem som kan avgöra, hur och när.",
+    ],
+    refs: ["64", "84", "20"],
+  },
 };

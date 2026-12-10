@@ -173,4 +173,44 @@ export const tips: Record<string, Tips> = {
       "När någon tvekar inför en fråga från dig: ge en tid för svaret och säg vad du gör om det blir nej.",
     kort: ["kalla_paverka"],
   },
+  "F12.D1": {
+    vardag:
+      "Innan nästa beslut i en grupp: fråga var och en som har en egen bit om en mening, innan någon säger vad den tycker.",
+    kort: ["kalla_gruppbeslut"],
+  },
+  "F12.D2": {
+    vardag:
+      "Lägg märke till vem som är tyst i nästa möte. Fråga just den personen, med en fråga den kan svara på.",
+    kort: ["kalla_gruppbeslut"],
+  },
+  "F12.D3": {
+    vardag: "Avsluta nästa möte med en mening om vad som beslutats och av vem. Om ingen beslutat: säg det.",
+    kort: ["kalla_gruppbeslut"],
+  },
+  "F13.M1": {
+    vardag:
+      "När två saker du vill känns omöjliga att få ihop: skriv ner dem bredvid varandra och vad som står mot vad.",
+    kort: ["kalla_malkonflikt"],
+  },
+  "F13.M2": {
+    vardag:
+      "Innan nästa svåra prioritering: skriv upp vem som bär kostnaden för varje val, också de som inte är med.",
+    kort: ["kalla_malkonflikt"],
+  },
+  "F13.M3": {
+    vardag: "När du väljer bort något den här veckan: säg det till den som berörs, och varför.",
+    kort: ["kalla_malkonflikt"],
+  },
+  "F14.G1": {
+    vardag: "Nästa gång någon ber dig om något som skaver: fråga dig vems beslut det egentligen är.",
+    kort: ["kalla_eskalera"],
+  },
+  "F14.G2": {
+    vardag: "Ta reda på vilken formell väg som finns för det du oftast blir ombedd att göra undantag för.",
+    kort: ["kalla_eskalera"],
+  },
+  "F14.G3": {
+    vardag: "När du säger nej den här veckan: lägg till vad som går att göra, vem som kan avgöra och när.",
+    kort: ["kalla_eskalera"],
+  },
 };

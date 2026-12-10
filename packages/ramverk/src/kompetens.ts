@@ -438,7 +438,7 @@ export const nivaer: Niva[] = [
     forkunskap: [2, 6],
     evidens: ["31", "27", "32", "22"],
     lagen: ["kris", "innovation"],
-    innehall: [],
+    innehall: ["F12 Leda ett gruppbeslut: övningen Utskrivningen (C1) och provet Cupen (C2)."],
   },
   {
     nr: 10,
@@ -476,7 +476,7 @@ export const nivaer: Niva[] = [
     forkunskap: [3, 7],
     evidens: ["53", "30", "33", "35"],
     lagen: ["framgang", "forvaltning", "kris"],
-    innehall: [],
+    innehall: ["F13 Hantera målkonflikt: övningen Ordern till fredag (C3) och provet Matkassarna (C4)."],
   },
   {
     nr: 11,
@@ -552,7 +552,9 @@ export const nivaer: Niva[] = [
     forkunskap: [3, 8],
     evidens: ["64", "20", "25", "84"],
     lagen: ["kris", "forvaltning"],
-    innehall: [],
+    innehall: [
+      "F14 Sätta gräns och eskalera: övningen Kreditgränsen (C5) och provet Samtalet från nämnden (C6).",
+    ],
   },
   {
     nr: 13,

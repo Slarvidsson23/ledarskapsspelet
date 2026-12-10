@@ -71,9 +71,14 @@ Ett fall placeras på ett steg genom alla dimensionerna tillsammans.
   lockande har ett verkligt skäl: det roliga initiativet, att rätta inför alla som regissören gör, ”vi tittar på
   det”, att låta rektorn bestämma.
 
+- Steg C, nivå 9, 10 och 12: F12 Leda ett gruppbeslut, F13 Hantera målkonflikt och F14 Sätta gräns och eskalera,
+  fallen C1–C6. Signalerna är svaga, någon med status drar åt ett annat håll, två mål krockar öppet och tiden är
+  timmar. Flera val är försvarbara, och det bästa vinner på grader. Diplomen Omdöme och beslut och Påverka utan
+  mandat går nu att få.
+
 ## Kvar att bygga
 
-- Steg C: nivå 9, 10 och 12. Steg D: nivå 13 och 14.
+- Steg D: nivå 13 och 14.
 - Startprov per kategori, och genvägsprov för den som vill hoppa ett steg.
 - Förslag att flytta upp eller ned när spelaren visat eller inte visat kriterierna i två prov i rad. Spelaren väljer
   alltid själv.

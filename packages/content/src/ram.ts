@@ -447,6 +447,89 @@ export const skills: Record<string, Skill> = {
       },
     ],
   },
+  // Steg C: omdöme när status, tid och mål drar åt olika håll. Två fall per nivå i två arenor, varav ett prov.
+  F12: {
+    id: "F12",
+    label: "Leda ett gruppbeslut",
+    goal: "Får fram det som bara enskilda vet, bjuder in tvivel också från den med lägst status och skiljer diskussion från beslut.",
+    requiredCases: 2,
+    niva: "N09",
+    steg: "C",
+    criteria: [
+      {
+        id: "D1",
+        label: "Utspridd information",
+        lookFor:
+          "Får fram det som bara enskilda vet innan gruppen låser sig, i stället för att låta mötet diskutera det alla redan vet.",
+      },
+      {
+        id: "D2",
+        label: "Prövar invändningar",
+        lookFor:
+          "Bjuder in tvivel och avvikande uppgifter, med en fråga riktad till den med lägst status, och tolkar inte tystnad som medhåll.",
+      },
+      {
+        id: "D3",
+        label: "Tydligt beslut",
+        lookFor: "Skiljer diskussion från beslut och ser till att alla vet vad som beslutats och av vem.",
+      },
+    ],
+  },
+  F13: {
+    id: "F13",
+    label: "Hantera målkonflikt",
+    goal: "Namnger de mål som står mot varandra, tar reda på vem som bär kostnaden för varje val och gör en verklig avvägning.",
+    requiredCases: 2,
+    niva: "N10",
+    steg: "C",
+    criteria: [
+      {
+        id: "M1",
+        label: "Synliggör konflikten",
+        lookFor:
+          "Namnger de mål som står mot varandra, i stället för att låtsas att båda går att nå fullt ut.",
+      },
+      {
+        id: "M2",
+        label: "Vem bär kostnaden",
+        lookFor:
+          "Tar reda på vem som påverkas och vem som bär kostnaden för varje val, också utanför rummet.",
+      },
+      {
+        id: "M3",
+        label: "Verklig avvägning",
+        lookFor:
+          "Väljer med skäl och säger vad som prioriteras bort, till dem som bär det, i stället för att lova allt eller skjuta valet vidare.",
+      },
+    ],
+  },
+  F14: {
+    id: "F14",
+    label: "Sätta gräns och eskalera",
+    goal: "Känner igen när mandatet är slut, för frågan vidare på en väg som motsvarar allvaret och erbjuder det som går att göra.",
+    requiredCases: 2,
+    niva: "N12",
+    steg: "C",
+    criteria: [
+      {
+        id: "G1",
+        label: "Mandatets gräns",
+        lookFor:
+          "Känner igen när frågan ligger utanför vad hen eller den som ber får avgöra, oavsett status och goda skäl.",
+      },
+      {
+        id: "G2",
+        label: "Proportionerlig väg",
+        lookFor:
+          "Väljer en väg som motsvarar allvaret, den formella när den finns och räcker, utan att eskalera för högt eller låta bli.",
+      },
+      {
+        id: "G3",
+        label: "Gräns med alternativ",
+        lookFor: "Säger nej eller sätter en gräns och erbjuder det som går att göra, med vem och när.",
+      },
+    ],
+  },
 };
 
 /** Evidenskort: vad källan stödjer och vad som är manusantagande. Kopplade till kriterier och scener. */
@@ -630,5 +713,42 @@ export const evidence: EvidenceCard[] = [
     design:
       "Fallen på nivå 7 belönar att ta reda på kollegans intresse först, att välja samråd framför att gå över huvudet och att lämna verkligt utrymme att säga nej.",
     crits: ["F11.P1", "F11.P2", "F11.P3"],
+  },
+  {
+    id: "E15",
+    sources:
+      "Stasser och Titus; Lu, Yuan och McLeod (2012); Prentice och Miller; Deutsch och Gerard; Edmondson",
+    register: [31, 27, 32, 22],
+    claim:
+      "Grupper diskuterar det alla redan vet, och tystnad döljer ofta tvivel som många delar. Det är svårare att säga emot när någon med status redan tagit ställning.",
+    limits:
+      "Forskningen om dold information och pluralistisk ignorans är mest gjord i laboratorier och med studenter. Hur en viss person i ett möte reagerar är ett manusantagande.",
+    design:
+      "Fallen på nivå 9 belönar att fråga dem som har var sin bit innan gruppen låser sig, att rikta frågan till den med lägst status och att få beslutet sagt av den som fattar det.",
+    crits: ["F12.D1", "F12.D2", "F12.D3"],
+  },
+  {
+    id: "E16",
+    sources: "Deutsch; Colquitt m.fl.; Simon; Kahneman och Tversky",
+    register: [53, 30, 33, 35],
+    claim:
+      "Beslut fattas med begränsad information och tid, och förluster väger tyngre än vinster. Hur rättvist ett beslut upplevs beror också på om skälen och kostnaderna sägs öppet.",
+    limits:
+      "Rättviseforskningen bygger mest på enkäter i arbetslivet; prospektteorin på experiment. Att en öppen avvägning tas emot bättre i just de här lägena är ett antagande.",
+    design:
+      "Fallen på nivå 10 belönar att namnge målen som krockar, att ta reda på vem som bär kostnaden utanför rummet och att säga vad som prioriteras bort.",
+    crits: ["F13.M1", "F13.M2", "F13.M3"],
+  },
+  {
+    id: "E17",
+    sources: "Katz och Kahn; Hirschman; Dutton och Ashford; Demerouti och Bakker",
+    register: [64, 25, 20, 84],
+    claim:
+      "Tydliga roller hänger ihop med bättre arbete och mindre stress. Att säga ifrån är ett val bland flera, och hur en fråga förs vidare påverkar om den tas emot.",
+    limits:
+      "Rollforskningen bygger på metaanalyser av enkätstudier. Att den formella vägen ofta räcker och skyddar både den som ber och den som säger nej är ett manusantagande.",
+    design:
+      "Fallen på nivå 12 belönar att känna igen mandatets gräns trots status och goda skäl, att välja den formella vägen när den räcker och att säga nej med ett alternativ.",
+    crits: ["F14.G1", "F14.G2", "F14.G3"],
   },
 ];

@@ -281,12 +281,12 @@ describe("provfallen efter kapitlet", () => {
   });
 
   it("slumpade hela omgångar slutar alltid, och varje steg har en begriplig motivering", async () => {
-    // Var åttonde väg genom kapitlet: hela omgångar är långa nu när det finns fler fall och perspektiv.
+    // Var åttonde väg genom kapitlet, de femtio första: hela omgångar är långa nu när alla steg har fall.
     // Pausen mellan omgångarna låter testramverket svara under tiden.
     const r = seeded(7);
-    const urval = chapterLeaves.filter((_, i) => i % 8 === 0).slice(0, 250);
+    const urval = chapterLeaves.filter((_, i) => i % 8 === 0).slice(0, 50);
     for (const [i, start] of urval.entries()) {
-      const g = randomWalk(course, r, { start, maxSteps: 500 });
+      const g = randomWalk(course, r, { start, maxSteps: 1000 });
       expect(g.state.finished).toBe(true);
       if (i % 25 === 0) await new Promise((ok) => setTimeout(ok, 0));
     }
@@ -510,11 +510,35 @@ describe("bedömningen går att slutföra", () => {
     "B8.strategi": { choice: "dela" },
     "B8.nej": { choice: "helgen" },
     "B8.slut": { choice: "tillbaka" },
+    "C1.start": { choice: "runda" },
+    "C1.tystnaden": { choice: "ebba" },
+    "C1.beslut": { choice: "tydligt" },
+    "C1.slut": { choice: "tillbaka" },
+    "C2.start": { choice: "var_sin" },
+    "C2.selma": { choice: "telefonen" },
+    "C2.beslut": { choice: "gemensamt" },
+    "C2.slut": { choice: "tillbaka" },
+    "C3.start": { choice: "namnge" },
+    "C3.vem": { choice: "natten" },
+    "C3.avvagning": { choice: "val" },
+    "C3.slut": { choice: "tillbaka" },
+    "C4.start": { choice: "namnge" },
+    "C4.vem": { choice: "majvor" },
+    "C4.avvagning": { choice: "prioritera" },
+    "C4.slut": { choice: "tillbaka" },
+    "C5.start": { choice: "gransen" },
+    "C5.vagen": { choice: "blankett" },
+    "C5.svaret": { choice: "alternativ" },
+    "C5.slut": { choice: "tillbaka" },
+    "C6.start": { choice: "inte_min" },
+    "C6.vagen": { choice: "rutin" },
+    "C6.gunilla": { choice: "svar_vag" },
+    "C6.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
     let g = start;
-    for (let i = 0; i < 400 && !g.state.finished; i++) {
+    for (let i = 0; i < 1000 && !g.state.finished; i++) {
       const s = g.state;
       const v = view(course, g);
       // Varianter i en kärna har samma val i varje variant: välj efter kärnan och scenens namn utan fallets id.
@@ -562,8 +586,9 @@ describe("bedömningen går att slutföra", () => {
   }
 
   it("en skicklig spelare blir godkänd i alla färdigheter, oavsett väg genom kapitlet", () => {
-    const urval = chapterLeaves.filter((_, i) => i % 25 === 0);
-    expect(urval.length).toBeGreaterThan(100);
+    // Var hundrade väg genom kapitlet: en hel omgång med alla steg tar ett par sekunder.
+    const urval = chapterLeaves.filter((_, i) => i % 100 === 0);
+    expect(urval.length).toBeGreaterThan(25);
     for (const leaf of urval) {
       const g = spelaKlart(leaf);
       expect(g.state.finished).toBe(true);
@@ -579,11 +604,14 @@ describe("bedömningen går att slutföra", () => {
         ["F9", "godkand"],
         ["F10", "godkand"],
         ["F11", "godkand"],
+        ["F12", "godkand"],
+        ["F13", "godkand"],
+        ["F14", "godkand"],
       ]);
-      // Idrottskapitlet ger den andra arenan: diplomet i relationer blir klart. Påverka utan mandat saknar
-      // fortfarande innehåll för nivå 12.
+      // Med grunden och steg C spelade är alla diplom klara: varje diplom har färdigheter visade i två arenor.
       expect(diplomas(course, g.state).map((d) => [d.diploma.id, d.status])).toEqual([
-        ["C-paverkan", "pagar"],
+        ["C-paverkan", "klart"],
+        ["C-omdome", "klart"],
         ["C-relationer", "klart"],
         ["D-utveckling", "klart"],
       ]);
@@ -605,10 +633,10 @@ describe("bedömningen går att slutföra", () => {
     const r = seeded(11);
     for (const [i, start] of chapterLeaves
       .filter((_, k) => k % 5 === 0)
-      .slice(0, 150)
+      .slice(0, 40)
       .entries()) {
       if (i % 25 === 0) await new Promise((ok) => setTimeout(ok, 0));
-      const g = randomWalk(course, r, { start, maxSteps: 500 });
+      const g = randomWalk(course, r, { start, maxSteps: 1000 });
       for (const f of forklara(course, g.state)) {
         expect(f.besked.length).toBeGreaterThan(20);
         if (f.status !== "godkand") expect(f.saknas.length + (f.nasta ? 1 : 0)).toBeGreaterThan(0);

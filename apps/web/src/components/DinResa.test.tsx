@@ -12,9 +12,9 @@ describe("din resa", () => {
   it("visar alla sexton nivåer, och de som saknar innehåll är markerade", () => {
     const rader = resanNivaer(g);
     expect(rader).toHaveLength(16);
-    // Steg A och B har innehåll på alla nivåer; nivå 9, 10, 12, 13 och 14 saknar det än.
-    for (const nr of [1, 2, 3, 4, 5, 6, 7]) expect(rader[nr - 1]!.status).toBe("ej");
-    for (const nr of [9, 10, 12, 13, 14]) expect(rader[nr - 1]!.status).toBe("saknas");
+    // Steg A–C har innehåll på alla nivåer; nivå 13 och 14 i steg D saknar det än.
+    for (const nr of [1, 2, 3, 4, 5, 6, 7, 9, 10, 12]) expect(rader[nr - 1]!.status).toBe("ej");
+    for (const nr of [13, 14]) expect(rader[nr - 1]!.status).toBe("saknas");
   });
 
   it("en ny spelare börjar på nivå 1, och diplom nämns bara på steg C och D", () => {
