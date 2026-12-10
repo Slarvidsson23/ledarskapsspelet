@@ -697,6 +697,15 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
     return { state: s, stack: game.stack };
   }
 
+  if (ev.kind === "verksamhet") {
+    if (ev.arena !== null && !course.arenas?.[ev.arena])
+      throw new EngineError("INVALID", "Verksamheten finns inte.");
+    if (ev.arena === null) delete s.verksamhet;
+    else s.verksamhet = ev.arena;
+    s.seq += 1;
+    return { state: s, stack: game.stack };
+  }
+
   if (ev.kind === "hint") {
     if (scene.mode !== "ovning" || !scene.hint)
       throw new EngineError("NO_HINT", "Det finns ingen ledtråd här.");

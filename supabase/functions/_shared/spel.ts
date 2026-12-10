@@ -32,6 +32,10 @@ export function sanitize(raw: unknown): GameEvent | null {
   if (e.kind === "hint" || e.kind === "undo") return { kind: e.kind, seq: e.seq };
   if (e.kind === "utmaning")
     return typeof e.pa === "boolean" ? { kind: "utmaning", seq: e.seq, pa: e.pa } : null;
+  if (e.kind === "verksamhet")
+    return e.arena === null || (typeof e.arena === "string" && /^[a-z]{1,20}$/.test(e.arena))
+      ? { kind: "verksamhet", seq: e.seq, arena: e.arena }
+      : null;
   if (e.kind === "start")
     return e.seq === 0 && typeof e.scene === "string" && ID.test(e.scene)
       ? { kind: "start", seq: 0, scene: e.scene }

@@ -1,3 +1,4 @@
+import { VerksamhetVal } from "./Verksamheter.tsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   vagkarta,
@@ -333,6 +334,18 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
           )}
 
           {v.knot && <VeckansFallRuta game={game} busy={busy} send={send} />}
+          {v.knot && (
+            <div className="verksamhet-knut">
+              <p className="small">
+                Fall från <a href="#verksamheter">din verksamhet</a> först:
+              </p>
+              <VerksamhetVal
+                valt={game.state.verksamhet}
+                disabled={busy}
+                onVal={(arena) => void send({ kind: "verksamhet", arena })}
+              />
+            </div>
+          )}
           {v.knot && (
             <div className="utmaningslage">
               <label>

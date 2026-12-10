@@ -1,3 +1,4 @@
+import { arenaNamn, Verksamheter, VerksamhetSida, VerksamhetVal } from "./components/Verksamheter.tsx";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { course } from "@ledarskapsspelet/content";
 import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
@@ -49,6 +50,7 @@ type Tab =
   | "begrepp"
   | "medaljer"
   | "diplom"
+  | "verksamheter"
   | "admin";
 
 const TABS: Tab[] = [
@@ -68,6 +70,7 @@ const TABS: Tab[] = [
   "begrepp",
   "medaljer",
   "diplom",
+  "verksamheter",
   "admin",
 ];
 
@@ -95,13 +98,24 @@ const RUM: { id: Rum; namn: string; tabs: Tab[]; ikon: string }[] = [
   {
     id: "register",
     namn: "Register",
-    tabs: ["register", "evidens", "kurser", "om", "begrepp"],
+    tabs: ["register", "evidens", "kurser", "om", "begrepp", "verksamheter"],
     ikon: "M5 4 L17 4 L17 18 L5 18 Z M8 8 L14 8 M8 11 L14 11 M8 14 L12 14",
   },
 ];
 
 /** Vyer som man når inifrån ett rum. Där visas Tillbaka. */
-const DJUPA: Tab[] = ["person", "minne", "labb", "om", "kurser", "evidens", "begrepp", "medaljer", "diplom"];
+const DJUPA: Tab[] = [
+  "person",
+  "minne",
+  "labb",
+  "om",
+  "kurser",
+  "evidens",
+  "begrepp",
+  "medaljer",
+  "diplom",
+  "verksamheter",
+];
 
 /** Vyn står i adressens #, så att webbläsarens fram och tillbaka fungerar och ett minne går att länka till. */
 function safeDecode(x: string): string {
@@ -130,6 +144,8 @@ function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean; fil
   if (md) return { tab: "medaljer", post: md[1] };
   const dp = /^diplom-([A-Za-z0-9-]+)$/.exec(h);
   if (dp) return { tab: "diplom", post: dp[1] };
+  const vh = /^verksamhet-([a-z]+)$/.exec(h);
+  if (vh) return { tab: "verksamheter", post: vh[1] };
   const p = /^person-([a-z0-9_]+)$/.exec(h);
   if (p) return { tab: "person", post: p[1] };
   return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela", tom: h === "" };
@@ -384,6 +400,16 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
           ) : (
             <DiplomenSida game={status.kind === "playing" ? status.game : undefined} />
           ))}
+        {tab === "verksamheter" &&
+          (route.post ? (
+            <VerksamhetSida
+              arena={route.post}
+              game={status.kind === "playing" ? status.game : undefined}
+              dispatch={status.kind === "playing" ? dispatch : undefined}
+            />
+          ) : (
+            <Verksamheter game={status.kind === "playing" ? status.game : undefined} />
+          ))}
         {tab === "person" && route.post && (
           <PersonSida
             id={route.post}
@@ -425,6 +451,7 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
           tab !== "admin" &&
           tab !== "begrepp" &&
           tab !== "medaljer" &&
+          tab !== "verksamheter" &&
           tab !== "diplom" && (
             <>
               {status.kind === "loading" && <p className="center">Laddar …</p>}
@@ -478,7 +505,7 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
               )}
               {status.kind === "none" && tab !== "profil" && (
                 <Start
-                  onStart={(scene) => void start(scene).then(() => goto("spela"))}
+                  onStart={(scene, verksamhet) => void start(scene, verksamhet).then(() => goto("spela"))}
                   busy={busy}
                   mode={backend.kind}
                   inloggning={lage.kind === "moln" && lage.anonym}
@@ -592,11 +619,12 @@ function Start({
   mode,
   inloggning,
 }: {
-  onStart: (scene?: string) => void;
+  onStart: (scene?: string, verksamhet?: string) => void;
   busy: boolean;
   mode: "lokal" | "moln";
   inloggning?: boolean;
 }) {
+  const [verksamhet, setVerksamhet] = useState<string | null>(null);
   return (
     <section className="start" aria-labelledby="start-title">
       <div className="hero">
@@ -647,12 +675,33 @@ function Start({
           Skriv inga verkliga namn i fritextsvaren.
         </li>
       </ul>
+      <div className="verksamhet-start">
+        <p>
+          <strong>Var leder du?</strong> Välj din verksamhet, så tar spelet fall därifrån först.{" "}
+          <a href="#verksamheter">Läs om verksamheterna</a>
+        </p>
+        <VerksamhetVal valt={verksamhet ?? undefined} onVal={setVerksamhet} disabled={busy} />
+        {verksamhet && verksamhet !== "naringsliv" && (
+          <p className="small">
+            Kapitel 1 utspelar sig på ett företag. Fall från {arenaNamn(verksamhet).toLowerCase()} kommer
+            direkt efter kapitlet, eller direkt om startprovet föreslår att du börjar med grunden.
+          </p>
+        )}
+      </div>
       <div className="row">
-        <button className="btn primary big" onClick={() => onStart()} disabled={busy}>
+        <button
+          className="btn primary big"
+          onClick={() => onStart(undefined, verksamhet ?? undefined)}
+          disabled={busy}
+        >
           Börja
         </button>
         {course.starts?.includes("D0.start") && (
-          <button className="btn ghost big" onClick={() => onStart("D0.start")} disabled={busy}>
+          <button
+            className="btn ghost big"
+            onClick={() => onStart("D0.start", verksamhet ?? undefined)}
+            disabled={busy}
+          >
             Gör ett kort startprov först
           </button>
         )}

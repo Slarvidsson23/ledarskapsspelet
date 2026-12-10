@@ -216,3 +216,18 @@ Deno.test("utmaningsläget tas emot som ja eller nej, inget annat", () => {
   });
   assertEquals(sanitize({ kind: "utmaning", seq: 3, pa: "ja" }), null);
 });
+
+Deno.test("verksamheten tas emot som ett arenanamn eller null, inget annat", () => {
+  assertEquals(sanitize({ kind: "verksamhet", seq: 4, arena: "offentlig", extra: 1 }), {
+    kind: "verksamhet",
+    seq: 4,
+    arena: "offentlig",
+  });
+  assertEquals(sanitize({ kind: "verksamhet", seq: 4, arena: null }), {
+    kind: "verksamhet",
+    seq: 4,
+    arena: null,
+  });
+  assertEquals(sanitize({ kind: "verksamhet", seq: 4, arena: "<script>" }), null);
+  assertEquals(sanitize({ kind: "verksamhet", seq: 4 }), null);
+});

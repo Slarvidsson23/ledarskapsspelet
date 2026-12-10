@@ -445,6 +445,11 @@ export interface WorldState {
   experiment?: { id: string; start: number; steg: boolean[]; reflektion?: string; klar?: number }[];
   /** Spelaren har valt utmaningsläget för kommande fall. */
   utmaning?: boolean;
+  /**
+   * Den verksamhet spelaren valt som ingång, t.ex. "offentlig". Förslagen vid knutpunkten tar då fall därifrån
+   * först, så länge färdigheten inte behöver en ny arena för att räknas mot diplom. Ändrar aldrig bedömningen.
+   */
+  verksamhet?: string;
   /** Fall som påbörjades i utmaningsläget som spelaren valt själv. */
   utmaningsfall?: string[];
   /** Fall som spelats klart, fram till knutpunkten. Saknas i omgångar från före robusthetsfasen. */
@@ -536,7 +541,9 @@ export type GameEvent =
   | { kind: "experiment"; seq: number; id: string; steg?: boolean[]; reflektion?: string; klar?: boolean }
   | { kind: "undo"; seq: number }
   /** Spelaren väljer utmaningsläget för kommande fall, eller lämnar det. */
-  | { kind: "utmaning"; seq: number; pa: boolean };
+  | { kind: "utmaning"; seq: number; pa: boolean }
+  /** Spelaren väljer en verksamhet som ingång (en arena), eller tar bort valet med null. */
+  | { kind: "verksamhet"; seq: number; arena: string | null };
 
 /** En händelse innan den fått sitt nummer. */
 export type EventInput = GameEvent extends infer E ? (E extends GameEvent ? Omit<E, "seq"> : never) : never;

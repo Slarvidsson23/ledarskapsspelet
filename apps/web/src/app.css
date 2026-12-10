@@ -4748,3 +4748,58 @@ a.tg-lank {
   outline: 3px solid var(--bokm);
   outline-offset: 1px;
 }
+
+/* Ingångar per verksamhet */
+.verksamhet-val {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0.8rem;
+}
+.verksamhet-val .chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.verksamhet-val .chip.vald {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.verksamhet-val .chip:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.verksamhet-start {
+  margin: 1rem 0 0.5rem;
+}
+.verksamhet-knut {
+  margin-top: 1rem;
+}
+.verksamhet-kort {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+.verksamhet-kort .vald {
+  outline: 3px solid var(--bokm);
+}
+.verksamhet-kort h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+}
+.verksamhet-fall {
+  padding-left: 1.1rem;
+}
+.verksamhet-fall li {
+  margin: 0.25rem 0;
+}

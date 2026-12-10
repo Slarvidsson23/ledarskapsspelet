@@ -106,17 +106,23 @@ export function useGame(backend: Backend) {
     setLaddning((n) => n + 1);
   }, []);
 
-  /** Startar en ny omgång. Med en startscen (t.ex. startprovet) blir valet av den den första händelsen. */
+  /**
+   * Startar en ny omgång. Med en startscen (t.ex. startprovet) blir valet av den den första händelsen. Med en
+   * verksamhet följer valet av den direkt efter, så att förslagen tar fall därifrån först.
+   */
   const start = useCallback(
-    async (scene?: string) => {
+    async (scene?: string, verksamhet?: string) => {
       setError(null);
       setBusy(true);
       try {
-        const s = await backend.start();
-        if (scene) {
-          const events = await backend.send(s, { kind: "start", seq: 0, scene });
-          setSession({ ...s, events });
-        } else setSession(s);
+        let s = await backend.start();
+        if (scene) s = { ...s, events: await backend.send(s, { kind: "start", seq: 0, scene }) };
+        if (verksamhet)
+          s = {
+            ...s,
+            events: await backend.send(s, { kind: "verksamhet", seq: s.events.length, arena: verksamhet }),
+          };
+        setSession(s);
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
       } finally {

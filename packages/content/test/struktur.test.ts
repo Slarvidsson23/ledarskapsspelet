@@ -593,6 +593,23 @@ describe("startprovet", () => {
     expect(valj(svag, "grunden_forst").state.scene).toBe("A1.start");
   });
 
+  it("den valda verksamheten ger fall därifrån först, men ett prov i en ny arena går före när färdigheten behöver det", () => {
+    const a1 = ["beskriv", "kolla", "uppdatera", "tillbaka"];
+    const g = spela(["borja", "inget", "efter", "stress", "snabbast", "grunden_forst", ...a1]);
+    const med = (arena: string | null) => step(course, g, { kind: "verksamhet", seq: g.state.seq, arena });
+    const provF5 = (x: Game) => recommend(course, x.state).find((r) => r.offer.skill === "F5")!.offer;
+    const arena = (o: { scene: string }) => course.cases?.[course.scenes[o.scene]!.case]?.arena;
+    // Måndagsmötet (offentlig sektor) är visat. Den som valt idrott får idrottsvarianten.
+    expect(arena(provF5(med("idrott")))).toBe("idrott");
+    // Den som valt offentlig sektor får ändå ett prov i en annan arena, eftersom diplom kräver flera.
+    expect(arena(provF5(med("offentlig")))).not.toBe("offentlig");
+    expect(med("idrott").state.verksamhet).toBe("idrott");
+    expect(
+      step(course, med("idrott"), { kind: "verksamhet", seq: g.state.seq + 1, arena: null }).state.verksamhet,
+    ).toBeUndefined();
+    expect(() => step(course, g, { kind: "verksamhet", seq: g.state.seq, arena: "mars" })).toThrow();
+  });
+
   it("den som börjat med grunden får grundens fall och kapitlet vid knutpunkten, men inga fall som bygger på kapitlet", () => {
     const a1 = ["beskriv", "kolla", "uppdatera", "tillbaka"];
     const g = spela(["borja", "inget", "efter", "stress", "snabbast", "grunden_forst", ...a1]);

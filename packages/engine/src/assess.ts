@@ -174,7 +174,12 @@ export function tillgangligt(course: Course, s: WorldState, o: Offer): boolean {
 /** Nästa steg per färdighet, bland uppgifter spelaren inte redan gjort. */
 export function recommend(course: Course, s: WorldState): Recommendation[] {
   const out: Recommendation[] = [];
-  const open = course.offers.filter((o) => !s.visited.includes(o.scene) && tillgangligt(course, s, o));
+  // Den valda verksamheten först. Sorteringen är stabil, så ordningen i övrigt är densamma som förut.
+  const hemma = (o: Offer) =>
+    s.verksamhet && caseArena(course, course.scenes[o.scene]?.case ?? "") === s.verksamhet ? 1 : 0;
+  const open = course.offers
+    .filter((o) => !s.visited.includes(o.scene) && tillgangligt(course, s, o))
+    .sort((a, b) => hemma(b) - hemma(a));
   for (const sum of summarize(course, s)) {
     if (sum.status === "godkand") continue;
     const id = sum.skill.id;
@@ -195,11 +200,20 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
     const utanProv = sum.crits
       .filter((c) => c.provCases < (sum.skill.requiredProv ?? 1))
       .map((c) => c.crit.id);
+    // Med en vald verksamhet: arenor där färdigheten redan visats. Ett diplom kräver flera arenor, så ett prov i en
+    // ny arena går då före ett i samma, också före den valda verksamheten. Utan val är ordningen som förut.
+    const visadeArenor = new Set(
+      s.verksamhet ? sum.crits.flatMap((c) => c.cases).map((c) => caseArena(course, c) ?? "") : [],
+    );
+    const nyArena = (o: Offer) =>
+      visadeArenor.size > 0 && !visadeArenor.has(caseArena(course, course.scenes[o.scene]?.case ?? "") ?? "")
+        ? 1
+        : 0;
     const provFor = () =>
       [...of("prov")].sort(
         (a, b) =>
           b.crits.filter((c) => utanProv.includes(c)).length -
-          a.crits.filter((c) => utanProv.includes(c)).length,
+            a.crits.filter((c) => utanProv.includes(c)).length || nyArena(b) - nyArena(a),
       );
 
     if (missing.length === sum.crits.length) {
