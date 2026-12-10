@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg B, prov: Replikerna
 färdighet: F9
 kriterier: E1, E2, E3, E4
+kärna: aterkopplingen
 uppdrag: Du sitter i styrelsen för en amatörteaterförening och spelar själv en roll. Tre veckor före premiären kan en av skådespelarna fortfarande inte sina repliker.
 ---
 
@@ -141,7 +142,7 @@ nästa: B4.slut
 ## B4.slut: Genomdraget
 läge: prov
 klocka: tisdag vecka 46 21.00
-kort: kalla_aterkoppling
+kort: kalla_aterkoppling, jamforelse_oppet_enskilt
 
 [om plan] Ni har kört scen fyra i telefon på söndagar, han på väg till jobbet och du vid köksbordet. På genomdraget stannar scenen en gång. Felix slår handen i bordet precis där han ska.
 

@@ -587,11 +587,25 @@ describe("bedömningen går att slutföra", () => {
         "egen-rost": { slut: "tillbaka" },
         "fler-rapporter": { start: "matt", fraga: "fraga", forslag: "behall", slut: "tillbaka" },
         avveckla: { start: "kolla", orsak: "fraga", slut: "tillbaka" },
+        "se-vad": { start: "iakttagelse", kolla: "kolla", nytt: "ny_bild", slut: "tillbaka" },
+        "fraga-ratt": { start: "unik", fragan: "oppen", svaret: "aterge", slut: "tillbaka" },
+        mandatet: { start: "skilj", vem: "beslutar", beroende: "resurs", slut: "tillbaka" },
+        initiativet: { start: "underlag", omfang: "prova", forma: "forankra", slut: "tillbaka" },
+        aterkopplingen: { start: "enskilt", orden: "konkret", svaret: "fraga", slut: "tillbaka" },
+        overenskommelsen: { start: "ratt_agare", uppfoljning: "bestamd", samma: "stam_av", slut: "tillbaka" },
+        paverka: { start: "fraga", nej: "utrymme", slut: "tillbaka" },
+        gruppbeslutet: { start: "runda", tystnaden: "riktad", beslut: "tydligt", slut: "tillbaka" },
+        malkonflikten: { start: "namnge", vem: "utanfor", slut: "tillbaka" },
+        gransen: { start: "grans", vagen: "formell", svaret: "alternativ", slut: "tillbaka" },
+        skarven: { start: "glappet", kontakt: "samordnaren", overlamning: "mote", slut: "tillbaka" },
+        fordela: { start: "hela", mandat: "mandat", problemet: "stod_upp", slut: "tillbaka" },
       };
       // Scener i kärnor där valet beror på läget: första föredragna val som finns.
       const variantNav: Record<string, Record<string, string[]>> = {
         "egen-rost": { start: ["fraga", "tillsammans"] },
         avveckla: { beslut: ["agare", "avveckla"] },
+        paverka: { strategi: ["dela", "samtal"] },
+        malkonflikten: { avvagning: ["avvag_utanfor", "avvag"] },
       };
       const [fallId = "", kortNamn = ""] = s.scene.split(".");
       const karna = course.cases?.[fallId]?.karna ?? "";

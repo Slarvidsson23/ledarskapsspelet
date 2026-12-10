@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg D, prov: Temadagen
 färdighet: F16
 kriterier: Y1, Y2, Y3
+kärna: fordela
 uppdrag: Du är arbetslagsledare på en högstadieskola. Om åtta veckor har årskurs åtta en temadag på stadsmuseet, och du brukar hålla i den.
 ---
 
@@ -141,7 +142,7 @@ nästa: D5.slut
 ## D5.slut: Temadagen
 läge: prov
 klocka: torsdag vecka 17 15.00
-kort: kalla_fordela
+kort: kalla_fordela, jamforelse_leda_lata
 
 [om mandat och uppfoljt] Temadagen blev två veckor senare. Alice bytte en av utställningarna mot en om stadens skolor för hundra år sedan, som eleverna inte kunde sluta prata om. Bussarna kostade ingenting extra. Hon frågar om hon får göra nian nästa år.
 

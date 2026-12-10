@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg C, prov: Matkassarna
 färdighet: F13
 kriterier: M1, M2, M3
+kärna: malkonflikten
 uppdrag: Du samordnar utdelningen i en ideell matbank. I dag kom hälften av den vanliga leveransen, och i kön står fler än någonsin.
 ---
 
@@ -147,7 +148,7 @@ nästa: C4.slut
 ## C4.slut: Torsdag
 läge: prov
 klocka: torsdag vecka 49 16.30
-kort: kalla_malkonflikt
+kort: kalla_malkonflikt, jamforelse_alla_avvagning
 
 [om avvagt och vet du c4_hemma] Tio kassar står med namn på i förrådet. Majvor bär två av dem själv till en adress utan telefon. Kvinnan som öppnar har inte varit ute på en vecka, säger hon.
 

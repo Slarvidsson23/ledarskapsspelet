@@ -7,6 +7,7 @@ export const fall_kallaren: FallFil = {
     title: "Källaren",
     arena: "forening",
     ansvar: "fortroendevald",
+    karna: "overenskommelsen",
     uppdrag:
       "Du sitter i styrelsen för en bostadsrättsförening. Det läcker vatten i källaren, alla i styrelsen vet om det, och mötet håller på att ta slut.",
   },
@@ -39,6 +40,7 @@ export const fall_kallaren: FallFil = {
     skill: "F10",
     crits: ["V1", "V2", "V3"],
     label: "Steg B, prov: Källaren",
+    karna: "overenskommelsen",
   },
   scenes: [
     {
@@ -303,7 +305,7 @@ export const fall_kallaren: FallFil = {
       title: "Tre veckor senare",
       mode: "prov",
       setClock: 436020,
-      cards: ["kalla_overenskommelse"],
+      cards: ["kalla_overenskommelse", "jamforelse_ja_samma"],
       body: (c) => [
         ...(c.is("samma_bild")
           ? [

@@ -7,6 +7,7 @@ export const fall_flytten_upp: FallFil = {
     title: "Flytten upp",
     arena: "idrott",
     ansvar: "fortroendevald",
+    karna: "skarven",
     uppdrag:
       "Du leder tränarna för föreningens 15-åringar. Varje år flyttar de upp till juniorlaget, och varje år slutar hälften inom några månader.",
   },
@@ -41,6 +42,7 @@ export const fall_flytten_upp: FallFil = {
     skill: "F15",
     crits: ["X1", "X2", "X3"],
     label: "Steg D, prov: Flytten upp",
+    karna: "skarven",
   },
   scenes: [
     {
@@ -308,7 +310,7 @@ export const fall_flytten_upp: FallFil = {
       title: "Mars",
       mode: "prov",
       setClock: 108600,
-      cards: ["kalla_samordna"],
+      cards: ["kalla_samordna", "jamforelse_formell_informell"],
       body: (c) => [
         ...(c.is("kvittens") && c.is("kontakt")
           ? [

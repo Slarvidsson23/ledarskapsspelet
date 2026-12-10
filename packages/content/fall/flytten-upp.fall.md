@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg D, prov: Flytten upp
 färdighet: F15
 kriterier: X1, X2, X3
+kärna: skarven
 uppdrag: Du leder tränarna för föreningens 15-åringar. Varje år flyttar de upp till juniorlaget, och varje år slutar hälften inom några månader.
 ---
 
@@ -140,7 +141,7 @@ nästa: D2.slut
 ## D2.slut: Mars
 läge: prov
 klocka: lördag vecka 11 10.00
-kort: kalla_samordna
+kort: kalla_samordna, jamforelse_formell_informell
 
 [om kvittens och kontakt] Sjutton av tjugo är kvar i juniorlaget i mars. Dennis har satt upp en lapp i klubbstugan: ”Novemberträningen: samma tid nästa år.”
 

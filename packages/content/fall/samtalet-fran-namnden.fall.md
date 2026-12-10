@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg C, prov: Samtalet från nämnden
 färdighet: F14
 kriterier: G1, G2, G3
+kärna: gransen
 uppdrag: Du är bygglovshandläggare i en kommun. Nämndens ordförande ringer dig direkt och ber dig skynda på ett ärende.
 ---
 
@@ -131,7 +132,7 @@ nästa: C6.slut
 ## C6.slut: Juni
 läge: prov
 klocka: tisdag vecka 26 09.00
-kort: kalla_eskalera
+kort: kalla_eskalera, jamforelse_undantag_vag
 
 [om formell och alternativ] Den sökande begärde förtur, med ett läkarintyg om en sjukdom ingen hade vetat om. Farid beviljade den. Ärendet är klart före midsommar. I ärendet står också en anteckning om ett samtal en tisdag i maj.
 

@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg A, prov: Semesterbytet
 färdighet: F7
 kriterier: B1, B2, B3
+kärna: mandatet
 uppdrag: Du arbetar på ett lager. En kollega vill byta semestervecka med dig, och semesterlistan ska vara klar på fredag.
 ---
 
@@ -147,7 +148,7 @@ nästa: A6.slut
 ## A6.slut: Augusti
 läge: prov
 klocka: tisdag vecka 32 10.00
-kort: kalla_mandat
+kort: kalla_mandat, jamforelse_eget_annans
 
 [om vet du a6_tore] I lagrets chatt ligger bilden från vecka 29 kvar: en tårta med sju ljus. Nu kör Tore truck, och någon har satt en solros i hytten.
 

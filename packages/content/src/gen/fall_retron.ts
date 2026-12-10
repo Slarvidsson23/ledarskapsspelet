@@ -7,6 +7,7 @@ export const fall_retron: FallFil = {
     title: "Retron",
     arena: "naringsliv",
     ansvar: "medarbetare",
+    karna: "initiativet",
     uppdrag:
       "Du är utvecklare i ett team som bygger en bokningstjänst. På retron är alla överens om att något måste göras, men ingen säger vad.",
   },
@@ -40,6 +41,7 @@ export const fall_retron: FallFil = {
     skill: "F8",
     crits: ["T1", "T2", "T3"],
     label: "Steg B, prov: Retron",
+    karna: "initiativet",
   },
   scenes: [
     {
@@ -316,7 +318,7 @@ export const fall_retron: FallFil = {
       title: "Två veckor senare",
       mode: "prov",
       setClock: 327720,
-      cards: ["kalla_initiativ"],
+      cards: ["kalla_initiativ", "jamforelse_roligt_behov"],
       body: (c) => [
         ...(c.is("forankrat") && c.flag("forslag") === "tre"
           ? [

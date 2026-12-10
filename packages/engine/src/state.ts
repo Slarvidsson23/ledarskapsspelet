@@ -37,7 +37,8 @@ export interface Game {
 }
 
 function clone<T>(v: T): T {
-  return JSON.parse(JSON.stringify(v)) as T;
+  // structuredClone är över dubbelt så snabb som en JSON-rundtur på ett stort läge. Läget innehåller bara data.
+  return structuredClone(v);
 }
 
 export function sceneOf(course: Course, id: string): Scene {
@@ -706,7 +707,8 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
     return { state: s, stack: game.stack };
   }
 
-  const before = clone(game.state);
+  // Läget före valet ändras aldrig (allt nytt skrivs i kopian s), så omvalsstacken kan peka på det direkt.
+  const before = game.state;
   const c = ctx(course, s);
   const choice = availableChoices(course, s).find((x) => x.id === ev.choice);
   let out: Outcome;
@@ -728,8 +730,14 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
       : undefined;
   applyOutcome(course, s, out, ev.kind === "choose" ? ev.reflection : undefined, sakerhet, ev.choice);
   s.seq += 1;
-  return { state: s, stack: [...game.stack, before] };
+  // Omval går som längst MAX_OMVAL val bakåt. Hela historiken ligger i loggen; stacken behövs bara för omval,
+  // och utan gräns växer den med en hel kopia av läget per val.
+  const stack = [...game.stack, before];
+  return { state: s, stack: stack.length > MAX_OMVAL ? stack.slice(-MAX_OMVAL) : stack };
 }
+
+/** Hur många val bakåt ett omval kan gå. Ett omval görs i övningsläget, inom ett fall. */
+export const MAX_OMVAL = 30;
 
 /** Återskapar spelomgången från händelseloggen. */
 export function replay(course: Course, events: GameEvent[]): Game {

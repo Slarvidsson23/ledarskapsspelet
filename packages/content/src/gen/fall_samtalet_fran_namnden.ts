@@ -7,6 +7,7 @@ export const fall_samtalet_fran_namnden: FallFil = {
     title: "Samtalet från nämnden",
     arena: "offentlig",
     ansvar: "medarbetare",
+    karna: "gransen",
     uppdrag:
       "Du är bygglovshandläggare i en kommun. Nämndens ordförande ringer dig direkt och ber dig skynda på ett ärende.",
   },
@@ -42,6 +43,7 @@ export const fall_samtalet_fran_namnden: FallFil = {
     skill: "F14",
     crits: ["G1", "G2", "G3"],
     label: "Steg C, prov: Samtalet från nämnden",
+    karna: "gransen",
   },
   scenes: [
     {
@@ -304,7 +306,7 @@ export const fall_samtalet_fran_namnden: FallFil = {
       title: "Juni",
       mode: "prov",
       setClock: 253980,
-      cards: ["kalla_eskalera"],
+      cards: ["kalla_eskalera", "jamforelse_undantag_vag"],
       body: (c) => [
         ...(c.is("formell") && c.is("alternativ")
           ? [

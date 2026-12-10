@@ -7,6 +7,7 @@ export const fall_gympasalen_fredag: FallFil = {
     title: "Fredagarna i idrottshallen",
     arena: "offentlig",
     ansvar: "medarbetare",
+    karna: "paverka",
     uppdrag:
       "Du är lärare på en högstadieskola. Ditt temaarbete behöver idrottshallen fyra fredagar, och de fredagarna är idrottslärarens.",
   },
@@ -40,6 +41,7 @@ export const fall_gympasalen_fredag: FallFil = {
     skill: "F11",
     crits: ["P1", "P2", "P3"],
     label: "Steg B, prov: Fredagarna i idrottshallen",
+    karna: "paverka",
   },
   scenes: [
     {
@@ -331,7 +333,7 @@ export const fall_gympasalen_fredag: FallFil = {
       title: "Vecka 13",
       mode: "prov",
       setClock: 127560,
-      cards: ["kalla_paverka"],
+      cards: ["kalla_paverka", "jamforelse_samrad_tryck"],
       body: (c) => [
         ...(c.is("samrad") && c.is("utrymme")
           ? [

@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg A, prov: Lördagen som inte blev av
 färdighet: F5
 kriterier: O1, O2, O3
+kärna: se-vad
 uppdrag: Du samordnar volontärerna i föreningens secondhandbutik. Butiken var stängd i lördags, och ordföranden Ronja vill ha ett besked till styrelsen.
 ---
 
@@ -144,7 +145,7 @@ nästa: A2.slut
 ## A2.slut: Lördag
 läge: prov
 klocka: lördag vecka 45 10.00
-kort: kalla_attribution
+kort: kalla_attribution, jamforelse_person_lage
 
 [om behaller] Butiken är öppen klockan tio. På disken ligger en plastpåse från affären med kanelbullar, och en lapp i Gustavs handstil: ”Nya nyckeln funkar.”
 

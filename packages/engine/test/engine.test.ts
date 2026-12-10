@@ -5,6 +5,7 @@ import {
   forklara,
   knownBy,
   newGame,
+  MAX_OMVAL,
   recommend,
   replay,
   retrospect,
@@ -179,6 +180,15 @@ describe("återskapning och idempotens", () => {
 
   it("ett val som inte finns i scenen avvisas", () => {
     expect(() => step(course, newGame(course), choose(0, "hall"))).toThrow(/UNAVAILABLE/);
+  });
+
+  it("omvalsstacken har ett tak, så att långa omgångar inte bär en kopia av läget per val", () => {
+    const g0 = newGame(course);
+    const lang = { ...g0, stack: Array.from({ length: MAX_OMVAL + 5 }, () => g0.state) };
+    const g = step(course, lang, choose(0, "lova"));
+    expect(g.stack).toHaveLength(MAX_OMVAL);
+    // Det senaste läget före valet ligger överst, så omval fungerar som förut.
+    expect(g.stack[g.stack.length - 1]!.seq).toBe(0);
   });
 
   it("en annan innehållsversion avvisas", () => {

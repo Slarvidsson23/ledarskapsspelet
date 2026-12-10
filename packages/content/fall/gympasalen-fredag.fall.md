@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg B, prov: Fredagarna i idrottshallen
 färdighet: F11
 kriterier: P1, P2, P3
+kärna: paverka
 uppdrag: Du är lärare på en högstadieskola. Ditt temaarbete behöver idrottshallen fyra fredagar, och de fredagarna är idrottslärarens.
 ---
 
@@ -149,7 +150,7 @@ nästa: B8.slut
 ## B8.slut: Vecka 13
 läge: prov
 klocka: fredag vecka 13 14.00
-kort: kalla_paverka
+kort: kalla_paverka, jamforelse_samrad_tryck
 
 [om samrad och utrymme] Idrottshallen har gråa mattor över hela golvet. Nian dansar i en scen om stadens första fabrik, och Kenneth står vid ljudanläggningen med visselpipan i munnen och glömmer att blåsa i den.
 

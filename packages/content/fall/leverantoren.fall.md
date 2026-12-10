@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg A, prov: Leverantören
 färdighet: F6
 kriterier: J1, J2, J3
+kärna: fraga-ratt
 uppdrag: Du är inköpare på ett företag som gör cykelvagnar. På fredag väljer gruppen ny leverantör av ramar, och du ska förbereda underlaget.
 ---
 
@@ -139,7 +140,7 @@ nästa: A4.slut
 ## A4.slut: Fredag
 läge: prov
 klocka: fredag vecka 48 13.00
-kort: kalla_fraga
+kort: kalla_fraga, jamforelse_fraga_vem
 
 [om vet du a4_fabrik] På fredagens möte har jämförelsen en tredje rad: ”Tillverkningsort”. Henning läser den två gånger. Beslutet skjuts två veckor, tills Ramverket kan visa ett certifikat för Oskarshamn. Zeynep säger något på mötet för första gången.
 

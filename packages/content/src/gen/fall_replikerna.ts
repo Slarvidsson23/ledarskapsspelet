@@ -7,6 +7,7 @@ export const fall_replikerna: FallFil = {
     title: "Replikerna",
     arena: "forening",
     ansvar: "fortroendevald",
+    karna: "aterkopplingen",
     uppdrag:
       "Du sitter i styrelsen för en amatörteaterförening och spelar själv en roll. Tre veckor före premiären kan en av skådespelarna fortfarande inte sina repliker.",
   },
@@ -39,6 +40,7 @@ export const fall_replikerna: FallFil = {
     skill: "F9",
     crits: ["E1", "E2", "E3", "E4"],
     label: "Steg B, prov: Replikerna",
+    karna: "aterkopplingen",
   },
   scenes: [
     {
@@ -332,7 +334,7 @@ export const fall_replikerna: FallFil = {
       title: "Genomdraget",
       mode: "prov",
       setClock: 456300,
-      cards: ["kalla_aterkoppling"],
+      cards: ["kalla_aterkoppling", "jamforelse_oppet_enskilt"],
       body: (c) => [
         ...(c.is("plan")
           ? [

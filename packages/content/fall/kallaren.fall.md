@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg B, prov: Källaren
 färdighet: F10
 kriterier: V1, V2, V3
+kärna: overenskommelsen
 uppdrag: Du sitter i styrelsen för en bostadsrättsförening. Det läcker vatten i källaren, alla i styrelsen vet om det, och mötet håller på att ta slut.
 ---
 
@@ -144,7 +145,7 @@ nästa: B6.slut
 ## B6.slut: Tre veckor senare
 läge: prov
 klocka: tisdag vecka 44 19.00
-kort: kalla_overenskommelse
+kort: kalla_overenskommelse, jamforelse_ja_samma
 
 [om samma_bild] Avtalsfirman har bytt en skarv i taket över förråd 12. Fläcken har torkat till en ljus kant. Försäkringen tog kostnaden, utom självrisken.
 

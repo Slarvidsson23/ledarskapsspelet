@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg B, prov: Retron
 färdighet: F8
 kriterier: T1, T2, T3
+kärna: initiativet
 uppdrag: Du är utvecklare i ett team som bygger en bokningstjänst. På retron är alla överens om att något måste göras, men ingen säger vad.
 ---
 
@@ -143,7 +144,7 @@ nästa: B2.slut
 ## B2.slut: Två veckor senare
 läge: prov
 klocka: torsdag vecka 33 14.00
-kort: kalla_initiativ
+kort: kalla_initiativ, jamforelse_roligt_behov
 
 [om forankrat och forslag = tre] Byggloggen visar sex omkörningar på två veckor. Kalle har satt upp en ny lapp på retrotavlan: ”Kalendertestet: fixat. Det var sommartiden.” Under har någon ritat en sol.
 

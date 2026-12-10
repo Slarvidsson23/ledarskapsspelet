@@ -7,6 +7,7 @@ export const fall_cupen: FallFil = {
     title: "Cupen",
     arena: "idrott",
     ansvar: "fortroendevald",
+    karna: "gruppbeslutet",
     uppdrag:
       "Du är tävlingsledare för en fotbollsförenings ungdomscup. Klockan sju på morgonen ska ni bestämma om cupen spelas, flyttas eller ställs in.",
   },
@@ -56,6 +57,7 @@ export const fall_cupen: FallFil = {
     skill: "F12",
     crits: ["D1", "D2", "D3"],
     label: "Steg C, prov: Cupen",
+    karna: "gruppbeslutet",
   },
   scenes: [
     {
@@ -330,7 +332,7 @@ export const fall_cupen: FallFil = {
       title: "Klockan tolv",
       mode: "prov",
       setClock: 229680,
-      cards: ["kalla_gruppbeslut"],
+      cards: ["kalla_gruppbeslut", "jamforelse_tystnad_medhall"],
       body: (c) => [
         ...(c.is("beslutat") && c.is("aska")
           ? [

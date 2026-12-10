@@ -7,6 +7,7 @@ erbjudande: prov
 etikett: Steg C, prov: Cupen
 färdighet: F12
 kriterier: D1, D2, D3
+kärna: gruppbeslutet
 uppdrag: Du är tävlingsledare för en fotbollsförenings ungdomscup. Klockan sju på morgonen ska ni bestämma om cupen spelas, flyttas eller ställs in.
 ---
 
@@ -153,7 +154,7 @@ nästa: C2.slut
 ## C2.slut: Klockan tolv
 läge: prov
 klocka: lördag vecka 23 12.00
-kort: kalla_gruppbeslut
+kort: kalla_gruppbeslut, jamforelse_tystnad_medhall
 
 [om beslutat och aska] Klockan tolv mullrar det över skogen. Konstgräset är tomt. Fyrahundra barn sitter i bussarna och i skolans aula, och någon har startat en straffsparkstävling med en badboll i korridoren.
 

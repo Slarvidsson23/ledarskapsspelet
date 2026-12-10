@@ -7,6 +7,7 @@ export const fall_matkassarna: FallFil = {
     title: "Matkassarna",
     arena: "forening",
     ansvar: "samordnare",
+    karna: "malkonflikten",
     uppdrag:
       "Du samordnar utdelningen i en ideell matbank. I dag kom hälften av den vanliga leveransen, och i kön står fler än någonsin.",
   },
@@ -39,6 +40,7 @@ export const fall_matkassarna: FallFil = {
     skill: "F13",
     crits: ["M1", "M2", "M3"],
     label: "Steg C, prov: Matkassarna",
+    karna: "malkonflikten",
   },
   scenes: [
     {
@@ -326,7 +328,7 @@ export const fall_matkassarna: FallFil = {
       title: "Torsdag",
       mode: "prov",
       setClock: 489150,
-      cards: ["kalla_malkonflikt"],
+      cards: ["kalla_malkonflikt", "jamforelse_alla_avvagning"],
       body: (c) => [
         ...(c.is("avvagt") && c.knows("du", "c4_hemma")
           ? [

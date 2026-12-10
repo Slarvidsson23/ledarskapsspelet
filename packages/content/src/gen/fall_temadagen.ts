@@ -7,6 +7,7 @@ export const fall_temadagen: FallFil = {
     title: "Temadagen",
     arena: "offentlig",
     ansvar: "samordnare",
+    karna: "fordela",
     uppdrag:
       "Du är arbetslagsledare på en högstadieskola. Om åtta veckor har årskurs åtta en temadag på stadsmuseet, och du brukar hålla i den.",
   },
@@ -34,6 +35,7 @@ export const fall_temadagen: FallFil = {
     skill: "F16",
     crits: ["Y1", "Y2", "Y3"],
     label: "Steg D, prov: Temadagen",
+    karna: "fordela",
   },
   scenes: [
     {
@@ -309,7 +311,7 @@ export const fall_temadagen: FallFil = {
       title: "Temadagen",
       mode: "prov",
       setClock: 166500,
-      cards: ["kalla_fordela"],
+      cards: ["kalla_fordela", "jamforelse_leda_lata"],
       body: (c) => [
         ...(c.is("mandat") && c.is("uppfoljt")
           ? [

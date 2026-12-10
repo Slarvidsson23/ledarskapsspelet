@@ -7,6 +7,7 @@ export const fall_nyckeln: FallFil = {
     title: "Lördagen som inte blev av",
     arena: "forening",
     ansvar: "samordnare",
+    karna: "se-vad",
     uppdrag:
       "Du samordnar volontärerna i föreningens secondhandbutik. Butiken var stängd i lördags, och ordföranden Ronja vill ha ett besked till styrelsen.",
   },
@@ -39,6 +40,7 @@ export const fall_nyckeln: FallFil = {
     skill: "F5",
     crits: ["O1", "O2", "O3"],
     label: "Steg A, prov: Lördagen som inte blev av",
+    karna: "se-vad",
   },
   scenes: [
     {
@@ -327,7 +329,7 @@ export const fall_nyckeln: FallFil = {
       title: "Lördag",
       mode: "prov",
       setClock: 451320,
-      cards: ["kalla_attribution"],
+      cards: ["kalla_attribution", "jamforelse_person_lage"],
       body: (c) => [
         ...(c.is("behaller")
           ? [

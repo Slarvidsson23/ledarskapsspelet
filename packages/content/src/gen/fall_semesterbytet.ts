@@ -7,6 +7,7 @@ export const fall_semesterbytet: FallFil = {
     title: "Semesterbytet",
     arena: "naringsliv",
     ansvar: "medarbetare",
+    karna: "mandatet",
     uppdrag:
       "Du arbetar på ett lager. En kollega vill byta semestervecka med dig, och semesterlistan ska vara klar på fredag.",
   },
@@ -50,6 +51,7 @@ export const fall_semesterbytet: FallFil = {
     skill: "F7",
     crits: ["B1", "B2", "B3"],
     label: "Steg A, prov: Semesterbytet",
+    karna: "mandatet",
   },
   scenes: [
     {
@@ -323,7 +325,7 @@ export const fall_semesterbytet: FallFil = {
       title: "Augusti",
       mode: "prov",
       setClock: 314520,
-      cards: ["kalla_mandat"],
+      cards: ["kalla_mandat", "jamforelse_eget_annans"],
       body: (c) => [
         ...(c.knows("du", "a6_tore")
           ? [

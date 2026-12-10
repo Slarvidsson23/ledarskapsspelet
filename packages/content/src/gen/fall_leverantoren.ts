@@ -7,6 +7,7 @@ export const fall_leverantoren: FallFil = {
     title: "Leverantören",
     arena: "naringsliv",
     ansvar: "medarbetare",
+    karna: "fraga-ratt",
     uppdrag:
       "Du är inköpare på ett företag som gör cykelvagnar. På fredag väljer gruppen ny leverantör av ramar, och du ska förbereda underlaget.",
   },
@@ -42,6 +43,7 @@ export const fall_leverantoren: FallFil = {
     skill: "F6",
     crits: ["J1", "J2", "J3"],
     label: "Steg A, prov: Leverantören",
+    karna: "fraga-ratt",
   },
   scenes: [
     {
@@ -317,7 +319,7 @@ export const fall_leverantoren: FallFil = {
       title: "Fredag",
       mode: "prov",
       setClock: 480300,
-      cards: ["kalla_fraga"],
+      cards: ["kalla_fraga", "jamforelse_fraga_vem"],
       body: (c) => [
         ...(c.knows("du", "a4_fabrik")
           ? [

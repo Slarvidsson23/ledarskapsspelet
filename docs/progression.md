@@ -81,9 +81,14 @@ Ett fall placeras på ett steg genom alla dimensionerna tillsammans.
   skarven; om det finns tid eller ett avtal i morgon). Följderna syns veckor och månader senare. Jämförelserna
   finns också i laboratoriet. Diplomet Samverkan och att leda genom andra går nu att få.
 
+- Variantbanken för steg A–D: en kärna per färdighet F5–F16 med tre varianter var (V25–V60), i olika arenor.
+  Provet i varje nivå hör till sin kärna, så att ett omtag erbjuder en ny miljö med samma val och samma bedömning.
+  Varje kärna har en jämförelse av två strategier i sista scenen.
+
 ## Kvar att bygga
 
-- Alla sexton nivåer har innehåll. Nästa steg är fler fall per nivå, så att omtag och repetition får nya miljöer.
+- Startprov per kategori.
+- Kärnor med villkor i steg D, där varianterna delas i två grupper som i systerproven.
 - Startprov per kategori, och genvägsprov för den som vill hoppa ett steg.
 - Förslag att flytta upp eller ned när spelaren visat eller inte visat kriterierna i två prov i rad. Spelaren väljer
   alltid själv.
