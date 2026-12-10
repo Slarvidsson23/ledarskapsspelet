@@ -252,9 +252,13 @@ describe("provfallen efter kapitlet", () => {
     return leaf && step(course, leaf, { kind: "choose", seq: leaf.state.seq, choice: offer });
   };
 
-  it("varje provfall går att spela till slut, utan återvändsgränder", () => {
+  // Långa tester lämnar tillbaka kontrollen mellan fallen, så att testramverket hinner svara.
+  const paus = () => new Promise((ok) => setTimeout(ok, 0));
+
+  it("varje provfall går att spela till slut, utan återvändsgränder", async () => {
     const reached = new Set<string>();
     for (const offer of erbjudanden) {
+      await paus();
       const start = fallStart(offer);
       if (!start) continue;
       const rep = explore(
@@ -274,8 +278,12 @@ describe("provfallen efter kapitlet", () => {
     ).toEqual([]);
   });
 
-  it("varje erbjudande går att få från någon väg genom kapitlet eller efter ett tidigare fall", () => {
-    const direkt = erbjudanden.filter((o) => fallStart(o));
+  it("varje erbjudande går att få från någon väg genom kapitlet eller efter ett tidigare fall", async () => {
+    const direkt: string[] = [];
+    for (const o of erbjudanden) {
+      await paus();
+      if (fallStart(o)) direkt.push(o);
+    }
     // P4 kan också komma efter P3. Det prövas i testet om att bedömningen går att slutföra.
     expect(direkt).toEqual(expect.arrayContaining(["o-p1", "o-p2", "o-p3", "o-p4-prov"]));
   });
@@ -585,11 +593,12 @@ describe("bedömningen går att slutföra", () => {
     return g;
   }
 
-  it("en skicklig spelare blir godkänd i alla färdigheter, oavsett väg genom kapitlet", () => {
+  it("en skicklig spelare blir godkänd i alla färdigheter, oavsett väg genom kapitlet", async () => {
     // Var hundrade väg genom kapitlet: en hel omgång med alla steg tar ett par sekunder.
     const urval = chapterLeaves.filter((_, i) => i % 100 === 0);
     expect(urval.length).toBeGreaterThan(25);
     for (const leaf of urval) {
+      await new Promise((ok) => setTimeout(ok, 0));
       const g = spelaKlart(leaf);
       expect(g.state.finished).toBe(true);
       expect(summarize(course, g.state).map((x) => [x.skill.id, x.status])).toEqual([
