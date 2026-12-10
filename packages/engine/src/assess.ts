@@ -200,10 +200,14 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
     const utanProv = sum.crits
       .filter((c) => c.provCases < (sum.skill.requiredProv ?? 1))
       .map((c) => c.crit.id);
-    // Med en vald verksamhet: arenor där färdigheten redan visats. Ett diplom kräver flera arenor, så ett prov i en
-    // ny arena går då före ett i samma, också före den valda verksamheten. Utan val är ordningen som förut.
+    // Med en vald verksamhet, på steg C och D: arenor där färdigheten redan visats. Ett diplom kräver flera arenor,
+    // så ett prov i en ny arena går då före ett i samma, också före den valda verksamheten. Steg A och B har inga
+    // diplom, så där stannar spelaren i sin verksamhet. Utan val är ordningen som förut.
+    const diplomsteg = ["C", "D"].includes(course.skills[sum.skill.id]?.steg ?? "C");
     const visadeArenor = new Set(
-      s.verksamhet ? sum.crits.flatMap((c) => c.cases).map((c) => caseArena(course, c) ?? "") : [],
+      s.verksamhet && diplomsteg
+        ? sum.crits.flatMap((c) => c.cases).map((c) => caseArena(course, c) ?? "")
+        : [],
     );
     const nyArena = (o: Offer) =>
       visadeArenor.size > 0 && !visadeArenor.has(caseArena(course, course.scenes[o.scene]?.case ?? "") ?? "")

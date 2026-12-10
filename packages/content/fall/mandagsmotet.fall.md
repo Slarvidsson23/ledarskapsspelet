@@ -4,6 +4,7 @@ titel: Måndagsmötet
 arena: offentlig
 ansvar: samordnare
 erbjudande: ovning
+start: ja
 etikett: Steg A, övning: Måndagsmötet
 färdighet: F5
 kriterier: O1, O2, O3

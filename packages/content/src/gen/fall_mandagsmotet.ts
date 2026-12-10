@@ -34,7 +34,7 @@ export const fall_mandagsmotet: FallFil = {
     },
     adam: { id: "adam", name: "Adam Roos", role: "bibliotekarie", mandate: "Delar kontor med Majken." },
   },
-  start: false,
+  start: true,
   offer: {
     id: "o-A1",
     scene: "A1.start",

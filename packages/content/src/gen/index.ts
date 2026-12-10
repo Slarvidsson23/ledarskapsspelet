@@ -8,6 +8,7 @@ import { fall_bengts_vecka } from "./fall_bengts_vecka.ts";
 import { fall_betyget_variant_md } from "./fall_betyget_variant_md.ts";
 import { fall_betygslistan } from "./fall_betygslistan.ts";
 import { fall_budgeten } from "./fall_budgeten.ts";
+import { fall_chatten } from "./fall_chatten.ts";
 import { fall_cupen } from "./fall_cupen.ts";
 import { fall_datan } from "./fall_datan.ts";
 import { fall_datateamet_variant_md } from "./fall_datateamet_variant_md.ts";
@@ -49,11 +50,13 @@ import { fall_leveransfonstret_variant_md } from "./fall_leveransfonstret_varian
 import { fall_leverantoren } from "./fall_leverantoren.ts";
 import { fall_lins_torsdag } from "./fall_lins_torsdag.ts";
 import { fall_lokalen_lordag_variant_md } from "./fall_lokalen_lordag_variant_md.ts";
+import { fall_malvakten } from "./fall_malvakten.ts";
 import { fall_mandagsmotet } from "./fall_mandagsmotet.ts";
 import { fall_matchdagen_variant_md } from "./fall_matchdagen_variant_md.ts";
 import { fall_matchschemat_variant_md } from "./fall_matchschemat_variant_md.ts";
 import { fall_matkassarna } from "./fall_matkassarna.ts";
 import { fall_medlemsbladet_variant_md } from "./fall_medlemsbladet_variant_md.ts";
+import { fall_mejlet } from "./fall_mejlet.ts";
 import { fall_morgnarna } from "./fall_morgnarna.ts";
 import { fall_nattdoserna_igen_variant_md } from "./fall_nattdoserna_igen_variant_md.ts";
 import { fall_natten } from "./fall_natten.ts";
@@ -126,6 +129,7 @@ export const filer: FallFil[] = [
   fall_betyget_variant_md,
   fall_betygslistan,
   fall_budgeten,
+  fall_chatten,
   fall_cupen,
   fall_datan,
   fall_datateamet_variant_md,
@@ -167,11 +171,13 @@ export const filer: FallFil[] = [
   fall_leverantoren,
   fall_lins_torsdag,
   fall_lokalen_lordag_variant_md,
+  fall_malvakten,
   fall_mandagsmotet,
   fall_matchdagen_variant_md,
   fall_matchschemat_variant_md,
   fall_matkassarna,
   fall_medlemsbladet_variant_md,
+  fall_mejlet,
   fall_morgnarna,
   fall_nattdoserna_igen_variant_md,
   fall_natten,

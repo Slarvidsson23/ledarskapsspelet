@@ -1,4 +1,4 @@
-import { arenaNamn, Verksamheter, VerksamhetSida, VerksamhetVal } from "./components/Verksamheter.tsx";
+import { arenaNamn, vagIn, Verksamheter, VerksamhetSida, VerksamhetVal } from "./components/Verksamheter.tsx";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { course } from "@ledarskapsspelet/content";
 import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
@@ -681,21 +681,36 @@ function Start({
           <a href="#verksamheter">Läs om verksamheterna</a>
         </p>
         <VerksamhetVal valt={verksamhet ?? undefined} onVal={setVerksamhet} disabled={busy} />
-        {verksamhet && verksamhet !== "naringsliv" && (
+        {verksamhet && vagIn(verksamhet) && (
           <p className="small">
-            Kapitel 1 utspelar sig på ett företag. Fall från {arenaNamn(verksamhet).toLowerCase()} kommer
-            direkt efter kapitlet, eller direkt om startprovet föreslår att du börjar med grunden.
+            Du börjar i {arenaNamn(verksamhet).toLowerCase()} med {vagIn(verksamhet)!.titel}, en övning på
+            nivå 1. Kapitel 1, som utspelar sig på ett företag, finns kvar vid knutpunkten.
           </p>
         )}
       </div>
       <div className="row">
-        <button
-          className="btn primary big"
-          onClick={() => onStart(undefined, verksamhet ?? undefined)}
-          disabled={busy}
-        >
-          Börja
-        </button>
+        {verksamhet && vagIn(verksamhet) ? (
+          <>
+            <button
+              className="btn primary big"
+              onClick={() => onStart(vagIn(verksamhet)!.scene, verksamhet)}
+              disabled={busy}
+            >
+              Börja i {arenaNamn(verksamhet).toLowerCase()}
+            </button>
+            <button className="btn ghost big" onClick={() => onStart(undefined, verksamhet)} disabled={busy}>
+              Börja med kapitlet
+            </button>
+          </>
+        ) : (
+          <button
+            className="btn primary big"
+            onClick={() => onStart(undefined, verksamhet ?? undefined)}
+            disabled={busy}
+          >
+            Börja
+          </button>
+        )}
         {course.starts?.includes("D0.start") && (
           <button
             className="btn ghost big"

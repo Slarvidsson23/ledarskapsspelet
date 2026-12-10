@@ -12,6 +12,17 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("en genomspelning i webbläsaren", () => {
+  it("den som väljer idrott börjar i sin verksamhet, med en övning på nivå 1", async () => {
+    const user = userEvent.setup();
+    render(<App backend={localBackend()} />);
+    await user.click(await screen.findByRole("button", { name: "Idrott och lag" }));
+    expect(screen.getByRole("button", { name: "Börja med kapitlet" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Börja i idrott och lag" }));
+    expect(await screen.findByRole("heading", { name: "Efter träningen" })).toBeInTheDocument();
+    const sparad = JSON.parse(localStorage.getItem(Object.keys(localStorage)[0]!)!);
+    expect(sparad.events.map((e: { kind: string }) => e.kind)).toEqual(["start", "verksamhet"]);
+  });
+
   it("startar, sätter ihop ett meddelande och minns valet efter omladdning", async () => {
     const user = userEvent.setup();
     const { unmount } = render(<App backend={localBackend()} />);

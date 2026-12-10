@@ -30,6 +30,15 @@ export const VERKSAMHETER: { id: string; text: string }[] = [
 
 export const arenaNamn = (id: string) => course.arenas?.[id]?.label ?? id;
 
+/** Verksamhetens väg in: övningen på nivå 1 som går att börja en omgång med. */
+export function vagIn(arena: string): { scene: string; titel: string } | undefined {
+  const scene = (course.starts ?? []).find(
+    (sc) => sc !== "D0.start" && course.cases?.[course.scenes[sc]?.case ?? ""]?.arena === arena,
+  );
+  if (!scene) return undefined;
+  return { scene, titel: course.cases?.[course.scenes[scene]!.case]?.title ?? scene };
+}
+
 /** Val av verksamhet som rad med knappar. Används på startsidan och vid knutpunkten. */
 export function VerksamhetVal({
   valt,
@@ -130,6 +139,12 @@ export function VerksamhetSida({
         <ArenaEmblem arena={arena} /> {arenaNamn(arena)}
       </h1>
       <p className="lead">{v.text}</p>
+      {vagIn(arena) && (
+        <p>
+          <strong>Väg in:</strong> {vagIn(arena)!.titel}, en övning på nivå 1. Väljer du{" "}
+          {arenaNamn(arena).toLowerCase()} på startsidan börjar omgången där.
+        </p>
+      )}
       {game && dispatch && (
         <div className="row">
           {valt ? (

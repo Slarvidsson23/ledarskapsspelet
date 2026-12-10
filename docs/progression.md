@@ -61,6 +61,9 @@ Ett fall placeras på ett steg genom alla dimensionerna tillsammans.
 - **Före startkapitlet** erbjuder knutpunkten bara grundens fall (steg A och B) och kapitlet självt, eftersom
   fallen efter kapitlet bygger på det (`tillgangligt` i motorn). Kapitlet har sin egen klocka också när det kommer
   efter grunden.
+- **Egen väg in per verksamhet.** Den som väljer en verksamhet på startsidan börjar med en övning på nivå 1 i den
+  verksamheten. Kapitel 1 finns kvar vid knutpunkten. På steg A och B, som saknar diplom, tar förslagen fall från
+  verksamheten först; på C och D går ett prov i en ny arena före när färdigheten redan visats.
 - **Din resa** visar nästa nivå: den påbörjade, annars den första som inte är påbörjad.
 
 ## Byggt

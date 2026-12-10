@@ -593,7 +593,7 @@ describe("startprovet", () => {
     expect(valj(svag, "grunden_forst").state.scene).toBe("A1.start");
   });
 
-  it("den valda verksamheten ger fall därifrån först, men ett prov i en ny arena går före när färdigheten behöver det", () => {
+  it("den valda verksamheten ger fall därifrån först", () => {
     const a1 = ["beskriv", "kolla", "uppdatera", "tillbaka"];
     const g = spela(["borja", "inget", "efter", "stress", "snabbast", "grunden_forst", ...a1]);
     const med = (arena: string | null) => step(course, g, { kind: "verksamhet", seq: g.state.seq, arena });
@@ -601,13 +601,28 @@ describe("startprovet", () => {
     const arena = (o: { scene: string }) => course.cases?.[course.scenes[o.scene]!.case]?.arena;
     // Måndagsmötet (offentlig sektor) är visat. Den som valt idrott får idrottsvarianten.
     expect(arena(provF5(med("idrott")))).toBe("idrott");
-    // Den som valt offentlig sektor får ändå ett prov i en annan arena, eftersom diplom kräver flera.
-    expect(arena(provF5(med("offentlig")))).not.toBe("offentlig");
+    // Steg A har inga diplom, så den som valt offentlig sektor stannar där. (På steg C och D går ett prov i en
+    // ny arena före, eftersom diplom kräver flera.)
+    expect(arena(provF5(med("offentlig")))).toBe("offentlig");
     expect(med("idrott").state.verksamhet).toBe("idrott");
     expect(
       step(course, med("idrott"), { kind: "verksamhet", seq: g.state.seq + 1, arena: null }).state.verksamhet,
     ).toBeUndefined();
     expect(() => step(course, g, { kind: "verksamhet", seq: g.state.seq, arena: "mars" })).toThrow();
+  });
+
+  it("varje verksamhet har en egen väg in: en övning på nivå 1 som går att börja med", () => {
+    for (const arena of ["offentlig", "naringsliv", "forening", "idrott"]) {
+      const start = (course.starts ?? []).find(
+        (sc) => course.cases?.[course.scenes[sc]!.case]?.arena === arena && sc !== "D0.start",
+      );
+      expect(start, arena).toBeDefined();
+      const offer = course.offers.find((o) => o.scene === start)!;
+      expect(offer.kind, arena).toBe("ovning");
+      expect(course.skills[offer.skill]?.niva, arena).toBe("N01");
+      const g = step(course, newGame(course), { kind: "start", seq: 0, scene: start! });
+      expect(g.state.scene).toBe(start);
+    }
   });
 
   it("den som börjat med grunden får grundens fall och kapitlet vid knutpunkten, men inga fall som bygger på kapitlet", () => {
