@@ -589,7 +589,9 @@ export const nivaer: Niva[] = [
     forkunskap: [3, 6],
     evidens: ["49", "50", "48", "14", "15", "T23", "T24"],
     lagen: ["forvaltning", "innovation"],
-    innehall: [],
+    innehall: [
+      "F15 Samordna över gruppgränser: övningen Lastkajen (D1) och systerproven Flytten upp (D2) och Läxhjälpen i augusti (D3).",
+    ],
   },
   {
     nr: 14,
@@ -627,7 +629,9 @@ export const nivaer: Niva[] = [
     forkunskap: [4, 6],
     evidens: ["2", "3", "4", "93", "72"],
     lagen: ["utveckling", "innovation"],
-    innehall: [],
+    innehall: [
+      "F16 Fördela ledarskapet: övningen Workshoparna (D4) och systerproven Temadagen (D5) och Mötet med hyresvärden (D6).",
+    ],
   },
   {
     nr: 15,

@@ -530,6 +530,63 @@ export const skills: Record<string, Skill> = {
       },
     ],
   },
+  // Steg D, samverkan: tre fall per nivå, varav två systerprov där ett faktum avgör vilket val som är bäst.
+  F15: {
+    id: "F15",
+    label: "Samordna över gruppgränser",
+    goal: "Ser hur den egna gruppens arbete hänger ihop med en annan grupps, bygger kontakt till den som har kunskapen och skapar en överlämning med kvittens.",
+    requiredCases: 3,
+    requiredProv: 2,
+    niva: "N13",
+    steg: "D",
+    criteria: [
+      {
+        id: "X1",
+        label: "Beroenden mellan grupper",
+        lookFor:
+          "Ser hur den egna gruppens arbete hänger ihop med en annan grupps, i stället för att optimera den egna delen och flytta problemet.",
+      },
+      {
+        id: "X2",
+        label: "Fungerande överlämning",
+        lookFor: "Skapar en överlämning med vad, vem, när och en kvittens från den som tar emot.",
+      },
+      {
+        id: "X3",
+        label: "Kontakt där den saknas",
+        lookFor:
+          "Bygger en kontakt till den i den andra gruppen som har kunskapen, oavsett om det är den formella vägen eller inte.",
+      },
+    ],
+  },
+  F16: {
+    id: "F16",
+    label: "Fördela ledarskapet",
+    goal: "Känner igen när någon annan är bättre placerad att leda, lämnar över mandat och stöd, och följer upp utan att ta tillbaka.",
+    requiredCases: 3,
+    requiredProv: 2,
+    niva: "N14",
+    steg: "D",
+    criteria: [
+      {
+        id: "Y1",
+        label: "Ser vem som är bäst placerad",
+        lookFor:
+          "Känner igen vem som har kunskapen, mandatet och förtroendet för uppgiften, och låter läget avgöra vem som leder vad.",
+      },
+      {
+        id: "Y2",
+        label: "Lämnar över på riktigt",
+        lookFor:
+          "Ger mandat, resurser och stöd på en bestämd tid, inte bara uppgiften, och säger var gränsen går.",
+      },
+      {
+        id: "Y3",
+        label: "Följer upp utan att ta tillbaka",
+        lookFor: "Är tillgänglig och står bakom den som leder när det blir svårt, utan att ta över.",
+      },
+    ],
+  },
 };
 
 /** Evidenskort: vad källan stödjer och vad som är manusantagande. Kopplade till kriterier och scener. */
@@ -750,5 +807,30 @@ export const evidence: EvidenceCard[] = [
     design:
       "Fallen på nivå 12 belönar att känna igen mandatets gräns trots status och goda skäl, att välja den formella vägen när den räcker och att säga nej med ett alternativ.",
     crits: ["F14.G1", "F14.G2", "F14.G3"],
+  },
+  {
+    id: "E18",
+    sources:
+      "Thompson; Ancona och Caldwell; Gittell; Granovetter; Burt; Leicht-Deobald m.fl. (2025); Starmer m.fl. (2014)",
+    register: [49, 50, 48, 14, 15],
+    claim:
+      "Team som arbetar över sina gränser presterar bättre, och samordning bygger på relationer mellan grupper. Strukturerade överlämningar minskade fel i en studie på nio sjukhus.",
+    limits:
+      "Överlämningsstudien gäller vården, och gränsarbetet mäts mest i enkäter. Att en kvittens gör skillnad i en förening eller ett lager är ett antagande.",
+    design:
+      "Fallen på nivå 13 belönar att se skarven mellan grupperna, att bygga kontakt till den som har kunskapen, formell eller inte, och att lämna över med vad, vem, när och kvittens. Systerproven skiljer sig i vem som har kunskapen.",
+    crits: ["F15.X1", "F15.X2", "F15.X3"],
+  },
+  {
+    id: "E19",
+    sources: "Pearce och Conger; Wang, Waldman och Zhang (2014); Bandura; Collins, Brown och Newman",
+    register: [2, 72, 93],
+    claim:
+      "Delat ledarskap hänger i metaanalyser ihop med teamets prestation. Tilltro till den egna förmågan växer när man får lyckas med något svårt, med stöd.",
+    limits:
+      "Metaanalyserna bygger mest på enkäter. Att fördelningen ska bero på tid, insats och mandat är en tolkning i manuset.",
+    design:
+      "Fallen på nivå 14 belönar att låta läget avgöra vem som leder, att ge mandat och stöd och att stå bakom den som leder när det blir svårt. Systerproven skiljer sig i tid och mandat.",
+    crits: ["F16.Y1", "F16.Y2", "F16.Y3"],
   },
 ];

@@ -421,4 +421,13 @@ export const diplomas: Diploma[] = [
     arenas: 2,
     pending: [],
   },
+  {
+    id: "D-samverkan",
+    label: "Stringent · Samverkan och att leda genom andra",
+    kategori: "samverkan",
+    steg: "D",
+    skills: ["F15", "F16"],
+    arenas: 2,
+    pending: [],
+  },
 ];

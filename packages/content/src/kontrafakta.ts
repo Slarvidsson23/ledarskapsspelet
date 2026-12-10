@@ -103,4 +103,40 @@ export const kontrafakta: Kontrafakta[] = [
     forklaring:
       "Ägarskap kan vara att hålla liv i något och att lägga ner det på riktigt. Om orsaken finns kvar avgör vilket. Den som inte frågar varför det slutade användas gissar.",
   },
+  {
+    id: "kf-overgangen",
+    titel: "Övergången",
+    fall: ["D2", "D3"],
+    lage: "Hälften av dem som lämnar din grupp tappas bort innan nästa grupp tar emot dem. Du behöver en kontakt i den andra gruppen.",
+    fraga: "Vem kontaktar du först?",
+    villkor: [
+      "Den andra gruppens samordnare har haft uppgiften i tio år och vet vilka som brukar försvinna.",
+      "Den andra gruppens samordnare är ny sedan en månad. En kollega utan formell roll känner alla.",
+    ],
+    alternativ: [
+      { id: "samordnaren", text: "Samordnaren, som formellt tar emot", bast: [0] },
+      { id: "kollegan", text: "Kollegan som känner dem", bast: [1] },
+      { id: "styrelsen", text: "Ta upp det i din egen styrelse först", bast: [] },
+    ],
+    forklaring:
+      "Kontakten ska byggas till den som har kunskapen om skarven. Ibland är det den formella rollen, ibland någon bredvid den. Tiden i rollen avgör, och en ny samordnare behöver ändå få veta: den informella vägen kan ta dig dit.",
+  },
+  {
+    id: "kf-vem-leder",
+    titel: "Vem leder",
+    fall: ["D5", "D6"],
+    lage: "En kollega kan mer om uppgiften än du och vill gärna leda den.",
+    fraga: "Hur fördelar ni ledningen?",
+    villkor: [
+      "Det är åtta veckor kvar, insatsen är låg, och kollegan har både kunskapen och kontakterna.",
+      "Det är i morgon, det som sägs blir ett avtal, och bara du har mandat att komma överens.",
+    ],
+    alternativ: [
+      { id: "hela", text: "Låt kollegan leda det hela", bast: [0] },
+      { id: "del", text: "Led själv, och låt kollegan leda den del där hen kan mest", bast: [1] },
+      { id: "stod", text: "Led själv, med kollegan som stöd", bast: [] },
+    ],
+    forklaring:
+      "Kunskap räcker när det finns tid att lära och lite att förlora. När ett beslut ska fattas i morgon och bara du har mandatet, avgör mandatet vem som leder förhandlingen, och kunskapen får leda sin del.",
+  },
 ];

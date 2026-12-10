@@ -213,4 +213,32 @@ export const tips: Record<string, Tips> = {
     vardag: "När du säger nej den här veckan: lägg till vad som går att göra, vem som kan avgöra och när.",
     kort: ["kalla_eskalera"],
   },
+  "F15.X1": {
+    vardag: "Välj ett problem som din grupp brukar klaga på hos en annan. Ta reda på om det börjar hos er.",
+    kort: ["kalla_samordna"],
+  },
+  "F15.X2": {
+    vardag: "Nästa gång du lämnar över något: säg vad, till vem och när, och be om ett ”uppfattat”.",
+    kort: ["kalla_samordna"],
+  },
+  "F15.X3": {
+    vardag:
+      "Hitta en person i en annan grupp som gör det jobb ditt arbete påverkar, och fråga vad hen behöver av er.",
+    kort: ["kalla_samordna"],
+  },
+  "F16.Y1": {
+    vardag:
+      "Välj något du brukar leda. Fråga dig vem som är bäst placerad för det, och om läget ger tid för någon annan.",
+    kort: ["kalla_fordela"],
+  },
+  "F16.Y2": {
+    vardag:
+      "När du delegerar nästa gång: säg vad personen får bestämma själv, med vilka resurser, och när ni ses.",
+    kort: ["kalla_fordela"],
+  },
+  "F16.Y3": {
+    vardag:
+      "När någon du lämnat över till stöter på problem: fråga vad hen tänker göra innan du säger vad du skulle ha gjort.",
+    kort: ["kalla_fordela"],
+  },
 };

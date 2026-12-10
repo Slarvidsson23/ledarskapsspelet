@@ -542,6 +542,30 @@ describe("bedömningen går att slutföra", () => {
     "C6.vagen": { choice: "rutin" },
     "C6.gunilla": { choice: "svar_vag" },
     "C6.slut": { choice: "tillbaka" },
+    "D1.start": { choice: "monster" },
+    "D1.kontakt": { choice: "lisen" },
+    "D1.overlamning": { choice: "tre" },
+    "D1.slut": { choice: "tillbaka" },
+    "D2.start": { choice: "glappet" },
+    "D2.kontakt": { choice: "samordnaren" },
+    "D2.overlamning": { choice: "traning" },
+    "D2.slut": { choice: "tillbaka" },
+    "D3.start": { choice: "glappet" },
+    "D3.kontakt": { choice: "tranaren" },
+    "D3.overlamning": { choice: "traning" },
+    "D3.slut": { choice: "tillbaka" },
+    "D4.start": { choice: "signe" },
+    "D4.mandat": { choice: "mandat" },
+    "D4.krisen": { choice: "folja_upp" },
+    "D4.slut": { choice: "tillbaka" },
+    "D5.start": { choice: "hela" },
+    "D5.mandat": { choice: "mandat" },
+    "D5.problemet": { choice: "stod" },
+    "D5.slut": { choice: "tillbaka" },
+    "D6.start": { choice: "del" },
+    "D6.mandat": { choice: "mandat" },
+    "D6.motet": { choice: "backa" },
+    "D6.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
@@ -616,13 +640,16 @@ describe("bedömningen går att slutföra", () => {
         ["F12", "godkand"],
         ["F13", "godkand"],
         ["F14", "godkand"],
+        ["F15", "godkand"],
+        ["F16", "godkand"],
       ]);
-      // Med grunden och steg C spelade är alla diplom klara: varje diplom har färdigheter visade i två arenor.
+      // Med alla steg spelade är alla diplom klara: varje diplom har färdigheter visade i två arenor.
       expect(diplomas(course, g.state).map((d) => [d.diploma.id, d.status])).toEqual([
         ["C-paverkan", "klart"],
         ["C-omdome", "klart"],
         ["C-relationer", "klart"],
         ["D-utveckling", "klart"],
+        ["D-samverkan", "klart"],
       ]);
     }
   });

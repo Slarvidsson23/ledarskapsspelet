@@ -76,9 +76,14 @@ Ett fall placeras på ett steg genom alla dimensionerna tillsammans.
   timmar. Flera val är försvarbara, och det bästa vinner på grader. Diplomen Omdöme och beslut och Påverka utan
   mandat går nu att få.
 
+- Steg D, nivå 13 och 14: F15 Samordna över gruppgränser och F16 Fördela ledarskapet, fallen D1–D6. Tre fall
+  per nivå: en övning och två systerprov, där samma val bedöms olika och ett faktum avgör (vem som har kunskapen om
+  skarven; om det finns tid eller ett avtal i morgon). Följderna syns veckor och månader senare. Jämförelserna
+  finns också i laboratoriet. Diplomet Samverkan och att leda genom andra går nu att få.
+
 ## Kvar att bygga
 
-- Steg D: nivå 13 och 14.
+- Alla sexton nivåer har innehåll. Nästa steg är fler fall per nivå, så att omtag och repetition får nya miljöer.
 - Startprov per kategori, och genvägsprov för den som vill hoppa ett steg.
 - Förslag att flytta upp eller ned när spelaren visat eller inte visat kriterierna i två prov i rad. Spelaren väljer
   alltid själv.

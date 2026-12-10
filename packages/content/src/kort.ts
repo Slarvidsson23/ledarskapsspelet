@@ -317,4 +317,26 @@ export const cards: Record<string, Card> = {
     ],
     refs: ["64", "84", "20"],
   },
+  kalla_samordna: {
+    id: "kalla_samordna",
+    kind: "kalla",
+    title: "Skarven mellan grupper",
+    text: [
+      "Många fel uppstår inte i någon grupp utan mellan två. Varje grupp kan göra sitt bästa och ändå flytta problemet till nästa.",
+      "Team som arbetar över sina gränser presterar bättre, och samordning vilar på relationer mellan dem som gör jobbet. Den som har kunskapen om skarven är inte alltid den som har den formella rollen.",
+      "En överlämning håller när det är klart vad som lämnas, till vem, när, och när den som tar emot har kvitterat. I vården minskade strukturerade överlämningar fel och skador.",
+    ],
+    refs: ["T23", "T24", "48"],
+  },
+  kalla_fordela: {
+    id: "kalla_fordela",
+    kind: "kalla",
+    title: "Att låta någon annan leda",
+    text: [
+      "Delat ledarskap, där den som har kunskapen eller mandatet leder sin del, hänger i metaanalyser ihop med teamets prestation.",
+      "Vem som bör leda beror på läget: när det finns tid och lite att förlora kan någon annan få leda och lära sig; när ett avtal ska slutas i morgon avgör mandatet.",
+      "Att lämna över på riktigt är att ge beslut, resurser och stöd, och att stå bakom den som leder när det blir svårt. Tilltro till den egna förmågan växer av att lyckas med något svårt, inte av att bli räddad.",
+    ],
+    refs: ["2", "72", "93"],
+  },
 };
