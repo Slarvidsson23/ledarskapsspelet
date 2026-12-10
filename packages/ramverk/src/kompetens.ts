@@ -237,7 +237,7 @@ export const nivaer: Niva[] = [
     forkunskap: [1, 3],
     evidens: ["1", "3", "4", "20", "T20", "T21", "T22"],
     lagen: ["innovation", "forvaltning"],
-    innehall: [],
+    innehall: ["F8 Ta initiativ: övningen De sista tio minuterna (B1) och provet Retron (B2)."],
   },
   {
     nr: 5,
@@ -282,7 +282,7 @@ export const nivaer: Niva[] = [
     forkunskap: [1],
     evidens: ["T01", "29", "37"],
     lagen: ["utveckling", "framgang"],
-    innehall: [],
+    innehall: ["F9 Ge återkoppling: övningen Morgnarna (B3) och provet Replikerna (B4)."],
   },
   {
     nr: 6,
@@ -314,7 +314,10 @@ export const nivaer: Niva[] = [
     forkunskap: [2],
     evidens: ["28", "41", "42"],
     lagen: ["forvaltning", "kris"],
-    innehall: ["Kapitel 1: löftet till Lin med tid är en överenskommelse, men bedöms inte under N06."],
+    innehall: [
+      "F10 Nå en överenskommelse: övningen Vi tittar på det (B5) och provet Källaren (B6).",
+      "Kapitel 1: löftet till Lin med tid är en överenskommelse, men bedöms inte under N06.",
+    ],
   },
   {
     nr: 7,
@@ -352,7 +355,9 @@ export const nivaer: Niva[] = [
     forkunskap: [2, 3],
     evidens: ["17", "18", "19", "58"],
     lagen: ["innovation", "forvaltning"],
-    innehall: [],
+    innehall: [
+      "F11 Påverka en kollega: övningen Två dagar av Sixtens tid (B7) och provet Fredagarna i idrottshallen (B8).",
+    ],
   },
   {
     nr: 8,

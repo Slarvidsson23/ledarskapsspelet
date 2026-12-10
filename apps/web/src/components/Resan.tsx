@@ -77,8 +77,8 @@ export function Kriteriekarta({ game, kompakt }: { game: Game; kompakt?: boolean
     <section className="g-kort kriteriekarta" aria-labelledby="kk-titel">
       <h2 id="kk-titel">Kriteriekartan</h2>
       <p className="small">
-        {Object.keys(course.skills).length} färdigheter, tre kriterier var. Det senaste försöket i varje fall
-        räknas.
+        {Object.keys(course.skills).length} färdigheter med tre eller fyra kriterier var. Det senaste försöket
+        i varje fall räknas.
       </p>
       <div className={kompakt ? "kk kompakt" : "kk"}>
         {Object.values(course.skills).map((k) => (

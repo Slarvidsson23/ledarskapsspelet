@@ -113,4 +113,64 @@ export const tips: Record<string, Tips> = {
       "Tänk på något som ska bli av den här veckan. Skriv upp vem som har beslutet, vem som har kunskapen och vem som har resursen.",
     kort: ["kalla_mandat"],
   },
+  "F8.T1": {
+    vardag:
+      "Nästa gång du tycker att ”någon borde”: formulera ett förslag med vad, hur länge och vem som gör det.",
+    kort: ["kalla_initiativ"],
+  },
+  "F8.T2": {
+    vardag:
+      "Innan du genomför en idé: skicka den till den som beslutar som en fråga hen kan säga ja, nej eller ändra till.",
+    kort: ["kalla_initiativ"],
+  },
+  "F8.T3": {
+    vardag:
+      "Välj ett problem i gruppen. Titta på något mätbart innan du föreslår något, och se om det pekar dit du trodde.",
+    kort: ["kalla_initiativ"],
+  },
+  "F9.E1": {
+    vardag:
+      "Nästa gång någon irriterar dig: formulera vad personen gjorde, utan ett enda ord om hur personen är.",
+    kort: ["kalla_aterkoppling"],
+  },
+  "F9.E2": {
+    vardag: "När du ger återkoppling den här veckan: lägg till en mening om vad det ledde till, och för vem.",
+    kort: ["kalla_aterkoppling"],
+  },
+  "F9.E3": {
+    vardag:
+      "Avsluta nästa återkoppling med vad du behöver ska bli annorlunda och frågan ”Hur ser du på det?”.",
+    kort: ["kalla_aterkoppling"],
+  },
+  "F9.E4": {
+    vardag: "Innan du tar upp något om en kollega: fråga dig vem som behöver höra det först, och ta det där.",
+    kort: ["kalla_aterkoppling"],
+  },
+  "F10.V1": {
+    vardag:
+      "Lyssna efter ”vi tittar på det” i nästa möte. Fråga då vem som gör det, och om den personen kan.",
+    kort: ["kalla_overenskommelse"],
+  },
+  "F10.V2": {
+    vardag: "Sätt ett datum på nästa sak du lovar att följa upp, och skriv in det i kalendern direkt.",
+    kort: ["kalla_overenskommelse"],
+  },
+  "F10.V3": {
+    vardag: "I slutet av nästa möte: säg med egna ord vad som bestämts, och fråga om det stämmer.",
+    kort: ["kalla_overenskommelse"],
+  },
+  "F11.P1": {
+    vardag: "Innan du ber en kollega om något: fråga vad den har på sitt bord och vad som oroar den.",
+    kort: ["kalla_paverka"],
+  },
+  "F11.P2": {
+    vardag:
+      "Nästa gång du behöver något från en kollega: fråga först vad som skulle göra det möjligt, innan du går till någon chef.",
+    kort: ["kalla_paverka"],
+  },
+  "F11.P3": {
+    vardag:
+      "När någon tvekar inför en fråga från dig: ge en tid för svaret och säg vad du gör om det blir nej.",
+    kort: ["kalla_paverka"],
+  },
 };

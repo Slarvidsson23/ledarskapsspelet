@@ -6,16 +6,19 @@ import { fall_avvikelserna_boendet_variant_md } from "./fall_avvikelserna_boende
 import { fall_bengts_vecka } from "./fall_bengts_vecka.ts";
 import { fall_betygslistan } from "./fall_betygslistan.ts";
 import { fall_budgeten } from "./fall_budgeten.ts";
+import { fall_datan } from "./fall_datan.ts";
 import { fall_dubbelkollen_variant_md } from "./fall_dubbelkollen_variant_md.ts";
 import { fall_erik_kaffe } from "./fall_erik_kaffe.ts";
 import { fall_eriks_torsdag } from "./fall_eriks_torsdag.ts";
 import { fall_felanmalan_variant_md } from "./fall_felanmalan_variant_md.ts";
+import { fall_gympasalen_fredag } from "./fall_gympasalen_fredag.ts";
 import { fall_gympasalen } from "./fall_gympasalen.ts";
 import { fall_halvaret } from "./fall_halvaret.ts";
 import { fall_hjalpartikeln_variant_md } from "./fall_hjalpartikeln_variant_md.ts";
 import { fall_inventeringen_variant_md } from "./fall_inventeringen_variant_md.ts";
 import { fall_jonnas_tisdag } from "./fall_jonnas_tisdag.ts";
 import { fall_julen } from "./fall_julen.ts";
+import { fall_kallaren } from "./fall_kallaren.ts";
 import { fall_kvallsrundan } from "./fall_kvallsrundan.ts";
 import { fall_kylrummet_restaurang } from "./fall_kylrummet_restaurang.ts";
 import { fall_kylrummet_skolkoket } from "./fall_kylrummet_skolkoket.ts";
@@ -30,6 +33,7 @@ import { fall_lins_torsdag } from "./fall_lins_torsdag.ts";
 import { fall_mandagsmotet } from "./fall_mandagsmotet.ts";
 import { fall_matchdagen_variant_md } from "./fall_matchdagen_variant_md.ts";
 import { fall_matchschemat_variant_md } from "./fall_matchschemat_variant_md.ts";
+import { fall_morgnarna } from "./fall_morgnarna.ts";
 import { fall_nattdoserna_igen_variant_md } from "./fall_nattdoserna_igen_variant_md.ts";
 import { fall_natten } from "./fall_natten.ts";
 import { fall_nils_kvall } from "./fall_nils_kvall.ts";
@@ -40,10 +44,13 @@ import { fall_protokollet_variant_md } from "./fall_protokollet_variant_md.ts";
 import { fall_remissvaret_variant_md } from "./fall_remissvaret_variant_md.ts";
 import { fall_rep_analysen } from "./fall_rep_analysen.ts";
 import { fall_rep_exporten } from "./fall_rep_exporten.ts";
+import { fall_replikerna } from "./fall_replikerna.ts";
+import { fall_retron } from "./fall_retron.ts";
 import { fall_rutinen } from "./fall_rutinen.ts";
 import { fall_samira_tyst } from "./fall_samira_tyst.ts";
 import { fall_samiras_torsdag } from "./fall_samiras_torsdag.ts";
 import { fall_semesterbytet } from "./fall_semesterbytet.ts";
+import { fall_sista_tio } from "./fall_sista_tio.ts";
 import { fall_skadorna_variant_md } from "./fall_skadorna_variant_md.ts";
 import { fall_skyddsronden_variant_md } from "./fall_skyddsronden_variant_md.ts";
 import { fall_sommaren_igen_variant_md } from "./fall_sommaren_igen_variant_md.ts";
@@ -59,6 +66,7 @@ import { fall_tva_tider } from "./fall_tva_tider.ts";
 import { fall_utskicken } from "./fall_utskicken.ts";
 import { fall_varen } from "./fall_varen.ts";
 import { fall_veras_manad } from "./fall_veras_manad.ts";
+import { fall_vi_tittar_pa_det } from "./fall_vi_tittar_pa_det.ts";
 import { fall_yrkandet_variant_md } from "./fall_yrkandet_variant_md.ts";
 
 export const filer: FallFil[] = [
@@ -68,16 +76,19 @@ export const filer: FallFil[] = [
   fall_bengts_vecka,
   fall_betygslistan,
   fall_budgeten,
+  fall_datan,
   fall_dubbelkollen_variant_md,
   fall_erik_kaffe,
   fall_eriks_torsdag,
   fall_felanmalan_variant_md,
+  fall_gympasalen_fredag,
   fall_gympasalen,
   fall_halvaret,
   fall_hjalpartikeln_variant_md,
   fall_inventeringen_variant_md,
   fall_jonnas_tisdag,
   fall_julen,
+  fall_kallaren,
   fall_kvallsrundan,
   fall_kylrummet_restaurang,
   fall_kylrummet_skolkoket,
@@ -92,6 +103,7 @@ export const filer: FallFil[] = [
   fall_mandagsmotet,
   fall_matchdagen_variant_md,
   fall_matchschemat_variant_md,
+  fall_morgnarna,
   fall_nattdoserna_igen_variant_md,
   fall_natten,
   fall_nils_kvall,
@@ -102,10 +114,13 @@ export const filer: FallFil[] = [
   fall_remissvaret_variant_md,
   fall_rep_analysen,
   fall_rep_exporten,
+  fall_replikerna,
+  fall_retron,
   fall_rutinen,
   fall_samira_tyst,
   fall_samiras_torsdag,
   fall_semesterbytet,
+  fall_sista_tio,
   fall_skadorna_variant_md,
   fall_skyddsronden_variant_md,
   fall_sommaren_igen_variant_md,
@@ -121,5 +136,6 @@ export const filer: FallFil[] = [
   fall_utskicken,
   fall_varen,
   fall_veras_manad,
+  fall_vi_tittar_pa_det,
   fall_yrkandet_variant_md,
 ];

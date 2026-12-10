@@ -240,4 +240,48 @@ export const cards: Record<string, Card> = {
     ],
     refs: ["64", "11", "12"],
   },
+  kalla_initiativ: {
+    id: "kalla_initiativ",
+    kind: "kalla",
+    title: "Ett initiativ som går att ta ställning till",
+    text: [
+      "Personligt initiativ hänger i stora metaanalyser ihop med prestation, utöver personlighet. Ett initiativ gör nytta när det leder till handling, och det gör det oftare när det är avgränsat: vad, hur länge, vem och när man ser om det hjälpte.",
+      "Forskningen om hur frågor förs uppåt visar att det spelar roll hur en fråga paketeras och till vem den går. Den som beslutar behöver kunna säga ja, nej eller ändra.",
+      "Det initiativ som är roligast är inte alltid det som behövs. Underlaget, inte känslan, visar oftast var gruppen förlorar.",
+    ],
+    refs: ["T20", "T21", "20"],
+  },
+  kalla_aterkoppling: {
+    id: "kalla_aterkoppling",
+    kind: "kalla",
+    title: "Återkoppling som hjälper",
+    text: [
+      "En stor metaanalys visade att återkoppling i genomsnitt förbättrar prestationen, men att den i drygt en tredjedel av fallen gör den sämre. Den hjälper mer när den riktas mot uppgiften än mot personen.",
+      "Att beskriva vad någon gjorde och vad det ledde till ger något att ändra. Ett omdöme om personen ger något att försvara.",
+      "Den som rättas inför andra försvarar ofta sitt ansikte i stället för att lyssna. Ett enskilt samtal först gör det lättare att svara ärligt.",
+    ],
+    refs: ["T01", "29", "37"],
+  },
+  kalla_overenskommelse: {
+    id: "kalla_overenskommelse",
+    kind: "kalla",
+    title: "När alla vet, gör ingen något",
+    text: [
+      "När många känner till ett problem tar var och en mindre ansvar för det. Det är ett av de bäst belagda fynden i socialpsykologin, även om det mest är studerat i nödsituationer.",
+      "En överenskommelse som håller har en namngiven ägare, en tid då man ser om den blev gjord och en gemensam bild av vad som bestämts.",
+      "Ett ”ja” i slutet av ett möte kan betyda olika saker för olika personer. Att säga tillbaka vad man tror har bestämts gör skillnaden synlig medan den går att rätta.",
+    ],
+    refs: ["28", "41", "42"],
+  },
+  kalla_paverka: {
+    id: "kalla_paverka",
+    kind: "kalla",
+    title: "Att påverka någon som inte måste",
+    text: [
+      "Metaanalyser av påverkanstaktiker visar att sakliga argument och samråd hänger ihop med bättre utfall än påtryckning och att gå över huvudet.",
+      "När människor känner att deras frihet att välja hotas gör de ofta motstånd, också mot förslag de annars hade gått med på. Det kallas reaktans.",
+      "Ett förslag som tar hänsyn till det den andra oroar sig för har oftare en chans. Att lämna verkligt utrymme att säga nej gör ett ja mer värt.",
+    ],
+    refs: ["17", "18", "19"],
+  },
 };

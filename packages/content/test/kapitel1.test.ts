@@ -478,11 +478,43 @@ describe("bedömningen går att slutföra", () => {
     "A6.vem": { choice: "solveig" },
     "A6.truck": { choice: "tore" },
     "A6.slut": { choice: "tillbaka" },
+    "B1.start": { choice: "slutet" },
+    "B1.omfang": { choice: "prova" },
+    "B1.forma": { choice: "jorgen" },
+    "B1.slut": { choice: "tillbaka" },
+    "B2.start": { choice: "tre" },
+    "B2.omfang": { choice: "tva_dagar" },
+    "B2.forma": { choice: "mona" },
+    "B2.slut": { choice: "tillbaka" },
+    "B3.start": { choice: "enskilt" },
+    "B3.orden": { choice: "konkret" },
+    "B3.svaret": { choice: "tillsammans" },
+    "B3.slut": { choice: "tillbaka" },
+    "B4.start": { choice: "efter" },
+    "B4.orden": { choice: "konkret" },
+    "B4.svaret": { choice: "fraga" },
+    "B4.slut": { choice: "tillbaka" },
+    "B5.start": { choice: "nadja" },
+    "B5.uppfoljning": { choice: "punkt" },
+    "B5.samma": { choice: "sammanfatta" },
+    "B5.slut": { choice: "tillbaka" },
+    "B6.start": { choice: "rut" },
+    "B6.uppfoljning": { choice: "fredag" },
+    "B6.samma": { choice: "vilken" },
+    "B6.slut": { choice: "tillbaka" },
+    "B7.start": { choice: "fraga" },
+    "B7.strategi": { choice: "tillsammans" },
+    "B7.nej": { choice: "nar" },
+    "B7.slut": { choice: "tillbaka" },
+    "B8.start": { choice: "lunch" },
+    "B8.strategi": { choice: "dela" },
+    "B8.nej": { choice: "helgen" },
+    "B8.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
     let g = start;
-    for (let i = 0; i < 200 && !g.state.finished; i++) {
+    for (let i = 0; i < 400 && !g.state.finished; i++) {
       const s = g.state;
       const v = view(course, g);
       // Varianter i en kärna har samma val i varje variant: välj efter kärnan och scenens namn utan fallets id.
@@ -543,6 +575,10 @@ describe("bedömningen går att slutföra", () => {
         ["F5", "godkand"],
         ["F6", "godkand"],
         ["F7", "godkand"],
+        ["F8", "godkand"],
+        ["F9", "godkand"],
+        ["F10", "godkand"],
+        ["F11", "godkand"],
       ]);
       // Idrottskapitlet ger den andra arenan: diplomet i relationer blir klart. Påverka utan mandat saknar
       // fortfarande innehåll för nivå 12.

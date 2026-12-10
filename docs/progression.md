@@ -63,9 +63,17 @@ Ett fall placeras på ett steg genom alla dimensionerna tillsammans.
   efter grunden.
 - **Din resa** visar nästa nivå: den påbörjade, annars den första som inte är påbörjad.
 
+## Byggt
+
+- Steg A, nivå 1–3: F5–F7, fallen A1–A6.
+- Steg B, nivå 4–7: F8 Ta initiativ, F9 Ge återkoppling, F10 Nå en överenskommelse och F11 Påverka en kollega,
+  fallen B1–B8. Varje nivå har en övning och ett prov i två olika arenor. Två alternativ är rimliga, och det
+  lockande har ett verkligt skäl: det roliga initiativet, att rätta inför alla som regissören gör, ”vi tittar på
+  det”, att låta rektorn bestämma.
+
 ## Kvar att bygga
 
-- Steg B (nivå 4–7): fall och prov.
+- Steg C: nivå 9, 10 och 12. Steg D: nivå 13 och 14.
 - Startprov per kategori, och genvägsprov för den som vill hoppa ett steg.
 - Förslag att flytta upp eller ned när spelaren visat eller inte visat kriterierna i två prov i rad. Spelaren väljer
   alltid själv.

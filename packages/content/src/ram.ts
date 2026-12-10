@@ -334,6 +334,119 @@ export const skills: Record<string, Skill> = {
       },
     ],
   },
+  // Steg B: att ta ett steg som andra kan ta ställning till. Två fall per nivå i två arenor, varav ett prov.
+  F8: {
+    id: "F8",
+    label: "Ta initiativ",
+    goal: "Föreslår ett avgränsat nästa steg som svarar mot det gruppen behöver, och som gruppen kan säga ja, nej eller ändra till.",
+    requiredCases: 2,
+    niva: "N04",
+    steg: "B",
+    criteria: [
+      {
+        id: "T1",
+        label: "Avgränsat förslag",
+        lookFor:
+          "Föreslår ett konkret nästa steg med omfattning, tid och någon som gör det, så att det går att pröva.",
+      },
+      {
+        id: "T2",
+        label: "Går att ta ställning till",
+        lookFor:
+          "Gör det möjligt för den som beslutar och för gruppen att säga ja, nej eller ändra, i stället för att genomföra själv eller fråga så öppet att inget föreslås.",
+      },
+      {
+        id: "T3",
+        label: "Svarar mot behovet",
+        lookFor:
+          "Tar initiativ på det gruppen behöver just nu, som underlaget visar, inte på det hen själv tycker är roligast.",
+      },
+    ],
+  },
+  F9: {
+    id: "F9",
+    label: "Ge återkoppling",
+    goal: "Beskriver en handling och dess följd, säger vad som behöver ändras och frågar efter den andras bild, i ett forum som passar.",
+    requiredCases: 2,
+    niva: "N05",
+    steg: "B",
+    criteria: [
+      {
+        id: "E1",
+        label: "Konkret handling",
+        lookFor: "Beskriver vad personen gjorde, inte vad personen är.",
+      },
+      {
+        id: "E2",
+        label: "Följden",
+        lookFor: "Säger vad handlingen ledde till, och för vem.",
+      },
+      {
+        id: "E3",
+        label: "Ändring och dialog",
+        lookFor: "Säger vad som behöver bli annorlunda och frågar efter mottagarens bild av vad som går.",
+      },
+      {
+        id: "E4",
+        label: "Forum",
+        lookFor:
+          "Väljer enskilt eller öppet med skäl, och rättar inte någon inför andra när det inte behövs.",
+      },
+    ],
+  },
+  F10: {
+    id: "F10",
+    label: "Nå en överenskommelse",
+    goal: "Ser till att en namngiven person äger nästa steg, att det finns en tid för uppföljning och att alla har uppfattat samma sak.",
+    requiredCases: 2,
+    niva: "N06",
+    steg: "B",
+    criteria: [
+      {
+        id: "V1",
+        label: "Ägare",
+        lookFor: "Ser till att en namngiven person, som kan göra det, äger nästa steg och får säga nej.",
+      },
+      {
+        id: "V2",
+        label: "Tid för uppföljning",
+        lookFor: "Bestämmer när, var och av vem det följs upp.",
+      },
+      {
+        id: "V3",
+        label: "Samma bild",
+        lookFor:
+          "Sammanfattar vad som bestämts och frågar om det stämmer, särskilt när något kan förstås på två sätt.",
+      },
+    ],
+  },
+  F11: {
+    id: "F11",
+    label: "Påverka en kollega",
+    goal: "Tar reda på kollegans intresse, föreslår något som båda har skäl att stödja och lämnar verkligt utrymme att säga nej.",
+    requiredCases: 2,
+    niva: "N07",
+    steg: "B",
+    criteria: [
+      {
+        id: "P1",
+        label: "Kollegans intresse",
+        lookFor: "Tar reda på vad kollegan behöver eller oroar sig för innan förslaget.",
+      },
+      {
+        id: "P2",
+        label: "Strategi efter läge",
+        lookFor:
+          "Väljer sakargument, samråd eller stöd från andra utifrån mottagaren och frågan, och går inte över huvudet innan kollegan fått frågan.",
+      },
+      {
+        id: "P3",
+        label: "Respekterar ett nej",
+        lookFor:
+          "Lämnar kollegan verkligt utrymme att avböja, med en tid, och letar då efter ett annat sätt.",
+      },
+    ],
+  },
 };
 
 /** Evidenskort: vad källan stödjer och vad som är manusantagande. Kopplade till kriterier och scener. */
@@ -469,5 +582,53 @@ export const evidence: EvidenceCard[] = [
     design:
       "Fallen på nivå 3 belönar att gå till den som beslutar, att göra det som ligger i den egna rollen och att ge den som har kunskapen eller resursen en roll.",
     crits: ["F7.B1", "F7.B2", "F7.B3"],
+  },
+  {
+    id: "E11",
+    sources: "Tornau och Frese (2013); Thomas, Whitman och Viswesvaran (2010); Dutton och Ashford",
+    register: [20],
+    claim:
+      "Personligt initiativ och att ta ansvar hänger i metaanalyser ihop med prestation. Hur en fråga förs fram påverkar om den tas upp.",
+    limits:
+      "Metaanalyserna bygger mest på korrelationer. Att ett avgränsat förslag tas emot bättre än ett stort är ett rimligt antagande i manuset.",
+    design:
+      "Fallen på nivå 4 belönar ett avgränsat förslag med tid och ägare, som den som beslutar kan säga ja, nej eller ändra till, och som svarar mot det underlaget visar att gruppen behöver.",
+    crits: ["F8.T1", "F8.T2", "F8.T3"],
+  },
+  {
+    id: "E12",
+    sources: "Kluger och DeNisi (1996); Goffman; Kelley",
+    register: [29, 37],
+    claim:
+      "Återkoppling förbättrar i genomsnitt prestationen, men försämrar den i drygt en tredjedel av fallen, särskilt när den riktas mot personen i stället för uppgiften.",
+    limits:
+      "Metaanalysen gäller mest uppgifter i experiment och arbetsliv, inte samtal mellan kollegor. Att ett enskilt forum är bättre är ett antagande om ansikte och status.",
+    design:
+      "Fallen på nivå 5 belönar att beskriva handlingen och följden, att säga vad som behöver ändras och fråga, och att välja ett enskilt forum först.",
+    crits: ["F9.E1", "F9.E2", "F9.E3", "F9.E4"],
+  },
+  {
+    id: "E13",
+    sources: "Darley och Latané; Fischer m.fl. (2011); Clark och Brennan; Austin och Searle",
+    register: [28, 41, 42],
+    claim:
+      "När många vet om ett problem tar var och en mindre ansvar för det. Förståelse i ett samtal byggs genom att man stämmer av.",
+    limits:
+      "Forskningen om ansvarsspridning gäller främst nödsituationer; överföringen till arbetsärenden är ett antagande.",
+    design:
+      "Fallen på nivå 6 belönar en namngiven ägare, en bestämd uppföljning och att stämma av vad som beslutats när det kan förstås på två sätt.",
+    crits: ["F10.V1", "F10.V2", "F10.V3"],
+  },
+  {
+    id: "E14",
+    sources: "Lee m.fl. (2017); Rains (2013); Petty och Cacioppo",
+    register: [17, 18, 19],
+    claim:
+      "Rationella argument och samråd hänger ihop med bättre utfall än påtryckning. Tryck och hot mot friheten väcker motstånd.",
+    limits:
+      "Metaanalyserna bygger på enkäter och experiment med varierande kvalitet. Hur en viss kollega reagerar är ett manusantagande.",
+    design:
+      "Fallen på nivå 7 belönar att ta reda på kollegans intresse först, att välja samråd framför att gå över huvudet och att lämna verkligt utrymme att säga nej.",
+    crits: ["F11.P1", "F11.P2", "F11.P3"],
   },
 ];
