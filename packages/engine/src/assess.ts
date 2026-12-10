@@ -161,10 +161,20 @@ function list(labels: string[]): string {
   return `${labels.slice(0, -1).join(", ")} och ${labels[labels.length - 1]}`;
 }
 
+/**
+ * Den som börjat med grunden har inte spelat startkapitlet än. Då erbjuds bara grundens fall (steg A och B) och
+ * kapitlet självt, eftersom fallen efter kapitlet bygger på det.
+ */
+export function tillgangligt(course: Course, s: WorldState, o: Offer): boolean {
+  if (s.visited.includes(course.startScene) || o.scene === course.startScene) return true;
+  const steg = course.skills[o.skill]?.steg;
+  return steg === "A" || steg === "B";
+}
+
 /** Nästa steg per färdighet, bland uppgifter spelaren inte redan gjort. */
 export function recommend(course: Course, s: WorldState): Recommendation[] {
   const out: Recommendation[] = [];
-  const open = course.offers.filter((o) => !s.visited.includes(o.scene));
+  const open = course.offers.filter((o) => !s.visited.includes(o.scene) && tillgangligt(course, s, o));
   for (const sum of summarize(course, s)) {
     if (sum.status === "godkand") continue;
     const id = sum.skill.id;

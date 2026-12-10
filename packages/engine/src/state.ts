@@ -1,6 +1,6 @@
 // Tillståndet och hur en händelse ändrar det. Allt är deterministiskt: spelomgången återskapas genom att
 // köra om händelseloggen mot samma innehållsversion. Det gör en provbedömning möjlig att återge i efterhand.
-import { recommend, svarighetFor } from "./assess.ts";
+import { recommend, svarighetFor, tillgangligt } from "./assess.ts";
 import { RULES_VERSION } from "./versions.ts";
 import {
   PLAYER,
@@ -352,7 +352,8 @@ export function valbara(course: Course, s: WorldState): Offer[] {
     (o) =>
       ["ovning", "kapitel", "perspektiv", "repetition"].includes(o.kind) &&
       !s.visited.includes(o.scene) &&
-      spelat(o.efter),
+      spelat(o.efter) &&
+      tillgangligt(course, s, o),
   );
 }
 

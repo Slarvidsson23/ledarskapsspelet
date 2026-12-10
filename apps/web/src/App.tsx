@@ -663,8 +663,8 @@ function Start({
         </p>
       )}
       <p className="small">
-        Startprovet tar ett par minuter och ger inga betyg. Det väljer hur tydliga signalerna ska vara i de
-        första fallen.
+        Startprovet tar ett par minuter och ger inga betyg. Det föreslår om du börjar med grunden eller med
+        kapitlet, och väljer hur tydliga signalerna ska vara i de första fallen.
       </p>
     </section>
   );

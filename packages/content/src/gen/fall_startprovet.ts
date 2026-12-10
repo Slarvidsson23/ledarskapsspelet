@@ -228,21 +228,29 @@ export const fall_startprovet: FallFil = {
         ...(c.num("diagnos") >= 3
           ? [
               {
-                text: "Du valde det rimligaste i de flesta lägena. Fall som anpassas efter dig blir mer tvetydiga och har mindre tid.",
+                text: "Du valde det rimligaste i de flesta lägena. Grunden kan du troligen redan, så kapitlet passar som start. Fall som anpassas efter dig blir mer tvetydiga och har mindre tid.",
               },
             ]
           : []),
         ...(c.num("diagnos") === 2
           ? [
               {
-                text: "Du valde det rimligaste i ungefär hälften av lägena. Fall som anpassas efter dig får normal svårighet.",
+                text: "Du valde det rimligaste i ungefär hälften av lägena. Båda vägarna passar: grunden först, eller kapitlet direkt. Fall som anpassas efter dig får normal svårighet.",
               },
             ]
           : []),
         ...(c.num("diagnos") <= 1
           ? [
               {
-                text: "Du valde det rimligaste i ett läge eller inget. Fall som anpassas efter dig ger tydligare signaler och mer tid. Det är där de flesta börjar.",
+                text: "Du valde det rimligaste i ett läge eller inget. Det är där de flesta börjar. Grunden passar som start: tre korta övningar i att se läget, fråga rätt person och hitta vem som beslutar. Fall som anpassas efter dig ger tydligare signaler och mer tid.",
+              },
+            ]
+          : []),
+        ...(c.num("diag_omdome") === 0
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Att skilja det du ser från det du tror om andras skäl är där grunden börjar, i Måndagsmötet.",
               },
             ]
           : []),
@@ -264,14 +272,26 @@ export const fall_startprovet: FallFil = {
           : []),
         {
           kind: "tanke" as const,
-          text: "Startprovet ger inga betyg och syns inte i profilen. Svårigheten följer sedan det du faktiskt visar.",
+          text: "Startprovet ger inga betyg och syns inte i profilen. Valet av start låser ingenting: kapitlet och grunden finns kvar vid knutpunkten, och svårigheten följer sedan det du faktiskt visar.",
         },
       ],
       choices: [
         {
+          id: "grunden_forst",
+          label: "Börja med grunden: steg A, Måndagsmötet",
+          when: (c) => c.num("diagnos") <= 1,
+          resolve: () => ({ next: "A1.start" }),
+        },
+        {
           id: "kapitlet",
           label: "Börja kapitlet Leveransen på fredag",
           resolve: () => ({ next: "S1.start" }),
+        },
+        {
+          id: "grunden",
+          label: "Börja med grunden ändå: steg A, Måndagsmötet",
+          when: (c) => c.num("diagnos") >= 2,
+          resolve: () => ({ next: "A1.start" }),
         },
       ],
     },

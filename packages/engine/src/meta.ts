@@ -69,8 +69,11 @@ export function medalFacts(course: Course, s: WorldState): MedalFacts {
     if (a && !arenas.includes(a)) arenas.push(a);
   }
   const cardsRead = s.opened.filter((id) => course.cards?.[id]);
+  // Startkapitlet räknas inte som ett nytt kapitel, också när det erbjuds vid knutpunkten.
   const spelade = (kind: string) =>
-    (course.offers ?? []).filter((o) => o.kind === kind && cases.includes(offerCase(course, o) ?? "")).length;
+    (course.offers ?? []).filter(
+      (o) => o.kind === kind && o.scene !== course.startScene && cases.includes(offerCase(course, o) ?? ""),
+    ).length;
   const kinds = [...new Set(cardsRead.map((id) => course.cards?.[id]?.kind).filter((k) => k !== undefined))];
   return {
     scenes: s.visited.length,

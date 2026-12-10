@@ -36,6 +36,11 @@ export interface Skill {
   requiredProv?: number;
   /** Nivån i kompetensmodellen, t.ex. "N08". Kopplar färdigheten till kategori och steg. */
   niva?: string;
+  /**
+   * Steget i kompetensmodellen. Färdigheter på steg A och B är grunden: de går att spela innan startkapitlet,
+   * för den som börjar där efter startprovet.
+   */
+  steg?: "A" | "B" | "C" | "D";
 }
 
 /** Var ett fall utspelar sig. Arenor utan intyg är övningsplatser: fallen där räknas inte mot godkänt. */

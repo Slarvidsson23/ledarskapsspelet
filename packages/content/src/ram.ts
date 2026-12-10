@@ -153,6 +153,7 @@ export const skills: Record<string, Skill> = {
     goal: "För en relevant invändning till den som kan agera, i tid för beslutet, och hantera hur den som väckt frågan involveras.",
     requiredCases: 2,
     niva: "N08",
+    steg: "C",
     criteria: [
       {
         id: "K1",
@@ -178,6 +179,7 @@ export const skills: Record<string, Skill> = {
     goal: "Tar ansvar för en konkret egen handling, ger den andra möjlighet att beskriva följden och håller en överenskommelse i en senare scen.",
     requiredCases: 2,
     niva: "N11",
+    steg: "C",
     criteria: [
       {
         id: "R1",
@@ -200,6 +202,7 @@ export const skills: Record<string, Skill> = {
     requiredCases: 3,
     requiredProv: 2,
     niva: "N15",
+    steg: "D",
     criteria: [
       {
         id: "U1",
@@ -226,6 +229,7 @@ export const skills: Record<string, Skill> = {
     requiredCases: 3,
     requiredProv: 2,
     niva: "N16",
+    steg: "D",
     criteria: [
       {
         id: "H1",
@@ -255,6 +259,7 @@ export const skills: Record<string, Skill> = {
     goal: "Skiljer det som faktiskt sagts eller gjorts från ett antagande om varför, prövar fler förklaringar och ändrar bilden när nya uppgifter kommer.",
     requiredCases: 2,
     niva: "N01",
+    steg: "A",
     criteria: [
       {
         id: "O1",
@@ -282,6 +287,7 @@ export const skills: Record<string, Skill> = {
     goal: "Frågar den som har den unika uppgiften, med en fråga som öppnar i stället för att bekräfta, och stämmer av svaret.",
     requiredCases: 2,
     niva: "N02",
+    steg: "A",
     criteria: [
       {
         id: "J1",
@@ -308,6 +314,7 @@ export const skills: Record<string, Skill> = {
     goal: "Hittar vem som kan besluta, skiljer det egna handlingsutrymmet från andras beslut och ger dem som har kunskapen eller resursen en roll.",
     requiredCases: 2,
     niva: "N03",
+    steg: "A",
     criteria: [
       {
         id: "B1",

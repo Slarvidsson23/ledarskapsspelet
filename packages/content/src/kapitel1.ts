@@ -292,6 +292,8 @@ const start: Scene = {
   title: "Rapporten till Hallbergs",
   mode: "ovning",
   setClock: T(TOR, 14, 35),
+  // Den som börjat med grunden kommer hit från knutpunkten, i en annan vecka. Kapitlet har sin egen klocka.
+  freshCase: true,
   hint: "Vem kan faktiskt stoppa utskicket? Hur lång tid tar en meningsfull kontroll, jämfört med tiden kvar till 15.00? Och hur vill Samira själv vara med?",
   reflect: "Vad försöker du uppnå just nu, och vad skulle få dig att ändra handlingssätt?",
   onEnter: () => [

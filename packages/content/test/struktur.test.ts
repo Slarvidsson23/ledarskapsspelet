@@ -585,6 +585,38 @@ describe("startprovet", () => {
     return g;
   };
 
+  it("föreslår grunden först för den som valde det rimligaste i högst ett läge, och kapitlet för den som kan mer", () => {
+    const svag = spela(["borja", "inget", "efter", "stress", "snabbast"]);
+    expect(val(svag)).toEqual(["grunden_forst", "kapitlet"]);
+    const stark = spela(["borja", "fraga", "chefen", "namnge", "samla"]);
+    expect(val(stark)).toEqual(["kapitlet", "grunden"]);
+    expect(valj(svag, "grunden_forst").state.scene).toBe("A1.start");
+  });
+
+  it("den som börjat med grunden får grundens fall och kapitlet vid knutpunkten, men inga fall som bygger på kapitlet", () => {
+    const a1 = ["beskriv", "kolla", "uppdatera", "tillbaka"];
+    const g = spela(["borja", "inget", "efter", "stress", "snabbast", "grunden_forst", ...a1]);
+    expect(g.state.scene).toBe("knut");
+    const forslag = recommend(course, g.state).map((r) => r.offer);
+    expect(forslag.map((o) => o.id)).toContain("o-s1");
+    for (const o of forslag)
+      expect(
+        o.scene === course.startScene || ["A", "B"].includes(course.skills[o.skill]?.steg ?? ""),
+        o.id,
+      ).toBe(true);
+    for (const o of valbara(course, g.state))
+      expect(
+        o.scene === course.startScene || ["A", "B"].includes(course.skills[o.skill]?.steg ?? ""),
+        o.id,
+      ).toBe(true);
+    // Kapitlet har sin egen klocka, också när det kommer efter grunden.
+    const kap = valj(g, "o-s1");
+    expect(kap.state.scene).toBe("S1.start");
+    expect(kap.state.clock).toBe(newGame(course).state.clock);
+    // Efter kapitlet är allt öppet igen.
+    expect(valbara(course, kap.state).some((o) => o.id === "o-G1" || o.kind === "kapitel")).toBe(true);
+  });
+
   it("går bara att välja som första händelse", () => {
     expect(course.starts).toContain("D0.start");
     const g = valj(newGame(course), "fraga");

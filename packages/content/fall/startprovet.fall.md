@@ -105,17 +105,27 @@ nästa: D0.slut
 ## D0.slut: Ditt utgångsläge
 läge: övning
 
-[om diagnos >= 3] Du valde det rimligaste i de flesta lägena. Fall som anpassas efter dig blir mer tvetydiga och har mindre tid.
+[om diagnos >= 3] Du valde det rimligaste i de flesta lägena. Grunden kan du troligen redan, så kapitlet passar som start. Fall som anpassas efter dig blir mer tvetydiga och har mindre tid.
 
-[om diagnos = 2] Du valde det rimligaste i ungefär hälften av lägena. Fall som anpassas efter dig får normal svårighet.
+[om diagnos = 2] Du valde det rimligaste i ungefär hälften av lägena. Båda vägarna passar: grunden först, eller kapitlet direkt. Fall som anpassas efter dig får normal svårighet.
 
-[om diagnos <= 1] Du valde det rimligaste i ett läge eller inget. Fall som anpassas efter dig ger tydligare signaler och mer tid. Det är där de flesta börjar.
+[om diagnos <= 1] Du valde det rimligaste i ett läge eller inget. Det är där de flesta börjar. Grunden passar som start: tre korta övningar i att se läget, fråga rätt person och hitta vem som beslutar. Fall som anpassas efter dig ger tydligare signaler och mer tid.
+
+[om diag_omdome = 0] tanke: Att skilja det du ser från det du tror om andras skäl är där grunden börjar, i Måndagsmötet.
 
 [om diag_paverkan = 0] tanke: Att föra en fråga vidare i tid är det kapitlet börjar med. Där finns det mest att hämta för dig.
 
 [om diag_relationer = 0] tanke: Att reparera efter ett misstag kommer i fallen efter kapitlet.
 
-tanke: Startprovet ger inga betyg och syns inte i profilen. Svårigheten följer sedan det du faktiskt visar.
+tanke: Startprovet ger inga betyg och syns inte i profilen. Valet av start låser ingenting: kapitlet och grunden finns kvar vid knutpunkten, och svårigheten följer sedan det du faktiskt visar.
+
+### val grunden_forst: Börja med grunden: steg A, Måndagsmötet
+om: diagnos <= 1
+nästa: A1.start
 
 ### val kapitlet: Börja kapitlet Leveransen på fredag
 nästa: S1.start
+
+### val grunden: Börja med grunden ändå: steg A, Måndagsmötet
+om: diagnos >= 2
+nästa: A1.start

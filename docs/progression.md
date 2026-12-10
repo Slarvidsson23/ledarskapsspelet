@@ -53,9 +53,19 @@ Ett fall placeras på ett steg genom alla dimensionerna tillsammans.
   innehåll än) och nästa föreslagna nivå.
 - **Övning och utspridd repetition** bär utvecklingen (Lacerenza m.fl. 2017, T35; post 96).
 
+## Var spelaren börjar
+
+- **Startprovet föreslår en start.** Den som valt det rimligaste i högst ett av fyra lägen får grunden (steg A,
+  Måndagsmötet) som första förslag. Den som valt rätt i två eller fler får kapitlet först, med grunden som andra
+  val. Startprovet låser ingenting.
+- **Före startkapitlet** erbjuder knutpunkten bara grundens fall (steg A och B) och kapitlet självt, eftersom
+  fallen efter kapitlet bygger på det (`tillgangligt` i motorn). Kapitlet har sin egen klocka också när det kommer
+  efter grunden.
+- **Din resa** visar nästa nivå: den påbörjade, annars den första som inte är påbörjad.
+
 ## Kvar att bygga
 
 - Steg B (nivå 4–7): fall och prov.
-- Ett startprov per kategori som föreslår startsteg, och genvägsprov för den som vill hoppa ett steg.
+- Startprov per kategori, och genvägsprov för den som vill hoppa ett steg.
 - Förslag att flytta upp eller ned när spelaren visat eller inte visat kriterierna i två prov i rad. Spelaren väljer
   alltid själv.
