@@ -69,4 +69,48 @@ export const tips: Record<string, Tips> = {
       "Bestäm vem på plats som äger en rutin ni har, och skriv in en dag i kalendern då ni tittar på den igen.",
     kort: ["kalla_halla", "kalla_konkreta_planer"],
   },
+  "F5.O1": {
+    vardag:
+      "Nästa gång någon gör något som irriterar dig: beskriv det för dig själv i en mening som en kamera hade kunnat spela in, utan ord om varför.",
+    kort: ["kalla_attribution"],
+  },
+  "F5.O2": {
+    vardag:
+      "När du har en förklaring till varför någon gjort något: skriv upp två till, och kontrollera den som går att kontrollera.",
+    kort: ["kalla_attribution"],
+  },
+  "F5.O3": {
+    vardag:
+      "Välj en bild du har av en kollega. Fråga dig vilken uppgift som skulle få dig att ändra den, och lägg märke till om den kommer.",
+    kort: ["kalla_attribution"],
+  },
+  "F6.J1": {
+    vardag:
+      "Nästa gång du frågar om något som gått snett: börja med vad du vet och be om den andras bild, utan att föreslå ett svar.",
+    kort: ["kalla_fraga"],
+  },
+  "F6.J2": {
+    vardag:
+      "Innan du frågar någon om ett problem den här veckan: fråga dig vem som faktiskt var där, och gå till den personen.",
+    kort: ["kalla_fraga"],
+  },
+  "F6.J3": {
+    vardag:
+      "När någon svarar dig med ett ord som kan betyda flera saker: säg tillbaka vad du tror att den menar, och fråga om det stämmer.",
+    kort: ["kalla_fraga"],
+  },
+  "F7.B1": {
+    vardag:
+      "Välj något du vill ändra. Ta reda på vem som faktiskt beslutar om det, och skilj det från vem som har mest att säga till om.",
+    kort: ["kalla_mandat"],
+  },
+  "F7.B2": {
+    vardag: "Skriv upp en sak du väntar på lov för. Kontrollera om den i själva verket ligger i din roll.",
+    kort: ["kalla_mandat"],
+  },
+  "F7.B3": {
+    vardag:
+      "Tänk på något som ska bli av den här veckan. Skriv upp vem som har beslutet, vem som har kunskapen och vem som har resursen.",
+    kort: ["kalla_mandat"],
+  },
 };

@@ -247,6 +247,86 @@ export const skills: Record<string, Skill> = {
       },
     ],
   },
+  // Steg A i kompetensramverket (docs/progression.md): grundläggande förmågor som behövs på alla nivåer. Två fall
+  // per nivå, varav ett prov. Fallen prövar kända tankefel som också erfarna gör, inte självklarheter.
+  F5: {
+    id: "F5",
+    label: "Se vad som händer",
+    goal: "Skiljer det som faktiskt sagts eller gjorts från ett antagande om varför, prövar fler förklaringar och ändrar bilden när nya uppgifter kommer.",
+    requiredCases: 2,
+    niva: "N01",
+    criteria: [
+      {
+        id: "O1",
+        label: "Iakttagelse före tolkning",
+        lookFor:
+          "Beskriver vad som faktiskt sades eller gjordes, utan att lägga till ett motiv, inte heller ett vänligt.",
+      },
+      {
+        id: "O2",
+        label: "Fler förklaringar",
+        lookFor:
+          "Prövar minst en annan rimlig förklaring, och kontrollerar det som går att kontrollera, innan en slutsats dras.",
+      },
+      {
+        id: "O3",
+        label: "Uppdaterar bilden",
+        lookFor:
+          "Ändrar sin bedömning när en ny uppgift kommer, och säger det till den som bar den första bilden.",
+      },
+    ],
+  },
+  F6: {
+    id: "F6",
+    label: "Fråga för att förstå",
+    goal: "Frågar den som har den unika uppgiften, med en fråga som öppnar i stället för att bekräfta, och stämmer av svaret.",
+    requiredCases: 2,
+    niva: "N02",
+    criteria: [
+      {
+        id: "J1",
+        label: "Öppen fråga",
+        lookFor:
+          "Ställer en fråga som gör plats för ny information, i stället för att bekräfta en slutsats eller lägga skulden.",
+      },
+      {
+        id: "J2",
+        label: "Rätt person",
+        lookFor:
+          "Frågar den som sannolikt har den unika uppgiften, inte den som är närmast, säkrast eller högst.",
+      },
+      {
+        id: "J3",
+        label: "Stämmer av",
+        lookFor: "Återger svaret och frågar om det som kan förstås på två sätt, innan hen går vidare.",
+      },
+    ],
+  },
+  F7: {
+    id: "F7",
+    label: "Förstå mandatet",
+    goal: "Hittar vem som kan besluta, skiljer det egna handlingsutrymmet från andras beslut och ger dem som har kunskapen eller resursen en roll.",
+    requiredCases: 2,
+    niva: "N03",
+    criteria: [
+      {
+        id: "B1",
+        label: "Vem beslutar",
+        lookFor:
+          "Går till den som kan besluta, direkt eller via en tydlig väg, inte till den som har mest inflytande eller är lättast att nå.",
+      },
+      {
+        id: "B2",
+        label: "Eget handlingsutrymme",
+        lookFor: "Gör det som ligger i den egna rollen, och tar inte beslut som är någon annans.",
+      },
+      {
+        id: "B3",
+        label: "Beroenden",
+        lookFor: "Ser vem som har kunskapen eller resursen, och ger var och en en roll som motsvarar det.",
+      },
+    ],
+  },
 };
 
 /** Evidenskort: vad källan stödjer och vad som är manusantagande. Kopplade till kriterier och scener. */
@@ -346,5 +426,41 @@ export const evidence: EvidenceCard[] = [
     design:
       "Fallen om att få förbättringen att hålla belönar att följa upp med uppgifter och användare, att söka orsaken innan kraven skärps, och att lämna ägarskapet till någon på plats med en bestämd uppföljning.",
     crits: ["F4.H1", "F4.H2", "F4.H3"],
+  },
+  {
+    id: "E08",
+    sources: "Kelley (attribution); Morewedge m.fl. (2015); Weick (meningsskapande)",
+    register: [37, 34],
+    claim:
+      "Vi förklarar gärna andras handlingar med egenskaper och motiv och underskattar omständigheterna. Träning med återkoppling kan minska det felet.",
+    limits:
+      "Attributionsforskningen är till stor del experimentell. Att ett träningsspel minskar felet visades i två experiment med studenter; hur väl det överförs till arbetslivet är oklart.",
+    design:
+      "Fallen på nivå 1 belönar att beskriva det som hänt, att kontrollera en annan förklaring och att ändra bilden när en ny uppgift kommer. Den vänliga tolkningen bedöms som en tolkning.",
+    crits: ["F5.O1", "F5.O2", "F5.O3"],
+  },
+  {
+    id: "E09",
+    sources: "Stasser och Titus; Lu, Yuan och McLeod (2012); Clark och Brennan; Wegner",
+    register: [31, 41, 45],
+    claim:
+      "Grupper diskuterar helst det alla redan vet, och unik information kommer sällan fram av sig själv. Förståelse i ett samtal byggs genom att man stämmer av.",
+    limits:
+      "Forskningen om dold information är mest gjord i laboratorier med tillrättalagda uppgifter. Att en ny och tyst person har den unika uppgiften är ett manusantagande.",
+    design:
+      "Fallen på nivå 2 belönar att fråga den som har uppgiften, att fråga öppet och att återge ett svar som kan betyda två saker.",
+    crits: ["F6.J1", "F6.J2", "F6.J3"],
+  },
+  {
+    id: "E10",
+    sources: "French och Raven; Emerson; Katz och Kahn",
+    register: [11, 12, 64],
+    claim:
+      "Formell befogenhet, kunskap och resurser är olika källor till inflytande och ligger ofta hos olika personer. Otydliga roller hänger ihop med sämre arbete och mer stress.",
+    limits:
+      "Maktbaserna och beroendeteorin är begreppsramar. Rollforskningen bygger på metaanalyser av enkätstudier.",
+    design:
+      "Fallen på nivå 3 belönar att gå till den som beslutar, att göra det som ligger i den egna rollen och att ge den som har kunskapen eller resursen en roll.",
+    crits: ["F7.B1", "F7.B2", "F7.B3"],
   },
 ];

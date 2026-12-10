@@ -287,4 +287,60 @@ export const fordjupning5: Record<string, Fordjupning> = {
     granser:
       "Regeln om 7, 38 och 55 procent gäller inte kommunikation i allmänhet. Mehrabian har själv sagt att den missbrukas.",
   },
+  T29: {
+    studier:
+      "Artikeln är teoretisk och bygger på forskning om expertis och kognition i andra områden, överförd till ledarskap. Senare studier har prövat delar, särskilt sambandet mellan ledaridentitet och utveckling, men modellen som helhet är inte prövad.",
+    praktik:
+      "Den som utvecklar ledare kan anpassa vad som tränas efter var personen är: tydliga principer och tydliga lägen i början, svårare avvägningar och egna värderingar senare. Att se sig själv som någon som leder är en del av utvecklingen, inte en följd av den.",
+    granser:
+      "Stegen är en förenkling; människor kan vara nybörjare i en sorts läge och erfarna i en annan. Modellen säger lite om hur lång tid det tar.",
+  },
+  T30: {
+    studier:
+      "Studien bygger på enkäter där chefer på tre nivåer skattade hur viktiga olika förmågor var för deras arbete. Den mäter alltså krav, inte hur väl cheferna faktiskt klarade dem.",
+    praktik:
+      "Grundläggande förmågor, som att lyssna, förstå andra och tänka klart, bör tränas tidigt och följas hela vägen. Den som befordras behöver inte byta ut dem, utan lägga till nya.",
+    granser:
+      "Studien gjordes i en organisation och med självskattningar. Indelningen i fyra sorters förmågor överlappar delvis.",
+  },
+  T31: {
+    studier:
+      "Modellen bygger på analyser av hur piloter, schackspelare och bilförare lär sig, och har senare använts i bland annat vårdutbildning. Den har prövats i begränsad omfattning, och kritiker menar att stegen inte är så tydligt åtskilda.",
+    praktik:
+      "Den som är ny behöver veta vad hon ska titta efter. Den som är erfaren behöver fall där reglerna inte räcker, så att hon får öva på att se helheten.",
+    granser:
+      "Påståendet att experter arbetar helt intuitivt stämmer inte; erfarna resonerar också, särskilt i ovanliga lägen. Stegen bör ses som tendenser.",
+  },
+  T32: {
+    studier:
+      "Effekten har visats i ett stort antal kontrollerade experiment, främst inom matematik, teknik och naturvetenskap, där deltagare med olika förkunskaper fått samma material på olika sätt.",
+    praktik:
+      "Ge mer struktur till den som är ny, och trappa ned den. Den som redan kan mycket lär sig mer av att lösa problem själv och få återkoppling efteråt.",
+    granser:
+      "De flesta studier gäller väldefinierade ämnen. I ledarskap är det svårare att veta vad någon redan kan, vilket är ett skäl till att spelet mäter det i fallen.",
+  },
+  T33: {
+    studier:
+      "Teorin bygger främst på studier av läkarstudenter och missförstånd i medicinsk kunskap. Den har prövats i undervisning med datorstöd, men har begränsat stöd från kontrollerade jämförelser.",
+    praktik:
+      "Den som ska lära sig något komplext tjänar på att möta samma princip i många fall och jämföra dem: varför fungerade det här, men inte där? Att lära sig en regel och tro att den gäller överallt är en vanlig fälla.",
+    granser:
+      "Teorin säger mer om vad som är fel med förenklingar än om exakt hur undervisningen ska läggas upp.",
+  },
+  T34: {
+    studier:
+      "Zhang och kollegor utvecklade ett mått i flera urval i Kina och prövade det i en fältstudie. Senare forskning, sammanfattad i metaanalyser, har funnit liknande samband i andra länder men med stor variation.",
+    praktik:
+      "När två krav drar åt olika håll kan man ofta göra båda över tid i stället för att välja: tydliga ramar och frihet inom dem, samma regler för alla och hänsyn till var och en.",
+    granser:
+      "Begreppet överlappar andra ledarskapsbegrepp, och det mesta bygger på enkäter. Att hålla ihop motstridiga krav kan också bli förvirrande om det inte förklaras.",
+  },
+  T35: {
+    studier:
+      "Metaanalysen samlade ett mycket stort antal studier med olika utbildningar och mått. Den använde bara studier med anställda och delade upp effekten på reaktioner, lärande, överföring och resultat.",
+    praktik:
+      "En utbildning gör mest nytta om den utgår från vad deltagarna behöver, låter dem öva, ger återkoppling och sprids ut över tid. En enda föreläsning gör sällan någon skillnad i vardagen.",
+    granser:
+      "Utbildningarna var mycket olika, och kvaliteten på studierna varierade. Resultaten visar vad som fungerar i genomsnitt, inte vad som fungerar för en viss grupp.",
+  },
 };

@@ -1,0 +1,61 @@
+# Progressionen mellan stegen
+
+Spelet följer kompetensmodellens fyra steg (A–D) och sexton nivåer. Det här dokumentet säger vad varje steg ska lära
+ut och vad som ska göra ett fall svårare. Texterna finns också i `packages/ramverk/src/progression.ts`, och spelaren ser
+dem i Resan.
+
+## Varför de tidiga stegen inte får vara banala
+
+Grundläggande förmågor är inte en förövning. Att skilja vad som hände från vad man tror om det, att fråga den som vet
+och att veta vem som kan besluta behövs på alla nivåer, och de sviktar hos erfarna chefer under tryck.
+
+- **Mumford, Campion och Morgeson (2007, T30)**: kognitiva och mellanmänskliga förmågor krävs redan på de lägsta
+  chefsnivåerna och mer högre upp; strategiska krav växer fram fullt först högst upp.
+- **Lord och Hall (2005, T29)**: ledarskapsförmåga utvecklas som annan expertis, med kvalitativt olika sätt att
+  behandla information på olika nivåer. Steget handlar alltså inte om mer av samma, utan om vad spelaren lägger märke
+  till.
+
+Därför prövar steg A kända tankefel som också erfarna gör: att tolka andras handlingar som deras avsikt (post 37, T26),
+att diskutera det alla redan vet i stället för det bara en vet (post 31) och att gå till den som är närmast i stället
+för den som beslutar (post 11). De lockande alternativen är lockande av verkliga skäl: tempo, vänlighet, att slippa
+krångel.
+
+## Vad som gör de högre stegen svårare
+
+- **Flera försvarbara alternativ.** Svårighet i situationsbedömning kommer av att flera alternativ är rimliga och det
+  bästa vinner på grader, inte av att fel svar är dumma.
+- **Samma val, olika villkor.** I oregelbundna kunskapsområden blir förenklingar från början missförstånd senare.
+  Avancerat lärande kräver många fall där samma princip slår olika (Spiro m.fl. 1988, T33). Systerproven på steg D
+  bygger på det.
+- **Krav som drar åt olika håll.** De högsta stegen kräver att hålla ihop motstridiga krav över tid, inte att välja
+  ett (Zhang m.fl. 2015, T34).
+- **Mindre stöd.** Stöd som hjälper nybörjare blir ett hinder för den som kan mer (Kalyuga m.fl. 2003, T32). Ledtrådar
+  och namngivna principer finns i steg A och trappas ned till inga alls i steg D. Det följer också Dreyfus (2004, T31):
+  nybörjaren behöver tydliga drag i läget, den erfarne ser helheten.
+
+## Sex dimensioner
+
+Ett fall placeras på ett steg genom alla dimensionerna tillsammans.
+
+| Dimension | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| Signalerna | Finns i scenen men är lätta att läsa förbi | Delvis något spelaren måste fråga fram | Svaga eller motstridiga, status drar åt annat håll | Syns först i ett mönster över tid |
+| Alternativen | Ett är bättre, de andra lockar av verkliga skäl | Två rimliga | Flera försvarbara, bästa vinner på grader | Samma val rätt i ett läge, fel i ett annat |
+| Parterna | En eller två | Två eller tre med egna intressen | Flera, någon med mer makt | Grupper och system |
+| Målen | Krockar inte | Ett mål till, oftast tid | Två mål krockar öppet | Kraven hålls ihop över tid |
+| Tiden | I dag | Dagar | Timmar under tryck | Veckor och månader |
+| Stödet | Ledtrådar och namngiven princip | Ledtrådar i övningen | Återkoppling om villkoren | Jämförelse med systerfall |
+
+## Hur spelaren rör sig mellan stegen
+
+- **Diplom finns bara på steg C och D.** Steg A och B ger intyg per färdighet och syns i Resan, men inget diplom.
+- **Resan visar var spelaren är och vad som är kvar:** varje nivå med status (visad, påbörjad, inte påbörjad, inget
+  innehåll än) och nästa föreslagna nivå.
+- **Övning och utspridd repetition** bär utvecklingen (Lacerenza m.fl. 2017, T35; post 96).
+
+## Kvar att bygga
+
+- Steg B (nivå 4–7): fall och prov.
+- Ett startprov per kategori som föreslår startsteg, och genvägsprov för den som vill hoppa ett steg.
+- Förslag att flytta upp eller ned när spelaren visat eller inte visat kriterierna i två prov i rad. Spelaren väljer
+  alltid själv.

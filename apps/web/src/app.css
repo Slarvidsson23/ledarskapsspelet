@@ -4683,3 +4683,68 @@ a.tg-lank {
 .fordjupning h4:first-of-type {
   margin-top: 0.3rem;
 }
+
+/* Din resa: steg A–D med nivåernas status */
+.din-resa .resa-har {
+  background: var(--prov-soft);
+  border-left: 4px solid var(--bokm);
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+}
+.resa-steg {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+.resa-ett-steg h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+.resa-nivaer {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.resa-niva {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+.resa-nr {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.resa-status {
+  font-size: 0.78rem;
+}
+.resa-niva.s-visad {
+  background: var(--visat);
+  color: var(--visat-ink);
+}
+.resa-niva.s-paborjad {
+  background: var(--delvis);
+  color: var(--delvis-ink);
+}
+.resa-niva.s-ej {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.resa-niva.s-saknas {
+  background: var(--none-soft);
+  color: var(--muted);
+  border: 1px dashed var(--line);
+}
+.resa-niva.har {
+  outline: 3px solid var(--bokm);
+  outline-offset: 1px;
+}

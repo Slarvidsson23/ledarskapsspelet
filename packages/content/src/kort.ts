@@ -201,4 +201,43 @@ export const cards: Record<string, Card> = {
     ],
     refs: ["82", "90"],
   },
+  kalla_attribution: {
+    id: "kalla_attribution",
+    kind: "kalla",
+    title: "Att förklara andras handlingar",
+    text: [
+      "När vi ser någon göra något förklarar vi det gärna med vem personen är eller vad den vill, och underskattar omständigheterna. Det kallas det fundamentala attributionsfelet, och det är ett av de mest undersökta tankefelen.",
+      "Ett sätt att motverka det är att fråga sig hur samma handling hade sett ut om omständigheterna var andra, och att kontrollera den förklaring som går att kontrollera. I två experiment minskade ett enda träningsspel med återkoppling felet, med effekter kvar efter några månader.",
+      "Också en vänlig förklaring, ”hon är nog överbelastad”, är ett antagande om varför. Den skyddar, men den kan styra lika mycket som en ovänlig.",
+    ],
+    refs: ["37", "T26", "34"],
+    lasMer: [
+      "Morewedge, C. K. m.fl. (2015). Debiasing decisions: Improved decision making with a single training intervention. Policy Insights from the Behavioral and Brain Sciences, 2(1), 129–140.",
+    ],
+  },
+  kalla_fraga: {
+    id: "kalla_fraga",
+    kind: "kalla",
+    title: "Den uppgift bara en person har",
+    text: [
+      "När en grupp ska fatta ett beslut pratar den helst om det alla redan vet. Det en enda person vet kommer sällan fram av sig själv, och allra minst när de andra verkar överens. Det är ett av de bäst belagda fynden om gruppbeslut.",
+      "Den unika uppgiften finns ofta hos den som varit på plats, och den personen är inte alltid den som är närmast, säkrast eller högst i rang.",
+      "I ett samtal byggs förståelse genom att man stämmer av: återger vad man hört och frågar om det som kan betyda två saker. Ett ord som ”nyckeln” kan betyda något helt annat för den som sa det.",
+    ],
+    refs: ["31", "41", "45"],
+    lasMer: [
+      "Lu, L., Yuan, Y. C. och McLeod, P. L. (2012). Twenty-five years of hidden profiles in group decision making: A meta-analysis. Personality and Social Psychology Review, 16(1), 54–75.",
+    ],
+  },
+  kalla_mandat: {
+    id: "kalla_mandat",
+    kind: "kalla",
+    title: "Beslut, kunskap och resurser",
+    text: [
+      "Rätten att besluta, kunskapen om hur något fungerar och resurserna som behövs ligger ofta hos olika personer. Den som har mest inflytande är inte alltid den som beslutar, och den som beslutar har inte alltid kunskapen.",
+      "Otydliga roller hänger i metaanalyser ihop med sämre arbete och mer stress. Att veta vad som ligger i ens egen roll gör det lättare både att agera och att låta bli.",
+      "Maktbaserna och beroendeteorin är begreppsramar, inga effektpåståenden. De ger ett språk för att se vem som behöver vad av vem.",
+    ],
+    refs: ["64", "11", "12"],
+  },
 };

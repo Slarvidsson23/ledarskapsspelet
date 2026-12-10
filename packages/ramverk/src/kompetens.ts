@@ -117,7 +117,7 @@ export const nivaer: Niva[] = [
     forkunskap: [],
     evidens: ["37", "34", "33", "T25", "T26"],
     lagen: ["kris", "forvaltning"],
-    innehall: [],
+    innehall: ["F5 Se vad som händer: övningen Måndagsmötet (A1) och provet Lördagen som inte blev av (A2)."],
   },
   {
     nr: 2,
@@ -155,7 +155,10 @@ export const nivaer: Niva[] = [
     forkunskap: [1],
     evidens: ["31", "45", "41"],
     lagen: ["kris", "utveckling"],
-    innehall: ["S1.start: ”Fråga Samira” finns men bedöms inte ännu."],
+    innehall: [
+      "F6 Fråga för att förstå: övningen Kvällsrundan (A3) och provet Leverantören (A4).",
+      "S1.start: ”Fråga Samira” finns men bedöms inte som F6.",
+    ],
   },
   {
     nr: 3,
@@ -193,7 +196,10 @@ export const nivaer: Niva[] = [
     forkunskap: [],
     evidens: ["11", "12", "64"],
     lagen: ["kris", "forvaltning"],
-    innehall: ["Kapitel 1: N03.K1 bedöms i dag som F1.K1."],
+    innehall: [
+      "F7 Förstå mandatet: övningen Gympasalen (A5) och provet Semesterbytet (A6).",
+      "Kapitel 1: N03.K1 bedöms också som F1.K1.",
+    ],
   },
   {
     nr: 4,

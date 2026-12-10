@@ -1,4 +1,4 @@
-// Tillägg som projektets dokument nämner (T01–T28).
+// Tillägg som projektets dokument nämner (T01–T28) och grunden för progressionen (T29–T35).
 import type { EvidensText } from "./typ.ts";
 
 export const del6: Record<string, EvidensText> = {
@@ -340,6 +340,93 @@ export const del6: Record<string, EvidensText> = {
     referenser: [
       "Mehrabian, A. & Wiener, M. (1967). Decoding of inconsistent communications. Journal of Personality and Social Psychology, 6(1), 109–114.",
       "Mehrabian, A. (1971). Silent messages. Wadsworth.",
+    ],
+  },
+  T29: {
+    kort: "Ledarskap växer som annan expertis: nybörjaren och experten ser olika saker i samma läge.",
+    beskrivning:
+      "Lord och Hall beskriver utvecklingen av ledarskapsförmåga som en väg från nybörjare via mellannivå till expert. På varje nivå behandlas information på ett kvalitativt annat sätt: nybörjaren följer regler och ytliga drag, experten ser djupare mönster och väger in värderingar. Identitet, att se sig själv som ledare, och förmågan att reglera sina känslor driver utvecklingen.",
+    exempel:
+      "Spelets steg A–D bygger på det: de tidiga stegen tränar att se läget som det är, de senare att väga krav som drar åt olika håll.",
+    fraga: "Vad ser du i dag i ett möte som du inte såg för fem år sedan?",
+    prova: "Be någon mer erfaren berätta vad hon lade märke till i ett möte ni båda var på.",
+    referenser: [
+      "Lord, R. G. & Hall, R. J. (2005). Identity, deep structure and the development of leadership skill. The Leadership Quarterly, 16(4), 591–615.",
+    ],
+  },
+  T30: {
+    kort: "Att förstå människor och att tänka klart behövs på alla nivåer; strategi kommer högre upp.",
+    beskrivning:
+      "Mumford, Campion och Morgeson delade in ledarskapsförmågor i kognitiva, mellanmänskliga, affärsmässiga och strategiska, och mätte vad som krävdes hos omkring tusen chefer på tre nivåer. Kognitiva och mellanmänskliga förmågor behövdes redan längst ned, och kraven på alla fyra ökade uppåt. De strategiska kraven växte fram fullt först högst upp.",
+    exempel:
+      "Därför är spelets tidiga steg inte en förövning: att skilja iakttagelse från tolkning och fråga rätt person är förmågor som behövs hela vägen.",
+    fraga: "Vilken grundläggande förmåga saknar du hos chefer långt upp i en organisation?",
+    prova: "Välj en grundläggande förmåga och lägg märke till när den sviktar hos dig under tryck.",
+    referenser: [
+      "Mumford, T. V., Campion, M. A. & Morgeson, F. P. (2007). The leadership skills strataplex: Leadership skill requirements across organizational levels. The Leadership Quarterly, 18(2), 154–166.",
+    ],
+  },
+  T31: {
+    kort: "Nybörjaren behöver tydliga drag och regler; den erfarne ser helheten.",
+    beskrivning:
+      "Stuart och Hubert Dreyfus beskrev fem steg från nybörjare till expert. Nybörjaren känner igen drag i läget som går att se utan erfarenhet och följer regler. Med erfarenhet ser man mönster i situationen, och till sist helheten. Modellen används mycket i utbildning men har kritiserats, bland annat för att experter också resonerar och inte bara följer intuitionen.",
+    exempel:
+      "I spelets tidiga steg finns det viktiga i scenen och återkopplingen namnger principen. Längre fram måste du själv se vad som avgör.",
+    fraga: "Vilken regel följde du som ny, som du i dag vet när du ska bryta?",
+    prova: "Förklara för en ny kollega när en regel du följer inte gäller.",
+    missforstand:
+      "Att experter inte tänker utan bara känner. De resonerar också, särskilt när något är ovanligt.",
+    referenser: [
+      "Dreyfus, S. E. (2004). The five-stage model of adult skill acquisition. Bulletin of Science, Technology & Society, 24(3), 177–181.",
+    ],
+  },
+  T32: {
+    kort: "Stöd som hjälper nybörjare kan bli ett hinder för den som redan kan mer.",
+    beskrivning:
+      "Kalyuga och kollegor sammanfattade experiment där samma undervisning fungerade olika beroende på hur mycket deltagarna redan kunde. Lösta exempel och tät vägledning hjälpte nybörjare, men för dem som kunde mer var det bättre att lösa problem själva. Fenomenet kallas expertise reversal och har upprepats i många ämnen.",
+    exempel:
+      "Spelet ger ledtrådar och tydligare signaler i början och trappar ned dem. På de högre stegen finns inga ledtrådar.",
+    fraga: "När blev en instruktion i vägen för dig, när du redan kunde?",
+    prova: "Fråga en ny kollega vad hon redan kan innan du förklarar.",
+    referenser: [
+      "Kalyuga, S., Ayres, P., Chandler, P. & Sweller, J. (2003). The expertise reversal effect. Educational Psychologist, 38(1), 23–31.",
+    ],
+  },
+  T33: {
+    kort: "I områden utan fasta regler måste man se samma princip slå olika i många fall.",
+    beskrivning:
+      "Spiro och kollegor beskrev hur förenklingar som fungerar i början blir missförstånd längre fram i områden där samma begrepp tillämpas olika från fall till fall, som medicin. Avancerat lärande kräver att man korsar området från flera håll: flera fall och perspektiv, där man jämför när principen gäller och när den inte gör det.",
+    exempel:
+      "Systerproven bygger på det: samma val är rätt i Kylrummet på restaurangen och fel i skolköket, och ett faktum avgör.",
+    fraga: "Vilken ledarskapsregel har du sett fungera i ett läge och misslyckas i ett annat?",
+    prova: "Nästa gång någon ger dig en regel: fråga när den inte gäller.",
+    referenser: [
+      "Spiro, R. J., Coulson, R. L., Feltovich, P. J. & Anderson, D. K. (1988). Cognitive flexibility theory: Advanced knowledge acquisition in ill-structured domains. I Proceedings of the Tenth Annual Conference of the Cognitive Science Society (s. 375–383).",
+    ],
+  },
+  T34: {
+    kort: "Ledare som håller ihop motstridiga krav, i stället för att välja ett, får ofta mer initiativ från medarbetarna.",
+    beskrivning:
+      "Zhang och kollegor utvecklade begreppet paradoxalt ledarbeteende: att både behandla alla lika och se var och en, både hålla avstånd och vara nära, både kräva och ge frihet. I en fältstudie hängde beteendet ihop med medarbetarnas förmåga och initiativ. Senare sammanställningar stödjer sambanden men påpekar att begreppet överlappar andra ledarskapsbegrepp.",
+    exempel:
+      "Spelets högsta steg handlar om sådana krav: att ge någon äran och samtidigt skydda henne, att ändra en rutin och samtidigt förankra den.",
+    fraga: "Vilka två krav i ditt arbete drar åt olika håll, och hur håller du ihop dem?",
+    prova: "Formulera ett dilemma som ”både och” i stället för ”antingen eller”, och se vad som ändras.",
+    referenser: [
+      "Zhang, Y., Waldman, D. A., Han, Y.-L. & Li, X.-B. (2015). Paradoxical leader behaviors in people management: Antecedents and consequences. Academy of Management Journal, 58(2), 538–566.",
+    ],
+  },
+  T35: {
+    kort: "Ledarskapsutbildning fungerar, mest när den innehåller övning, återkoppling och utspridda tillfällen.",
+    beskrivning:
+      "Lacerenza och kollegor sammanställde 335 studier av ledarskapsutbildning. Utbildningen hade effekt på vad deltagarna lärde sig, på om de använde det i arbetet och på resultat. Effekten var större när utbildningen byggde på en behovsanalys, innehöll praktisk övning och återkoppling och var utspridd över flera tillfällen.",
+    exempel:
+      "Spelet bygger på övning i fall, återkoppling efter varje val och repetitioner med tid emellan, till exempel Veckans fall.",
+    fraga:
+      "Vilken utbildning har du gått som faktiskt ändrade hur du arbetar, och vad var annorlunda med den?",
+    prova: "Efter nästa utbildning: välj en sak och pröva den tre gånger under de kommande veckorna.",
+    referenser: [
+      "Lacerenza, C. N., Reyes, D. L., Marlow, S. L., Joseph, D. L. & Salas, E. (2017). Leadership training design, delivery, and implementation: A meta-analysis. Journal of Applied Psychology, 102(12), 1686–1718.",
     ],
   },
 };

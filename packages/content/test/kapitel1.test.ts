@@ -454,6 +454,30 @@ describe("bedömningen går att slutföra", () => {
     "I2.mandat": { choice: "vidare" },
     "I2.noor": { choice: "vidare" },
     "I2.slut": { choice: "tillbaka" },
+    "A1.start": { choice: "beskriv" },
+    "A1.forklaringar": { choice: "kolla" },
+    "A1.onsdag": { choice: "uppdatera" },
+    "A1.slut": { choice: "tillbaka" },
+    "A2.start": { choice: "logg" },
+    "A2.torsdag": { choice: "posten" },
+    "A2.motet": { choice: "ny_bild" },
+    "A2.slut": { choice: "tillbaka" },
+    "A3.start": { choice: "liv" },
+    "A3.liv": { choice: "oppen" },
+    "A3.svaret": { choice: "aterge" },
+    "A3.slut": { choice: "tillbaka" },
+    "A4.start": { choice: "zeynep" },
+    "A4.fragan": { choice: "besoket" },
+    "A4.svaret": { choice: "kalmar" },
+    "A4.slut": { choice: "tillbaka" },
+    "A5.start": { choice: "bokning" },
+    "A5.mandag": { choice: "ansok" },
+    "A5.vem": { choice: "roller" },
+    "A5.slut": { choice: "tillbaka" },
+    "A6.start": { choice: "skilj" },
+    "A6.vem": { choice: "solveig" },
+    "A6.truck": { choice: "tore" },
+    "A6.slut": { choice: "tillbaka" },
   };
 
   function spelaKlart(start: Game): Game {
@@ -505,7 +529,7 @@ describe("bedömningen går att slutföra", () => {
     return g;
   }
 
-  it("en skicklig spelare blir godkänd i båda färdigheterna, oavsett väg genom kapitlet", () => {
+  it("en skicklig spelare blir godkänd i alla färdigheter, oavsett väg genom kapitlet", () => {
     const urval = chapterLeaves.filter((_, i) => i % 25 === 0);
     expect(urval.length).toBeGreaterThan(100);
     for (const leaf of urval) {
@@ -516,6 +540,9 @@ describe("bedömningen går att slutföra", () => {
         ["F2", "godkand"],
         ["F3", "godkand"],
         ["F4", "godkand"],
+        ["F5", "godkand"],
+        ["F6", "godkand"],
+        ["F7", "godkand"],
       ]);
       // Idrottskapitlet ger den andra arenan: diplomet i relationer blir klart. Påverka utan mandat saknar
       // fortfarande innehåll för nivå 12.

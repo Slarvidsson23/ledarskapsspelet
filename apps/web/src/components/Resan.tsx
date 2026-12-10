@@ -9,6 +9,7 @@ import { Fardigheter } from "./Panels.tsx";
 import { ExperimentKort } from "./Experiment.tsx";
 import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
 import { oppnaLabb } from "./Labb.tsx";
+import { DinResa } from "./DinResa.tsx";
 
 export type ResanFlik = "utveckling" | "aterblick" | "allaval";
 
@@ -75,7 +76,10 @@ export function Kriteriekarta({ game, kompakt }: { game: Game; kompakt?: boolean
   return (
     <section className="g-kort kriteriekarta" aria-labelledby="kk-titel">
       <h2 id="kk-titel">Kriteriekartan</h2>
-      <p className="small">Fyra färdigheter, tre kriterier var. Det senaste försöket i varje fall räknas.</p>
+      <p className="small">
+        {Object.keys(course.skills).length} färdigheter, tre kriterier var. Det senaste försöket i varje fall
+        räknas.
+      </p>
       <div className={kompakt ? "kk kompakt" : "kk"}>
         {Object.values(course.skills).map((k) => (
           <div key={k.id} className="kk-rad">
@@ -193,6 +197,7 @@ export function ResanOversikt({
       <p className="lead">
         Det du visat i fallen, över tid. Bedömningen gäller valen utifrån läget då, inte hur det gick.
       </p>
+      <DinResa game={game} />
       {tom ? (
         <div className="g-kort">
           <p>Här syns det du visar i fallen. Du har inte gjort några bedömda val än.</p>
