@@ -7,6 +7,7 @@ import { course } from "@ledarskapsspelet/content";
 import { steg as allaSteg, type StegId } from "@ledarskapsspelet/ramverk";
 import { fallStatus, rader, TYP } from "./Kurser.tsx";
 import { ArenaEmblem } from "./Bild.tsx";
+import { Ruta, StegMarke, TypIkon } from "./Design.tsx";
 
 /** Verksamheterna som går att välja som ingång: arenorna som kan ge intyg. */
 export const VERKSAMHETER: { id: string; text: string }[] = [
@@ -139,16 +140,16 @@ export function VerksamhetSida({
         <ArenaEmblem arena={arena} /> {arenaNamn(arena)}
       </h1>
       <p className="lead">{v.text}</p>
-      {vagIn(arena) && (
-        <p>
-          <strong>Väg in:</strong> {vagIn(arena)!.titel}, en övning på nivå 1. Väljer du{" "}
-          {arenaNamn(arena).toLowerCase()} på startsidan börjar omgången där.
-        </p>
-      )}
-      {game && dispatch && (
-        <div className="row">
-          {valt ? (
-            <>
+      <Ruta ton="nyckel" rubrik={vagIn(arena) ? `Väg in: ${vagIn(arena)!.titel}` : "Din ingång"} ikon="karta">
+        {vagIn(arena) && (
+          <p>
+            En övning på nivå 1. Väljer du {arenaNamn(arena).toLowerCase()} på startsidan börjar omgången där.{" "}
+            <a href={`#kurs-${course.scenes[vagIn(arena)!.scene]!.case}`}>Om fallet</a>
+          </p>
+        )}
+        {game && dispatch ? (
+          valt ? (
+            <div className="row">
               <p>Det här är din ingång. Förslagen tar fall härifrån först.</p>
               <button
                 className="btn ghost"
@@ -156,7 +157,7 @@ export function VerksamhetSida({
               >
                 Ta bort som ingång
               </button>
-            </>
+            </div>
           ) : (
             <button
               className="btn primary"
@@ -164,9 +165,13 @@ export function VerksamhetSida({
             >
               Gör {arenaNamn(arena).toLowerCase()} till min ingång
             </button>
-          )}
-        </div>
-      )}
+          )
+        ) : (
+          <a className="btn primary" href="#hem">
+            Till startsidan
+          </a>
+        )}
+      </Ruta>
       {fel && <p role="alert">{fel}</p>}
       <p className="small">
         Diplom kräver att en färdighet visats i flera verksamheter. Därför kan ett prov från en annan
@@ -177,15 +182,15 @@ export function VerksamhetSida({
         if (egna.length === 0) return null;
         return (
           <section key={s.id} className="g-kort" aria-label={`Steg ${s.id}`}>
-            <h2>
-              Steg {s.id}: {s.namn}
+            <h2 className="med-marke">
+              <StegMarke steg={s.id as StegId} kort /> {s.namn}
             </h2>
             <ul className="verksamhet-fall">
               {egna.map((r) => {
                 const st = fallStatus(game, r.caseId);
                 return (
                   <li key={r.id}>
-                    <a href={`#kurs-${r.caseId}`}>{r.title}</a>{" "}
+                    <TypIkon typ={r.typ} storlek={14} /> <a href={`#kurs-${r.caseId}`}>{r.title}</a>{" "}
                     <span className="small">
                       {TYP[r.typ]}
                       {r.skill ? ` · ${course.skills[r.skill]?.label ?? r.skill}` : ""}

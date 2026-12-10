@@ -3,7 +3,11 @@
 // grunden och syns här (docs/progression.md).
 import { diplomas, summarize, type Game } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
-import { nivaer, steg, stegLar, type StegId } from "@ledarskapsspelet/ramverk";
+import { kategorier, nivaer, steg, stegLar, type StegId } from "@ledarskapsspelet/ramverk";
+import { Ikon, KATEGORI, KategoriMarke, kategoriForNivaNr, Ruta, StegMarke } from "./Design.tsx";
+
+const katStil = (nr: number) =>
+  ({ "--kat": KATEGORI[kategoriForNivaNr(nr)?.id ?? "omdome"]!.farg }) as React.CSSProperties;
 
 export type NivaStatus = "visad" | "paborjad" | "ej" | "saknas";
 
@@ -69,10 +73,17 @@ export function DinResa({ game }: { game: Game }) {
         är grunden.
       </p>
       {har && (
-        <p className="resa-har">
-          <strong>Du är här:</strong> nivå {har.nr}, {har.namn}
-          {har.fardighet && har.fardighet !== har.namn ? ` (${har.fardighet})` : ""}.
-        </p>
+        <Ruta ton="nyckel" rubrik={`Du är här: nivå ${har.nr}, ${har.namn}`} ikon="karta">
+          <p>
+            {har.status === "paborjad"
+              ? "Du har börjat visa den här nivån. Spela vidare, så föreslår knutpunkten nästa fall."
+              : "Nästa nivå att visa. Knutpunkten föreslår ett fall som passar."}
+            {har.fardighet && har.fardighet !== har.namn ? ` Färdigheten heter ${har.fardighet}.` : ""}
+          </p>
+          <a className="btn primary" href="#spela">
+            Fortsätt spela
+          </a>
+        </Ruta>
       )}
       <ol className="resa-steg">
         {steg.map((s) => {
@@ -81,7 +92,7 @@ export function DinResa({ game }: { game: Game }) {
           return (
             <li key={s.id} className="resa-ett-steg">
               <h3>
-                Steg {s.id}: {s.namn}
+                <StegMarke steg={s.id as StegId} kort /> {s.namn}
               </h3>
               <p className="small">{stegLar[s.id as StegId].lar}</p>
               <ul className="resa-nivaer">
@@ -91,7 +102,10 @@ export function DinResa({ game }: { game: Game }) {
                     className={`resa-niva s-${r.status}${har?.id === r.id ? " har" : ""}`}
                     aria-current={har?.id === r.id ? "step" : undefined}
                   >
-                    <span className="resa-nr">{r.nr}</span>
+                    <span className="resa-nr" style={katStil(r.nr)}>
+                      <Ikon namn={KATEGORI[kategoriForNivaNr(r.nr)?.id ?? "omdome"]!.ikon} storlek={14} />
+                      {r.nr}
+                    </span>
                     <span className="resa-namn">{r.namn}</span>
                     <span className="resa-status">{STATUSTEXT[r.status]}</span>
                   </li>
@@ -114,6 +128,12 @@ export function DinResa({ game }: { game: Game }) {
           );
         })}
       </ol>
+      <div className="marken" aria-label="Kategorierna">
+        <span className="small">Kategorier:</span>
+        {kategorier.map((k) => (
+          <KategoriMarke key={k.id} id={k.id} />
+        ))}
+      </div>
     </section>
   );
 }

@@ -242,8 +242,10 @@ export function EvidensSida({ id, goto }: { id: string; goto: (hash: string) => 
           <h3>Fall där det prövas</h3>
           <ul className="taggar-lista">
             {k.fall.map((f) => (
-              <li key={f.id} className="tagg">
-                {f.title}
+              <li key={f.id}>
+                <a className="tagg" href={`#kurs-${f.id}`} title="Om fallet">
+                  {f.title}
+                </a>
               </li>
             ))}
           </ul>

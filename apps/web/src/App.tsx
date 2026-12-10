@@ -1,3 +1,4 @@
+import { Fall, Ikon } from "./components/Design.tsx";
 import { arenaNamn, vagIn, Verksamheter, VerksamhetSida, VerksamhetVal } from "./components/Verksamheter.tsx";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { course } from "@ledarskapsspelet/content";
@@ -628,108 +629,117 @@ function Start({
   return (
     <section className="start" aria-labelledby="start-title">
       <div className="hero">
-        <p className="kicker">Ledarskapslyftet</p>
         <h1 id="start-title">Ledarskap börjar med dina val.</h1>
         <p className="lead">
           Verklighetsnära dilemman med människor som minns vad du gjorde. Forskning om varför det spelar roll.
           Och en resa där du ser vad du visat och vad du vill utveckla.
         </p>
-        <ul className="pelare">
-          <li>
-            <strong>Upplev</strong> En berättelse med kollegor som har egna mål, minnen och skäl.
-          </li>
-          <li>
-            <strong>Förstå</strong> <a href="#evidens">Evidensbanken</a> visar forskningen bakom varje val,
-            och hur starkt stödet är.
-          </li>
-          <li>
-            <strong>Utvecklas</strong> Övningar, prov och diplom för det du visat, i{" "}
-            <a href="#kurser">kurser</a> efter färdighet.
-          </li>
-        </ul>
       </div>
-      <p className="kicker">Kapitel 1</p>
-      <h2>Leveransen på fredag</h2>
-      <p className="lead">
-        Torsdag 14.35. En rapport ska till kunden klockan 15.00. Samira, som är ny, har sett något som inte
-        stämmer. Lin äger beslutet. Erik har källdatan. Du samordnar leveransen, men du är inte chef.
-      </p>
-      <ul className="facts">
-        <li>
-          <strong>Ungefär 20 minuter.</strong> Kapitlet går från torsdag eftermiddag till måndag morgon. Det
-          du lovar och hur du bemöter folk följer med.
-        </li>
-        <li>
-          <strong>Övning, sedan prov.</strong> I övningen finns ledtrådar och omval. I proven ligger valen
-          fast.
-        </li>
-        <li>
-          <strong>Bedömningen gäller valet, inte utfallet.</strong> Den utgår från vad du visste när du valde.
-          Där din väg inte gav underlag står det så, och du får en likvärdig uppgift.
-        </li>
-        <li>
-          <strong>{mode === "lokal" ? "Sparas i webbläsaren." : "Anonymt."}</strong>{" "}
-          {mode === "lokal"
-            ? "Ingenting skickas någonstans."
-            : "Du spelar som gäst med ett anonymt id, och kan spara profilen med e-post. Du kan radera dina uppgifter när som helst."}{" "}
-          Skriv inga verkliga namn i fritextsvaren.
-        </li>
-      </ul>
-      <div className="verksamhet-start">
+      <div className="start-val" role="group" aria-labelledby="start-val-titel">
+        <h2 id="start-val-titel">Var leder du?</h2>
         <p>
-          <strong>Var leder du?</strong> Välj din verksamhet, så tar spelet fall därifrån först.{" "}
-          <a href="#verksamheter">Läs om verksamheterna</a>
+          Välj din verksamhet, så börjar du där och får fall därifrån först.{" "}
+          <a href="#verksamheter">Om verksamheterna</a>
         </p>
         <VerksamhetVal valt={verksamhet ?? undefined} onVal={setVerksamhet} disabled={busy} />
         {verksamhet && vagIn(verksamhet) && (
           <p className="small">
-            Du börjar i {arenaNamn(verksamhet).toLowerCase()} med {vagIn(verksamhet)!.titel}, en övning på
-            nivå 1. Kapitel 1, som utspelar sig på ett företag, finns kvar vid knutpunkten.
+            Du börjar med <strong>{vagIn(verksamhet)!.titel}</strong>, en övning på nivå 1. Kapitel 1, som
+            utspelar sig på ett företag, finns kvar vid knutpunkten.
+          </p>
+        )}
+        <div className="row">
+          {verksamhet && vagIn(verksamhet) ? (
+            <>
+              <button
+                className="btn primary big"
+                onClick={() => onStart(vagIn(verksamhet)!.scene, verksamhet)}
+                disabled={busy}
+              >
+                Börja i {arenaNamn(verksamhet).toLowerCase()}
+              </button>
+              <button
+                className="btn ghost big"
+                onClick={() => onStart(undefined, verksamhet)}
+                disabled={busy}
+              >
+                Börja med kapitlet
+              </button>
+            </>
+          ) : (
+            <button
+              className="btn primary big"
+              onClick={() => onStart(undefined, verksamhet ?? undefined)}
+              disabled={busy}
+            >
+              Börja
+            </button>
+          )}
+          {course.starts?.includes("D0.start") && (
+            <button
+              className="btn ghost big"
+              onClick={() => onStart("D0.start", verksamhet ?? undefined)}
+              disabled={busy}
+            >
+              Gör ett kort startprov först
+            </button>
+          )}
+        </div>
+        <p className="small">
+          Startprovet tar ett par minuter och ger inga betyg. Det föreslår om du börjar med grunden eller med
+          kapitlet, och väljer hur tydliga signalerna ska vara i de första fallen.
+        </p>
+        {inloggning && (
+          <p className="small">
+            Har du sparat din profil förut? <a href="#profil">Logga in</a> för att fortsätta där du var.
           </p>
         )}
       </div>
-      <div className="row">
-        {verksamhet && vagIn(verksamhet) ? (
-          <>
-            <button
-              className="btn primary big"
-              onClick={() => onStart(vagIn(verksamhet)!.scene, verksamhet)}
-              disabled={busy}
-            >
-              Börja i {arenaNamn(verksamhet).toLowerCase()}
-            </button>
-            <button className="btn ghost big" onClick={() => onStart(undefined, verksamhet)} disabled={busy}>
-              Börja med kapitlet
-            </button>
-          </>
-        ) : (
-          <button
-            className="btn primary big"
-            onClick={() => onStart(undefined, verksamhet ?? undefined)}
-            disabled={busy}
-          >
-            Börja
-          </button>
-        )}
-        {course.starts?.includes("D0.start") && (
-          <button
-            className="btn ghost big"
-            onClick={() => onStart("D0.start", verksamhet ?? undefined)}
-            disabled={busy}
-          >
-            Gör ett kort startprov först
-          </button>
-        )}
-      </div>
-      {inloggning && (
-        <p className="small">
-          Har du sparat din profil förut? <a href="#profil">Logga in</a> för att fortsätta där du var.
+      <ul className="pelare">
+        <li>
+          <Ikon namn="kapitel" storlek={22} />
+          <strong>Upplev</strong> En berättelse med kollegor som har egna mål, minnen och skäl.
+        </li>
+        <li>
+          <Ikon namn="lar" storlek={22} />
+          <strong>Förstå</strong> <a href="#evidens">Evidensbanken</a> visar forskningen bakom varje val, och
+          hur starkt stödet är.
+        </li>
+        <li>
+          <Ikon namn="karta" storlek={22} />
+          <strong>Utvecklas</strong> Fyra steg, sexton nivåer och diplom för det du visat. Se allt i{" "}
+          <a href="#kurser">kurserna</a>.
+        </li>
+      </ul>
+      <Fall rubrik="Kapitel 1: Leveransen på fredag" ikon="kapitel">
+        <p>
+          Torsdag 14.35. En rapport ska till kunden klockan 15.00. Samira, som är ny, har sett något som inte
+          stämmer. Lin äger beslutet. Erik har källdatan. Du samordnar leveransen, men du är inte chef.
         </p>
-      )}
-      <p className="small">
-        Startprovet tar ett par minuter och ger inga betyg. Det föreslår om du börjar med grunden eller med
-        kapitlet, och väljer hur tydliga signalerna ska vara i de första fallen.
-      </p>
+        <p className="small">
+          Ungefär 20 minuter. Kapitlet går från torsdag eftermiddag till måndag morgon. Det du lovar och hur
+          du bemöter folk följer med.
+        </p>
+      </Fall>
+      <Fall rubrik="Så fungerar spelet" ikon="info">
+        <ul className="facts">
+          <li>
+            <strong>Övning, sedan prov.</strong> I övningen finns ledtrådar och omval. I proven ligger valen
+            fast.
+          </li>
+          <li>
+            <strong>Bedömningen gäller valet, inte utfallet.</strong> Den utgår från vad du visste när du
+            valde. Där din väg inte gav underlag står det så, och du får en likvärdig uppgift.
+          </li>
+          <li>
+            <strong>{mode === "lokal" ? "Sparas i webbläsaren." : "Anonymt."}</strong>{" "}
+            {mode === "lokal"
+              ? "Ingenting skickas någonstans."
+              : "Du spelar som gäst med ett anonymt id, och kan spara profilen med e-post. Du kan radera dina uppgifter när som helst."}{" "}
+            Skriv inga verkliga namn i fritextsvaren.
+          </li>
+        </ul>
+      </Fall>
     </section>
   );
 }

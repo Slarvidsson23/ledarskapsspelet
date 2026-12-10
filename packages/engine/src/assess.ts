@@ -383,7 +383,9 @@ export function forklara(course: Course, s: WorldState): Forklaring[] {
       nasta: rec?.offer.label,
       besked: rec
         ? `Nästa steg: ${rec.offer.label}.`
-        : "Det finns inga fler uppgifter för den här färdigheten i piloten. Underlaget räcker inte för ett intyg än, men det betyder inte att förmågan saknas.",
+        : !s.visited.includes(course.startScene) && !["A", "B"].includes(sum.skill.steg ?? "")
+          ? "Öppnas när du har spelat Kapitel 1. Fallen för den här färdigheten bygger på det."
+          : "Det finns inga fler uppgifter för den här färdigheten i piloten. Underlaget räcker inte för ett intyg än, men det betyder inte att förmågan saknas.",
     };
   });
 }

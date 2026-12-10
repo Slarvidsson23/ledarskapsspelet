@@ -22,6 +22,8 @@ import type { Konto } from "../lib/konto.ts";
 import { Term } from "./Term.tsx";
 import { course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
 import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
+import { Fall, KategoriMarke, Relaterat, Ruta, StegMarke } from "./Design.tsx";
+import { kategorier } from "@ledarskapsspelet/ramverk";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
   visat: "Visat",
@@ -167,7 +169,17 @@ export function Retro({
         );
         return obs.length >= 3 ? <Kalibrering obs={obs} /> : null;
       })()}
-      {cases.length === 0 && <p>Inget har hänt än.</p>}
+      {cases.length === 0 && (
+        <Ruta ton="nyckel" rubrik="Här samlas dina beslut" ikon="kapitel">
+          <p>
+            När du har valt i ett fall ser du här vad du visste, vad du gjorde och vad som följde. Inget har
+            hänt än.
+          </p>
+          <a className="btn primary" href="#spela">
+            Börja spela
+          </a>
+        </Ruta>
+      )}
       {cases.map((c) => (
         <div key={c} className="retro-case">
           <h3>
@@ -654,45 +666,79 @@ export function Medaljer({ game }: { game: Game }) {
 }
 
 export function About({ mode }: { mode: "lokal" | "moln" }) {
+  const antal = Object.keys(course.skills).length;
   return (
     <section className="panel" aria-labelledby="about-title">
       <h2 id="about-title">Om spelet</h2>
       <p className="lead">
-        Ledarskapslyftet, en pilot. Första spåret är Vardagsledarskap: att leda utan att vara chef. Fyra
-        färdigheter prövas: att föra en invändning vidare, att reparera förtroende efter ett eget agerande,
-        att ändra en återkommande rutin och att få en förbättring att hålla.
+        Ledarskapslyftet är ett spel om vardagsledarskap: att leda med eller utan chefsmandat, i det som
+        händer mellan människor på jobbet, i föreningen och i laget. Du väljer i fall som liknar verkligheten,
+        och bedömningen gäller vad du visste när du valde, inte hur det gick.
       </p>
-      <h3>Dina uppgifter</h3>
-      <p>
-        {mode === "lokal"
-          ? "Omgången sparas bara i den här webbläsaren. Ingenting skickas någonstans."
-          : "Du spelar som gäst med ett anonymt id, eller med e-post om du sparat din profil. Dina val och frivilliga fritextsvar sparas i en databas i EU. Fritextsvar kan läsas av två bedömare utan att de ser vem du är. Ditt första val i varje scen räknas utan namn in i ”Så valde andra”, som bara visar antal och bara när minst fem har valt. Pilotens forskargrupp ser dina val och tider för att förbättra spelet, och om du samtyckt även vilka vyer du öppnar och vad du klickar på. Du kan ta tillbaka samtycket och radera allt när som helst i Ex libris."}{" "}
-        Skriv inga verkliga namn eller personuppgifter i fritextsvaren.
-      </p>
-      <h3>Evidenskort</h3>
-      <p className="small">
-        Vad källan stödjer, vad som är manusantagande och hur det används. Numren hänvisar till
-        forskningsregistret.
-      </p>
-      <div className="cards">
-        {evidence.map((e) => (
-          <article key={e.id} className="ecard">
-            <h4>
-              {e.id} · {e.sources}
-            </h4>
-            <p>{e.claim}</p>
-            <p className="small">
-              <strong>Avgränsning.</strong> {e.limits}
-            </p>
-            <p className="small">
-              <strong>I spelet.</strong> {e.design}
-            </p>
-            <p className="small">
-              Register {e.register.join(", ")} · {e.crits.join(", ")}
-            </p>
-          </article>
-        ))}
-      </div>
+      <Ruta ton="nyckel" rubrik={`Fem kategorier, fyra steg, ${antal} färdigheter`} ikon="karta">
+        <p>
+          Kompetensmodellen har sexton nivåer i fyra steg. De tidiga stegen tränar grunden, som behövs på alla
+          nivåer. De senare tränar svåra avvägningar där flera val går att försvara.
+        </p>
+        <ul className="om-kategorier">
+          {kategorier.map((k) => (
+            <li key={k.id}>
+              <KategoriMarke id={k.id} />
+              <span className="small">{k.fraga}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="marken">
+          {(["A", "B", "C", "D"] as const).map((x) => (
+            <StegMarke key={x} steg={x} />
+          ))}
+        </p>
+        <a className="btn primary" href="#utveckling">
+          Se din resa
+        </a>
+      </Ruta>
+      <Ruta ton="info" rubrik="Dina uppgifter">
+        <p>
+          {mode === "lokal"
+            ? "Omgången sparas bara i den här webbläsaren. Ingenting skickas någonstans."
+            : "Du spelar som gäst med ett anonymt id, eller med e-post om du sparat din profil. Dina val och frivilliga fritextsvar sparas i en databas i EU. Fritextsvar kan läsas av två bedömare utan att de ser vem du är. Ditt första val i varje scen räknas utan namn in i ”Så valde andra”, som bara visar antal och bara när minst fem har valt. Pilotens forskargrupp ser dina val och tider för att förbättra spelet, och om du samtyckt även vilka vyer du öppnar och vad du klickar på. Du kan ta tillbaka samtycket och radera allt när som helst i Ex libris."}{" "}
+          <strong>Skriv inga verkliga namn eller personuppgifter i fritextsvaren.</strong>
+        </p>
+      </Ruta>
+      <Fall rubrik={`Evidenskorten (${evidence.length})`} ikon="lar">
+        <p className="small">
+          Vad källan stödjer, vad som är manusantagande och hur det används. Numren hänvisar till
+          forskningsregistret.
+        </p>
+        <div className="cards">
+          {evidence.map((e) => (
+            <article key={e.id} className="ecard">
+              <h4>
+                {e.id} · {e.sources}
+              </h4>
+              <p>{e.claim}</p>
+              <p className="small">
+                <strong>Avgränsning.</strong> {e.limits}
+              </p>
+              <p className="small">
+                <strong>I spelet.</strong> {e.design}
+              </p>
+              <p className="small">
+                Register {e.register.join(", ")} · {e.crits.join(", ")}
+              </p>
+            </article>
+          ))}
+        </div>
+      </Fall>
+      <Relaterat
+        lankar={[
+          { href: "#evidens", text: "Evidensbanken", sma: "forskningen bakom", ikon: "lar" },
+          { href: "#kurser", text: "Kurser och fall", sma: "allt som går att spela", ikon: "ovning" },
+          { href: "#verksamheter", text: "Verksamheterna", sma: "välj din ingång", ikon: "karta" },
+          { href: "#begrepp", text: "Begreppen", sma: "orden spelet använder", ikon: "info" },
+          { href: "#diplom", text: "Diplomen", ikon: "prov" },
+        ]}
+      />
     </section>
   );
 }

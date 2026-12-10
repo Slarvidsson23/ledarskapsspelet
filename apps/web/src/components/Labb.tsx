@@ -1,5 +1,6 @@
 // Vad hade ändrat ditt beslut? Samma dilemma med ett faktum ändrat. Spelaren väljer för båda lägena och ser
 // sedan vad som skiljer. Bedöms inte och sparas inte: det är en övning i att se vilket faktum som avgör.
+import { Ruta } from "./Design.tsx";
 import { useState } from "react";
 import type { Game } from "@ledarskapsspelet/engine";
 import { course, kontrafakta, type Kontrafakta } from "@ledarskapsspelet/content";
@@ -21,12 +22,15 @@ export function Labb({ game, goto }: { game?: Game; goto: (hash: string) => void
         Ingenting här bedöms eller sparas.
       </p>
       {oppna.length === 0 && (
-        <p>
-          Jämförelserna öppnas när du spelat ett av fallen de bygger på.{" "}
-          <button className="btn link" onClick={() => goto("kurser")}>
-            Till kurserna
+        <Ruta ton="nyckel" rubrik={`${kontrafakta.length} jämförelser väntar`} ikon="variant">
+          <p>
+            Varje jämförelse öppnas när du spelat ett av fallen den bygger på. Där ser du hur samma val kan
+            vara rätt i ett läge och fel i ett annat.
+          </p>
+          <button className="btn primary" onClick={() => goto("kurser")}>
+            Se fallen
           </button>
-        </p>
+        </Ruta>
       )}
       {oppna.map((k) => (
         <Jamforelse key={k.id} k={k} />

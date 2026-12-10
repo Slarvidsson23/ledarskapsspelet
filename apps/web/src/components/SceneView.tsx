@@ -1,4 +1,5 @@
 import { VerksamhetVal } from "./Verksamheter.tsx";
+import { Fall } from "./Design.tsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
   vagkarta,
@@ -620,7 +621,6 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
         )}
 
         {v.knot && <Resultat game={game} />}
-        {v.knot && <Vagkarta game={game} busy={busy} choices={v.choices} send={send} />}
         {v.knot && !v.finished && pagaende.length > 0 && (
           <section className="pagaende" aria-labelledby="pagaende-titel">
             <h3 id="pagaende-titel" className="actions-title">
@@ -653,11 +653,14 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
           </section>
         )}
         {v.knot && berattelse}
+        {v.knot && <Vagkarta game={game} busy={busy} choices={v.choices} send={send} />}
         {v.knot && <SenasteEfterarbete game={game} dispatch={dispatch} />}
         {v.knot && (
-          <div className="knot-status">
-            <Besked game={game} kort />
-          </div>
+          <Fall rubrik="Läget per färdighet" ikon="karta">
+            <div className="knot-status">
+              <Besked game={game} kort />
+            </div>
+          </Fall>
         )}
         {/* Teorin kommer efter valen: kort visas i scenen bara där inget bedöms. Övriga finns i återblicken. */}
         {(v.knot || v.finished) && (

@@ -7,6 +7,17 @@ import { nivaer } from "@ledarskapsspelet/ramverk";
 import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
 import { ArenaEmblem } from "./Bild.tsx";
 import { kursLank } from "./Tagg.tsx";
+import {
+  Ikon,
+  KATEGORI,
+  KategoriMarke,
+  kategoriForSkill,
+  Relaterat,
+  Ruta,
+  StegMarke,
+  TypIkon,
+  typForklaring,
+} from "./Design.tsx";
 
 export const TYP: Record<Offer["kind"] | "sidouppdrag", string> = {
   ovning: "Övning",
@@ -227,8 +238,17 @@ export function Kurser({
         const sum = sums.find((x) => x.skill.id === g);
         const niva = s?.niva ? nivaer.find((n) => n.id === s.niva) : undefined;
         return (
-          <div key={g || "ovrigt"} className="kurs-grupp">
+          <div
+            key={g || "ovrigt"}
+            className="kurs-grupp"
+            style={
+              {
+                "--kat": KATEGORI[kategoriForSkill(g)?.id ?? ""]?.farg ?? "var(--line)",
+              } as React.CSSProperties
+            }
+          >
             <h3>
+              {s && kategoriForSkill(s.id) && <KategoriMarke id={kategoriForSkill(s.id)!.id} kort />}
               {s ? (
                 <button type="button" className="btn link rubrik-lank" onClick={() => setSkill(s.id)}>
                   {s.label}
@@ -236,6 +256,7 @@ export function Kurser({
               ) : (
                 "Utan bedömning: kapitel, perspektiv och sidouppdrag"
               )}
+              {s?.steg && <StegMarke steg={s.steg} kort />}
               {sum && (
                 <span className={`badge st-${sum.status}`}>
                   {sum.status === "godkand" ? "Godkänd" : sum.status === "pagar" ? "Pågår" : "Inte påbörjad"}
@@ -263,10 +284,11 @@ export function Kurser({
                     </a>
                     <button
                       type="button"
-                      className={`tagg typ-${r.typ} tagg-knapp`}
+                      className={`tagg typ-${r.typ} tagg-knapp typ-marke`}
                       onClick={() => setTyp(r.typ)}
-                      title="Visa bara den här typen"
+                      title={`${typForklaring(r.typ)} Klicka för att visa bara den här typen.`}
                     >
+                      <TypIkon typ={r.typ} storlek={14} />
                       {TYP[r.typ]}
                     </button>
                     {r.arena && (
@@ -289,7 +311,15 @@ export function Kurser({
                         {ANSVAR[r.ansvar] ?? r.ansvar}
                       </button>
                     )}
-                    {r.karna && <span className="tagg">Variant</span>}
+                    {r.karna && (
+                      <span
+                        className="tagg typ-marke"
+                        title="Samma val och bedömning som andra fall i samma kärna, i en annan miljö."
+                      >
+                        <Ikon namn="variant" storlek={14} />
+                        Variant
+                      </span>
+                    )}
                     {game && <span className="small">{STATUS[fallStatus(game, r.caseId)]}</span>}
                     <StartKnapp game={game} rad={r} goto={goto} dispatch={dispatch} kompakt />
                   </div>
@@ -393,6 +423,35 @@ export function KursSida({
   const poster = [...new Set(krit.flatMap((k) => posterFor(k)))].slice(0, 4);
   const syskon = rad.karna ? rader().filter((r) => r.karna === rad.karna && r.caseId !== id) : [];
   const efter = course.offers.find((o) => o.id === rad.id)?.efter;
+  const kat = kategoriForSkill(rad.skill);
+  const relaterat = [
+    ...(rad.skill && s
+      ? [
+          {
+            href: kursLank("fardighet", rad.skill),
+            text: `Alla fall i ${s.label.toLowerCase()}`,
+            ikon: "ovning" as const,
+          },
+        ]
+      : []),
+    ...(rad.arena
+      ? [
+          {
+            href: `#verksamhet-${rad.arena}`,
+            text: course.arenas?.[rad.arena]?.label ?? rad.arena,
+            sma: "fall per steg",
+            ikon: "karta" as const,
+          },
+        ]
+      : []),
+    ...(niva
+      ? [{ href: "#utveckling", text: "Din resa", sma: `nivå ${niva.nr} av 16`, ikon: "karta" as const }]
+      : []),
+    ...(course.diplomas ?? [])
+      .filter((d) => rad.skill && d.skills.includes(rad.skill))
+      .map((d) => ({ href: `#diplom-${d.id}`, text: d.label, sma: "diplom", ikon: "prov" as const })),
+    { href: "#begrepp", text: "Begreppen", sma: "orden spelet använder", ikon: "lar" as const },
+  ];
   return (
     <section className="panel kurs-sida" aria-labelledby="kurs-titel">
       <p className="small">
@@ -411,8 +470,17 @@ export function KursSida({
         {rad.arena && <ArenaEmblem arena={rad.arena} storlek={56} />}
         <h2 id="kurs-titel">{rad.title}</h2>
       </div>
+      <div className="marken">
+        {kat && <KategoriMarke id={kat.id} />}
+        {s?.steg && <StegMarke steg={s.steg} />}
+      </div>
       <div className="kurs-rad">
-        <a className={`tagg typ-${rad.typ}`} href={kursLank("typ", rad.typ)}>
+        <a
+          className={`tagg typ-${rad.typ} typ-marke`}
+          href={kursLank("typ", rad.typ)}
+          title={typForklaring(rad.typ)}
+        >
+          <TypIkon typ={rad.typ} storlek={14} />
           {TYP[rad.typ]}
         </a>
         {rad.arena && (
@@ -431,8 +499,7 @@ export function KursSida({
       {rad.uppdrag && <p className="lead">{rad.uppdrag}</p>}
       <StartKnapp game={game} rad={rad} goto={goto} dispatch={dispatch} />
       {krit.length > 0 && (
-        <>
-          <h3>Det här tränar du</h3>
+        <Ruta ton="nyckel" rubrik="Det här tränar du" ikon={kat ? KATEGORI[kat.id]!.ikon : "nyckel"}>
           <ul>
             {krit.map((k) => (
               <li key={k}>
@@ -441,7 +508,7 @@ export function KursSida({
               </li>
             ))}
           </ul>
-        </>
+        </Ruta>
       )}
       {(niva || efter) && (
         <>
@@ -492,6 +559,7 @@ export function KursSida({
           </ul>
         </>
       )}
+      <Relaterat lankar={relaterat} />
     </section>
   );
 }

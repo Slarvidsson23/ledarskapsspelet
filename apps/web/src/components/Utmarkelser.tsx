@@ -1,6 +1,6 @@
 // Medaljerna och diplomen: egna sidor att läsa om dem, med en sida per medalj och per diplom. Medaljer ges för
 // vad spelaren gjort; diplom intygar godkända färdigheter i flera arenor. De två hålls isär.
-import { diplomas, medals, type Game } from "@ledarskapsspelet/engine";
+import { diplomas, medals, summarize, type Game } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
 import {
   diplomniva,
@@ -14,6 +14,7 @@ import {
 import { MEDALJNAMN, MEDALJSLAG, MedaljMarke } from "./Panels.tsx";
 import { rader, TYP } from "./Kurser.tsx";
 import { kursLank } from "./Tagg.tsx";
+import { Fall, KategoriMarke, Ruta, StegMarke } from "./Design.tsx";
 
 export type UtmarkelseFlik = "medaljer" | "diplom";
 
@@ -49,14 +50,13 @@ export function MedaljerSida({ game }: { game?: Game }) {
         berättelsen slutade.{" "}
         {game ? `Du har tagit ${tagna.length} av ${alla.length}.` : `Det finns ${alla.length}.`}
       </p>
-      <details className="regler">
-        <summary>Så fungerar medaljerna</summary>
+      <Fall rubrik="Så fungerar medaljerna" ikon="info">
         <ul>
           {medaljregler.map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ul>
-      </details>
+      </Fall>
       {MEDALJSLAG.map(([kind, text]) => {
         const ms = alla.filter((m) => m.kind === kind);
         if (ms.length === 0) return null;
@@ -148,6 +148,17 @@ const STEG = ["A", "B", "C", "D"] as const;
 export function DiplomenSida({ game }: { game?: Game }) {
   const ds = game ? diplomas(course, game.state) : [];
   const alla = course.diplomas ?? [];
+  // Det diplom som är närmast att klaras: klara först, sedan flest godkända färdigheter och arenor.
+  const godkanda = (d: (typeof ds)[number]) =>
+    game
+      ? summarize(course, game.state).filter(
+          (x) => d.diploma.skills.includes(x.skill.id) && x.status === "godkand",
+        ).length
+      : 0;
+  const narmast = ds
+    .map((d) => ({ ...d, godkanda: godkanda(d) }))
+    .filter((d) => d.status === "klart" || d.godkanda > 0 || d.arenas.length > 0)
+    .sort((a, b) => b.godkanda + b.arenas.length - (a.godkanda + a.arenas.length))[0];
   return (
     <section className="rum resan utmarkelser" aria-labelledby="diplom-titel">
       <UtmarkelseHuvud aktiv="diplom" />
@@ -157,19 +168,39 @@ export function DiplomenSida({ game }: { game?: Game }) {
         och att du visat dem i flera arenor, eftersom det är så man ser att en förmåga går att föra över.
         Diplomen är något annat än medaljerna och poängen, som aldrig räknas hit.
       </p>
+      {narmast && (
+        <Ruta
+          ton="nyckel"
+          rubrik={
+            narmast.status === "klart"
+              ? `Klart: ${narmast.diploma.label}`
+              : `Närmast: ${narmast.diploma.label}`
+          }
+          ikon="prov"
+        >
+          <p>
+            {narmast.status === "klart"
+              ? "Du har klarat diplomet. Det syns i din profil."
+              : `${narmast.godkanda} av ${narmast.diploma.skills.length} färdigheter godkända, visat i ${narmast.arenas.length} av ${narmast.diploma.arenas} arenor.`}
+          </p>
+          <a className="btn primary" href={`#diplom-${narmast.diploma.id}`}>
+            Se vad som krävs
+          </a>
+        </Ruta>
+      )}
       <h3>Fyra steg</h3>
       <dl className="steg-lista">
         {STEG.map((s) => (
           <div key={s}>
             <dt>
-              Steg {s}: {diplomniva[s].namn}
+              <StegMarke steg={s} kort /> {diplomniva[s].namn}
             </dt>
             <dd>
               {diplomniva[s].beskrivning}{" "}
               <span className="small">
-                Kräver {diplomregler[s].fallPerNiva} fall per nivå, minst {diplomregler[s].arenor}{" "}
-                {diplomregler[s].arenor === 1 ? "arena" : "arenor"} och {diplomregler[s].prov}{" "}
-                {diplomregler[s].prov === 1 ? "prov" : "prov"} per kriterium.
+                {s === "A" || s === "B"
+                  ? "Grunden: inget diplom. Det du visar syns i Din resa och i färdigheterna."
+                  : `Kräver ${diplomregler[s].fallPerNiva} fall per nivå, minst ${diplomregler[s].arenor} arenor och ${diplomregler[s].prov} prov per kriterium.`}
               </span>
             </dd>
           </div>
@@ -196,7 +227,7 @@ export function DiplomenSida({ game }: { game?: Game }) {
             {kategorier.map((k) => (
               <tr key={k.id}>
                 <th scope="row">
-                  {k.namn}
+                  <KategoriMarke id={k.id} />
                   <span className="small">{k.fraga}</span>
                 </th>
                 {STEG.map((s) => {
@@ -208,6 +239,8 @@ export function DiplomenSida({ game }: { game?: Game }) {
                         <a href={`#diplom-${d.id}`}>
                           {st?.status === "klart" ? "Klart" : game ? "Pågår" : "Läs mer"}
                         </a>
+                      ) : s === "A" || s === "B" ? (
+                        <span className="small">Grund</span>
                       ) : (
                         <span className="small">Kommer</span>
                       )}
@@ -220,14 +253,13 @@ export function DiplomenSida({ game }: { game?: Game }) {
         </table>
       </div>
       <p className="small">{diplomstatus.nu}</p>
-      <details className="regler">
-        <summary>Poäng, topplista och diplom</summary>
+      <Fall rubrik="Poäng, topplista och diplom" ikon="info">
         <ul>
           {poangregler.map((r) => (
             <li key={r}>{r}</li>
           ))}
         </ul>
-      </details>
+      </Fall>
     </section>
   );
 }
@@ -253,6 +285,10 @@ export function DiplomSida({ id, game }: { id: string; game?: Game }) {
         <a href="#diplom">Diplomen</a> · Steg {d.steg}
       </p>
       <h2 id="diplomet-titel">{d.label}</h2>
+      <div className="marken">
+        {kat && <KategoriMarke id={kat.id} />}
+        <StegMarke steg={d.steg} />
+      </div>
       <p className="lead">{kat?.fraga}</p>
       {st && (
         <p>
@@ -265,26 +301,27 @@ export function DiplomSida({ id, game }: { id: string; game?: Game }) {
               .join(", ")}.`}
         </p>
       )}
-      <h3>Det här krävs</h3>
-      <ul>
-        <li>
-          Godkänt i{" "}
-          {d.skills.map((s, i) => (
-            <span key={s}>
-              {i > 0 && " och "}
-              <a href={kursLank("fardighet", s)}>{course.skills[s]?.label ?? s}</a>
-            </span>
-          ))}
-          .
-        </li>
-        <li>
-          Visat i minst {d.arenas} {d.arenas === 1 ? "arena" : "arenor"} med intyg. Familj, nära relationer
-          och självledarskap är övningsarenor och räknas inte.
-        </li>
-        <li>
-          {regel.fallPerNiva} fall per nivå och {regel.prov} prov per kriterium.
-        </li>
-      </ul>
+      <Ruta ton="nyckel" rubrik="Det här krävs" ikon="prov">
+        <ul>
+          <li>
+            Godkänt i{" "}
+            {d.skills.map((s, i) => (
+              <span key={s}>
+                {i > 0 && " och "}
+                <a href={kursLank("fardighet", s)}>{course.skills[s]?.label ?? s}</a>
+              </span>
+            ))}
+            .
+          </li>
+          <li>
+            Visat i minst {d.arenas} {d.arenas === 1 ? "arena" : "arenor"} med intyg. Familj, nära relationer
+            och självledarskap är övningsarenor och räknas inte.
+          </li>
+          <li>
+            {regel.fallPerNiva} fall per nivå och {regel.prov} prov per kriterium.
+          </li>
+        </ul>
+      </Ruta>
       {nivaLista.length > 0 && (
         <>
           <h3>Nivåerna i diplomet</h3>

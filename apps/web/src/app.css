@@ -4803,3 +4803,441 @@ a.tg-lank {
 .verksamhet-fall li {
   margin: 0.25rem 0;
 }
+
+/* ================================================================================================
+   Formspråket: rutor, märken, förklaringar, fällbara avsnitt och relaterat. Varje sida har en del som är
+   primär (ruta-nyckel eller sidans huvudhandling), resten är sekundärt (g-kort) eller tertiärt (small, muted).
+   ================================================================================================ */
+
+:root {
+  /* Hur mycket av kategorins egen färg som syns i text och ikoner. Mörka teman blandar in bläcket, så att
+     kontrasten håller. */
+  --kat-styrka: 100%;
+  --rubrik: var(--accent);
+}
+:root[data-tema="kvall"] {
+  --kat-styrka: 45%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) {
+    --kat-styrka: 45%;
+  }
+}
+
+/* Rubriker: sidans h1 i bläck, avsnittens rubriker i accentfärg så att strukturen syns vid en snabb blick. */
+.rum h2:not(.g-kort > h2),
+.panel h3,
+.kurs-sida h3,
+.ev-sida h2 {
+  color: var(--rubrik);
+}
+
+.ikon {
+  flex: none;
+  vertical-align: -0.2em;
+}
+
+/* --- Förklaring vid hover och fokus --- */
+.tips {
+  position: relative;
+  display: inline-flex;
+  border-radius: 6px;
+}
+.tips:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.tips-text {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 4px);
+  width: max-content;
+  max-width: min(22rem, 80vw);
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 450;
+  line-height: 1.45;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.18);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease,
+    visibility 0.15s;
+  z-index: 30;
+  white-space: normal;
+  text-align: left;
+}
+.tips-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+}
+.tips:hover .tips-text,
+.tips:focus-visible .tips-text,
+.tips:focus-within .tips-text {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* --- Kategorimärke --- */
+.kat-marke {
+  --kat-text: color-mix(in oklab, var(--kat) var(--kat-styrka), var(--ink));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--kat-text);
+  background: color-mix(in oklab, var(--kat) 12%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--kat) 45%, var(--surface));
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem 0.15rem 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.tips:has(.kat-marke:only-child) .kat-marke:not(:has(span)) {
+  padding: 0.25rem;
+}
+
+/* --- Stegmärke: fyllnaden ökar från A till D --- */
+.steg-marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.steg-bokstav {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  background: var(--surface);
+}
+.steg-B .steg-bokstav {
+  background: linear-gradient(to top, var(--accent-soft) 50%, var(--surface) 50%);
+}
+.steg-C .steg-bokstav {
+  background: var(--accent-soft);
+}
+.steg-D .steg-bokstav {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* --- Rutor --- */
+.ruta {
+  --ruta-farg: var(--accent);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+  border: 1px solid color-mix(in oklab, var(--ruta-farg) 35%, var(--surface));
+  border-left: 5px solid var(--ruta-farg);
+  background: color-mix(in oklab, var(--ruta-farg) 8%, var(--surface));
+}
+.ruta-nyckel {
+  --ruta-farg: var(--accent);
+  background: color-mix(in oklab, var(--accent) 12%, var(--surface));
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--accent) 20%, transparent);
+}
+.ruta-lar {
+  --ruta-farg: var(--bokm);
+  background: color-mix(in oklab, var(--bokm) 14%, var(--surface));
+}
+.ruta-info {
+  --ruta-farg: #3d6fb6;
+}
+.ruta-obs {
+  --ruta-farg: var(--prov);
+  background: var(--prov-soft);
+}
+.ruta-rubrik {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.45rem;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: color-mix(in oklab, var(--ruta-farg) var(--kat-styrka), var(--ink));
+}
+.ruta-lar .ruta-rubrik {
+  color: var(--ink);
+}
+.ruta-lar .ruta-rubrik .ikon {
+  color: var(--mid);
+}
+.ruta-innehall > :first-child {
+  margin-top: 0;
+}
+.ruta-innehall > :last-child {
+  margin-bottom: 0;
+}
+.ruta-innehall strong {
+  font-weight: 700;
+}
+
+/* --- Fällbart avsnitt --- */
+.fall-ut {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  margin: 0.75rem 0;
+}
+.fall-ut > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--rubrik);
+  border-radius: 10px;
+}
+.fall-ut > summary::-webkit-details-marker {
+  display: none;
+}
+.fall-ut > summary:hover {
+  background: var(--sunk);
+}
+.fall-ut > summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.fall-pil {
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+.fall-ut[open] > summary .fall-pil {
+  transform: rotate(180deg);
+}
+.fall-innehall {
+  padding: 0 0.9rem 0.9rem;
+}
+.fall-ut[open] .fall-innehall {
+  animation: fall-in 0.22s ease;
+}
+@keyframes fall-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* --- Relaterat --- */
+.relaterat {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.relaterat-rubrik {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--rubrik);
+  margin: 0 0 0.5rem;
+}
+.relaterat ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.4rem 1rem;
+}
+.relaterat a {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.relaterat a:hover {
+  background: var(--sunk);
+}
+.relaterat a span {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 40%, transparent);
+}
+.relaterat .small {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+/* --- Märkesrad under rubriker --- */
+.marken {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  margin: 0.35rem 0 0.8rem;
+}
+.typ-marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tips-text,
+  .fall-pil {
+    transition: none;
+  }
+  .fall-ut[open] .fall-innehall {
+    animation: none;
+  }
+}
+
+/* Startsidan: valet är det primära. */
+.start-val {
+  margin: 1.5rem 0 2rem;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--accent) 10%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--surface));
+  border-top: 6px solid var(--bokm);
+}
+.start-val h2 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  color: var(--ink);
+}
+.start-val .row {
+  margin: 1rem 0 0.75rem;
+}
+.start .pelare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.start .pelare li {
+  font-size: 0.92rem;
+  color: var(--muted);
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.start .pelare li .ikon {
+  display: block;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+.start .pelare strong {
+  display: block;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.02rem;
+}
+.resa-nr {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: color-mix(in oklab, var(--kat) var(--kat-styrka), var(--ink));
+}
+.resa-niva.s-visad .resa-nr,
+.resa-niva.s-paborjad .resa-nr {
+  color: inherit;
+}
+.resa-niva {
+  grid-template-columns: 2.6rem 1fr auto;
+}
+.resa-ett-steg h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.om-kategorier {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.om-kategorier li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+}
+.med-marke {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.verksamhet-fall .ikon {
+  color: var(--muted);
+}
+.ruta-nyckel {
+  background: color-mix(in oklab, var(--accent) 6%, var(--surface));
+}
+.rum h2[id$="-titel"],
+.rum h2[id$="-title"] {
+  color: var(--ink);
+}
+.kurs-grupp {
+  border-left: 4px solid color-mix(in oklab, var(--kat) 70%, var(--surface));
+  padding: 0.25rem 0 0.25rem 1rem;
+  margin: 1.5rem 0;
+}
+.kurs-grupp > h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.kurs-lista > li {
+  transition: background 0.15s ease;
+  border-radius: 8px;
+}
+.kurs-lista > li:hover {
+  background: var(--sunk);
+}
+/* Knutpunkten: nästa steg är det primära. */
+.nasta-steg {
+  padding: 1rem 1.15rem 1.1rem;
+  margin: 1rem 0 1.5rem;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--accent) 7%, var(--surface));
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--surface));
+  border-top: 5px solid var(--bokm);
+}
+.nasta-steg > .actions-title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: var(--ink);
+  margin-top: 0;
+}
+/* Övriga fällbara avsnitt får samma ton som Fall. */
+main details:not(.fall-ut) > summary {
+  cursor: pointer;
+  color: var(--rubrik);
+  font-weight: 600;
+  padding: 0.35rem 0.25rem;
+  border-radius: 6px;
+}
+main details:not(.fall-ut) > summary:hover {
+  background: var(--sunk);
+}

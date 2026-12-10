@@ -970,10 +970,15 @@ const knut: Scene = {
   cards: ["metod_prova_fore", "metod_medaljer"],
   body: (c) =>
     when(
-      !c.visited("P1.start") &&
+      c.visited("S1.start") &&
+        !c.visited("P1.start") &&
         !c.visited("P2.start") &&
         !c.visited("P3.start") &&
         n("Kapitlet Leveransen på fredag är slut."),
+      !c.visited("S1.start") &&
+        n(
+          "Kapitel 1, Leveransen på fredag, finns bland förslagen när du vill. Fallen på steg C och D öppnas efter det.",
+        ),
       n("Här föreslår spelet nästa steg utifrån vad du har visat hittills. Varje förslag har en motivering."),
       tanke("Läs gärna återblicken först. Den visar vad du visste vid varje beslut och hur valet bedömdes."),
     ),
