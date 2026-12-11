@@ -224,7 +224,7 @@ export const fall_badet_variant_md: FallFil = {
       choices: [
         {
           id: "luddigt",
-          label: "”Vi får se vid sju, som Margareta sa.”",
+          label: "”Vi håller det öppet och stämmer av igen vid sju.”",
           detail: "Det låter flexibelt, och ingen behöver säga emot.",
           minutes: 0,
           resolve: () => ({

@@ -44,7 +44,7 @@ ruth: ”Han kastar sig inte längre. Inte en enda gång i kväll. Jag tror han 
 
 Du såg samma sak. Melvin stod upp, sträckte ut armarna och lät bollarna gå förbi vid stolparna.
 
-### val lusten: ”Ja, han verkar inte riktigt vilja längre. Det syns.”
+### val lusten: ”Det har jag också tänkt. Lusten verkar ha gått ur honom lite.”
 detalj: Det är ärligt och det är vad det såg ut som. Ruth får stöd för ett beslut om lördagen.
 tid: 2
 sätt: bild = motiv
@@ -81,11 +81,11 @@ ledtråd: Går någon förklaring att kontrollera?
 
 Du har lagets träningsdagbok och anmälningarna i telefonen. Torsdagens träning är på gräsplanen.
 
-### val prata: Skicka ett meddelande till Melvin om att han måste ge allt om han vill stå i mål på lördag
-detalj: Två minuter. Det är tydligt. Det bygger på att det handlar om vilja.
+### val prata: Skicka ett peppande meddelande till Melvin: du tror på honom, och på lördag får han visa vad han kan
+detalj: Två minuter, och det är vänligt. Det bygger på att det handlar om vilja.
 tid: 2
 bedöm: F5.O2 ej: Meddelandet bygger på en förklaring, att han inte anstränger sig. Du prövade inte om det stämmer innan du agerade.
-logg: Du skrev till Melvin att han måste ge allt.
+logg: Du skrev ett peppande meddelande till Melvin.
 nästa: A9.nytt
 
 ### val forald: Fråga en annan förälder vad de har hört om Melvin
@@ -116,7 +116,7 @@ Ruth har hört det också. Hon står med västarna i famnen.
 
 ruth: ”Han skulle ha sagt till. Man berättar sånt för tränaren.”
 
-### val sagt: Håll med Ruth: han borde ha sagt till, och det står fast
+### val sagt: Håll med Ruth om att han borde ha sagt till, och föreslå att ni pratar med honom om det
 detalj: Det stämmer, och det är lättare än att gå emot huvudtränaren.
 tid: 0
 bedöm: F5.O3 ej: Det nya säger att det gör ont, och att han var rädd för just det som höll på att hända. Du höll fast vid den del av den första bilden som nu är det minsta i saken.

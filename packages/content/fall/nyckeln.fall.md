@@ -120,7 +120,7 @@ ronja: ”Han kunde ha ringt någon. Det är det jag menar. Man ringer.”
 
 Kassören vrider på en kaffemugg. Ingen säger emot.
 
-### val star_fast: Håll med Ronja: han borde ha hört av sig, och det står fast oavsett lås
+### val star_fast: Håll med Ronja om att han borde ha hört av sig, och föreslå att ni pratar med honom om det
 detalj: Det är sant att han inte hörde av sig, och det är lättare att inte gå emot ordföranden på ett möte.
 tid: 0
 bedöm: F5.O3 ej: Den nya uppgiften ändrar vad som hände: han kom, och låset var bytt. Du höll fast vid frågan om att han inte hörde av sig, som nu är det minsta i saken.

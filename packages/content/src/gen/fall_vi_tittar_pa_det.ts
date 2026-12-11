@@ -83,23 +83,23 @@ export const fall_vi_tittar_pa_det: FallFil = {
         },
         {
           id: "sjalv",
-          label: "”Jag tar det.”",
+          label: "”Jag tar det, om Nadja ger mig behörigheten i dag. Nadja, går det?”",
           detail:
-            "Tydligt och snabbt, och ingen annan behöver ta på sig mer. Du har inte behörighet att sortera kön och har tre andra uppdrag den här veckan.",
-          minutes: 1,
+            "Tydligt, och ingen annan behöver ta på sig mer. Du har tre andra uppdrag den här veckan, men behörigheten löser du nu i stället för sedan.",
+          minutes: 2,
           resolve: () => ({
-            minutes: 1,
-            effects: [{ t: "set", k: "agare", v: "du" }],
+            minutes: 2,
+            effects: [{ t: "set", k: "agare", v: "du_nadja" }],
             observe: [
               {
                 skill: "F10",
                 crit: "V1",
-                level: "delvis",
-                why: "Det finns nu en ägare, och det är bättre än ingen. Men du saknar behörigheten, så nästa steg hänger på att någon annan hjälper dig, och det har ingen lovat.",
+                level: "visat",
+                why: "Det finns en ägare, och du ordnade det ägarskapet hänger på: behörigheten, med en fråga till den som kan ge den och en möjlighet för henne att säga nej. Ett annat sätt än att låta Nadja äga det: mer på ditt bord, men frågan stannar hos någon som vill ta den.",
               },
             ],
             next: "B5.uppfoljning",
-            log: "Du sa att du tar det.",
+            log: "Du tog det och bad Nadja om behörigheten.",
           }),
         },
         {
@@ -138,6 +138,9 @@ export const fall_vi_tittar_pa_det: FallFil = {
         { who: "nadja", text: "”Okej. Jag kan börja i morgon.”" },
         ...(c.flag("agare") === "du"
           ? [{ text: "Nadja säger att hon kan ge dig behörighet, någon gång." }]
+          : []),
+        ...(c.flag("agare") === "du_nadja"
+          ? [{ text: "Nadja nickar. Du har behörigheten före lunch." }]
           : []),
         ...(!c.is("agare") ? [{ text: "Ingen säger något. Hampus är redan i dörren." }] : []),
         { text: "Tre minuter kvar." },

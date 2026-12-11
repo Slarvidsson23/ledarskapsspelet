@@ -83,12 +83,12 @@ ledtråd: Beskriver du vad han gjorde, eller vad han är? Säger du vad det ledd
 
 jonatan: ”Det gäller morgnarna, va?”
 
-### val alltid: ”Du är alltid sen. Det går inte att lita på dig på morgnarna.”
+### val alltid: ”Jag måste säga det rakt: du är för ofta sen på morgnarna, och jag kan inte riktigt räkna med dig då.”
 detalj: Det är ärligt och kort, och det är vad du har känt hela veckan. Det handlar om vem han är.
 tid: 2
-bedöm: F9.E1 ej: ”Alltid” och ”går inte att lita på” är omdömen om honom, inte beskrivningar av vad han gjort. Det ger honom något att försvara i stället för något att ändra.
+bedöm: F9.E1 ej: ”För ofta” och ”kan inte räkna med dig” är omdömen om honom, inte beskrivningar av vad han gjort. Det ger honom något att försvara i stället för något att ändra.
 bedöm: F9.E2 ej: Du sa inte vad förseningarna ledde till, så han kan inte veta varför det spelar så stor roll för dig.
-logg: Du sa att han alltid är sen och att det inte går att lita på honom.
+logg: Du sa att han ofta är sen och att du inte kan räkna med honom.
 nästa: B3.svaret
 
 ### val funkar_inte: ”Det funkar inte riktigt med morgnarna just nu. Det påverkar hela gruppen.”

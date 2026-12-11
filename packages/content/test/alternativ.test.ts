@@ -23,6 +23,10 @@ describe("två försvarbara vägar", () => {
     ["D1.overlamning", "fil", "tre"],
     ["D2.overlamning", "dokument", "traning"],
     ["D3.overlamning", "dokument", "traning"],
+    ["B6.start", "lennart", "rut"],
+    ["B5.start", "sjalv", "nadja"],
+    ["A6.truck", "solveig_loser", "tore"],
+    ["A5.start", "arvid", "bokning"],
   ])("%s: både %s och %s visar kriteriet", (scen, a, b) => {
     const { ut } = nivaer(scen);
     expect(ut[a]).toEqual(["visat"]);

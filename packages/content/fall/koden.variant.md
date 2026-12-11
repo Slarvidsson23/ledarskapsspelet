@@ -33,14 +33,14 @@ orden_oppet: Det blev tyst på standupen. Edvin sa ”jag vet”. Efteråt står
 orden_via: Teamledaren svarade med en tumme upp. Vid kaffemaskinen hamnar du ändå bredvid Edvin.
 orden_enskilt: Ni sitter i ett litet mötesrum med en whiteboard full av någon annans pilar.
 a_replik: ”Det är inloggningen, va?”
-val_person: ”Du är slarvig med granskningen, Edvin.”
+val_person: ”Edvin, du är en duktig utvecklare, men du är för snabb med granskningen.”
 val_vag: ”Det har blivit lite mycket direktändringar. Det påverkar oss alla.”
 val_konkret: ”Tre ändringar den senaste månaden gick in utan granskning. I går kunde kunderna inte logga in i en timme, och supporten fick fyrtio samtal.”
 scen3: Kanalen
 klocka_svaret: torsdag vecka 20 09.25
 svaret_intro: Edvin vänder telefonen mot dig.
 a_svar: ”Jag frågar i kanalen varje gång. Ingen svarar.”
-val_dom: ”Då får du vänta tills någon svarar, hur lång tid det än tar.”
+val_dom: ”Då lägger vi in en fast tid för granskning varje eftermiddag, så att du slipper vänta.”
 val_slapp: ”Okej, då är det inte ditt fel. Vi släpper det.”
 val_fraga: ”Jag behöver att inget går in utan granskning. Vad skulle göra det möjligt, när ingen svarar?”
 scen_slut: En månad senare

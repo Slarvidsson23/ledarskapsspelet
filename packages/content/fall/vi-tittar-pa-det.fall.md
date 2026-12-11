@@ -50,12 +50,12 @@ bedöm: F10.V1 ej: När alla tittar på det tittar ingen. Fem personer vet om k�
 logg: Du avslutade med att ni tittar på det allihop.
 nästa: B5.uppfoljning
 
-### val sjalv: ”Jag tar det.”
-detalj: Tydligt och snabbt, och ingen annan behöver ta på sig mer. Du har inte behörighet att sortera kön och har tre andra uppdrag den här veckan.
-tid: 1
-sätt: agare = du
-bedöm: F10.V1 delvis: Det finns nu en ägare, och det är bättre än ingen. Men du saknar behörigheten, så nästa steg hänger på att någon annan hjälper dig, och det har ingen lovat.
-logg: Du sa att du tar det.
+### val sjalv: ”Jag tar det, om Nadja ger mig behörigheten i dag. Nadja, går det?”
+detalj: Tydligt, och ingen annan behöver ta på sig mer. Du har tre andra uppdrag den här veckan, men behörigheten löser du nu i stället för sedan.
+tid: 2
+sätt: agare = du_nadja
+bedöm: F10.V1 visat: Det finns en ägare, och du ordnade det ägarskapet hänger på: behörigheten, med en fråga till den som kan ge den och en möjlighet för henne att säga nej. Ett annat sätt än att låta Nadja äga det: mer på ditt bord, men frågan stannar hos någon som vill ta den.
+logg: Du tog det och bad Nadja om behörigheten.
 nästa: B5.uppfoljning
 
 ### val nadja: ”Nadja, du har behörigheten. Kan du äga det här till nästa möte? Säg om det inte går, så hittar vi någon annan.”
@@ -76,6 +76,8 @@ ledtråd: När vet ni om det har blivit gjort?
 nadja: ”Okej. Jag kan börja i morgon.”
 
 [om agare = du] Nadja säger att hon kan ge dig behörighet, någon gång.
+
+[om agare = du_nadja] Nadja nickar. Du har behörigheten före lunch.
 
 [om inte agare] Ingen säger något. Hampus är redan i dörren.
 

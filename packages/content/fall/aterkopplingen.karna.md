@@ -72,7 +72,7 @@ klocka: {{klocka_orden}}
 {{a}}: {{a_replik}}
 
 ### val person: {{val_person}}
-detalj: Ärligt och kort. Det handlar om vem hen är.
+detalj: Vänligt inslaget och kort. Men det handlar om vem hen är.
 tid: 2
 bedöm: F9.E1 ej: Det är ett omdöme om personen, inte en beskrivning av vad hen gjorde. Det ger något att försvara.
 bedöm: F9.E2 ej: Du sa inte vad det leder till, så hen vet inte varför det spelar roll.

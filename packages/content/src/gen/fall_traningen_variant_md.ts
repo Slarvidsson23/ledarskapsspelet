@@ -234,7 +234,7 @@ export const fall_traningen_variant_md: FallFil = {
       choices: [
         {
           id: "halla",
-          label: "Håll med Mirja: han borde ha hört av sig, och det står fast",
+          label: "Håll med Mirja om att han borde ha hört av sig, och föreslå att ni pratar med honom",
           detail: "Det stämmer delvis, och det är lättare att inte gå emot den som beslutar.",
           minutes: 0,
           resolve: () => ({

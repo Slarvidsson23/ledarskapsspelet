@@ -164,7 +164,8 @@ export const fall_morgnarna: FallFil = {
       choices: [
         {
           id: "alltid",
-          label: "”Du är alltid sen. Det går inte att lita på dig på morgnarna.”",
+          label:
+            "”Jag måste säga det rakt: du är för ofta sen på morgnarna, och jag kan inte riktigt räkna med dig då.”",
           detail:
             "Det är ärligt och kort, och det är vad du har känt hela veckan. Det handlar om vem han är.",
           minutes: 2,
@@ -175,7 +176,7 @@ export const fall_morgnarna: FallFil = {
                 skill: "F9",
                 crit: "E1",
                 level: "ej",
-                why: "”Alltid” och ”går inte att lita på” är omdömen om honom, inte beskrivningar av vad han gjort. Det ger honom något att försvara i stället för något att ändra.",
+                why: "”För ofta” och ”kan inte räkna med dig” är omdömen om honom, inte beskrivningar av vad han gjort. Det ger honom något att försvara i stället för något att ändra.",
               },
               {
                 skill: "F9",
@@ -185,7 +186,7 @@ export const fall_morgnarna: FallFil = {
               },
             ],
             next: "B3.svaret",
-            log: "Du sa att han alltid är sen och att det inte går att lita på honom.",
+            log: "Du sa att han ofta är sen och att du inte kan räkna med honom.",
           }),
         },
         {

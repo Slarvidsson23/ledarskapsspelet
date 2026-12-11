@@ -261,7 +261,7 @@ export const fall_nyckeln: FallFil = {
       choices: [
         {
           id: "star_fast",
-          label: "Håll med Ronja: han borde ha hört av sig, och det står fast oavsett lås",
+          label: "Håll med Ronja om att han borde ha hört av sig, och föreslå att ni pratar med honom om det",
           detail:
             "Det är sant att han inte hörde av sig, och det är lättare att inte gå emot ordföranden på ett möte.",
           minutes: 0,

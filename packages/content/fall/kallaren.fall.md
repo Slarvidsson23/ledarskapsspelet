@@ -55,12 +55,12 @@ bedöm: F10.V1 ej: ”Vi hjälps åt” och ”den som har tid” gör att ingen
 logg: Du sa att ni hjälps åt och att den som har tid tar det.
 nästa: B6.uppfoljning
 
-### val lennart: ”Lennart, du är ordförande. Kan du ta det?”
-detalj: Det är en tydlig person och en med mandat att skriva under. Lennart har inga nycklar och har tagit de senaste tre sakerna själv.
-tid: 1
-sätt: agare = lennart
-bedöm: F10.V1 delvis: Det finns nu en ägare, men inte den som har nycklarna och kontakten med förvaltaren. Nästa steg hänger på att Rut hjälper honom, och det har ingen sagt.
-logg: Du bad Lennart ta det.
+### val lennart: ”Lennart, kan du äga det här till nästa vecka, med Rut som tar kontakten med förvaltaren? Rut, går det för dig, eller gör natten det omöjligt?”
+detalj: Ordföranden har mandatet att skriva under, och Rut har nycklarna och kontakten. Två namn i stället för ett, och Lennart har redan tagit de senaste tre sakerna själv.
+tid: 2
+sätt: agare = lennart_rut
+bedöm: F10.V1 visat: Det finns en namngiven ägare med mandat, och den som har nycklarna och kontakten fick en uttalad roll, med en tid och en möjlighet att säga nej. Ett annat sätt än att låta Rut äga allt: tydligare mandat, men två som måste hålla ihop.
+logg: Du bad Lennart äga det, med Rut som kontakt med förvaltaren.
 nästa: B6.uppfoljning
 
 ### val rut: ”Rut, du har kontakten med förvaltaren och nycklarna. Kan du äga det här till nästa vecka? Säg om natten gör det omöjligt.”
@@ -78,6 +78,8 @@ klocka: tisdag vecka 41 20.27
 [om agare = rut] Rut drar ett djupt andetag och säger att hon kan ringa på torsdag, efter natten.
 
 [om agare = lennart] Lennart säger att han ska se vad han kan göra.
+
+[om agare = lennart_rut] Lennart nickar. Rut säger att hon kan ringa förvaltaren på torsdag, efter natten, och att hon skickar Lennart det han svarar.
 
 [om inte agare] Ingen säger något. Lennart har redan tagit på sig jackan.
 
@@ -152,6 +154,8 @@ kort: kalla_overenskommelse, jamforelse_ja_samma
 [om inte samma_bild och agare = rut] Ruts svåger har bytt skarven. Det gick fort. När förvaltaren får fakturan svarar han att försäkringen inte gäller för arbete utanför avtalet.
 
 [om inte samma_bild och agare = lennart] Lennart har mejlat förvaltaren och Rut har ringt sin svåger, samma dag. Två firmor står i källaren samtidigt och tittar på varandra.
+
+[om inte samma_bild och agare = lennart_rut] Rut har ringt förvaltaren och Lennart har bett sin bekanta rörmokare titta, samma dag. Förvaltaren hör av sig till Lennart och frågar vem som egentligen beställer.
 
 [om inte samma_bild och inte agare] Fläcken når nu förråd 13. I chatten har två ledamöter skrivit att de trodde att någon annan hade ringt.
 

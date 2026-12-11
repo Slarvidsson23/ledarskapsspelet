@@ -98,23 +98,24 @@ export const fall_kallaren: FallFil = {
         },
         {
           id: "lennart",
-          label: "”Lennart, du är ordförande. Kan du ta det?”",
+          label:
+            "”Lennart, kan du äga det här till nästa vecka, med Rut som tar kontakten med förvaltaren? Rut, går det för dig, eller gör natten det omöjligt?”",
           detail:
-            "Det är en tydlig person och en med mandat att skriva under. Lennart har inga nycklar och har tagit de senaste tre sakerna själv.",
-          minutes: 1,
+            "Ordföranden har mandatet att skriva under, och Rut har nycklarna och kontakten. Två namn i stället för ett, och Lennart har redan tagit de senaste tre sakerna själv.",
+          minutes: 2,
           resolve: () => ({
-            minutes: 1,
-            effects: [{ t: "set", k: "agare", v: "lennart" }],
+            minutes: 2,
+            effects: [{ t: "set", k: "agare", v: "lennart_rut" }],
             observe: [
               {
                 skill: "F10",
                 crit: "V1",
-                level: "delvis",
-                why: "Det finns nu en ägare, men inte den som har nycklarna och kontakten med förvaltaren. Nästa steg hänger på att Rut hjälper honom, och det har ingen sagt.",
+                level: "visat",
+                why: "Det finns en namngiven ägare med mandat, och den som har nycklarna och kontakten fick en uttalad roll, med en tid och en möjlighet att säga nej. Ett annat sätt än att låta Rut äga allt: tydligare mandat, men två som måste hålla ihop.",
               },
             ],
             next: "B6.uppfoljning",
-            log: "Du bad Lennart ta det.",
+            log: "Du bad Lennart äga det, med Rut som kontakt med förvaltaren.",
           }),
         },
         {
@@ -152,6 +153,13 @@ export const fall_kallaren: FallFil = {
           : []),
         ...(c.flag("agare") === "lennart"
           ? [{ text: "Lennart säger att han ska se vad han kan göra." }]
+          : []),
+        ...(c.flag("agare") === "lennart_rut"
+          ? [
+              {
+                text: "Lennart nickar. Rut säger att hon kan ringa förvaltaren på torsdag, efter natten, och att hon skickar Lennart det han svarar.",
+              },
+            ]
           : []),
         ...(!c.is("agare") ? [{ text: "Ingen säger något. Lennart har redan tagit på sig jackan." }] : []),
         { text: "Tre minuter kvar. Nästa styrelsemöte är om fem veckor." },
@@ -325,6 +333,13 @@ export const fall_kallaren: FallFil = {
           ? [
               {
                 text: "Lennart har mejlat förvaltaren och Rut har ringt sin svåger, samma dag. Två firmor står i källaren samtidigt och tittar på varandra.",
+              },
+            ]
+          : []),
+        ...(!c.is("samma_bild") && c.flag("agare") === "lennart_rut"
+          ? [
+              {
+                text: "Rut har ringt förvaltaren och Lennart har bett sin bekanta rörmokare titta, samma dag. Förvaltaren hör av sig till Lennart och frågar vem som egentligen beställer.",
               },
             ]
           : []),

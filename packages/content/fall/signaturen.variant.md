@@ -43,7 +43,7 @@ klocka_nytt: torsdag vecka 9 09.10
 tanke_orsak: Appen låste sig efter en uppdatering. Thea skrev på papper och lade det i pärmen. Tre andra fick samma fel.
 nytt_text: Thea kommer in på mötet med en kopia av papperet. ”Appen gick inte att öppna. Jag skrev på papper, som vi lärde oss förra året. Ingen har sagt att man ska ringa någon.”
 b_replik2: ”Hon skulle ha ringt sjuksköterskan. Det står i rutinen.”
-val_halla: Håll med Sten: hon skulle ha ringt, och det står fast
+val_halla: Håll med Sten om att hon skulle ha ringt, och föreslå att ni tar det med henne
 val_slapp: Föreslå att ni släpper det: medicinen gavs
 val_ny: Säg vad som är nytt: medicinen gavs och dokumenterades på papper, och appen låg nere för fler. Föreslå att Thea behåller delegeringen och att rutinen säger vad man gör när appen inte fungerar
 scen_slut: En månad senare

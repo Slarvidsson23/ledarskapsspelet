@@ -82,12 +82,12 @@ klocka: tisdag vecka 44 22.10
 
 felix: ”Du tänker säga något om replikerna.”
 
-### val slarvar: ”Du slarvar med replikerna, Felix. Det är inte likt dig.”
+### val slarvar: ”Felix, du är inte riktigt med i replikerna just nu. Jag vet att du kan bättre.”
 detalj: Det är menat vänligt, och han vet att du tycker om honom. Det säger något om honom, inte om vad som hänt.
 tid: 2
-bedöm: F9.E1 ej: ”Slarvar” är ett omdöme om honom. Han får något att försvara, inte något att ändra.
+bedöm: F9.E1 ej: ”Inte riktigt med” och ”kan bättre” är omdömen om honom. Han får något att försvara, inte något att ändra.
 bedöm: F9.E2 ej: Du sa inte vad det leder till, så han vet inte varför det spelar roll för dig och för scenen.
-logg: Du sa att han slarvar med replikerna.
+logg: Du sa att han inte är med i replikerna och kan bättre.
 nästa: B4.svaret
 
 ### val inte_bra: ”Andra akten går inte så bra. Det blir lite stressigt för alla.”
@@ -116,11 +116,11 @@ felix: ”Jag jobbar natt nu. På ett lager. Sedan oktober.” Han drar upp axla
 
 Han säger det som om det vore en ursäkt han inte tror på själv.
 
-### val ga_ur: ”Då kanske det är bättre att du går ur pjäsen, om du inte hinner.”
-detalj: Ärligt, och det skyddar uppsättningen. Det är en dom innan ni pratat om något annat.
+### val ga_ur: ”Om tiden inte räcker kan vi ta in en ersättare för dig de här veckorna, så slipper du pressen.”
+detalj: Omtänksamt, och det skyddar uppsättningen. Det är en lösning innan ni pratat om något annat.
 tid: 1
-bedöm: F9.E3 ej: Du gav en dom utan att fråga vad han tror går, och utan att säga vad som behöver bli annorlunda för att han ska kunna vara kvar.
-logg: Du föreslog att han går ur pjäsen.
+bedöm: F9.E3 ej: Du gav en lösning utan att fråga vad han tror går, och utan att säga vad som behöver bli annorlunda för att han ska kunna vara kvar.
+logg: Du föreslog en ersättare för honom de här veckorna.
 nästa: B4.slut
 
 ### val fattar: ”Det fattar jag. Ta det i den takt du kan.”

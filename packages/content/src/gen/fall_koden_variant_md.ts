@@ -153,8 +153,8 @@ export const fall_koden_variant_md: FallFil = {
       choices: [
         {
           id: "person",
-          label: "”Du är slarvig med granskningen, Edvin.”",
-          detail: "Ärligt och kort. Det handlar om vem hen är.",
+          label: "”Edvin, du är en duktig utvecklare, men du är för snabb med granskningen.”",
+          detail: "Vänligt inslaget och kort. Men det handlar om vem hen är.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -237,7 +237,7 @@ export const fall_koden_variant_md: FallFil = {
       choices: [
         {
           id: "dom",
-          label: "”Då får du vänta tills någon svarar, hur lång tid det än tar.”",
+          label: "”Då lägger vi in en fast tid för granskning varje eftermiddag, så att du slipper vänta.”",
           detail: "Tydligt, och det löser problemet om det går. Hen har inte fått säga om det går.",
           minutes: 1,
           resolve: () => ({

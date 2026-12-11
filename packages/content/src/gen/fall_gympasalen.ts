@@ -90,22 +90,27 @@ export const fall_gympasalen: FallFil = {
         },
         {
           id: "arvid",
-          label: "Fråga vaktmästaren Arvid, som har nycklarna och vet om salen används",
-          detail: "Tio minuter i morgon. Han vet mer om salen än någon annan. Han kan inte boka den åt er.",
-          minutes: 10,
+          label:
+            "Fråga vaktmästaren Arvid om salen är ledig, och ta sedan hans svar till fritidsförvaltningens bokning",
+          detail:
+            "Tio minuter i morgon med Arvid, och sedan ett mejl. Han vet mer om salen än någon annan, men han kan inte boka den åt er.",
+          minutes: 20,
           resolve: () => ({
-            minutes: 10,
-            effects: [{ t: "learn", who: ["du"], fact: "a5_ledig" }],
+            minutes: 20,
+            effects: [
+              { t: "learn", who: ["du"], fact: "a5_ledig" },
+              { t: "learn", who: ["du"], fact: "a5_bokning" },
+            ],
             observe: [
               {
                 skill: "F7",
                 crit: "B1",
-                level: "delvis",
-                why: "Arvid vet om salen är ledig, och det är värt mycket. Men han beslutar inte om den. Det gör bokningen, och dit har du ännu inte gått.",
+                level: "visat",
+                why: "Du tog reda på det den som känner salen vet, och vände dig sedan till dem som delar ut tiderna. En väg via kunskapen före beslutet, i stället för direkt till bokningen.",
               },
             ],
             next: "A5.mandag",
-            log: "Du frågade Arvid om salen.",
+            log: "Du frågade Arvid om salen och tog svaret till bokningen.",
           }),
         },
         {

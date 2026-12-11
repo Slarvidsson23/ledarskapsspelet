@@ -43,7 +43,7 @@ val_riktad: ”Oliver, du tog proverna klockan fem. Vad visade de?”
 scen3: Beslutet
 klocka_beslut: måndag vecka 6 06.15
 beslut_text: Margareta tittar på klockan. ”Vi får se hur det ser ut vid sju. Jag ska ringa förvaltningen.” Hon går. Receptionen frågar vad de ska säga till simklubben.
-val_luddigt: ”Vi får se vid sju, som Margareta sa.”
+val_luddigt: ”Vi håller det öppet och stämmer av igen vid sju.”
 val_ensam: ”Djupa bassängen håller stängt.” Du säger det till receptionen direkt.
 val_tydligt: Gå efter Margareta med ett förslag, besluta tillsammans och säg sedan till alla vad som gäller och vem som beslutat
 scen_slut: Klockan nio

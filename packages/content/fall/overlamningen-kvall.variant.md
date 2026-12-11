@@ -33,14 +33,14 @@ orden_oppet: Det blev tyst på morgonmötet. Avdelningschefen sa att hon tar det
 orden_via: Avdelningschefen svarade att hon tar det nästa vecka. På morgonen hamnar du ändå bredvid Kim vid läkemedelsrummet.
 orden_enskilt: Ni står i personalrummet. Kim har inte tagit av sig jackan.
 a_replik: ”Det gäller sal 6, va?”
-val_person: ”Du struntar i överlämningen, Kim. Det är inte okej.”
+val_person: ”Kim, du är så noggrann annars, men överlämningen verkar du inte prioritera.”
 val_vag: ”Överlämningarna har varit lite korta. Det påverkar kvällen.”
 val_konkret: ”Tre kvällar den här veckan gick du klockan fyra utan muntlig överlämning. I går missade jag sal 6:s nya smärtlindring, och hon hade ont till åtta.”
 scen3: Förskolan
 klocka_svaret: fredag vecka 41 07.45
 svaret_intro: Kim sätter sig på bänken.
 a_svar: ”Förskolan stänger halv fem nu. Om överlämningen drar ut hinner jag inte.”
-val_dom: ”Då får du se till att vara klar kvart i.”
+val_dom: ”Då flyttar vi överlämningen till kvart i, så att du hinner.”
 val_slapp: ”Det förstår jag. Vi låter det vara.”
 val_fraga: ”Jag behöver få det viktigaste muntligt innan du går. Vad skulle göra det möjligt för dig?”
 scen_slut: Två veckor senare

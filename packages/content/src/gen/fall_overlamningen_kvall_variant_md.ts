@@ -153,8 +153,8 @@ export const fall_overlamningen_kvall_variant_md: FallFil = {
       choices: [
         {
           id: "person",
-          label: "”Du struntar i överlämningen, Kim. Det är inte okej.”",
-          detail: "Ärligt och kort. Det handlar om vem hen är.",
+          label: "”Kim, du är så noggrann annars, men överlämningen verkar du inte prioritera.”",
+          detail: "Vänligt inslaget och kort. Men det handlar om vem hen är.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -237,7 +237,7 @@ export const fall_overlamningen_kvall_variant_md: FallFil = {
       choices: [
         {
           id: "dom",
-          label: "”Då får du se till att vara klar kvart i.”",
+          label: "”Då flyttar vi överlämningen till kvart i, så att du hinner.”",
           detail: "Tydligt, och det löser problemet om det går. Hen har inte fått säga om det går.",
           minutes: 1,
           resolve: () => ({

@@ -30,7 +30,7 @@ scen1: Ledarmötet
 klocka_start: onsdag vecka 29 07.00
 intro: Ledarna sitter vid eldstaden med kaffe ur en sotig panna. Sjön ligger blank. Arvid har redan sagt till barnen att det blir kanot i dag; de har sagt det till varandra i tältet hela natten. Elsie sitter längst ut på bänken med telefonen.
 h_replik: ”Det är spegelblankt. Vi kör som planerat. Eller hur?”
-val_kor: ”Ja, vi kör. Det ser fint ut.”
+val_kor: ”Ja, vi kör. Prognosen ser fin ut, och Arvid har gjort det här förut.”
 val_sjalv: ”Låt mig kolla prognosen själv först.”
 val_runda: ”En minut var innan vi bestämmer. Köket, materialet, Elsie.”
 scen2: Elsie
@@ -43,7 +43,7 @@ val_riktad: ”Elsie, du har tittat på telefonen hela tiden. Vad ser du?”
 scen3: Beslutet
 klocka_beslut: onsdag vecka 29 07.15
 beslut_text: Arvid reser sig. ”Vi får se hur det blir. Jag går och väcker barnen.” Köket frågar om de ska packa lunch eller inte.
-val_luddigt: ”Vi får se, som Arvid sa.”
+val_luddigt: ”Vi ser hur vädret utvecklar sig och bestämmer efter frukost.”
 val_ensam: ”Det blir skogsdag.” Du säger det till köket direkt.
 val_tydligt: Gå efter Arvid till tälten med ett förslag, besluta tillsammans och säg sedan till alla vad som gäller och vem som beslutat
 scen_slut: Klockan tolv

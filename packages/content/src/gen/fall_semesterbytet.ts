@@ -259,22 +259,23 @@ export const fall_semesterbytet: FallFil = {
       choices: [
         {
           id: "solveig_loser",
-          label: "Säg till Solveig att du litar på att hon löser truckveckan: det är hennes ansvar",
+          label:
+            "Säg till Solveig att beslutet är hennes, och att Tore har truckkort och kanske kan ta vecka 32, så att hon kan fråga honom",
           detail:
-            "Inget mer för dig. Det är mycket riktigt arbetsledarens uppgift. Hon har en dag på sig, och hon vet inte vem som vill ta extra pass.",
-          minutes: 0,
+            "Lite för dig. Det är arbetsledarens uppgift, och nu har hon det hon behöver för att fråga rätt person. Hon har en dag på sig.",
+          minutes: 2,
           resolve: () => ({
-            minutes: 0,
+            minutes: 2,
             observe: [
               {
                 skill: "F7",
                 crit: "B3",
-                level: "delvis",
-                why: "Solveig har ansvaret, men hon har inte uppgiften om vem som kan köra. Den har du och Tore. Ansvaret och kunskapen ligger hos olika personer.",
+                level: "visat",
+                why: "Du såg vem som behöver vad: Solveig beslutar, och hon fick veta vem som har det som behövs. Ett annat sätt än att fråga Tore först: hon frågar honom själv, och det kan ta en dag till.",
               },
             ],
             next: "A6.slut",
-            log: "Du lämnade truckveckan åt Solveig.",
+            log: "Du gav Solveig beslutet och tipset om Tore.",
           }),
         },
         {

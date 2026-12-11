@@ -43,7 +43,7 @@ klocka_nytt: torsdag vecka 12 13.00
 tanke_orsak: Kunden flyttade leveransen till onsdag i ett mejl till Magnus. Det kom aldrig vidare.
 nytt_text: Elvira kommer fram till dig efter lunch med datorn i famnen. ”Jag såg kundens mejl nu. Jag har hela tiden haft fredag. Den är klar i morgon, som planen sa. Ingen sa något om onsdag.”
 b_replik2: ”Hon borde ha stämt av datumet med kunden. Det ingår i jobbet.”
-val_halla: Håll med Magnus: hon borde ha stämt av, och det står fast
+val_halla: Håll med Magnus om att hon borde ha stämt av, och föreslå att ni tar det med henne
 val_slapp: Föreslå att ni släpper det: det var ett missförstånd
 val_ny: Säg vad som är nytt: datumet ändrades i ett mejl som inte kom vidare. Föreslå att Elvira behåller rapporten och att kundens ändringar alltid går till hela projektet
 scen_slut: Två veckor senare

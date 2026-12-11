@@ -123,11 +123,11 @@ Vecka 32 står det ingen annan med truckkort på listan än du. Med bytet blir d
 
 Tore går förbi med en pall och stannar. Han har hört något, det syns.
 
-### val solveig_loser: Säg till Solveig att du litar på att hon löser truckveckan: det är hennes ansvar
-detalj: Inget mer för dig. Det är mycket riktigt arbetsledarens uppgift. Hon har en dag på sig, och hon vet inte vem som vill ta extra pass.
-tid: 0
-bedöm: F7.B3 delvis: Solveig har ansvaret, men hon har inte uppgiften om vem som kan köra. Den har du och Tore. Ansvaret och kunskapen ligger hos olika personer.
-logg: Du lämnade truckveckan åt Solveig.
+### val solveig_loser: Säg till Solveig att beslutet är hennes, och att Tore har truckkort och kanske kan ta vecka 32, så att hon kan fråga honom
+detalj: Lite för dig. Det är arbetsledarens uppgift, och nu har hon det hon behöver för att fråga rätt person. Hon har en dag på sig.
+tid: 2
+bedöm: F7.B3 visat: Du såg vem som behöver vad: Solveig beslutar, och hon fick veta vem som har det som behövs. Ett annat sätt än att fråga Tore först: hon frågar honom själv, och det kan ta en dag till.
+logg: Du gav Solveig beslutet och tipset om Tore.
 nästa: A6.slut
 
 ### val lova_vide: Säg till Vide att det säkert löser sig, och skriv in bytet på listan

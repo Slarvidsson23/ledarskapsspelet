@@ -43,7 +43,7 @@ val_riktad: ”Ylva, du testade betalflödet i natt. Vad är ’det mesta’?”
 scen3: Beslutet
 klocka_beslut: fredag vecka 11 14.15
 beslut_text: Björn tittar på klockan. ”Vi får se under eftermiddagen. Jag har ett kundmöte.” Han går. Supporten frågar vad de ska säga till kunderna.
-val_luddigt: ”Vi får se under eftermiddagen, som Björn sa.”
+val_luddigt: ”Vi håller releasen öppen och stämmer av klockan tre.”
 val_ensam: ”Vi väntar till måndag.” Du skickar ut det direkt.
 val_tydligt: Gå efter Björn till hissen med ett förslag, besluta tillsammans och säg sedan till alla vad som gäller och vem som beslutat
 scen_slut: Måndag

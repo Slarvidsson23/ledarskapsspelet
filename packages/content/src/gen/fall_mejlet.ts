@@ -252,7 +252,8 @@ export const fall_mejlet: FallFil = {
       choices: [
         {
           id: "halla",
-          label: "Håll med Gustaf: man läser igenom innan man skickar, och det står fast",
+          label:
+            "Håll med Gustaf om att man läser igenom innan man skickar, och föreslå att ni påminner henne om det",
           detail: "Det är en bra regel, och det är lättare att inte gå emot honom.",
           minutes: 0,
           resolve: () => ({

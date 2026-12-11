@@ -234,7 +234,7 @@ export const fall_leveransen_uteblev_variant_md: FallFil = {
       choices: [
         {
           id: "halla",
-          label: "Håll med Magnus: hon borde ha stämt av, och det står fast",
+          label: "Håll med Magnus om att hon borde ha stämt av, och föreslå att ni tar det med henne",
           detail: "Det stämmer delvis, och det är lättare att inte gå emot den som beslutar.",
           minutes: 0,
           resolve: () => ({

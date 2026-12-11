@@ -67,7 +67,7 @@ export const fall_malvakten: FallFil = {
       choices: [
         {
           id: "lusten",
-          label: "”Ja, han verkar inte riktigt vilja längre. Det syns.”",
+          label: "”Det har jag också tänkt. Lusten verkar ha gått ur honom lite.”",
           detail: "Det är ärligt och det är vad det såg ut som. Ruth får stöd för ett beslut om lördagen.",
           minutes: 2,
           resolve: () => ({
@@ -148,8 +148,9 @@ export const fall_malvakten: FallFil = {
       choices: [
         {
           id: "prata",
-          label: "Skicka ett meddelande till Melvin om att han måste ge allt om han vill stå i mål på lördag",
-          detail: "Två minuter. Det är tydligt. Det bygger på att det handlar om vilja.",
+          label:
+            "Skicka ett peppande meddelande till Melvin: du tror på honom, och på lördag får han visa vad han kan",
+          detail: "Två minuter, och det är vänligt. Det bygger på att det handlar om vilja.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -162,7 +163,7 @@ export const fall_malvakten: FallFil = {
               },
             ],
             next: "A9.nytt",
-            log: "Du skrev till Melvin att han måste ge allt.",
+            log: "Du skrev ett peppande meddelande till Melvin.",
           }),
         },
         {
@@ -228,7 +229,7 @@ export const fall_malvakten: FallFil = {
       choices: [
         {
           id: "sagt",
-          label: "Håll med Ruth: han borde ha sagt till, och det står fast",
+          label: "Håll med Ruth om att han borde ha sagt till, och föreslå att ni pratar med honom om det",
           detail: "Det stämmer, och det är lättare än att gå emot huvudtränaren.",
           minutes: 0,
           resolve: () => ({

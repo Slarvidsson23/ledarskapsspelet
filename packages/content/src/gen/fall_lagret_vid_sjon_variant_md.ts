@@ -73,7 +73,7 @@ export const fall_lagret_vid_sjon_variant_md: FallFil = {
       choices: [
         {
           id: "kor",
-          label: "”Ja, vi kör. Det ser fint ut.”",
+          label: "”Ja, vi kör. Prognosen ser fin ut, och Arvid har gjort det här förut.”",
           detail: "Det är bråttom, och den som bestämt sig har erfarenhet. Alla nickar.",
           minutes: 1,
           resolve: () => ({
@@ -224,7 +224,7 @@ export const fall_lagret_vid_sjon_variant_md: FallFil = {
       choices: [
         {
           id: "luddigt",
-          label: "”Vi får se, som Arvid sa.”",
+          label: "”Vi ser hur vädret utvecklar sig och bestämmer efter frukost.”",
           detail: "Det låter flexibelt, och ingen behöver säga emot.",
           minutes: 0,
           resolve: () => ({

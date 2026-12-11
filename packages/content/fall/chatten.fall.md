@@ -42,7 +42,7 @@ orvar: ”Hon har röstat nej två gånger. Och i chatten är hon helt tyst. Jag
 
 Du torkar händerna. Det var Solbritt som var kassör i sex år, och som räknade loppiskassan på köksbordet med en miniräknare som skrev ut på papper.
 
-### val motarbetar: ”Hon har nog inte kommit över att hon inte blev omvald som kassör.”
+### val motarbetar: ”Jag undrar om det sitter kvar från valet, att hon inte blev omvald som kassör.”
 detalj: Det är ärligt och kan stämma. Orvar får ett motiv, och han kommer att minnas att det var du som sa det.
 tid: 2
 sätt: bild = motiv
@@ -116,7 +116,7 @@ Det blir tyst. Orvar tittar på plastfickan.
 
 orvar: ”Du kunde ha ringt.”
 
-### val ringt: Håll med Orvar: hon kunde ha ringt någon, och det står fast
+### val ringt: Håll med Orvar om att hon kunde ha ringt någon, och föreslå att ni tar det med henne
 detalj: Det stämmer, och det är lättare att inte gå emot ordföranden.
 tid: 0
 bedöm: F5.O3 ej: Det nya säger att hon inte sett underlaget och inte varit med i chatten. Du höll fast vid den del av den första bilden som nu är det minsta i saken.

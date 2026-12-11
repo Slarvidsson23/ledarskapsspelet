@@ -53,12 +53,13 @@ bedöm: F7.B1 ej: Sofie har mest inflytande, men det är inte hon eller de hon k
 logg: Du lät Sofie ringa någon hon känner på kommunen.
 nästa: A5.mandag
 
-### val arvid: Fråga vaktmästaren Arvid, som har nycklarna och vet om salen används
-detalj: Tio minuter i morgon. Han vet mer om salen än någon annan. Han kan inte boka den åt er.
-tid: 10
+### val arvid: Fråga vaktmästaren Arvid om salen är ledig, och ta sedan hans svar till fritidsförvaltningens bokning
+detalj: Tio minuter i morgon med Arvid, och sedan ett mejl. Han vet mer om salen än någon annan, men han kan inte boka den åt er.
+tid: 20
 lär: du: a5_ledig
-bedöm: F7.B1 delvis: Arvid vet om salen är ledig, och det är värt mycket. Men han beslutar inte om den. Det gör bokningen, och dit har du ännu inte gått.
-logg: Du frågade Arvid om salen.
+lär: du: a5_bokning
+bedöm: F7.B1 visat: Du tog reda på det den som känner salen vet, och vände dig sedan till dem som delar ut tiderna. En väg via kunskapen före beslutet, i stället för direkt till bokningen.
+logg: Du frågade Arvid om salen och tog svaret till bokningen.
 nästa: A5.mandag
 
 ### val bokning: Läs vad som gäller och vänd dig till fritidsförvaltningens bokning, som delar ut tiderna

@@ -157,8 +157,8 @@ export const fall_protokollen_variant_md: FallFil = {
       choices: [
         {
           id: "person",
-          label: "”Du är för långsam med protokollen, Yngve. Det har blivit ett problem.”",
-          detail: "Ärligt och kort. Det handlar om vem hen är.",
+          label: "”Yngve, du gör ett fint jobb som sekreterare, men du är långsam med protokollen.”",
+          detail: "Vänligt inslaget och kort. Men det handlar om vem hen är.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -241,7 +241,7 @@ export const fall_protokollen_variant_md: FallFil = {
       choices: [
         {
           id: "dom",
-          label: "”Då får någon annan bli sekreterare.”",
+          label: "”Då turas vi om att skriva protokollen i vår, så slipper du stressen.”",
           detail: "Tydligt, och det löser problemet om det går. Hen har inte fått säga om det går.",
           minutes: 1,
           resolve: () => ({

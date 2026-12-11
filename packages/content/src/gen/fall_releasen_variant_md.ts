@@ -224,7 +224,7 @@ export const fall_releasen_variant_md: FallFil = {
       choices: [
         {
           id: "luddigt",
-          label: "”Vi får se under eftermiddagen, som Björn sa.”",
+          label: "”Vi håller releasen öppen och stämmer av klockan tre.”",
           detail: "Det låter flexibelt, och ingen behöver säga emot.",
           minutes: 0,
           resolve: () => ({

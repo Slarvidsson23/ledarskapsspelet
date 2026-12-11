@@ -43,7 +43,7 @@ klocka_nytt: måndag vecka 40 19.20
 tanke_orsak: Bokningssystemet flyttade tiden till 8. Meddelandet gick till föreningens e-post, som ingen läst.
 nytt_text: Mitt i mötet kommer ett sms från Hugo: ”Jag var där 8.55 som vanligt. Hallen var låst och tom. Jag trodde ni hade ställt in utan att säga något, och jag blev arg. Förlåt att jag inte svarat.”
 b_replik2: ”Han kunde ha ringt någon. Det är ändå det som gäller. Man ringer.”
-val_halla: Håll med Mirja: han borde ha hört av sig, och det står fast
+val_halla: Håll med Mirja om att han borde ha hört av sig, och föreslå att ni pratar med honom
 val_slapp: Föreslå att ni släpper det: det var ett missförstånd
 val_ny: Säg vad som är nytt: han kom, och tiden var flyttad. Föreslå att Hugo behåller gruppen och att någon läser föreningens e-post varje vecka
 scen_slut: Lördagen efter

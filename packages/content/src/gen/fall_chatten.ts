@@ -66,7 +66,7 @@ export const fall_chatten: FallFil = {
       choices: [
         {
           id: "motarbetar",
-          label: "”Hon har nog inte kommit över att hon inte blev omvald som kassör.”",
+          label: "”Jag undrar om det sitter kvar från valet, att hon inte blev omvald som kassör.”",
           detail:
             "Det är ärligt och kan stämma. Orvar får ett motiv, och han kommer att minnas att det var du som sa det.",
           minutes: 2,
@@ -243,7 +243,7 @@ export const fall_chatten: FallFil = {
       choices: [
         {
           id: "ringt",
-          label: "Håll med Orvar: hon kunde ha ringt någon, och det står fast",
+          label: "Håll med Orvar om att hon kunde ha ringt någon, och föreslå att ni tar det med henne",
           detail: "Det stämmer, och det är lättare att inte gå emot ordföranden.",
           minutes: 0,
           resolve: () => ({

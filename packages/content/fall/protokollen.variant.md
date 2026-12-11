@@ -33,14 +33,14 @@ orden_oppet: Det blev tyst på mötet. Yngve sa att han förstod. Efteråt står
 orden_via: Vice ordföranden sa att hon skulle ta det, men inte när. Ni ses ändå på konditoriet, för det var redan bokat.
 orden_enskilt: Ni sitter på konditoriet vid torget. Yngve har beställt en wienerbröd och delar den i två.
 a_replik: ”Det är protokollen, va?”
-val_person: ”Du är för långsam med protokollen, Yngve. Det har blivit ett problem.”
+val_person: ”Yngve, du gör ett fint jobb som sekreterare, men du är långsam med protokollen.”
 val_vag: ”Protokollen har dröjt lite. Det ställer till det ibland.”
 val_konkret: ”De tre senaste protokollen kom ut fyra veckor efter mötet. Kassören såg inte beslutet om bidraget i tid, och nu får vi inget i år.”
 scen3: Datorn
 klocka_svaret: onsdag vecka 48 10.10
 svaret_intro: Yngve lägger ner gaffeln.
 a_svar: ”Datorn gick sönder i augusti. Jag skriver på biblioteket på lördagar.”
-val_dom: ”Då får någon annan bli sekreterare.”
+val_dom: ”Då turas vi om att skriva protokollen i vår, så slipper du stressen.”
 val_slapp: ”Det förstår jag. Då är det inget mer med det.”
 val_fraga: ”Jag behöver att besluten kommer ut inom en vecka. Vad skulle göra det möjligt för dig?”
 scen_slut: Januari

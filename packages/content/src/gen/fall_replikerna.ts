@@ -170,7 +170,7 @@ export const fall_replikerna: FallFil = {
       choices: [
         {
           id: "slarvar",
-          label: "”Du slarvar med replikerna, Felix. Det är inte likt dig.”",
+          label: "”Felix, du är inte riktigt med i replikerna just nu. Jag vet att du kan bättre.”",
           detail:
             "Det är menat vänligt, och han vet att du tycker om honom. Det säger något om honom, inte om vad som hänt.",
           minutes: 2,
@@ -181,7 +181,7 @@ export const fall_replikerna: FallFil = {
                 skill: "F9",
                 crit: "E1",
                 level: "ej",
-                why: "”Slarvar” är ett omdöme om honom. Han får något att försvara, inte något att ändra.",
+                why: "”Inte riktigt med” och ”kan bättre” är omdömen om honom. Han får något att försvara, inte något att ändra.",
               },
               {
                 skill: "F9",
@@ -191,7 +191,7 @@ export const fall_replikerna: FallFil = {
               },
             ],
             next: "B4.svaret",
-            log: "Du sa att han slarvar med replikerna.",
+            log: "Du sa att han inte är med i replikerna och kan bättre.",
           }),
         },
         {
@@ -264,8 +264,10 @@ export const fall_replikerna: FallFil = {
       choices: [
         {
           id: "ga_ur",
-          label: "”Då kanske det är bättre att du går ur pjäsen, om du inte hinner.”",
-          detail: "Ärligt, och det skyddar uppsättningen. Det är en dom innan ni pratat om något annat.",
+          label:
+            "”Om tiden inte räcker kan vi ta in en ersättare för dig de här veckorna, så slipper du pressen.”",
+          detail:
+            "Omtänksamt, och det skyddar uppsättningen. Det är en lösning innan ni pratat om något annat.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -274,11 +276,11 @@ export const fall_replikerna: FallFil = {
                 skill: "F9",
                 crit: "E3",
                 level: "ej",
-                why: "Du gav en dom utan att fråga vad han tror går, och utan att säga vad som behöver bli annorlunda för att han ska kunna vara kvar.",
+                why: "Du gav en lösning utan att fråga vad han tror går, och utan att säga vad som behöver bli annorlunda för att han ska kunna vara kvar.",
               },
             ],
             next: "B4.slut",
-            log: "Du föreslog att han går ur pjäsen.",
+            log: "Du föreslog en ersättare för honom de här veckorna.",
           }),
         },
         {
