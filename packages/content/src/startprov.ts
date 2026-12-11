@@ -4,15 +4,11 @@
 // och tre föreslagna fall med skälen, inget betyg. Provet ger inget bedömningsunderlag och räknas inte mot intyg.
 //
 // Allt här är rent: samma svar ger samma resultat i webbläsaren och i spelservern.
-import {
-  EngineError,
-  caseArena,
-  type Course,
-  type DiagnosForslag,
-  type DiagnosProfil,
-  type DiagnosSvar,
-  type Level,
-} from "@ledarskapsspelet/engine";
+import type { Course, DiagnosForslag, DiagnosProfil, DiagnosSvar, Level } from "@ledarskapsspelet/engine";
+
+// Bara typer från motorn: innehållet ska gå att läsa utan att motorns kod laddas. Motorn gör fel här till
+// sina egna fel.
+const caseArena = (course: Course, caseId: string) => course.cases?.[caseId]?.arena;
 
 export type KategoriId = "relationer" | "omdome" | "paverkan" | "samverkan" | "utveckling";
 
@@ -422,7 +418,7 @@ export function nastaFraga(svar: DiagnosSvar["svar"]): StartprovFraga | null {
 
 function validera(svar: DiagnosSvar): void {
   const fel = (m: string) => {
-    throw new EngineError("INVALID", m);
+    throw new Error(m);
   };
   if (!Array.isArray(svar.kanner) || svar.kanner.length !== IGENKANNING.length) fel("Igenkänningen saknas.");
   if (svar.kanner.some((x) => !Number.isInteger(x) || x < 0 || x > 4)) fel("Igenkänningen är 0–4.");

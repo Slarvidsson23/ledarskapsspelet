@@ -722,7 +722,15 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
   if (ev.kind === "start") {
     if (ev.seq !== 0) throw new EngineError("INVALID", "Den startscenen går inte att välja.");
     // Med svaren från startprovet räknas resultatet fram här, och provets förslag blir tillåtna startscener.
-    const profil = ev.diagnos && course.diagnos ? course.diagnos(ev.diagnos) : undefined;
+    let profil: ReturnType<NonNullable<Course["diagnos"]>> | undefined;
+    try {
+      profil = ev.diagnos && course.diagnos ? course.diagnos(ev.diagnos) : undefined;
+    } catch (e) {
+      throw new EngineError(
+        "INVALID",
+        e instanceof Error ? e.message : "Startprovets svar går inte att läsa.",
+      );
+    }
     const tillaten =
       (course.starts ?? []).includes(ev.scene) ||
       (profil && (ev.scene === course.startScene || profil.forslag.some((f) => f.scene === ev.scene)));
