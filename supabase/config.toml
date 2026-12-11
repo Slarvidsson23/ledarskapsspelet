@@ -59,6 +59,9 @@ verify_jwt = true
 [functions.admin]
 verify_jwt = true
 
+[functions.klassrum]
+verify_jwt = true
+
 # E-posttjänsten behövs inte och krockar ibland om port 54324 på CI-maskinen.
 [local_smtp]
 enabled = false

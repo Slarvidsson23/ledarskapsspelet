@@ -187,6 +187,8 @@ Deno.test("servern räknar poängen ur loggen och avvisar en logg som inte går 
   assertEquals(tom.total, tom.val + tom.engagemang);
   assertEquals(tom.utveckling, null);
   assertEquals(tom.klara, 0);
+  assertEquals(tom.medaljer, 0);
+  assertEquals(tom.diplom, 0);
   assertEquals(poangForLogg(course, [{ kind: "choose", seq: 7, choice: "finns-inte" } as GameEvent]), null);
 });
 

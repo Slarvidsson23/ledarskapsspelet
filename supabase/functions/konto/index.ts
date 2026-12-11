@@ -7,6 +7,9 @@
 //   POST /konto/topplista     { grupp? } → { rader: [{ plats, alias, utveckling, total, fall, du }], antal, din_plats }
 //   POST /konto/valfordelning { scener: string[] } → { fordelning: { [scen]: { n, val: { [val]: antal } } } }
 //   POST /konto/gruppmal      {}   → { gruppmal: { grupp, mal, spelare, klara } | null }
+//   POST /konto/grupp/skapa   { namn } → { grupp: { namn, kod } }  en egen grupp, och spelaren går med
+//   POST /konto/gruppflode    {}   → { flode: { grupp, egen, medlemmar, rader: [{ alias, klara, medaljer, … }] } | null }
+//   POST /konto/valfordelning { scener, grupp: true } → bara spelarna i den egna gruppen
 //   POST /konto/spar          { session, rader: [{ kind, target?, scene?, ms?, at? }] } → { sparade }
 import { corsHeaders, json, problem, readJson, subpath } from "../_shared/http.ts";
 import { dbError, requireUser, serviceClient } from "../_shared/supabase.ts";
@@ -113,7 +116,10 @@ Deno.serve(async (req) => {
       !scener.every((x) => typeof x === "string" && x.length <= 120 && course.scenes[x])
     )
       return problem("BAD_REQUEST", "Ogiltiga scener.");
-    const { data, error } = await db.rpc("las_valfordelning", { p_scenes: scener });
+    const { data, error } =
+      body.grupp === true
+        ? await db.rpc("las_valfordelning_grupp", { p_user: user, p_scenes: scener })
+        : await db.rpc("las_valfordelning", { p_scenes: scener });
     if (error) return dbError(error);
     return json({ fordelning: data ?? {} });
   }
@@ -122,6 +128,25 @@ Deno.serve(async (req) => {
     const { data, error } = await db.rpc("las_gruppmal", { p_user: user });
     if (error) return dbError(error);
     return json({ gruppmal: data ?? null });
+  }
+
+  if (path === "/grupp/skapa") {
+    const namn = typeof body.namn === "string" ? body.namn.trim().replace(/\s+/g, " ") : "";
+    if (namn.length < 2 || namn.length > 40)
+      return problem("BAD_REQUEST", "Gruppens namn har 2 till 40 tecken.");
+    const { data, error } = await db.rpc("skapa_egen_grupp", { p_user: user, p_namn: namn });
+    if (error) {
+      if ((error.message ?? "").includes("TOO_MANY"))
+        return problem("CONFLICT", "Du har redan skapat tre grupper.");
+      return dbError(error);
+    }
+    return json({ grupp: data });
+  }
+
+  if (path === "/gruppflode") {
+    const { data, error } = await db.rpc("las_gruppflode", { p_user: user });
+    if (error) return dbError(error);
+    return json({ flode: data ?? null });
   }
 
   if (path === "/spar") {

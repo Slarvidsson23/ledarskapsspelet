@@ -183,13 +183,29 @@ describe("karaktärsminne och följder", () => {
     expect(daligt.state.flags.signal2).toBe("sen");
   });
 
+  it("valen i en bedömd valpunkt blandas, fast likadant varje gång, och knutpunkten behåller sin ordning", () => {
+    // I fallfilerna stod det visade alternativet oftast sist. Ordningen ska inte ge bort svaret.
+    const g = play([]);
+    const ids = view(course, g).choices.map((c) => c.id);
+    const orig = (course.scenes[g.state.scene]!.choices ?? [])
+      .map((c) => c.id)
+      .filter((id) => ids.includes(id));
+    expect([...ids].sort()).toEqual([...orig].sort());
+    expect(view(course, g).choices.map((c) => c.id)).toEqual(ids);
+  });
+
   it("om rapporten gått byter uppdraget mål till att rätta och ta ansvar", () => {
     const g = play([
       ["till_lin", { lage: "liten", kalla: "inget", begaran: "avgor", lofte: "inget" }],
       "vidare",
     ]);
     expect(g.state.flags.rapport_skickad).toBe(true);
-    expect(view(course, g).choices.map((c) => c.id)).toEqual(["kontrollera", "kontrollera_erik", "lat_vara"]);
+    // Ordningen blandas i bedömda valpunkter, så mängden jämförs.
+    expect(
+      view(course, g)
+        .choices.map((c) => c.id)
+        .sort(),
+    ).toEqual(["kontrollera", "kontrollera_erik", "lat_vara"]);
   });
 });
 

@@ -85,7 +85,8 @@ describe("en genomspelning i webbläsaren", () => {
     await user.click(await screen.findByRole("link", { name: "Återblick" }));
     await user.click(await screen.findByRole("button", { name: "Öppna minnet" }));
     expect(await screen.findByRole("heading", { name: "Rapporten till Hallbergs" })).toBeInTheDocument();
-    expect(screen.getByText("Det här gjorde du")).toBeInTheDocument();
+    expect(screen.getByText("Det här valde du")).toBeInTheDocument();
+    expect(screen.getByText("Scenen före valet")).toBeInTheDocument();
     expect(location.hash).toMatch(/^#minne-\d+$/);
     history.back();
     expect(await screen.findByRole("heading", { name: "Återblick" })).toBeInTheDocument();

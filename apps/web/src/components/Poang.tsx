@@ -46,20 +46,7 @@ export function PoangKort({
               ? `Utvecklingen räknas från ${POANGREGLER.utvecklingMin} försök.`
               : `Din utveckling: ${tecken(p.utveckling)} (de tre senaste mot de tre första).`}
           </p>
-          <ol className="poang-kurva">
-            {p.kurva.map((k) => (
-              <li key={`${k.case}-${k.attempt}-${k.seq}`}>
-                <span className="namn">
-                  {course.cases?.[k.case]?.title ?? k.case}
-                  {k.attempt > 1 && <span className="small"> · omtag {k.attempt - 1}</span>}
-                </span>
-                <span className="stapel-bakgrund" aria-hidden="true">
-                  <span className="stapel" style={{ width: `${(k.snitt / max) * 100}%` }} />
-                </span>
-                <span className="varde">{k.snitt.toLocaleString("sv-SE", { maximumFractionDigits: 1 })}</span>
-              </li>
-            ))}
-          </ol>
+          <KurvLista kurva={p.kurva} max={max} />
         </>
       )}
       <details>
@@ -273,5 +260,52 @@ export function GruppMal({ konto }: { konto: Konto }) {
         </>
       )}
     </div>
+  );
+}
+
+type Kurvpunkt = { case: string; attempt: number; seq: number; snitt: number };
+
+/** Försök för försök, med ordning och de åtta första synliga. Listan växer med varje fall. */
+function KurvLista({ kurva, max }: { kurva: Kurvpunkt[]; max: number }) {
+  const [ordning, setOrdning] = useState<"senast" | "forst" | "hogst" | "lagst">("senast");
+  const [alla, setAlla] = useState(false);
+  const sorterad = [...kurva];
+  if (ordning === "senast") sorterad.reverse();
+  if (ordning === "hogst") sorterad.sort((a, b) => b.snitt - a.snitt);
+  if (ordning === "lagst") sorterad.sort((a, b) => a.snitt - b.snitt);
+  const visade = alla ? sorterad : sorterad.slice(0, 8);
+  return (
+    <>
+      {kurva.length > 8 && (
+        <label className="verktyg-ordning kurv-ordning">
+          Ordning{" "}
+          <select value={ordning} onChange={(e) => setOrdning(e.target.value as typeof ordning)}>
+            <option value="senast">Senaste först</option>
+            <option value="forst">Första först</option>
+            <option value="hogst">Högst snitt först</option>
+            <option value="lagst">Lägst snitt först</option>
+          </select>
+        </label>
+      )}
+      <ol className="poang-kurva">
+        {visade.map((k) => (
+          <li key={`${k.case}-${k.attempt}-${k.seq}`}>
+            <span className="namn">
+              <a href={`#kurs-${k.case}`}>{course.cases?.[k.case]?.title ?? k.case}</a>
+              {k.attempt > 1 && <span className="small"> · omtag {k.attempt - 1}</span>}
+            </span>
+            <span className="stapel-bakgrund" aria-hidden="true">
+              <span className="stapel" style={{ width: `${(k.snitt / max) * 100}%` }} />
+            </span>
+            <span className="varde">{k.snitt.toLocaleString("sv-SE", { maximumFractionDigits: 1 })}</span>
+          </li>
+        ))}
+      </ol>
+      {kurva.length > 8 && (
+        <button className="btn link small" aria-expanded={alla} onClick={() => setAlla(!alla)}>
+          {alla ? "Visa färre" : `Visa alla ${kurva.length} försök`}
+        </button>
+      )}
+    </>
   );
 }

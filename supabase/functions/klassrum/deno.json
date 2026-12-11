@@ -1,0 +1,6 @@
+{
+  "imports": {
+    "@ledarskapsspelet/engine": "../../../packages/engine/src/index.ts",
+    "@ledarskapsspelet/content": "../../../packages/content/src/index.ts"
+  }
+}

@@ -5,6 +5,7 @@ import { begrepp, course } from "@ledarskapsspelet/content";
 import { klasser, poster, type Klass } from "@ledarskapsspelet/ramverk";
 import { evidensText } from "@ledarskapsspelet/ramverk/evidenstext";
 import { TYP, rader } from "./Kurser.tsx";
+import { Ikon, type IkonNamn } from "./Design.tsx";
 import { AktivaFilter, KLASSFARG, SLAGFARG, Tagg, arenaFarg, kategoriFarg, omradeFarg } from "./Tagg.tsx";
 
 type Slag = "person" | "fall" | "forskning" | "begrepp" | "sida";
@@ -33,6 +34,13 @@ const SLAG: Record<Slag, string> = {
   forskning: "Forskning",
   begrepp: "Begrepp",
   sida: "Sidor",
+};
+const SLAGIKON: Record<Slag, IkonNamn> = {
+  person: "person",
+  fall: "kapitel",
+  forskning: "lar",
+  begrepp: "nyckel",
+  sida: "karta",
 };
 const ETT: Record<Slag, string> = {
   person: "person",
@@ -279,11 +287,31 @@ export function Register({ start }: { start?: string } = {}) {
           ? ". Forskningen visas när du söker, filtrerar eller väljer Forskning."
           : "."}
       </p>
+      {sort === "az" && gruppOrdning.length > 5 && (
+        <nav className="bokstavsrad" aria-label="Hoppa till bokstav">
+          {gruppOrdning.map((g) => (
+            <button
+              key={g}
+              className="btn link"
+              onClick={() =>
+                document.getElementById(`reg-${g}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }
+            >
+              {g}
+            </button>
+          ))}
+        </nav>
+      )}
       <div className="register-lista">
         {gruppOrdning
           .filter((g) => grupper.has(g))
           .map((g) => (
-            <section key={g} aria-label={g} className={sort === "az" ? undefined : "bred-grupp"}>
+            <section
+              key={g}
+              id={`reg-${g}`}
+              aria-label={g}
+              className={sort === "az" ? undefined : "bred-grupp"}
+            >
               <h2 className="register-bokstav" aria-hidden={sort === "az" ? true : undefined}>
                 {g}
               </h2>
@@ -291,30 +319,26 @@ export function Register({ start }: { start?: string } = {}) {
                 {grupper.get(g)!.map((p, i) => (
                   <li key={i}>
                     <a href={p.href}>
+                      <span className="register-ikon" style={{ color: SLAGFARG[p.slag] }}>
+                        <Ikon namn={SLAGIKON[p.slag]} storlek={16} titel={ETT[p.slag]} />
+                      </span>
                       <span className="register-namn">{p.namn}</span>
                       <span className="register-under">{p.under}</span>
                     </a>
-                    <span className="taggrad liten">
-                      <Tagg
-                        farg={SLAGFARG[p.slag]!}
-                        vald={slagFilter === p.slag}
-                        onClick={() =>
-                          satt({ dim: "slag", varde: p.slag, text: SLAG[p.slag], farg: SLAGFARG[p.slag]! })
-                        }
-                      >
-                        {ETT[p.slag]}
-                      </Tagg>
-                      {p.taggar.map((t) => (
-                        <Tagg
-                          key={`${t.dim}:${t.varde}`}
-                          farg={t.farg}
-                          vald={vald(t)}
-                          onClick={() => satt(t)}
-                        >
-                          {t.text}
-                        </Tagg>
-                      ))}
-                    </span>
+                    {p.taggar.length > 0 && (
+                      <span className="taggrad liten">
+                        {p.taggar.map((t) => (
+                          <Tagg
+                            key={`${t.dim}:${t.varde}`}
+                            farg={t.farg}
+                            vald={vald(t)}
+                            onClick={() => satt(t)}
+                          >
+                            {t.text}
+                          </Tagg>
+                        ))}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

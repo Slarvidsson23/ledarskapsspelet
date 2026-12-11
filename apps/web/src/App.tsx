@@ -6,6 +6,8 @@ import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
 import { supabase } from "./lib/supabase.ts";
 import { useGame } from "./lib/useGame.ts";
 import { lokaltKonto, molnKonto, useKonto, type Konto } from "./lib/konto.ts";
+import { GruppPass, GruppStart } from "./components/Klassrum.tsx";
+import { GruppKort } from "./components/Gemenskap.tsx";
 import { klickMal, skapaSparare, skarmklass } from "./lib/spar.ts";
 import { lasTema } from "./lib/tema.ts";
 import { KontoKort, SamtyckeFraga } from "./components/Konto.tsx";
@@ -52,6 +54,7 @@ type Tab =
   | "medaljer"
   | "diplom"
   | "verksamheter"
+  | "grupp"
   | "admin";
 
 const TABS: Tab[] = [
@@ -72,6 +75,7 @@ const TABS: Tab[] = [
   "medaljer",
   "diplom",
   "verksamheter",
+  "grupp",
   "admin",
 ];
 
@@ -81,7 +85,7 @@ const RUM: { id: Rum; namn: string; tabs: Tab[]; ikon: string }[] = [
   {
     id: "las",
     namn: "Läs",
-    tabs: ["hem", "spela", "person"],
+    tabs: ["hem", "spela", "person", "grupp"],
     ikon: "M3 5 C6 4 9 4 11 6 C13 4 16 4 19 5 L19 18 C16 17 13 17 11 19 C9 17 6 17 3 18 Z M11 6 L11 19",
   },
   {
@@ -147,6 +151,8 @@ function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean; fil
   if (dp) return { tab: "diplom", post: dp[1] };
   const vh = /^verksamhet-([a-z]+)$/.exec(h);
   if (vh) return { tab: "verksamheter", post: vh[1] };
+  const gr = /^grupp-([A-Za-z0-9]{6})$/.exec(h);
+  if (gr) return { tab: "grupp", post: gr[1]!.toUpperCase() };
   const p = /^person-([a-z0-9_]+)$/.exec(h);
   if (p) return { tab: "person", post: p[1] };
   return { tab: (TABS as string[]).includes(h) ? (h as Tab) : "spela", tom: h === "" };
@@ -389,6 +395,12 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
           />
         )}
         {tab === "om" && <About mode={backend.kind} />}
+        {tab === "grupp" &&
+          (route.post ? (
+            <GruppPass key={route.post} konto={konto} kod={route.post} />
+          ) : (
+            <GruppStart konto={konto} goto={goto} />
+          ))}
         {tab === "medaljer" &&
           (route.post ? (
             <MedaljSida id={route.post} game={status.kind === "playing" ? status.game : undefined} />
@@ -552,6 +564,7 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
                   konto={
                     <>
                       <PoangKort game={status.game} konto={konto} lage={lage} sattProfil={sattProfil} />
+                      <GruppKort konto={konto} lage={lage} uppdatera={uppdatera} />
                       <KontoKort konto={konto} lage={lage} uppdatera={uppdatera} sattProfil={sattProfil} />
                     </>
                   }
@@ -688,6 +701,10 @@ function Start({
         <p className="small">
           Startprovet tar ett par minuter och ger inga betyg. Det föreslår om du börjar med grunden eller med
           kapitlet, och väljer hur tydliga signalerna ska vara i de första fallen.
+        </p>
+        <p className="small start-grupp">
+          <Ikon namn="relationer" storlek={16} /> Ska ni vara flera? <a href="#grupp">Spela i grupp</a>, med
+          en skärm i klassrummet och röstning i mobilen.
         </p>
         {inloggning && (
           <p className="small">

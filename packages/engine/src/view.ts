@@ -1,7 +1,16 @@
 // Vad spelaren ser. Räknas fram ur tillståndet, både i webbläsaren och på servern.
 import { availableChoices, availableCompose, ctx, iUtmaning, sceneOf, type Game } from "./state.ts";
 import { SVARIGHET_TEXT } from "./assess.ts";
-import { PLAYER, type Svarighet, type Course, type Mode, type Observation, type Paragraph } from "./types.ts";
+import {
+  PLAYER,
+  type Ctx,
+  type Scene,
+  type Svarighet,
+  type Course,
+  type Mode,
+  type Observation,
+  type Paragraph,
+} from "./types.ts";
 
 export interface SceneView {
   seq: number;
@@ -60,6 +69,34 @@ function shuffle<T extends { id: string }>(xs: T[], salt: string): T[] {
   return [...xs].sort((a, b) => hash(`${salt}/${a.id}`) - hash(`${salt}/${b.id}`));
 }
 
+/**
+ * Valens ordning i en scen. Bland alternativen i fallen stod det bästa oftast sist, så ordningen kunde ge bort
+ * svaret. Därför blandas de, fast och lika varje gång för samma scen och försök, så att ett omtag kan få en ny
+ * ordning. Knutpunkten behåller sin ordning, och att pausa eller hoppa över ligger alltid sist.
+ */
+/** En valpunkt där minst två alternativ bedöms. Bara där blandas ordningen; annars kan ordningen betyda något. */
+function bedomdValpunkt(scene: Scene, c: Ctx): boolean {
+  let n = 0;
+  for (const ch of scene.choices ?? []) {
+    if (ch.when && !ch.when(c)) continue;
+    if ((ch.resolve(c).observe ?? []).length > 0) n += 1;
+    if (n >= 2) return true;
+  }
+  return false;
+}
+
+function ordnaVal<T extends { id: string }>(val: T[], salt: string | null): T[] {
+  if (!salt) return val;
+  const sist = (x: T) => /^(pausa|hoppa-|fortsatt-|ateruppta-)/.test(x.id);
+  return [
+    ...shuffle(
+      val.filter((x) => !sist(x)),
+      salt,
+    ),
+    ...val.filter(sist),
+  ];
+}
+
 export function view(course: Course, game: Game): SceneView {
   const s = game.state;
   const scene = sceneOf(course, s.scene);
@@ -80,7 +117,10 @@ export function view(course: Course, game: Game): SceneView {
     svarighetText: SVARIGHET_TEXT[c.svarighet()],
     clock: course.clockLabel(s.clock),
     paragraphs: scene.body(c).map((p) => (p.who ? { ...p, name: name(p.who) } : p)),
-    choices: availableChoices(course, s).map(({ id, label, detail, minutes }) => ({
+    choices: ordnaVal(
+      availableChoices(course, s),
+      !scene.knot && bedomdValpunkt(scene, c) ? `${scene.id}/${s.attempts[scene.case] ?? 1}` : null,
+    ).map(({ id, label, detail, minutes }) => ({
       id,
       label,
       detail,

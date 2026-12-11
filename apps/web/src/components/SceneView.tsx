@@ -39,6 +39,31 @@ function minutes(m?: number): string | null {
   return m >= 60 ? `${Math.round(m / 60)} tim` : `${m} min`;
 }
 
+/**
+ * Förnamn och vilka förnamn som är unika i spelet. Räknas en gång: personerna är många sedan variantbanken kom,
+ * och att jämföra alla med alla i varje scen tog upp till en sekund per val.
+ */
+let namnCache: {
+  fornamn: (id: string) => string;
+  unikt: (id: string) => boolean;
+  kandidater: string[];
+} | null = null;
+function namnregister() {
+  if (namnCache) return namnCache;
+  const forn = new Map<string, string>();
+  const antal = new Map<string, number>();
+  for (const [id, c] of Object.entries(course.characters)) {
+    const f = c.name.split(" ")[0] ?? "";
+    forn.set(id, f);
+    antal.set(f, (antal.get(f) ?? 0) + 1);
+  }
+  const fornamn = (id: string) => forn.get(id) ?? "";
+  // Förnamn som också är vanliga ord (”Hans röst …”) räknas bara med efternamnet.
+  const unikt = (id: string) => fornamn(id) !== "Hans" && antal.get(fornamn(id)) === 1;
+  namnCache = { fornamn, unikt, kandidater: Object.keys(course.characters).filter((id) => id !== "du") };
+  return namnCache;
+}
+
 export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, marginal }: Props) {
   const v = view(course, game);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -168,12 +193,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
 
   // Personerna i scenen får en fotnot första gången de talar eller nämns, med roll och mandat längst ner på
   // sidan. Ett förnamn räknas bara om ingen annan person i spelet har samma förnamn.
-  const fornamn = (id: string) => course.characters[id]?.name.split(" ")[0] ?? "";
-  // Förnamn som också är vanliga ord (”Hans röst …”) räknas bara med efternamnet.
-  const unikt = (id: string) =>
-    fornamn(id) !== "Hans" &&
-    Object.values(course.characters).filter((c) => c.name.split(" ")[0] === fornamn(id)).length === 1;
-  const kandidater = Object.keys(course.characters).filter((id) => id !== "du");
+  const { fornamn, unikt, kandidater } = namnregister();
   const talare: string[] = [];
   for (const p of v.paragraphs) {
     if (p.who && p.who !== "du" && course.characters[p.who] && !talare.includes(p.who)) talare.push(p.who);
@@ -181,6 +201,8 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
     const hittade: [number, string][] = [];
     for (const id of kandidater) {
       if (talare.includes(id)) continue;
+      // Snabb förkontroll: varken namnet eller förnamnet står i stycket.
+      if (!p.text.includes(fornamn(id))) continue;
       const namn = course.characters[id]!.name;
       const i = p.text.indexOf(namn);
       const m = unikt(id) ? new RegExp(`\\b${fornamn(id)}\\b`).exec(p.text) : null;

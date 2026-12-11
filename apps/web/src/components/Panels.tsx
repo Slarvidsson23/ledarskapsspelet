@@ -22,7 +22,16 @@ import type { Konto } from "../lib/konto.ts";
 import { Term } from "./Term.tsx";
 import { course, evidence, tips, vardagsfraga } from "@ledarskapsspelet/content";
 import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
-import { Fall, KategoriMarke, Relaterat, Ruta, StegMarke } from "./Design.tsx";
+import {
+  Fall,
+  Ikon,
+  KATEGORI,
+  KategoriMarke,
+  kategoriForSkill,
+  Relaterat,
+  Ruta,
+  StegMarke,
+} from "./Design.tsx";
 import { kategorier } from "@ledarskapsspelet/ramverk";
 
 export const LEVEL: Record<Level | "otillrackligt", string> = {
@@ -123,45 +132,56 @@ export function Retro({
   konto?: Konto;
 }) {
   const [tagg, setTagg] = useState<string | null>(null);
-  const fordelning = useFordelning(konto, game);
+  const [sok, setSok] = useState("");
+  const [kat, setKat] = useState<string | null>(null);
+  const [niva, setNiva] = useState<"visat" | "delvis" | "ej" | "bedomda" | null>(null);
+  const [lage, setLage] = useState<"prov" | "ovning" | null>(null);
+  const [ordning, setOrdning] = useState<"senast" | "forst">("senast");
+  const [oppna, setOppna] = useState<Record<string, boolean>>({});
+  const [iGruppen, setIGruppen] = useState(false);
+  const fordelning = useFordelning(konto, game, iGruppen);
   const alla = retrospect(course, game);
   const critLabel = (k: string) => {
     const [s, c] = k.split(".");
     return course.skills[s ?? ""]?.criteria.find((x) => x.id === c)?.label ?? k;
   };
   const taggar = [...new Set(alla.flatMap((e) => e.feedback.map((o) => `${o.skill}.${o.crit}`)))];
-  // Med en tagg vald visas bara de val som bedömts på det kriteriet.
-  const entries = tagg ? alla.filter((e) => e.feedback.some((o) => `${o.skill}.${o.crit}` === tagg)) : alla;
-  const cases = [...new Set(entries.map((e) => course.scenes[e.scene]?.case ?? ""))].filter(
-    (c) => c !== "knut",
-  );
+  const caseOf = (e: (typeof alla)[number]) => course.scenes[e.scene]?.case ?? "";
+  const q = sok.trim().toLowerCase();
+  const filtrerat = Boolean(tagg || q || kat || niva || lage);
+  // Filtren gäller valen. Med ett bedömningsfilter visas bara val med en bedömning av det slaget.
+  const entries = alla.filter((e) => {
+    if (caseOf(e) === "knut") return false;
+    if (tagg && !e.feedback.some((o) => `${o.skill}.${o.crit}` === tagg)) return false;
+    if (kat && !e.feedback.some((o) => kategoriForSkill(o.skill)?.id === kat)) return false;
+    if (niva === "bedomda" && e.feedback.length === 0) return false;
+    if (niva && niva !== "bedomda" && !e.feedback.some((o) => o.level === niva)) return false;
+    if (lage && (course.scenes[e.scene]?.mode ?? "ovning") !== lage) return false;
+    if (q) {
+      const hay = `${e.text} ${CASE_NAME[caseOf(e)] ?? ""} ${e.feedback.map((o) => critLabel(`${o.skill}.${o.crit}`)).join(" ")}`;
+      if (!hay.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+  const casesForst = [...new Set(entries.map(caseOf))];
+  const cases = ordning === "senast" ? [...casesForst].reverse() : casesForst;
+  const senaste = cases[0];
+  const ar = (c: string) => (c in oppna ? oppna[c]! : filtrerat || c === senaste);
+  const antalVal = alla.filter((e) => e.kind === "val" && caseOf(e) !== "knut").length;
+  const nollstall = () => {
+    setTagg(null);
+    setSok("");
+    setKat(null);
+    setNiva(null);
+    setLage(null);
+  };
   return (
-    <section className="panel" aria-labelledby="retro-title">
+    <section className="panel retro" aria-labelledby="retro-title">
       <h2 id="retro-title">Återblick</h2>
       <p className="lead">
         Vad du visste vid varje beslut, vad du gjorde och vad som följde. Bedömningen gäller valet utifrån
         läget då, inte hur det gick sedan.
       </p>
-      {taggar.length > 0 && (
-        <div className="taggar" role="group" aria-label="Visa val per kriterium">
-          <span className="small">Visa bara:</span>
-          {taggar.map((k) => (
-            <button
-              key={k}
-              className={tagg === k ? "tagg on" : "tagg"}
-              aria-pressed={tagg === k}
-              onClick={() => setTagg(tagg === k ? null : k)}
-            >
-              {critLabel(k)}
-            </button>
-          ))}
-          {tagg && (
-            <button className="btn link" onClick={() => setTagg(null)}>
-              Visa alla
-            </button>
-          )}
-        </div>
-      )}
       {(() => {
         // Kalibreringen syns här när spelaren angett säkerheten före minst tre val i de gällande försöken.
         const obs = game.state.observations.filter(
@@ -169,7 +189,134 @@ export function Retro({
         );
         return obs.length >= 3 ? <Kalibrering obs={obs} /> : null;
       })()}
-      {cases.length === 0 && (
+      {alla.length > 0 && (
+        <div className="verktyg" role="search" aria-label="Sök och filtrera återblicken">
+          <label className="verktyg-sok">
+            <span className="sr-only">Sök bland valen</span>
+            <Ikon namn="sok" storlek={16} />
+            <input
+              type="search"
+              placeholder="Sök i val, fall och kriterier"
+              value={sok}
+              onChange={(e) => setSok(e.target.value)}
+            />
+          </label>
+          <div className="verktyg-rad" role="group" aria-label="Kategori">
+            {kategorier.map((k) => (
+              <button
+                key={k.id}
+                className={kat === k.id ? "tagg on kat-filter" : "tagg kat-filter"}
+                aria-pressed={kat === k.id}
+                style={{ "--kat": KATEGORI[k.id]?.farg } as React.CSSProperties}
+                onClick={() => setKat(kat === k.id ? null : k.id)}
+              >
+                <Ikon namn={KATEGORI[k.id]!.ikon} storlek={15} /> {k.namn}
+              </button>
+            ))}
+          </div>
+          <div className="verktyg-rad">
+            <span role="group" aria-label="Bedömning" className="verktyg-grupp">
+              {(
+                [
+                  ["bedomda", "Bara bedömda"],
+                  ["visat", "Visat"],
+                  ["delvis", "Delvis"],
+                  ["ej", "Ännu ej"],
+                ] as const
+              ).map(([id, text]) => (
+                <button
+                  key={id}
+                  className={niva === id ? `tagg on niva-${id}` : `tagg niva-${id}`}
+                  aria-pressed={niva === id}
+                  onClick={() => setNiva(niva === id ? null : id)}
+                >
+                  {text}
+                </button>
+              ))}
+            </span>
+            <span role="group" aria-label="Läge" className="verktyg-grupp">
+              {(
+                [
+                  ["ovning", "Övning"],
+                  ["prov", "Prov"],
+                ] as const
+              ).map(([id, text]) => (
+                <button
+                  key={id}
+                  className={lage === id ? "tagg on" : "tagg"}
+                  aria-pressed={lage === id}
+                  onClick={() => setLage(lage === id ? null : id)}
+                >
+                  <Ikon namn={id} storlek={14} /> {text}
+                </button>
+              ))}
+            </span>
+            {konto?.kind === "moln" && (
+              <label className="verktyg-ordning">
+                Jämför med{" "}
+                <select
+                  value={iGruppen ? "grupp" : "alla"}
+                  onChange={(e) => setIGruppen(e.target.value === "grupp")}
+                >
+                  <option value="alla">alla spelare</option>
+                  <option value="grupp">min grupp</option>
+                </select>
+              </label>
+            )}
+            <label className="verktyg-ordning">
+              Ordning{" "}
+              <select value={ordning} onChange={(e) => setOrdning(e.target.value as "senast" | "forst")}>
+                <option value="senast">Senaste fallet först</option>
+                <option value="forst">Första fallet först</option>
+              </select>
+            </label>
+          </div>
+          {taggar.length > 0 && (
+            <details className="verktyg-mer">
+              <summary>Kriterium{tagg ? `: ${critLabel(tagg)}` : ""}</summary>
+              <div className="taggar" role="group" aria-label="Visa val per kriterium">
+                {taggar.map((k) => (
+                  <button
+                    key={k}
+                    className={tagg === k ? "tagg on" : "tagg"}
+                    aria-pressed={tagg === k}
+                    onClick={() => setTagg(tagg === k ? null : k)}
+                  >
+                    {critLabel(k)}
+                  </button>
+                ))}
+              </div>
+            </details>
+          )}
+          <p className="verktyg-status" aria-live="polite">
+            <strong>{entries.filter((e) => e.kind === "val").length}</strong> av {antalVal} val i{" "}
+            {cases.length} fall
+            {filtrerat && (
+              <button className="btn link small" onClick={nollstall}>
+                Visa alla
+              </button>
+            )}
+            {!filtrerat && cases.length > 1 && (
+              <>
+                {" · "}
+                <button
+                  className="btn link small"
+                  onClick={() => setOppna(Object.fromEntries(cases.map((c) => [c, true])))}
+                >
+                  Fäll ut alla
+                </button>
+                <button
+                  className="btn link small"
+                  onClick={() => setOppna(Object.fromEntries(cases.map((c) => [c, false])))}
+                >
+                  Fäll ihop alla
+                </button>
+              </>
+            )}
+          </p>
+        </div>
+      )}
+      {alla.length === 0 && (
         <Ruta ton="nyckel" rubrik="Här samlas dina beslut" ikon="kapitel">
           <p>
             När du har valt i ett fall ser du här vad du visste, vad du gjorde och vad som följde. Inget har
@@ -180,20 +327,55 @@ export function Retro({
           </a>
         </Ruta>
       )}
-      {cases.map((c) => (
-        <div key={c} className="retro-case">
-          <h3>
-            {course.cases?.[c] ? <a href={`#kurs-${c}`}>{CASE_NAME[c] ?? c}</a> : (CASE_NAME[c] ?? c)}
-            {arenaOf(c) && (
-              <a className="arena" href={`#kurser-arena-${course.cases?.[c]?.arena ?? ""}`}>
-                {arenaOf(c)!.label}
-              </a>
-            )}
-          </h3>
-          <ol className="timeline">
-            {entries
-              .filter((e) => course.scenes[e.scene]?.case === c)
-              .map((e, i) => (
+      {alla.length > 0 && cases.length === 0 && (
+        <p>
+          Inga val passar filtret.{" "}
+          <button className="btn link" onClick={nollstall}>
+            Visa alla
+          </button>
+        </p>
+      )}
+      {cases.map((c) => {
+        const iFallet = entries.filter((e) => caseOf(e) === c);
+        const obs = iFallet.flatMap((e) => e.feedback);
+        const n = (l: string) => obs.filter((o) => o.level === l).length;
+        return (
+          <details
+            key={c}
+            className="retro-case"
+            open={ar(c)}
+            onToggle={(ev) => {
+              const o = (ev.currentTarget as HTMLDetailsElement).open;
+              if (o !== ar(c)) setOppna((x) => ({ ...x, [c]: o }));
+            }}
+          >
+            <summary>
+              <span className="retro-titel">{CASE_NAME[c] ?? c}</span>
+              {arenaOf(c) && <span className="arena">{arenaOf(c)!.label}</span>}
+              <span className="retro-sum small">
+                {iFallet.filter((e) => e.kind === "val").length} val
+                {obs.length > 0 && (
+                  <span
+                    className="retro-pricker"
+                    aria-label={`${n("visat")} visat, ${n("delvis")} delvis, ${n("ej")} ännu ej`}
+                  >
+                    {obs.map((o, k) => (
+                      <span key={k} className={`prick lv-${o.level}`} aria-hidden="true" />
+                    ))}
+                  </span>
+                )}
+              </span>
+            </summary>
+            <p className="small retro-lankar">
+              {course.cases?.[c] && <a href={`#kurs-${c}`}>Om fallet</a>}
+              {arenaOf(c) && (
+                <a href={`#kurser-arena-${course.cases?.[c]?.arena ?? ""}`}>
+                  Fler fall i {arenaOf(c)!.label}
+                </a>
+              )}
+            </p>
+            <ol className="timeline">
+              {iFallet.map((e, i) => (
                 <li key={i} className={e.ersatt ? `t-${e.kind} ersatt` : `t-${e.kind}`}>
                   <span className="t-time">
                     {e.clock}
@@ -208,8 +390,48 @@ export function Retro({
                         </button>
                       )}
                     </p>
+                    {e.feedback.map((o, j) => {
+                      const crit = course.skills[o.skill]?.criteria.find((x) => x.id === o.crit);
+                      const poster = posterFor(`${o.skill}.${o.crit}`);
+                      const k = kategoriForSkill(o.skill);
+                      return (
+                        <div
+                          key={j}
+                          className={`fb lv-${o.level}`}
+                          style={k ? ({ "--kat": KATEGORI[k.id]?.farg } as React.CSSProperties) : undefined}
+                        >
+                          <span className={`level lv-${o.level}`}>{LEVEL[o.level]}</span>
+                          {k && <Ikon namn={KATEGORI[k.id]!.ikon} storlek={15} titel={k.namn} />}{" "}
+                          <strong>
+                            <Term>{crit?.label ?? o.crit}</Term>
+                          </strong>{" "}
+                          {o.why}
+                          {o.supported && (
+                            <span className="small">
+                              {" "}
+                              <Term>Med stöd</Term>.
+                            </span>
+                          )}
+                          {(vardagsfraga[`${o.skill}.${o.crit}`] || poster.length > 0) && (
+                            <details className="fb-mer">
+                              <summary>Fråga och forskning</summary>
+                              {vardagsfraga[`${o.skill}.${o.crit}`] && (
+                                <p className="vardag">{vardagsfraga[`${o.skill}.${o.crit}`]}</p>
+                              )}
+                              {poster.length > 0 && (
+                                <span className="evidens-not">
+                                  {poster.map((id) => (
+                                    <EvidensLiten key={id} id={id} goto={goto} />
+                                  ))}
+                                </span>
+                              )}
+                            </details>
+                          )}
+                        </div>
+                      );
+                    })}
                     {e.knew.length > 0 && (
-                      <details>
+                      <details className="fb-mer">
                         <summary>Det här visste du</summary>
                         <ul>
                           {e.knew.map((k) => (
@@ -218,54 +440,26 @@ export function Retro({
                         </ul>
                       </details>
                     )}
-                    {e.feedback.map((o, j) => {
-                      const crit = course.skills[o.skill]?.criteria.find((x) => x.id === o.crit);
-                      return (
-                        <div key={j} className={`fb lv-${o.level}`}>
-                          <span className={`level lv-${o.level}`}>{LEVEL[o.level]}</span>
-                          <strong>
-                            <Term>{crit?.label ?? o.crit}</Term>
-                          </strong>{" "}
-                          {vardagsfraga[`${o.skill}.${o.crit}`] && (
-                            <span className="vardag">{vardagsfraga[`${o.skill}.${o.crit}`]} </span>
-                          )}
-                          {o.why}
-                          {posterFor(`${o.skill}.${o.crit}`).length > 0 && (
-                            <span className="evidens-not">
-                              <span className="small">Forskningen bakom: </span>
-                              {posterFor(`${o.skill}.${o.crit}`).map((id) => (
-                                <EvidensLiten key={id} id={id} goto={goto} />
-                              ))}
-                            </span>
-                          )}
-                          {o.supported && (
-                            <span className="small">
-                              {" "}
-                              <Term>Med stöd</Term>.
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
                   </div>
                 </li>
               ))}
-          </ol>
-          <SaValdeAndra game={game} caseId={c} fordelning={fordelning} />
-          <KortLista
-            ids={[
-              ...new Set(
-                game.state.visited
-                  .filter((id) => course.scenes[id]?.case === c)
-                  .flatMap((id) => course.scenes[id]?.cards ?? []),
-              ),
-            ]}
-            game={game}
-            dispatch={dispatch}
-            rubrik="Fördjupning till fallet"
-          />
-        </div>
-      ))}
+            </ol>
+            <SaValdeAndra game={game} caseId={c} fordelning={fordelning} grupp={iGruppen} />
+            <KortLista
+              ids={[
+                ...new Set(
+                  game.state.visited
+                    .filter((id) => course.scenes[id]?.case === c)
+                    .flatMap((id) => course.scenes[id]?.cards ?? []),
+                ),
+              ]}
+              game={game}
+              dispatch={dispatch}
+              rubrik="Fördjupning till fallet"
+            />
+          </details>
+        );
+      })}
     </section>
   );
 }
@@ -493,48 +687,53 @@ export function Atagaden({ game }: { game: Game }) {
 export function Diplom({ game }: { game: Game }) {
   const ds = diplomas(course, game.state);
   if (ds.length === 0) return null;
+  const klara = ds.filter((d) => d.status === "klart").length;
   return (
-    <div className="skill">
-      <h3>
-        <a href="#diplom">Diplom</a>
-      </h3>
+    <div className="skill diplom-kompakt">
+      <h3>Diplom</h3>
       <p className="small">
-        Ett diplom gäller en kategori på ett steg. Det kräver att färdigheterna är godkända och visade i flera
-        arenor, eftersom det intygar att förmågan går att föra över. Familj, nära relationer och
-        självledarskap är övningsarenor och räknas inte.
+        <strong>{klara}</strong> av {ds.length} klara. Ett diplom intygar att färdigheterna är visade i flera
+        arenor.
       </p>
       <ul className="diplom">
-        {ds.map((d) => (
-          <li key={d.diploma.id} className={`dipl-${d.status}`}>
-            <a href={`#diplom-${d.diploma.id}`}>
-              <strong>{d.diploma.label}</strong>
-            </a>{" "}
-            <span className={`badge st-${d.status === "klart" ? "godkand" : "pagar"}`}>
-              {d.status === "klart"
-                ? "Klart"
-                : (d.diploma.pending?.length ?? 0) > 0
-                  ? "Kan ännu inte slutföras i piloten"
-                  : "Pågår"}
-            </span>
-            <p className="small grund">
-              {d.status === "klart"
-                ? `Grundas på: godkända färdigheter, visade i uppgifter i ${d.arenas.length} simulerade sammanhang (${d.arenas.map((a) => course.arenas?.[a]?.label ?? a).join(", ")}), med minst ett prov per kriterium.`
-                : "Kräver godkända färdigheter i alla kategorins nivåer på steget, visade i flera simulerade sammanhang."}{" "}
-              Ett internt intyg från en simulering. Det säger inget om hur du agerar i din arbetsvardag; det
-              kräver uppföljning där.
-            </p>
-            {d.saknas.length > 0 && (
-              <ul className="small">
-                {d.saknas.map((s) => (
-                  <li key={s}>
-                    {s.replace(/: inget innehåll ännu\./, ": spelet saknar ännu uppgifter för den nivån.")}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
+        {ds.map((d) => {
+          const kat = KATEGORI[d.diploma.kategori];
+          return (
+            <li key={d.diploma.id} className={`dipl-${d.status}`}>
+              <a href={`#diplom-${d.diploma.id}`} className="diplom-rad">
+                {kat && <Ikon namn={kat.ikon} storlek={16} />}
+                <strong>{d.diploma.label}</strong>
+              </a>{" "}
+              <span className={`badge st-${d.status === "klart" ? "godkand" : "pagar"}`}>
+                {d.status === "klart"
+                  ? "Klart"
+                  : (d.diploma.pending?.length ?? 0) > 0
+                    ? "Kan inte slutföras än"
+                    : `${d.saknas.length} kvar`}
+              </span>
+              {d.saknas.length > 0 && (
+                <details className="fb-mer">
+                  <summary>Det här saknas</summary>
+                  <ul className="small">
+                    {d.saknas.map((s) => (
+                      <li key={s}>
+                        {s.replace(
+                          /: inget innehåll ännu\./,
+                          ": spelet saknar ännu uppgifter för den nivån.",
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </li>
+          );
+        })}
       </ul>
+      <p className="small">
+        Ett internt intyg från en simulering, inte ett omdöme om din arbetsvardag.{" "}
+        <a href="#diplom">Så fungerar diplomen</a>
+      </p>
     </div>
   );
 }
@@ -592,75 +791,102 @@ const MEDALJFORM: Record<string, { fa: string; d: string }> = {
   },
 };
 
-/** En medaljs märke: formen visar slaget, färgen om den är tagen. Dekorativt. */
-export function MedaljMarke({ kind, tagen }: { kind: string; tagen: boolean }) {
+/**
+ * En medalj: en rund bricka i guld med slagets symbol, som i designfilen. En medalj som inte är tagen är en
+ * streckad ring med en blek symbol. Slaget syns på symbolen och på den tunna ringen i slagets färg. Dekorativ.
+ */
+export function MedaljMarke({
+  kind,
+  tagen,
+  storlek = 40,
+}: {
+  kind: string;
+  tagen: boolean;
+  storlek?: number;
+}) {
   const f = MEDALJFORM[kind] ?? MEDALJFORM.utforskande!;
   return (
     <svg
-      width="32"
-      height="32"
-      viewBox="0 0 32 32"
+      width={storlek}
+      height={storlek}
+      viewBox="0 0 48 48"
       aria-hidden="true"
       focusable="false"
-      className="medalj-marke"
+      className={`medalj-marke ${tagen ? "tagen" : "ej-tagen"}`}
     >
+      {tagen ? (
+        <>
+          <circle cx="24" cy="24" r="22.5" fill={f.fa} />
+          <circle cx="24" cy="24" r="20" className="medalj-guld" />
+          <circle cx="24" cy="24" r="16.5" fill="none" className="medalj-pragel" />
+          <ellipse cx="18" cy="14" rx="7" ry="3.2" className="medalj-glans" transform="rotate(-30 18 14)" />
+        </>
+      ) : (
+        <circle
+          cx="24"
+          cy="24"
+          r="21.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeDasharray="4 3.2"
+          opacity="0.5"
+        />
+      )}
       <path
         d={f.d}
-        fill={tagen ? f.fa : "none"}
-        fillOpacity={tagen ? 0.18 : 0}
-        stroke={tagen ? f.fa : "currentColor"}
-        strokeWidth={1.8}
+        transform="translate(13 13) scale(0.6875)"
+        fill={tagen ? "currentColor" : "none"}
+        fillOpacity={tagen ? 0.9 : 0}
+        stroke="currentColor"
+        strokeWidth={tagen ? 1.6 : 2}
         strokeLinejoin="round"
+        className="medalj-symbol"
         opacity={tagen ? 1 : 0.4}
       />
     </svg>
   );
 }
 
+/** Profilens medaljhylla: de tagna medaljerna som brickor, de närmaste otagna och en länk till alla. */
 export function Medaljer({ game }: { game: Game }) {
   const ms = medals(course, game.state);
+  const alla = course.medals ?? [];
+  const otagna = alla.filter((m) => !ms.some((x) => x.id === m.id)).slice(0, Math.max(0, 8 - ms.length));
+  const visade = ms.slice(-12).reverse();
   return (
-    <div className="skill">
+    <div className="medaljhylla">
       <h3>Medaljer</h3>
-      <p className="small">
-        Medaljer visar vad du har gjort, aldrig hur det gick. De räknas inte mot diplom.
+      <p className="small">För vad du gjort, aldrig för hur det gick. Räknas inte mot diplom.</p>
+      <p className="medalj-matare">
+        <strong>{ms.length}</strong> av {alla.length} tagna
+        <span className="matare" aria-hidden="true">
+          <span style={{ width: `${alla.length ? (ms.length / alla.length) * 100 : 0}%` }} />
+        </span>
       </p>
-      <p className="small">
-        {ms.length} av {(course.medals ?? []).length} medaljer tagna.
-      </p>
-      {MEDALJSLAG.map(([kind, text]) => {
-        const alla = (course.medals ?? []).filter((m) => m.kind === kind);
-        if (alla.length === 0) return null;
-        const tagna = alla.filter((m) => ms.some((x) => x.id === m.id)).length;
-        return (
-          <section key={kind} className="medalj-grupp" aria-labelledby={`medalj-${kind}`}>
-            <h4 id={`medalj-${kind}`}>
-              {MEDALJNAMN[kind] ?? kind}{" "}
-              <span className="small">
-                · {tagna} av {alla.length}
-              </span>
-            </h4>
-            <p className="small">{text}</p>
-            <ul className="medaljskap">
-              {alla.map((m) => {
-                const tagen = ms.find((x) => x.id === m.id);
-                return (
-                  <li key={m.id} className={tagen ? "tagen" : "ej-tagen"}>
-                    <MedaljMarke kind={m.kind} tagen={Boolean(tagen)} />
-                    <span>
-                      <a href={`#medalj-${m.id}`}>
-                        <strong>{m.label}</strong>
-                      </a>
-                      {tagen && <span className="small">{tagen.text}</span>}
-                    </span>
-                    <span className="sr-only">{tagen ? "Tagen." : "Inte tagen än."}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        );
-      })}
+      <ul className="medaljbrickor">
+        {visade.map((m) => (
+          <li key={m.id}>
+            <a href={`#medalj-${m.id}`} title={m.text}>
+              <MedaljMarke kind={m.kind} tagen storlek={46} />
+              <span>{m.label}</span>
+            </a>
+          </li>
+        ))}
+        {otagna.map((m) => (
+          <li key={m.id} className="ej-tagen">
+            <a href={`#medalj-${m.id}`} title={m.text}>
+              <MedaljMarke kind={m.kind} tagen={false} storlek={46} />
+              <span>{m.label}</span>
+              <span className="sr-only">Inte tagen än.</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {ms.length > visade.length && <p className="small">Och {ms.length - visade.length} tidigare.</p>}
+      <a className="btn small" href="#medaljer">
+        Alla {alla.length} medaljer
+      </a>
     </div>
   );
 }

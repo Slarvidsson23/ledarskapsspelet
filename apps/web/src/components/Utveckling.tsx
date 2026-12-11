@@ -207,9 +207,20 @@ export function Relationskurva({ game }: { game: Game }) {
                 stroke="#fffdf8"
                 strokeWidth={2}
               />
-              <text x={x(log.length) + 8} y={y(vals[vals.length - 1]!) + 4} className="direkt">
-                {name(visade[i]!).split(" ")[0]}
-              </text>
+              {/* Ett namn per slutvärde: linjer som slutar på samma ställe delar etikett i stället för att krocka. */}
+              {serier.findIndex((v) => v[v.length - 1] === vals[vals.length - 1]) === i && (
+                <text x={x(log.length) + 8} y={y(vals[vals.length - 1]!) + 4} className="direkt">
+                  {(() => {
+                    const samma = visade.filter(
+                      (_, j) => serier[j]![serier[j]!.length - 1] === vals[vals.length - 1],
+                    );
+                    const forsta = samma.map((w) => name(w).split(" ")[0]);
+                    return forsta.length > 2
+                      ? `${forsta[0]} och ${forsta.length - 1} till`
+                      : forsta.join(", ");
+                  })()}
+                </text>
+              )}
             </g>
           ))}
           <text x={P.l} y={H - 8} className="axis">
@@ -259,6 +270,7 @@ export function Relationskurva({ game }: { game: Game }) {
 const RELATION = { anstrangd: "Ansträngd", stabil: "Stabil", stark: "Stark" };
 
 export function Personer({ game, goto }: { game: Game; goto: (hash: string) => void }) {
+  const [allaPersoner, setAllaPersoner] = useState(false);
   const rs = relations(course, game.state);
   const p = paverkan(game.state);
   if (rs.length === 0) return null;
@@ -270,11 +282,11 @@ export function Personer({ game, goto }: { game: Game; goto: (hash: string) => v
         Hur varje person har förändrats i relation till dig. En <Term term="vändning">vändning</Term> är en
         stor förändring på en gång, eller att relationen bytte riktning.
       </p>
-      {rs.map((r) => {
+      {(allaPersoner ? rs : rs.slice(0, 4)).map((r, idx) => {
         const h = personHistorik(course, game.state, r.who);
         const andra = p.filter((x) => x.to === r.who && x.slag === "narvaro");
         return (
-          <details key={r.who} className="person" open={h.punkter.some((x) => x.vandning)}>
+          <details key={r.who} className="person" open={idx === 0 && h.punkter.some((x) => x.vandning)}>
             <summary>
               <Portratt id={r.who} namn={r.name} storlek={28} /> <strong>{r.name}</strong> ·{" "}
               {RELATION[r.label]} ({r.value > 0 ? `+${r.value}` : r.value}) ·{" "}
@@ -345,6 +357,15 @@ export function Personer({ game, goto }: { game: Game; goto: (hash: string) => v
           </details>
         );
       })}
+      {rs.length > 4 && (
+        <button
+          className="btn link small"
+          aria-expanded={allaPersoner}
+          onClick={() => setAllaPersoner(!allaPersoner)}
+        >
+          {allaPersoner ? "Visa färre" : `Visa alla ${rs.length} personer`}
+        </button>
+      )}
     </div>
   );
 }

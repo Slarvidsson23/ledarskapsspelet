@@ -245,7 +245,7 @@ function ProfilKort({
       <p>
         {profil?.grupp ? (
           <>
-            Testgrupp: <strong>{profil.grupp.namn}</strong>.{" "}
+            Grupp: <strong>{profil.grupp.namn}</strong>.{" "}
             <button
               className="btn link small"
               onClick={() => void spara({ gruppkod: "" }, "Du har lämnat gruppen.")}
@@ -254,7 +254,7 @@ function ProfilKort({
             </button>
           </>
         ) : (
-          "Du är inte med i någon testgrupp."
+          "Du är inte med i någon grupp."
         )}
       </p>
       <form
@@ -264,7 +264,7 @@ function ProfilKort({
         }}
       >
         <label className="falt">
-          <span>Gruppkod från den som leder piloten</span>
+          <span>Gruppkod från en kollega, en vän eller den som leder piloten</span>
           <input
             value={kod}
             onChange={(e) => setKod(e.target.value.toUpperCase())}

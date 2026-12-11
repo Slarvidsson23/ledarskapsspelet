@@ -7,3 +7,4 @@ export * from "./explore.ts";
 export * from "./meta.ts";
 export * from "./historik.ts";
 export * from "./poang.ts";
+export * from "./grupp.ts";

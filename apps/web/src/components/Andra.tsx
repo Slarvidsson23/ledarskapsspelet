@@ -17,7 +17,7 @@ export function valdaScener(game: Game): string[] {
 }
 
 /** Hämtar fördelningen för spelarens scener. Null i lokalt läge eller när den inte gick att hämta. */
-export function useFordelning(konto: Konto | undefined, game: Game): Fordelning | null {
+export function useFordelning(konto: Konto | undefined, game: Game, grupp = false): Fordelning | null {
   const [f, setF] = useState<Fordelning | null>(null);
   const scener = valdaScener(game).slice(-100);
   const nyckel = scener.join(",");
@@ -25,13 +25,16 @@ export function useFordelning(konto: Konto | undefined, game: Game): Fordelning 
     if (!konto || konto.kind !== "moln" || !nyckel) return;
     let aktiv = true;
     konto
-      .anropa<{ fordelning: Fordelning }>("konto/valfordelning", { scener: nyckel.split(",") })
+      .anropa<{ fordelning: Fordelning }>("konto/valfordelning", {
+        scener: nyckel.split(","),
+        ...(grupp ? { grupp } : {}),
+      })
       .then((r) => aktiv && setF(r.fordelning))
       .catch(() => aktiv && setF(null));
     return () => {
       aktiv = false;
     };
-  }, [konto, nyckel]);
+  }, [konto, nyckel, grupp]);
   return f;
 }
 
@@ -39,10 +42,13 @@ export function SaValdeAndra({
   game,
   caseId,
   fordelning,
+  grupp = false,
 }: {
   game: Game;
   caseId: string;
   fordelning: Fordelning | null;
+  /** Fördelningen gäller bara spelarna i den egna gruppen. */
+  grupp?: boolean;
 }) {
   if (!fordelning) return null;
   const scener = valdaScener(game).filter((id) => course.scenes[id]?.case === caseId && fordelning[id]);
@@ -51,10 +57,11 @@ export function SaValdeAndra({
     new Set(game.state.log.filter((l) => l.scene === scen && l.val).map((l) => l.val as string));
   return (
     <details className="andra">
-      <summary>Så valde andra</summary>
+      <summary>{grupp ? "Så valde gruppen" : "Så valde andra"}</summary>
       <p className="small">
-        Hur andra spelare valde i samma lägen, i sitt första försök. Det säger vad andra gjorde, inte vad som
-        var rätt: bedömningen gäller hur väl valet passade läget. En scen visas när minst fem har valt där.
+        Hur {grupp ? "de andra i din grupp" : "andra spelare"} valde i samma lägen, i sitt första försök. Det
+        säger vad andra gjorde, inte vad som var rätt: bedömningen gäller hur väl valet passade läget. En scen
+        visas när minst fem har valt där.
       </p>
       {scener.map((id) => {
         const sc = course.scenes[id]!;

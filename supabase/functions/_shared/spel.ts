@@ -1,7 +1,9 @@
 // Spelserverns logik utan databas: granska en händelse, spela om loggen och ta fram bedömarunderlaget.
 // Samma motor och samma innehåll som i webbläsaren. Testas med deno test.
 import {
+  diplomas,
   EngineError,
+  medals,
   poang,
   replay,
   sceneOf,
@@ -247,6 +249,9 @@ export interface SparadPoang {
   utveckling: number | null;
   fall: number;
   klara: number;
+  /** Medaljer och klara diplom, för gruppens flöde. Räknas här ur loggen, aldrig av klienten. */
+  medaljer: number;
+  diplom: number;
 }
 
 /** Poängen ur ett tillstånd som servern själv spelat fram. */
@@ -259,6 +264,8 @@ export function poangForState(course: Course, s: Game["state"]): SparadPoang {
     utveckling: p.utveckling,
     fall: p.fall,
     klara: (s.klara ?? []).length,
+    medaljer: medals(course, s).length,
+    diplom: diplomas(course, s).filter((d) => d.status === "klart").length,
   };
 }
 

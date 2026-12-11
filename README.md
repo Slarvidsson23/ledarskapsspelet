@@ -143,9 +143,22 @@ Reglerna för avvikelserna står i `supabase/functions/_shared/analys.ts` och vi
 Deltagarna spelar som gäst med anonym inloggning, eller sparar profilen med e-post. Gästkontot blir då permanent med
 samma id, så omgången följer med. Vyer, klick och tider sparas bara med samtycke, och den som tar tillbaka samtycket
 får spåret raderat. Fritexter visas i administrationen bara för dem som samtyckt. Val och frivilliga fritextsvar sparas i EU. Bedömarna ser aldrig vem som
-spelade. *Radera mina uppgifter* i profilen tar bort omgångar, händelser, profil, spår och bedömarunderlag om spelarens val. Piloten
+spelade. *Radera mina uppgifter* i profilen tar bort omgångar, händelser, profil, spår, röster i gruppläget och bedömarunderlag om spelarens val. Piloten
 är gjord för utbildning och utveckling. Användning för urval eller personalbeslut kräver en egen prövning av
 bedömningens lämplighet.
+
+## Gruppläget och egna grupper
+
+I gruppläget (`#grupp`) spelar en grupp samma fall samtidigt. Ledaren skapar ett pass och visar koden på en skärm;
+deltagarna går med i mobilen med ett alias och röstar. Funktionen `klassrum` spelar gruppens väg i motorn,
+räknar poängen för en röst ur bedömningen av alternativet och skickar bedömningen först när ledaren visar den.
+Ingen ser vem som röstade på vad, fördelningen visas från tre röster, och lag jämförs med snittpoäng per röst.
+Det som lyfts fram för enskilda är lyftet efter samtalet, bara med alias och bara för den som valt det. Passen
+går ut efter åtta timmar.
+
+Egna grupper skapas av spelarna i profilen och delas med en kod. De har samma topplista och gruppmål som
+testgrupperna, ett flöde med klara fall, medaljer och diplom för dem som valt att synas, och *Så valde gruppen* i
+återblicken (från fem val per scen).
 
 ## Innehållsversion
 
