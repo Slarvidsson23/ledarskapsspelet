@@ -190,4 +190,11 @@ describe("gruppläget", () => {
     expect(screen.getByText(/ändrade sig efter samtalet i en valpunkt/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Avsluta passet/ })).not.toBeInTheDocument();
   });
+
+  it("startskärmen visar en QR-kod till passet", async () => {
+    const k = konto(() => ({ klassrum: lage({ ledare: true, jag: null, fas: "samlas" }) }));
+    render(<GruppPass konto={k} kod="K7QM2P" />);
+    const qr = await screen.findByRole("img", { name: "QR-kod till passet K7QM2P" });
+    expect(qr.querySelector("svg")).not.toBeNull();
+  });
 });

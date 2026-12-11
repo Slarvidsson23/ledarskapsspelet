@@ -9,6 +9,7 @@ import { KontoFel } from "../lib/konto.ts";
 import { Fall, Ikon, Ruta } from "./Design.tsx";
 import { EvidensLiten, posterFor } from "./EvidensLiten.tsx";
 import { LEVEL } from "./Panels.tsx";
+import { QrKod } from "./QrKod.tsx";
 
 type Fas = "samlas" | "rosta" | "visa" | "slut";
 
@@ -526,6 +527,7 @@ function Skarm({
           <p>
             {lage.deltagare === 0 ? "Ingen har gått med än." : `${lage.deltagare} deltagare har gått med.`}
           </p>
+          <QrKod text={lankTill(lage.kod)} etikett={`QR-kod till passet ${lage.kod}`} />
           <div className="row">
             <button className="btn" onClick={() => void kopiera()}>
               {kopierad ? "Länken är kopierad" : "Kopiera deltagarlänk"}

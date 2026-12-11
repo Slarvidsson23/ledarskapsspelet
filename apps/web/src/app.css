@@ -6589,3 +6589,17 @@ details.retro-case > summary:hover .retro-titel {
   border-left: 3px solid var(--line);
   font-style: italic;
 }
+
+/* QR-koden på grupplägets startskärm: stor nog att läsas från bänkarna, alltid svart på vitt. */
+.qrkod {
+  width: min(16rem, 60vw);
+  margin: 0.75rem 0;
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+.qrkod svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
