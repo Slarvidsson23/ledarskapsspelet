@@ -261,7 +261,7 @@ export const fall_utskrivningen: FallFil = {
       choices: [
         {
           id: "ser",
-          label: "Avsluta mötet: ”Vi får se hur det blir under dagen.”",
+          label: "Avsluta mötet med det Harald sa: ni avvaktar och tar ställning under dagen",
           detail: "Harald har gått, och ingen vill hålla kvar de andra. Det är vad han sa.",
           minutes: 0,
           resolve: () => ({

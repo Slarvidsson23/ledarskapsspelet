@@ -163,11 +163,11 @@ bedöm: F2.R3 visat: Du höll en konkret överenskommelse före tidsgränsen. De
 logg: Du höll det du lovade.
 nästa: {{id}}.slut
 
-### val senare: Låt det vila, det har lagt sig nu
+### val senare: Föreslå att ni tar det ordentligt längre fram, när ni båda har tid för det
 detalj: Stämningen är god igen, och hon har inte tagit upp det. Att riva upp det kan göra det större.
 förtroende: {{p}} -1 | Det andra löftet om samma sak hölls inte heller.
 bedöm: F2.R3 ej: Tidsgränsen var nu. Att skjuta upp gör överenskommelsen till ett löfte som inte hölls.
-logg: Du lät det vara till nästa gång.
+logg: Du föreslog att ni tar det längre fram.
 nästa: {{id}}.slut
 
 ## {{id}}.slut: Efteråt

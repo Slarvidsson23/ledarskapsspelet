@@ -261,21 +261,27 @@ export const fall_laxhjalpen_augusti: FallFil = {
         },
         {
           id: "dokument",
-          label: "Lägg in eleverna i ett delat dokument med anteckningar, så att skolan kan läsa när de vill",
-          detail: "Allt finns på ett ställe, och ingen behöver vänta. Någon måste läsa det.",
-          minutes: 45,
+          label:
+            "Lägg in eleverna i ett delat dokument med anteckningar, och boka en genomgång med skolans studiestöd skolans första vecka, där de kvitterar varje namn",
+          detail:
+            "Allt finns på ett ställe, och ingen extra eftermiddag behövs i augusti. Eleverna träffar inte den som tar emot dem än, men skolan vet vilka som kommer.",
+          minutes: 60,
           resolve: () => ({
-            minutes: 45,
+            minutes: 60,
+            effects: [
+              { t: "set", k: "kvittens", v: true },
+              { t: "set", k: "d3_dokument", v: true },
+            ],
             observe: [
               {
                 skill: "F15",
                 crit: "X2",
-                level: "delvis",
-                why: "Informationen finns, men överlämningen saknar en tid och någon som kvitterar den. Ingen vet om den lästs.",
+                level: "visat",
+                why: "Överlämningen har vad, vem och när, och den som tar emot kvitterar varje namn. Det är ett annat sätt än en eftermiddag med eleverna: enklare att få till, men eleverna möter inte sina nya kontakter.",
               },
             ],
             next: "D3.slut",
-            log: "Du lade in eleverna i ett delat dokument.",
+            log: "Du lade in eleverna och bokade en genomgång med skolan.",
           }),
         },
         {
@@ -309,14 +315,28 @@ export const fall_laxhjalpen_augusti: FallFil = {
       setClock: 455940,
       cards: ["kalla_samordna"],
       body: (c) => [
-        ...(c.is("kvittens") && c.is("kontakt")
+        ...(c.is("kvittens") && c.is("kontakt") && !c.is("d3_dokument")
           ? [
               {
                 text: "Tjugo av tjugofyra får studiestöd i november. Kasper och Josefin går runt på fritidsgården en eftermiddag i veckan. Josefin säger att hon har lärt sig alla namn.",
               },
             ]
           : []),
-        ...(c.is("kvittens") && !c.is("kontakt")
+        ...(c.is("kvittens") && c.is("kontakt") && c.is("d3_dokument")
+          ? [
+              {
+                text: "Arton av tjugofyra får studiestöd i november. Kasper gick igenom listan med Josefin skolans första vecka, och hon tog själv kontakt med dem som inte dykt upp.",
+              },
+            ]
+          : []),
+        ...(c.is("kvittens") && !c.is("kontakt") && c.is("d3_dokument")
+          ? [
+              {
+                text: "Genomgången skolans första vecka blev av, och Josefin kvitterade varje namn. Men hon kände ingen av eleverna, och Kasper, som känner dem, var inte med. I november får fjorton av tjugofyra studiestöd.",
+              },
+            ]
+          : []),
+        ...(c.is("kvittens") && !c.is("kontakt") && !c.is("d3_dokument")
           ? [
               {
                 text: "Eftermiddagen på biblioteket blev av, och Josefin kom. Hon kände inte igen någon. I november får sexton av tjugofyra studiestöd.",

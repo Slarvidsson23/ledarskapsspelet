@@ -95,7 +95,8 @@ export const fall_cupen: FallFil = {
       choices: [
         {
           id: "kor",
-          label: "”Ja, vi kör. Vi har klarat regn förr.”",
+          label:
+            "Föreslå att ni går på Görans bedömning: han har femton års erfarenhet av cupen, och ni kör som planerat",
           detail:
             "Göran har femton års erfarenhet, och det är bråttom: första matchen är om två timmar. Alla nickar.",
           minutes: 1,
@@ -110,7 +111,7 @@ export const fall_cupen: FallFil = {
               },
             ],
             next: "C2.selma",
-            log: "Du sa att ni kör.",
+            log: "Du föreslog att ni går på Görans bedömning och kör.",
           }),
         },
         {
@@ -183,7 +184,7 @@ export const fall_cupen: FallFil = {
       choices: [
         {
           id: "vidare",
-          label: "Gå vidare: alla har haft chansen",
+          label: "Tacka för synpunkterna och gå vidare till beslutet, eftersom tiden är knapp",
           detail: "Tiden är knapp, och Selma sa ”inget särskilt”. Det går att ta henne på orden.",
           minutes: 0,
           resolve: () => ({
@@ -265,8 +266,9 @@ export const fall_cupen: FallFil = {
       choices: [
         {
           id: "kommer",
-          label: "”Vi tar det som det kommer, som Göran sa.”",
-          detail: "Det är vad ordföranden sa, och det låter flexibelt. Ingen vet vad som gäller klockan nio.",
+          label: "”Vi håller det öppet och stämmer av klockan tio, när vi ser hur vädret blir.”",
+          detail:
+            "Det är vad ordföranden lutar åt, och det låter flexibelt. Men bussarna och planerna behöver besked klockan nio.",
           minutes: 0,
           resolve: () => ({
             minutes: 0,
@@ -279,7 +281,7 @@ export const fall_cupen: FallFil = {
               },
             ],
             next: "C2.slut",
-            log: "Du sa att ni tar det som det kommer.",
+            log: "Du sa att ni stämmer av klockan tio.",
           }),
         },
         {

@@ -121,20 +121,21 @@ export const fall_kylrummet_restaurang: FallFil = {
         },
         {
           id: "engang",
-          label: "Säg till Daniel att det nog var en engångsgrej",
+          label:
+            "Lugna Daniel: kylrummet har fungerat i flera år, och du läser av temperaturen själv i kväll och i morgon",
           detail:
-            "Ingen tid, och du lugnar en ägare som är upprörd en morgon när du behöver köket för lunchen.",
+            "Ingen tid nu, och du lugnar en ägare som är upprörd en morgon när du behöver köket för lunchen. Två extra avläsningar visar om det är stabilt.",
           resolve: () => ({
             observe: [
               {
                 skill: "F3",
                 crit: "U1",
                 level: "ej",
-                why: "Det kan vara sant, men du vet inte. Loggen finns och tar en timme att gå igenom.",
+                why: "Det kan vara en engångsgrej, men du vet inte. Två nya avläsningar säger hur det är nu, inte varför det hände. Loggen finns och tar en timme att gå igenom.",
               },
             ],
             next: "G5.val",
-            log: "Du sa att det nog var en engångsgrej.",
+            log: "Du lugnade Daniel och lovade att läsa av temperaturen själv.",
           }),
         },
         {

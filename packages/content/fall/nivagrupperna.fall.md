@@ -164,11 +164,11 @@ bedöm: F2.R1 delvis: Ursäkten är vänlig men handlar om att Mira väntade, in
 logg: Du bad om ursäkt för att Mira fick vänta.
 nästa: I1.mira2
 
-### val vecka: ”Det har varit en helt galen vecka, du vet hur det är.”
+### val vecka: ”Det har varit en galen vecka, och jag hann helt enkelt inte. Det är inte så jag vill ha det.”
 detalj: Sant. Mira har också barn och vet hur en vecka kan bli.
 förtroende: mira -1
 bedöm: F2.R1 ej: Det kan vara sant, men förklaringen kom i stället för ansvaret. Mira fick höra varför, inte att du såg vad du gjort.
-logg: Du sa att veckan varit galen.
+logg: Du sa att veckan varit galen och att du inte hann.
 nästa: I1.mira2
 
 ## I1.mira2: Vad väntan ställde till med

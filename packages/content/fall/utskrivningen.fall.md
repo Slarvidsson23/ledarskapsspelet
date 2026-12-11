@@ -132,7 +132,7 @@ harald: ”Okej. Vi ser hur det blir.”
 
 Han går. Minna stänger sin mapp. Telefonen surrar, och Jesper frågar om han ska boka hemtjänst eller inte.
 
-### val ser: Avsluta mötet: ”Vi får se hur det blir under dagen.”
+### val ser: Avsluta mötet med det Harald sa: ni avvaktar och tar ställning under dagen
 detalj: Harald har gått, och ingen vill hålla kvar de andra. Det är vad han sa.
 tid: 0
 bedöm: F12.D3 ej: Mötet slutade utan att det är klart om något beslutats. Jesper vet inte om han ska boka, och avdelningen vet inte om det blir en utskrivning efter lunch.

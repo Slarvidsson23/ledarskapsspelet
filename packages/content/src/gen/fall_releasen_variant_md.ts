@@ -149,7 +149,7 @@ export const fall_releasen_variant_md: FallFil = {
       choices: [
         {
           id: "vidare",
-          label: "Gå vidare: alla har haft chansen",
+          label: "Tacka för synpunkterna och gå vidare till beslutet, eftersom tiden är knapp",
           detail: "Tiden är knapp, och hen hade chansen.",
           minutes: 0,
           resolve: () => ({

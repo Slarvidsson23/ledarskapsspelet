@@ -262,21 +262,27 @@ export const fall_lastkajen: FallFil = {
         },
         {
           id: "fil",
-          label: "Lägg upp en gemensam fil där plock fyller i sena pallar och transport kan titta",
-          detail: "Alltid aktuell, och ingen behöver vänta på någon. Någon måste titta i den.",
+          label:
+            "Lägg upp en gemensam fil för sena pallar. Klockan 15.00 varje dag markerar Lisen eller hennes ersättare raderna som lästa, och plock ringer om ingen har markerat.",
+          detail:
+            "Alltid aktuell, och ingen behöver vänta på ett samtal. Kvittensen finns i filen, och telefonen är reserven.",
           minutes: 30,
           resolve: () => ({
             minutes: 30,
+            effects: [
+              { t: "set", k: "kvittens", v: true },
+              { t: "set", k: "d1_fil", v: true },
+            ],
             observe: [
               {
                 skill: "F15",
                 crit: "X2",
-                level: "delvis",
-                why: "Informationen finns, men överlämningen saknar en tid och en kvittens. Det är inte klart vem som ska titta, och när.",
+                level: "visat",
+                why: "Överlämningen har vad, vem och när, och en kvittens i filen. Uteblir den ringer plock. Båda sidor vet att den tagits emot, och en ersättare finns.",
               },
             ],
             next: "D1.slut",
-            log: "Du lade upp en gemensam fil för sena pallar.",
+            log: "Du lade upp en gemensam fil med en tid och en kvittens.",
           }),
         },
         {
@@ -318,10 +324,17 @@ export const fall_lastkajen: FallFil = {
               },
             ]
           : []),
-        ...(c.is("kvittens") && !c.is("lisen")
+        ...(c.is("kvittens") && !c.is("lisen") && !c.is("d1_fil")
           ? [
               {
                 text: "Samtalet klockan tre görs varje dag. Lisen säger ”uppfattat”, men frågar en dag varför ni aldrig sagt vad som är klart.",
+              },
+            ]
+          : []),
+        ...(c.is("kvittens") && !c.is("lisen") && c.is("d1_fil")
+          ? [
+              {
+                text: "Filen fylls i varje dag, och Lisen markerar raderna klockan tre. En dag skriver hon en kommentar: varför står det aldrig vad som är klart?",
               },
             ]
           : []),

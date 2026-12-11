@@ -386,7 +386,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
         },
         {
           id: "senare",
-          label: "Låt det vila, det har lagt sig nu",
+          label: "Föreslå att ni tar det ordentligt längre fram, när ni båda har tid för det",
           detail:
             "Stämningen är god igen, och hon har inte tagit upp det. Att riva upp det kan göra det större.",
           resolve: () => ({
@@ -402,7 +402,7 @@ export const fall_lektionsupplagget_variant_md: FallFil = {
               },
             ],
             next: "V4.slut",
-            log: "Du lät det vara till nästa gång.",
+            log: "Du föreslog att ni tar det längre fram.",
           }),
         },
       ],

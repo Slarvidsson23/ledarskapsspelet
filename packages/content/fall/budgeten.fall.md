@@ -57,7 +57,7 @@ bedöm: F2.R1 delvis: Du tar upp det, men ”det blev fel” säger inte vad du 
 logg: Du sa att det blev lite fel i går.
 nästa: X2.lyssna
 
-### val vet: ”Alla vet ju att budgeten är ditt jobb.”
+### val vet: ”Det var aldrig min mening att ta åt mig äran. Alla i styrelsen vet att budgeten är ditt arbete.”
 detalj: Stämmer troligen, alla i styrelsen vet det. Det lugnar stämningen och ger henne erkännande direkt.
 lär: du: x2_arsmotet
 förtroende: ines -1 | Det hon upplevde fick inget erkännande. | 60
@@ -154,11 +154,11 @@ sätt: x2_holl
 logg: Du satte upp Ines på dagordningen.
 nästa: X2.slut
 
-### val senare: Låt det vila, det har lagt sig nu
+### val senare: Föreslå att ni tar det ordentligt på nästa styrelsemöte, när ni har tid för det
 detalj: Stämningen i föreningen är god igen, och Ines har inte tagit upp det på två veckor. Att riva upp det kan göra det större.
 förtroende: ines -1 | Det andra löftet om samma sak hölls inte heller.
 bedöm: F2.R3 ej: Stopptiden var i kväll. Att skjuta upp gör överenskommelsen till ett löfte som inte hölls.
-logg: Du lät det vara till nästa gång.
+logg: Du föreslog att ni tar det på nästa styrelsemöte.
 nästa: X2.slut
 
 ## X2.slut: Efteråt

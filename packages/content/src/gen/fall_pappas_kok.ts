@@ -478,7 +478,7 @@ export const fall_pappas_kok: FallFil = {
         },
         {
           id: "stress",
-          label: "”Vi har ju alla varit stressade.”",
+          label: "”Det blev fel i chatten. Vi har alla varit så stressade av det här med pappa.”",
           detail:
             "Sant för er alla. Det lättar trycket och ger er båda en väg ut ur det som hände i chatten.",
           resolve: () => ({
@@ -500,7 +500,7 @@ export const fall_pappas_kok: FallFil = {
               },
             ],
             next: "H1.anna2",
-            log: "Du sa att alla har varit stressade.",
+            log: "Du sa att det blev fel och att ni alla varit stressade.",
           }),
         },
       ],

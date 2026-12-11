@@ -52,11 +52,12 @@ bedöm: F13.M1 ej: Du låtsas att båda målen går att nå fullt ut. Planen sä
 logg: Du sa att ni fixar både ordern och underhållet.
 nästa: C3.vem
 
-### val ordern: Säg till Rickard att ordern går först och att underhållet får vänta en vecka till
-detalj: Kunden är största kunden, och Rickard har lovat. Det är tredje gången underhållet flyttas.
+### val ordern: Skriv till Rickard att ordern går först och underhållet väntar en vecka till, och säg rakt ut vad det kostar: tvåan går en vecka till med den risk Vendela beskrev
+detalj: Kunden är största kunden, och Rickard har lovat. Det är tredje gången underhållet flyttas, och nu står det svart på vitt.
 tid: 5
-bedöm: F13.M1 delvis: Du valde, och det är ärligare än att lova båda. Men du namngav inte vad som står mot vad: att den risk Vendela beskriver väger mot leveransen.
-logg: Du sa att ordern går först.
+sätt: namngivet
+bedöm: F13.M1 visat: Du valde, och du sa vad som står mot vad: leveransen mot risken som Vendela beskrev. Rickard tar ställning till samma bild som du, i stället för att få veta det efteråt.
+logg: Du skrev att ordern går först, och vad det kostar.
 nästa: C3.vem
 
 ### val namnge: Skriv till Rickard: ”Leveransen fredag och underhållet på tvåan går inte båda fullt ut den här veckan. Här är vad som står mot vad.”

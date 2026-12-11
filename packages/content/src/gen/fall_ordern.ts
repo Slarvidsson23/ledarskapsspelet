@@ -90,22 +90,24 @@ export const fall_ordern: FallFil = {
         },
         {
           id: "ordern",
-          label: "Säg till Rickard att ordern går först och att underhållet får vänta en vecka till",
+          label:
+            "Skriv till Rickard att ordern går först och underhållet väntar en vecka till, och säg rakt ut vad det kostar: tvåan går en vecka till med den risk Vendela beskrev",
           detail:
-            "Kunden är största kunden, och Rickard har lovat. Det är tredje gången underhållet flyttas.",
+            "Kunden är största kunden, och Rickard har lovat. Det är tredje gången underhållet flyttas, och nu står det svart på vitt.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
+            effects: [{ t: "set", k: "namngivet", v: true }],
             observe: [
               {
                 skill: "F13",
                 crit: "M1",
-                level: "delvis",
-                why: "Du valde, och det är ärligare än att lova båda. Men du namngav inte vad som står mot vad: att den risk Vendela beskriver väger mot leveransen.",
+                level: "visat",
+                why: "Du valde, och du sa vad som står mot vad: leveransen mot risken som Vendela beskrev. Rickard tar ställning till samma bild som du, i stället för att få veta det efteråt.",
               },
             ],
             next: "C3.vem",
-            log: "Du sa att ordern går först.",
+            log: "Du skrev att ordern går först, och vad det kostar.",
           }),
         },
         {

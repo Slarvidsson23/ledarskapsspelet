@@ -293,7 +293,8 @@ export const fall_nivagrupperna: FallFil = {
         },
         {
           id: "vecka",
-          label: "”Det har varit en helt galen vecka, du vet hur det är.”",
+          label:
+            "”Det har varit en galen vecka, och jag hann helt enkelt inte. Det är inte så jag vill ha det.”",
           detail: "Sant. Mira har också barn och vet hur en vecka kan bli.",
           resolve: () => ({
             effects: [{ t: "trust", who: "mira", d: -1 }],
@@ -306,7 +307,7 @@ export const fall_nivagrupperna: FallFil = {
               },
             ],
             next: "I1.mira2",
-            log: "Du sa att veckan varit galen.",
+            log: "Du sa att veckan varit galen och att du inte hann.",
           }),
         },
       ],

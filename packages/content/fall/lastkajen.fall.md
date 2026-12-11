@@ -116,11 +116,13 @@ bedöm: F15.X2 ej: Mejlet lämnar över utan att ni vet om det togs emot. Den so
 logg: Du började mejla sena pallar till transport.
 nästa: D1.slut
 
-### val fil: Lägg upp en gemensam fil där plock fyller i sena pallar och transport kan titta
-detalj: Alltid aktuell, och ingen behöver vänta på någon. Någon måste titta i den.
+### val fil: Lägg upp en gemensam fil för sena pallar. Klockan 15.00 varje dag markerar Lisen eller hennes ersättare raderna som lästa, och plock ringer om ingen har markerat.
+detalj: Alltid aktuell, och ingen behöver vänta på ett samtal. Kvittensen finns i filen, och telefonen är reserven.
 tid: 30
-bedöm: F15.X2 delvis: Informationen finns, men överlämningen saknar en tid och en kvittens. Det är inte klart vem som ska titta, och när.
-logg: Du lade upp en gemensam fil för sena pallar.
+sätt: kvittens
+sätt: d1_fil
+bedöm: F15.X2 visat: Överlämningen har vad, vem och när, och en kvittens i filen. Uteblir den ringer plock. Båda sidor vet att den tagits emot, och en ersättare finns.
+logg: Du lade upp en gemensam fil med en tid och en kvittens.
 nästa: D1.slut
 
 ### val tre: Klockan 15.00 varje dag ringer plocks lagledare Lisen eller hennes ersättare och läser upp sena pallar. Lisen säger ”uppfattat”, och det skrivs i loggen.
@@ -138,7 +140,9 @@ kort: kalla_samordna
 
 [om kvittens och lisen] Plock gör 396 rader i timmen, och bonusen utfaller inte. Transport har fyra försenade avgångar på sex veckor. Lisen har skickat en låda kanelbullar över gården, med en lapp: ”15.00. Uppfattat.”
 
-[om kvittens och inte lisen] Samtalet klockan tre görs varje dag. Lisen säger ”uppfattat”, men frågar en dag varför ni aldrig sagt vad som är klart.
+[om kvittens och inte lisen och inte d1_fil] Samtalet klockan tre görs varje dag. Lisen säger ”uppfattat”, men frågar en dag varför ni aldrig sagt vad som är klart.
+
+[om kvittens och inte lisen och d1_fil] Filen fylls i varje dag, och Lisen markerar raderna klockan tre. En dag skriver hon en kommentar: varför står det aldrig vad som är klart?
 
 [om inte kvittens] Plock slår ett nytt rekord, 421 rader i timmen. Transport har sexton försenade avgångar. På chefsmötet blir det en lång punkt.
 

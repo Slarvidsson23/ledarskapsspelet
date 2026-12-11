@@ -58,11 +58,11 @@ Aida har lerstövlar på och en karta över planerna. William har två telefoner
 
 [om inte omspel] tanke: Provläge: inga ledtrådar och inga omval.
 
-### val kor: ”Ja, vi kör. Vi har klarat regn förr.”
+### val kor: Föreslå att ni går på Görans bedömning: han har femton års erfarenhet av cupen, och ni kör som planerat
 detalj: Göran har femton års erfarenhet, och det är bråttom: första matchen är om två timmar. Alla nickar.
 tid: 1
 bedöm: F12.D1 ej: Ni diskuterade det alla redan vet, regnet. Det Aida, William och Selma har med sig fick aldrig komma fram innan beslutet.
-logg: Du sa att ni kör.
+logg: Du föreslog att ni går på Görans bedömning och kör.
 nästa: C2.selma
 
 ### val prognos: ”Låt mig kolla varningarna och föreningens mejl först.”
@@ -94,7 +94,7 @@ goran: ”Bra. Då vet vi. Inga fler frågor?”
 
 Selma har inte tittat upp. Det är hennes första år, och Göran har ordnat cupen sedan hon själv var tio.
 
-### val vidare: Gå vidare: alla har haft chansen
+### val vidare: Tacka för synpunkterna och gå vidare till beslutet, eftersom tiden är knapp
 detalj: Tiden är knapp, och Selma sa ”inget särskilt”. Det går att ta henne på orden.
 tid: 0
 bedöm: F12.D2 ej: Du tolkade tystnad som medhåll, från den med lägst status i rummet. Hon tittade på telefonen hela mötet, och ingen frågade vad hon såg.
@@ -130,11 +130,11 @@ goran: ”Vi får ta det som det kommer. Jag går och kollar planerna.”
 
 Han går ut. William frågar vad han ska säga till bussarna. Aida frågar om hon ska sätta ut målen på planerna tre och fyra.
 
-### val kommer: ”Vi tar det som det kommer, som Göran sa.”
-detalj: Det är vad ordföranden sa, och det låter flexibelt. Ingen vet vad som gäller klockan nio.
+### val kommer: ”Vi håller det öppet och stämmer av klockan tio, när vi ser hur vädret blir.”
+detalj: Det är vad ordföranden lutar åt, och det låter flexibelt. Men bussarna och planerna behöver besked klockan nio.
 tid: 0
 bedöm: F12.D3 ej: Mötet slutade utan att det är klart om något beslutats. William vet inte vad han ska säga till bussarna, och Aida vet inte vilka planer som gäller.
-logg: Du sa att ni tar det som det kommer.
+logg: Du sa att ni stämmer av klockan tio.
 nästa: C2.slut
 
 ### val sjalv: ”Vi spelar på konstgräset till elva och flyttar resten till reservdagen.” Du skickar ut det direkt.

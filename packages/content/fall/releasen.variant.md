@@ -37,7 +37,7 @@ scen2: Ylva
 klocka_tystnaden: fredag vecka 11 14.06
 tystnaden_text: Driften sa servrarna. Supporten sa kunderna. Ylva sa ”det mesta såg bra ut” och tittade på sin skärm.
 h_replik2: ”Bra. Då kör vi?”
-val_vidare: Gå vidare: alla har haft chansen
+val_vidare: Tacka för synpunkterna och gå vidare till beslutet, eftersom tiden är knapp
 val_nagon: ”Någon som har något emot det?”
 val_riktad: ”Ylva, du testade betalflödet i natt. Vad är ’det mesta’?”
 scen3: Beslutet

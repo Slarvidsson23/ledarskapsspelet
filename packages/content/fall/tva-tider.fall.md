@@ -69,7 +69,7 @@ bedöm: F4.H1 delvis: Siffran stämmer, och det var rätt att se den. Men den s�
 logg: Du bad Henrik visa siffran.
 nästa: I3.orsak
 
-### val klagat: Säg att du inte hört några klagomål, och att det nog fungerar för dem som vill
+### val klagat: Svara att ingen förälder har hört av sig, så tiderna verkar fungera för de lag som vill ha dem
 detalj: Sant. Ingen förälder har sagt något till dig, och det mesta i klubben fungerar.
 tid: 1
 lär: du: i3_henrik

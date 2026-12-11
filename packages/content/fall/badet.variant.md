@@ -37,7 +37,7 @@ scen2: Oliver
 klocka_tystnaden: måndag vecka 6 06.06
 tystnaden_text: Tekniken sa reningen. Receptionen sa simklubben. Oliver sa ”proverna är tagna” och höll hårdare i loggboken.
 h_replik2: ”Bra. Då öppnar vi.”
-val_vidare: Gå vidare: alla har haft chansen
+val_vidare: Tacka för synpunkterna och gå vidare till beslutet, eftersom tiden är knapp
 val_nagon: ”Någon som har något emot det?”
 val_riktad: ”Oliver, du tog proverna klockan fem. Vad visade de?”
 scen3: Beslutet

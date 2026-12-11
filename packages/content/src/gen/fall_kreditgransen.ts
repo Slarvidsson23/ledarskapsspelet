@@ -185,21 +185,24 @@ export const fall_kreditgransen: FallFil = {
         },
         {
           id: "patrik",
-          label: "Säg att det är Patriks sak att ta det med kredit",
-          detail: "Det är hans kund och hans löfte. Han kanske inte vet hur det går till.",
-          minutes: 1,
+          label:
+            "Säg att det är Patriks sak att ta det med kredit, och visa honom vägen: blanketten för kreditundantag till Cecilia och hennes ersättare, med beslut före 15.30",
+          detail:
+            "Det är hans kund och hans löfte, och nu vet han hur det går till och när. Du står kvar som den som sa nej, inte som den som driver hans ärende.",
+          minutes: 3,
           resolve: () => ({
-            minutes: 1,
+            minutes: 3,
+            effects: [{ t: "set", k: "formell", v: true }],
             observe: [
               {
                 skill: "F14",
                 crit: "G2",
-                level: "delvis",
-                why: "Du förde inte frågan någonstans själv. Det kan vara rimligt, men utan att visa vägen riskerar den att aldrig komma fram.",
+                level: "visat",
+                why: "Frågan är hans, och du lät den vara det, men du visade den formella vägen, med ersättare och en tid som räcker före klockan fyra. Den kan komma fram utan att du tar över.",
               },
             ],
             next: "C5.svaret",
-            log: "Du sa att det är Patriks sak.",
+            log: "Du visade Patrik vägen till kredit.",
           }),
         },
       ],
@@ -219,8 +222,9 @@ export const fall_kreditgransen: FallFil = {
       choices: [
         {
           id: "ja_da",
-          label: "”Okej, okej. Jag släpper den.”",
-          detail: "Det är lättare, och han är chef. Ni slipper båda fortsätta det här samtalet.",
+          label:
+            "”Okej. Jag släpper ordern den här gången, men vi behöver prata om hur det ska gå till framöver.”",
+          detail: "Det är lättare, och han är chef. Samtalet om hur det ska gå till kommer, bara inte nu.",
           minutes: 1,
           resolve: () => ({
             minutes: 1,
@@ -233,7 +237,7 @@ export const fall_kreditgransen: FallFil = {
               },
             ],
             next: "C5.slut",
-            log: "Du släppte ordern till slut.",
+            log: "Du släppte ordern den här gången och bad om ett samtal om framtiden.",
           }),
         },
         {

@@ -119,11 +119,13 @@ bedöm: F15.X2 ej: Listan lämnar över utan att du vet om den togs emot, eller 
 logg: Du mejlade en lista till skolan.
 nästa: D3.slut
 
-### val dokument: Lägg in eleverna i ett delat dokument med anteckningar, så att skolan kan läsa när de vill
-detalj: Allt finns på ett ställe, och ingen behöver vänta. Någon måste läsa det.
-tid: 45
-bedöm: F15.X2 delvis: Informationen finns, men överlämningen saknar en tid och någon som kvitterar den. Ingen vet om den lästs.
-logg: Du lade in eleverna i ett delat dokument.
+### val dokument: Lägg in eleverna i ett delat dokument med anteckningar, och boka en genomgång med skolans studiestöd skolans första vecka, där de kvitterar varje namn
+detalj: Allt finns på ett ställe, och ingen extra eftermiddag behövs i augusti. Eleverna träffar inte den som tar emot dem än, men skolan vet vilka som kommer.
+tid: 60
+sätt: kvittens
+sätt: d3_dokument
+bedöm: F15.X2 visat: Överlämningen har vad, vem och när, och den som tar emot kvitterar varje namn. Det är ett annat sätt än en eftermiddag med eleverna: enklare att få till, men eleverna möter inte sina nya kontakter.
+logg: Du lade in eleverna och bokade en genomgång med skolan.
 nästa: D3.slut
 
 ### val traning: Bjud in skolans studiestöd till en eftermiddag på biblioteket skolans första vecka, där varje elev får träffa den som tar emot henne. Den som tar emot bekräftar efteråt.
@@ -139,9 +141,13 @@ läge: prov
 klocka: tisdag vecka 46 15.00
 kort: kalla_samordna
 
-[om kvittens och kontakt] Tjugo av tjugofyra får studiestöd i november. Kasper och Josefin går runt på fritidsgården en eftermiddag i veckan. Josefin säger att hon har lärt sig alla namn.
+[om kvittens och kontakt och inte d3_dokument] Tjugo av tjugofyra får studiestöd i november. Kasper och Josefin går runt på fritidsgården en eftermiddag i veckan. Josefin säger att hon har lärt sig alla namn.
 
-[om kvittens och inte kontakt] Eftermiddagen på biblioteket blev av, och Josefin kom. Hon kände inte igen någon. I november får sexton av tjugofyra studiestöd.
+[om kvittens och kontakt och d3_dokument] Arton av tjugofyra får studiestöd i november. Kasper gick igenom listan med Josefin skolans första vecka, och hon tog själv kontakt med dem som inte dykt upp.
+
+[om kvittens och inte kontakt och d3_dokument] Genomgången skolans första vecka blev av, och Josefin kvitterade varje namn. Men hon kände ingen av eleverna, och Kasper, som känner dem, var inte med. I november får fjorton av tjugofyra studiestöd.
+
+[om kvittens och inte kontakt och inte d3_dokument] Eftermiddagen på biblioteket blev av, och Josefin kom. Hon kände inte igen någon. I november får sexton av tjugofyra studiestöd.
 
 [om inte kvittens] I november får elva av tjugofyra studiestöd. Kasper säger att några av de andra brukar sitta på fritidsgården.
 

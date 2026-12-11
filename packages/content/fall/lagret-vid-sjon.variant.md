@@ -37,7 +37,7 @@ scen2: Elsie
 klocka_tystnaden: onsdag vecka 29 07.06
 tystnaden_text: Köket sa lunchen. Materialet sa kanoterna. Elsie sa ”det ser okej ut nu” och fortsatte titta på telefonen.
 h_replik2: ”Bra. Då kör vi?”
-val_vidare: Gå vidare: alla har haft chansen
+val_vidare: Tacka för synpunkterna och gå vidare till beslutet, eftersom tiden är knapp
 val_nagon: ”Någon som har något emot det?”
 val_riktad: ”Elsie, du har tittat på telefonen hela tiden. Vad ser du?”
 scen3: Beslutet

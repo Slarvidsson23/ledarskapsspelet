@@ -120,7 +120,8 @@ export const fall_budgeten: FallFil = {
         },
         {
           id: "vet",
-          label: "”Alla vet ju att budgeten är ditt jobb.”",
+          label:
+            "”Det var aldrig min mening att ta åt mig äran. Alla i styrelsen vet att budgeten är ditt arbete.”",
           detail:
             "Stämmer troligen, alla i styrelsen vet det. Det lugnar stämningen och ger henne erkännande direkt.",
           resolve: () => ({
@@ -372,7 +373,7 @@ export const fall_budgeten: FallFil = {
         },
         {
           id: "senare",
-          label: "Låt det vila, det har lagt sig nu",
+          label: "Föreslå att ni tar det ordentligt på nästa styrelsemöte, när ni har tid för det",
           detail:
             "Stämningen i föreningen är god igen, och Ines har inte tagit upp det på två veckor. Att riva upp det kan göra det större.",
           resolve: () => ({
@@ -388,7 +389,7 @@ export const fall_budgeten: FallFil = {
               },
             ],
             next: "X2.slut",
-            log: "Du lät det vara till nästa gång.",
+            log: "Du föreslog att ni tar det på nästa styrelsemöte.",
           }),
         },
       ],

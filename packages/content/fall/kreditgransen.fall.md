@@ -91,11 +91,12 @@ bedöm: F14.G2 visat: Du valde den formella vägen, som finns för just det här
 logg: Du skickade ett kreditundantag till Cecilia och ersättaren.
 nästa: C5.svaret
 
-### val patrik: Säg att det är Patriks sak att ta det med kredit
-detalj: Det är hans kund och hans löfte. Han kanske inte vet hur det går till.
-tid: 1
-bedöm: F14.G2 delvis: Du förde inte frågan någonstans själv. Det kan vara rimligt, men utan att visa vägen riskerar den att aldrig komma fram.
-logg: Du sa att det är Patriks sak.
+### val patrik: Säg att det är Patriks sak att ta det med kredit, och visa honom vägen: blanketten för kreditundantag till Cecilia och hennes ersättare, med beslut före 15.30
+detalj: Det är hans kund och hans löfte, och nu vet han hur det går till och när. Du står kvar som den som sa nej, inte som den som driver hans ärende.
+tid: 3
+sätt: formell
+bedöm: F14.G2 visat: Frågan är hans, och du lät den vara det, men du visade den formella vägen, med ersättare och en tid som räcker före klockan fyra. Den kan komma fram utan att du tar över.
+logg: Du visade Patrik vägen till kredit.
 nästa: C5.svaret
 
 ## C5.svaret: Patrik
@@ -109,11 +110,11 @@ patrik: ”Så du släpper den inte?”
 
 Ute vid port tre har någon satt en lapp på pallarna: ”Lerum 16.00”.
 
-### val ja_da: ”Okej, okej. Jag släpper den.”
-detalj: Det är lättare, och han är chef. Ni slipper båda fortsätta det här samtalet.
+### val ja_da: ”Okej. Jag släpper ordern den här gången, men vi behöver prata om hur det ska gå till framöver.”
+detalj: Det är lättare, och han är chef. Samtalet om hur det ska gå till kommer, bara inte nu.
 tid: 1
 bedöm: F14.G3 ej: Du sa ja till något du just sagt att du inte får besluta. En gräns som ges upp under tryck lär båda att den inte gäller.
-logg: Du släppte ordern till slut.
+logg: Du släppte ordern den här gången och bad om ett samtal om framtiden.
 nästa: C5.slut
 
 ### val nej: ”Nej. Rutinen gäller.”

@@ -200,11 +200,11 @@ bedöm: F2.R1 delvis: Du tar upp det, men handlar om vad du menade, inte om vad 
 logg: Du sa att du inte menade något illa.
 nästa: H1.anna2
 
-### val stress: ”Vi har ju alla varit stressade.”
+### val stress: ”Det blev fel i chatten. Vi har alla varit så stressade av det här med pappa.”
 detalj: Sant för er alla. Det lättar trycket och ger er båda en väg ut ur det som hände i chatten.
 förtroende: anna -1 | Hon fick en förklaring som gäller alla, men inget erkännande av det du skrev till henne. | 60
 bedöm: F2.R1 ej: Stressen var verklig, men förklaringen tog platsen för ansvaret. Anna fick inte höra att du såg vad du gjort.
-logg: Du sa att alla har varit stressade.
+logg: Du sa att det blev fel och att ni alla varit stressade.
 nästa: H1.anna2
 
 ## H1.anna2: Hur Anna har det

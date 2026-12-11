@@ -124,11 +124,13 @@ bedöm: F15.X2 ej: Listan lämnar över utan att du vet om den togs emot, eller 
 logg: Du mejlade en lista till juniorlaget.
 nästa: D2.slut
 
-### val dokument: Lägg in spelarna i föreningens system med anteckningar, så att juniorlaget kan läsa när de vill
-detalj: Allt finns på ett ställe, och ingen behöver vänta. Någon måste läsa det.
-tid: 45
-bedöm: F15.X2 delvis: Informationen finns, men överlämningen saknar en tid och någon som kvitterar den. Ingen vet om den lästs.
-logg: Du lade in spelarna i systemet.
+### val dokument: Lägg in spelarna i föreningens system med anteckningar, och boka en genomgång med juniorlagets ledare första veckan i november, där de kvitterar varje namn
+detalj: Allt finns på ett ställe och kostar inga extra träningar. Spelarna träffar inte sina nya ledare än, men ledarna vet vilka som kommer.
+tid: 60
+sätt: kvittens
+sätt: d2_system
+bedöm: F15.X2 visat: Överlämningen har vad, vem och när, och den som tar emot kvitterar varje namn. Det är ett annat sätt än en gemensam träning: billigare, men spelarna möter inte sina nya ledare.
+logg: Du lade in spelarna och bokade en genomgång i november.
 nästa: D2.slut
 
 ### val traning: Bjud in juniorlagets ledare till en gemensam träning i november, där varje spelare får träffa den som tar emot henne. Den som tar emot bekräftar i chatten efter.
@@ -144,9 +146,13 @@ läge: prov
 klocka: lördag vecka 11 10.00
 kort: kalla_samordna, jamforelse_formell_informell
 
-[om kvittens och kontakt] Sjutton av tjugo är kvar i juniorlaget i mars. Dennis har satt upp en lapp i klubbstugan: ”Novemberträningen: samma tid nästa år.”
+[om kvittens och kontakt och inte d2_system] Sjutton av tjugo är kvar i juniorlaget i mars. Dennis har satt upp en lapp i klubbstugan: ”Novemberträningen: samma tid nästa år.”
 
-[om kvittens och inte kontakt] Den gemensamma träningen blev av, och Ruben kom. Dennis visste inte om den. I mars är fjorton av tjugo kvar.
+[om kvittens och kontakt och d2_system] Sexton av tjugo är kvar i juniorlaget i mars. Dennis gick igenom listan med dig i november och ringde själv de fyra som tvekade.
+
+[om kvittens och inte kontakt och d2_system] Genomgången i november blev av, men med Ruben. Dennis hade inte sett listan. I mars är tretton av tjugo kvar.
+
+[om kvittens och inte kontakt och inte d2_system] Den gemensamma träningen blev av, och Ruben kom. Dennis visste inte om den. I mars är fjorton av tjugo kvar.
 
 [om inte kvittens] I mars är tio av tjugo kvar. Dennis säger att han fick namnen i januari.
 

@@ -140,7 +140,8 @@ export const fall_tva_tider: FallFil = {
         },
         {
           id: "klagat",
-          label: "Säg att du inte hört några klagomål, och att det nog fungerar för dem som vill",
+          label:
+            "Svara att ingen förälder har hört av sig, så tiderna verkar fungera för de lag som vill ha dem",
           detail: "Sant. Ingen förälder har sagt något till dig, och det mesta i klubben fungerar.",
           minutes: 1,
           resolve: () => ({

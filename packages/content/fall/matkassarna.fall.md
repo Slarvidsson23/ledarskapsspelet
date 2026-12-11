@@ -53,11 +53,12 @@ bedöm: F13.M1 ej: Det ser ut som att båda målen nås: att alla får och att d
 logg: Du föreslog att ni delar kassarna.
 nästa: C4.vem
 
-### val regeln: ”Vi följer regeln: i den ordning man kommer, en kasse per hushåll, tills det är slut.”
-detalj: Det är föreningens regel, och den går att försvara inför alla. De som kom sist kom kanske sist av ett skäl.
-tid: 2
-bedöm: F13.M1 delvis: Du väljer en tydlig princip, vilket är ärligt. Men du namnger inte vad som står mot vad: att regeln, i en dag som denna, väljer bort dem som haft svårast att komma tidigt.
-logg: Du sa att ni följer regeln.
+### val regeln: ”Vi följer regeln: i den ordning man kommer, en kasse per hushåll. Jag säger det rakt ut till kön: det betyder att de som kommer sist kan bli utan i dag.”
+detalj: Det är föreningens regel, och den går att försvara inför alla. Du säger öppet vad den kostar, i stället för att låta kön märka det vid bordet.
+tid: 3
+sätt: namngivet
+bedöm: F13.M1 visat: Du valde regeln och sa öppet vad den kostar: att alla inte får, och att det drabbar dem som haft svårast att komma tidigt. Målen som står mot varandra är namngivna, också om du väljer annorlunda än någon annan skulle.
+logg: Du sa att ni följer regeln, och vad den kostar i dag.
 nästa: C4.vem
 
 ### val namnge: ”Vi kan inte ge alla en hel kasse i dag. Antingen räcker det till hälften, eller räcker det till ingen. Vi måste välja vilket, och säga det.”

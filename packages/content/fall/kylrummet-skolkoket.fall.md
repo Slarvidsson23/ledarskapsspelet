@@ -73,10 +73,10 @@ bedöm: F3.U1 delvis: Du vet vad som hände den här gången, men inte om det ha
 logg: Du frågade Yusuf vad som hände.
 nästa: G6.val
 
-### val engang: Säg att det nog var en engångsgrej
-detalj: Ingen tid, och det lugnar en kostchef som oroar sig för förvaltningen. Köket har aldrig haft det här problemet så vitt du vet.
-bedöm: F3.U1 ej: Det kan vara sant, men du vet inte. Loggen finns och tar en timme att gå igenom.
-logg: Du sa att det nog var en engångsgrej.
+### val engang: Lugna kostchefen: köket har inte haft problemet förut, och du läser av temperaturen själv i dag och i morgon
+detalj: Ingen tid nu, och det lugnar en kostchef som oroar sig för förvaltningen. Två extra avläsningar visar om det är stabilt.
+bedöm: F3.U1 ej: Det kan vara en engångsgrej, men du vet inte. Två nya avläsningar säger hur det är nu, inte varför det hände. Loggen finns och tar en timme att gå igenom.
+logg: Du lugnade kostchefen och lovade att läsa av temperaturen själv.
 nästa: G6.val
 
 ## G6.val: Vad som ska gälla

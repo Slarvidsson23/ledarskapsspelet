@@ -264,21 +264,26 @@ export const fall_flytten_upp: FallFil = {
         {
           id: "dokument",
           label:
-            "Lägg in spelarna i föreningens system med anteckningar, så att juniorlaget kan läsa när de vill",
-          detail: "Allt finns på ett ställe, och ingen behöver vänta. Någon måste läsa det.",
-          minutes: 45,
+            "Lägg in spelarna i föreningens system med anteckningar, och boka en genomgång med juniorlagets ledare första veckan i november, där de kvitterar varje namn",
+          detail:
+            "Allt finns på ett ställe och kostar inga extra träningar. Spelarna träffar inte sina nya ledare än, men ledarna vet vilka som kommer.",
+          minutes: 60,
           resolve: () => ({
-            minutes: 45,
+            minutes: 60,
+            effects: [
+              { t: "set", k: "kvittens", v: true },
+              { t: "set", k: "d2_system", v: true },
+            ],
             observe: [
               {
                 skill: "F15",
                 crit: "X2",
-                level: "delvis",
-                why: "Informationen finns, men överlämningen saknar en tid och någon som kvitterar den. Ingen vet om den lästs.",
+                level: "visat",
+                why: "Överlämningen har vad, vem och när, och den som tar emot kvitterar varje namn. Det är ett annat sätt än en gemensam träning: billigare, men spelarna möter inte sina nya ledare.",
               },
             ],
             next: "D2.slut",
-            log: "Du lade in spelarna i systemet.",
+            log: "Du lade in spelarna och bokade en genomgång i november.",
           }),
         },
         {
@@ -313,14 +318,28 @@ export const fall_flytten_upp: FallFil = {
       setClock: 108600,
       cards: ["kalla_samordna", "jamforelse_formell_informell"],
       body: (c) => [
-        ...(c.is("kvittens") && c.is("kontakt")
+        ...(c.is("kvittens") && c.is("kontakt") && !c.is("d2_system")
           ? [
               {
                 text: "Sjutton av tjugo är kvar i juniorlaget i mars. Dennis har satt upp en lapp i klubbstugan: ”Novemberträningen: samma tid nästa år.”",
               },
             ]
           : []),
-        ...(c.is("kvittens") && !c.is("kontakt")
+        ...(c.is("kvittens") && c.is("kontakt") && c.is("d2_system")
+          ? [
+              {
+                text: "Sexton av tjugo är kvar i juniorlaget i mars. Dennis gick igenom listan med dig i november och ringde själv de fyra som tvekade.",
+              },
+            ]
+          : []),
+        ...(c.is("kvittens") && !c.is("kontakt") && c.is("d2_system")
+          ? [
+              {
+                text: "Genomgången i november blev av, men med Ruben. Dennis hade inte sett listan. I mars är tretton av tjugo kvar.",
+              },
+            ]
+          : []),
+        ...(c.is("kvittens") && !c.is("kontakt") && !c.is("d2_system")
           ? [
               {
                 text: "Den gemensamma träningen blev av, och Ruben kom. Dennis visste inte om den. I mars är fjorton av tjugo kvar.",

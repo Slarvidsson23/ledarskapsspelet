@@ -96,22 +96,24 @@ export const fall_matkassarna: FallFil = {
         },
         {
           id: "regeln",
-          label: "”Vi följer regeln: i den ordning man kommer, en kasse per hushåll, tills det är slut.”",
+          label:
+            "”Vi följer regeln: i den ordning man kommer, en kasse per hushåll. Jag säger det rakt ut till kön: det betyder att de som kommer sist kan bli utan i dag.”",
           detail:
-            "Det är föreningens regel, och den går att försvara inför alla. De som kom sist kom kanske sist av ett skäl.",
-          minutes: 2,
+            "Det är föreningens regel, och den går att försvara inför alla. Du säger öppet vad den kostar, i stället för att låta kön märka det vid bordet.",
+          minutes: 3,
           resolve: () => ({
-            minutes: 2,
+            minutes: 3,
+            effects: [{ t: "set", k: "namngivet", v: true }],
             observe: [
               {
                 skill: "F13",
                 crit: "M1",
-                level: "delvis",
-                why: "Du väljer en tydlig princip, vilket är ärligt. Men du namnger inte vad som står mot vad: att regeln, i en dag som denna, väljer bort dem som haft svårast att komma tidigt.",
+                level: "visat",
+                why: "Du valde regeln och sa öppet vad den kostar: att alla inte får, och att det drabbar dem som haft svårast att komma tidigt. Målen som står mot varandra är namngivna, också om du väljer annorlunda än någon annan skulle.",
               },
             ],
             next: "C4.vem",
-            log: "Du sa att ni följer regeln.",
+            log: "Du sa att ni följer regeln, och vad den kostar i dag.",
           }),
         },
         {
