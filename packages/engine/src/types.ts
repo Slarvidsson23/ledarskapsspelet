@@ -63,6 +63,11 @@ export interface CaseInfo {
   karna?: string;
   /** En rad om roll, uppgift och tidsgräns, som visas högst upp i fallets scener. */
   uppdrag?: string;
+  /**
+   * Spåret fallet hör till: en serie fall på samma arbetsplats med återkommande personer. Fallen i ett spår
+   * öppnas i ordning (med efter), och följder av tidigare val märks i senare fall.
+   */
+  spar?: string;
   /** Fallet har text som ändras med svårigheten. Annars visas ingen svårighet för fallet. */
   anpassad?: boolean;
   /** Spelarens ansvarsnivå i fallet, t.ex. "samordnare". */

@@ -30,7 +30,7 @@ export {
  * Innehållets version. Höj den när en scen, ett villkor eller en bedömning ändras: pågående omgångar hör till
  * versionen de startades med, och servern vägrar spela en omgång mot en annan version.
  */
-export const CONTENT_VERSION = "2026-12-11.3";
+export const CONTENT_VERSION = "2026-12-11.4";
 
 const scenes: Record<string, Scene> = {};
 for (const s of [...kapitel1, ...fall, ...filer.flatMap((f) => f.scenes)]) {

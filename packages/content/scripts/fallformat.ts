@@ -440,6 +440,8 @@ export function parse(text: string, fil: string): Fall {
     }
     if (e === "kapitel")
       for (const k of ["etikett", "varför"]) if (!fall.meta[k]) fel(`Ett kapitel behöver ”${k}:” överst.`, 1);
+    if (fall.meta["spår"] !== undefined && !/^[a-z]+$/.test(fall.meta["spår"]))
+      fel("Spåret skrivs med små bokstäver a–z, till exempel ”spår: norrsund”.", 1);
     if (e === "prov") {
       for (const k of ["etikett", "färdighet", "kriterier"])
         if (!fall.meta[k]) fel(`Ett prov behöver ”${k}:” överst.`, 1);
@@ -528,7 +530,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
 
   const anpassad = scener.some((x) => x.includes("c.svarighet()"));
   const objekt = `{
-  info: { id: ${S(fallId)}, title: ${S(m.titel!)}, arena: ${S(m.arena!)}${m.ansvar ? `, ansvar: ${S(m.ansvar)}` : ""}${m.typ === "delat problem" ? `, typ: "delat"` : ""}${m["kärna"] ? `, karna: ${S(m["kärna"])}` : ""}${anpassad ? ", anpassad: true" : ""}${m.uppdrag ? `, uppdrag: ${S(m.uppdrag)}` : ""} },
+  info: { id: ${S(fallId)}, title: ${S(m.titel!)}, arena: ${S(m.arena!)}${m.ansvar ? `, ansvar: ${S(m.ansvar)}` : ""}${m.typ === "delat problem" ? `, typ: "delat"` : ""}${m["kärna"] ? `, karna: ${S(m["kärna"])}` : ""}${anpassad ? ", anpassad: true" : ""}${m.uppdrag ? `, uppdrag: ${S(m.uppdrag)}` : ""}${m["spår"] ? `, spar: ${S(m["spår"])}` : ""} },
   quest: ${quest},
   facts: { ${Object.entries(fall.fakta)
     .map(([k, v]) => `${S(k)}: ${S(v)}`)
@@ -541,7 +543,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
       : m.erbjudande === "prov" || m.erbjudande === "ovning"
         ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: ${S(m.erbjudande)}, skill: ${S(m["färdighet"]!)}, crits: ${JSON.stringify(
             m.kriterier!.split(",").map((x) => x.trim()),
-          )}, label: ${S(m.etikett!)}${m["kärna"] ? `, karna: ${S(m["kärna"])}` : ""} }`
+          )}, label: ${S(m.etikett!)}${m["kärna"] ? `, karna: ${S(m["kärna"])}` : ""}${m.efter ? `, efter: ${S(m.efter)}` : ""} }`
         : m.erbjudande === "repetition" || m.erbjudande === "perspektiv"
           ? `{ id: ${S(`o-${fallId}`)}, scene: ${S(fall.scener[0]!.id)}, kind: ${S(m.erbjudande)}, skill: "", crits: [], label: ${S(m.etikett!)}, efter: ${S(m.efter!)} }`
           : "undefined"

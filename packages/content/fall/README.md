@@ -118,6 +118,23 @@ etikett: Nytt kapitel: Nivågrupperna
 varför: Varför kapitlet erbjuds, som spelaren ser det.
 ```
 
+## Spår
+
+Ett spår är en serie fall på samma arbetsplats, med samma personer från steg A till D. Varje fall har med
+`spår:` och, utom det första, `efter:`:
+
+```
+spår: norrsund                  spårets namn, små bokstäver a–z
+efter: N3                       fallet öppnas när N3 spelats (gäller också övningar och prov i ett spår)
+```
+
+Nästa fall i ett påbörjat spår erbjuds vid knutpunkten oavsett bedömningen, också på steg C och D före
+startkapitlet, eftersom det föregående fallet ger samma grund. Det första fallet erbjuds den som valt spårets
+verksamhet. En person beskrivs bara i det första fallet där hen finns, med en roll och ett mandat som gäller
+hela spåret. Följder mellan fallen skrivs med flaggor och räknare, till exempel `öka: saga_utrymme 1` och
+`[om saga_utrymme >= 2]`. Spåret i Norrsund (`norrsund-*.fall.md`) är exemplet: där kan förtroende,
+handlingsutrymme och beroende gå åt olika håll.
+
 Alla fall, kapitel och sidouppdrag går att göra om vid knutpunkten. Vid ett omtag glöms allt fallet ändrat
 (flaggor, fakta, löften, besökta scener), men förtroendet och det spelaren läst ligger kvar.
 

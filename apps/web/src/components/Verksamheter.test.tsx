@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { replay } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
-import { VERKSAMHETER, Verksamheter, VerksamhetSida, VerksamhetVal } from "./Verksamheter.tsx";
+import { SPAR, VERKSAMHETER, Verksamheter, VerksamhetSida, VerksamhetVal } from "./Verksamheter.tsx";
 
 afterEach(cleanup);
 
@@ -43,5 +43,17 @@ describe("ingångar per verksamhet", () => {
       expect(screen.getByRole("link", { name: course.arenas![v.id]!.label }).getAttribute("href")).toBe(
         `#verksamhet-${v.id}`,
       );
+  });
+
+  it("offentlig sektor visar spåret i Norrsund med fallen i ordning, och andra verksamheter gör det inte", () => {
+    render(<VerksamhetSida arena="offentlig" game={g} />);
+    const lista = screen.getByText(SPAR.norrsund!.namn).closest("aside, section, div")!;
+    const titlar = [...lista.querySelectorAll(".spar-fall a")].map((a) => a.textContent);
+    expect(titlar[0]).toBe("Sagas ärenden");
+    expect(titlar.at(-1)).toBe("Hemkomsten");
+    expect(titlar).toHaveLength(8);
+    cleanup();
+    render(<VerksamhetSida arena="idrott" game={g} />);
+    expect(screen.queryByText(SPAR.norrsund!.namn)).toBeNull();
   });
 });

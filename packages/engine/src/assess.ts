@@ -167,6 +167,10 @@ function list(labels: string[]): string {
  */
 export function tillgangligt(course: Course, s: WorldState, o: Offer): boolean {
   if (s.visited.includes(course.startScene) || o.scene === course.startScene) return true;
+  // Ett spår bär sin egen ordning: ett fall som bygger på ett spelat fall i spåret är öppet, också på steg C och
+  // D, eftersom det föregående fallet i spåret ger samma grund som startkapitlet.
+  const spar = course.cases?.[course.scenes[o.scene]?.case ?? ""]?.spar;
+  if (spar && o.efter && s.visited.some((id) => course.scenes[id]?.case === o.efter)) return true;
   const steg = course.skills[o.skill]?.steg;
   return steg === "A" || steg === "B";
 }
@@ -177,9 +181,37 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
   // Den valda verksamheten först. Sorteringen är stabil, så ordningen i övrigt är densamma som förut.
   const hemma = (o: Offer) =>
     s.verksamhet && caseArena(course, course.scenes[o.scene]?.case ?? "") === s.verksamhet ? 1 : 0;
+  const spelatFall = (c?: string) => !c || s.visited.some((id) => course.scenes[id]?.case === c);
   const open = course.offers
-    .filter((o) => !s.visited.includes(o.scene) && tillgangligt(course, s, o))
+    .filter(
+      (o) =>
+        !s.visited.includes(o.scene) &&
+        tillgangligt(course, s, o) &&
+        // Övningar och prov i ett spår öppnas i ordning.
+        (!(o.kind === "ovning" || o.kind === "prov") || spelatFall(o.efter)),
+    )
     .sort((a, b) => hemma(b) - hemma(a));
+  const sparRec: Recommendation[] = [];
+  // Spår: nästa fall i ett påbörjat spår erbjuds oavsett bedömningen, så att berättelsen kan fortsätta. Det första
+  // fallet erbjuds den som valt spårets verksamhet.
+  for (const o of open.filter(
+    (x) =>
+      (x.kind === "ovning" || x.kind === "prov") &&
+      !s.flags[`hoppad:${x.id}`] &&
+      Boolean(course.cases?.[course.scenes[x.scene]?.case ?? ""]?.spar),
+  )) {
+    const info = course.cases?.[course.scenes[o.scene]?.case ?? ""];
+    if (o.efter)
+      sparRec.push({
+        offer: o,
+        why: `Fortsättningen på ${course.cases?.[o.efter]?.title ?? o.efter}: samma arbetsplats och samma personer, och det du valde där märks här.`,
+      });
+    else if (s.verksamhet && info?.arena === s.verksamhet)
+      sparRec.push({
+        offer: o,
+        why: "Början på ett eget spår i din verksamhet: samma arbetsplats och samma personer genom alla steg.",
+      });
+  }
   for (const sum of summarize(course, s)) {
     if (sum.status === "godkand") continue;
     const id = sum.skill.id;
@@ -310,13 +342,20 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
   for (const o of open.filter((x) => x.kind === "kapitel" && !s.flags[`hoppad:${x.id}`] && spelat(x.efter)))
     out.push({ offer: o, why: o.why ?? "Ett nytt kapitel med andra personer och en annan arena." });
   // Samma uppgift kan rekommenderas för två färdigheter. Visa den en gång.
-  const unika = out.filter((r, i) => out.findIndex((x) => x.offer.id === r.offer.id) === i);
+  const alla = [...sparRec, ...out];
+  const unika = alla.filter((r, i) => alla.findIndex((x) => x.offer.id === r.offer.id) === i);
   // Grunden (steg A och B) i den valda verksamheten först, så att spelaren kan fortsätta där hen började. På steg
   // C och D är en ny arena en del av poängen, så där ändras inte ordningen.
   // Startprovets förslag kommer före allt annat, så länge de inte är spelade.
+  // Ett spår i den valda verksamheten fortsätter på alla steg: det är en berättelse spelaren valt att följa.
+  const iSpar = (o: Offer) => Boolean(course.cases?.[course.scenes[o.scene]?.case ?? ""]?.spar);
   const forst = (r: Recommendation) =>
     (s.diagnos?.forslag.some((f) => f.scene === r.offer.scene) ? 2 : 0) +
-    (s.verksamhet && hemma(r.offer) && ["A", "B"].includes(course.skills[r.offer.skill]?.steg ?? "") ? 1 : 0);
+    (s.verksamhet &&
+    hemma(r.offer) &&
+    (iSpar(r.offer) || ["A", "B"].includes(course.skills[r.offer.skill]?.steg ?? ""))
+      ? 1
+      : 0);
   return s.verksamhet || s.diagnos ? [...unika].sort((a, b) => forst(b) - forst(a)) : unika;
 }
 

@@ -6485,3 +6485,11 @@ details.retro-case > summary:hover .retro-titel {
 .startprov-kanner .skala {
   clear: both;
 }
+
+/* Spåret: fallen i ordning, numrerade eftersom de öppnas i tur och ordning. */
+.spar-fall {
+  margin: 0.5rem 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.25rem;
+}

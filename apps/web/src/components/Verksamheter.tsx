@@ -29,6 +29,22 @@ export const VERKSAMHETER: { id: string; text: string }[] = [
   },
 ];
 
+/** Spåren: en arbetsplats med samma personer genom alla steg. Fallen öppnas i ordning. */
+export const SPAR: Record<string, { namn: string; text: string }> = {
+  norrsund: {
+    namn: "Spåret i Norrsund",
+    text: "Biståndsenheten i Norrsunds kommun, från första hösten till februari. Saga är ny och tyst, Inga-Lill har varit här i tjugotvå år, Kemal bär det ingen ser, Therese är ny chef och Gunvor, nittioett, vill bo kvar hemma. Det du gör tidigt märks senare, och förtroende, handlingsutrymme och beroende kan gå åt olika håll.",
+  },
+};
+
+/** Fallen i ett spår, i ordning. */
+export function sparFall(spar: string): { caseId: string; title: string }[] {
+  return Object.values(course.cases ?? {})
+    .filter((c) => c.spar === spar)
+    .sort((a, b) => a.id.localeCompare(b.id, "sv", { numeric: true }))
+    .map((c) => ({ caseId: c.id, title: c.title }));
+}
+
 export const arenaNamn = (id: string) => course.arenas?.[id]?.label ?? id;
 
 /** Verksamhetens väg in: övningen på nivå 1 som går att börja en omgång med. */
@@ -173,6 +189,25 @@ export function VerksamhetSida({
         )}
       </Ruta>
       {fel && <p role="alert">{fel}</p>}
+      {Object.entries(SPAR)
+        .filter(([id]) => sparFall(id).some((f) => course.cases?.[f.caseId]?.arena === arena))
+        .map(([id, sp]) => (
+          <Ruta key={id} ton="nyckel" rubrik={sp.namn} ikon="karta">
+            <p>{sp.text}</p>
+            <ol className="spar-fall">
+              {sparFall(id).map((f) => (
+                <li key={f.caseId}>
+                  <a href={`#kurs-${f.caseId}`}>{f.title}</a>
+                  {fallStatus(game, f.caseId) === "klar" ? <span className="small"> · spelat</span> : null}
+                </li>
+              ))}
+            </ol>
+            <p className="small">
+              Spåret börjar med {sparFall(id)[0]?.title}. Nästa fall föreslås vid knutpunkten när det förra är
+              spelat.
+            </p>
+          </Ruta>
+        ))}
       <p className="small">
         Diplom kräver att en färdighet visats i flera verksamheter. Därför kan ett prov från en annan
         verksamhet ändå komma först när du redan visat färdigheten här.

@@ -62,6 +62,14 @@ import { fall_nattdoserna_igen_variant_md } from "./fall_nattdoserna_igen_varian
 import { fall_natten } from "./fall_natten.ts";
 import { fall_nils_kvall } from "./fall_nils_kvall.ts";
 import { fall_nivagrupperna } from "./fall_nivagrupperna.ts";
+import { fall_norrsund_1_sagas_arenden } from "./fall_norrsund_1_sagas_arenden.ts";
+import { fall_norrsund_2_gunvors_onskan } from "./fall_norrsund_2_gunvors_onskan.ts";
+import { fall_norrsund_3_telefontiden } from "./fall_norrsund_3_telefontiden.ts";
+import { fall_norrsund_4_arendedragningen } from "./fall_norrsund_4_arendedragningen.ts";
+import { fall_norrsund_5_riktlinjen } from "./fall_norrsund_5_riktlinjen.ts";
+import { fall_norrsund_6_sagas_torsdag } from "./fall_norrsund_6_sagas_torsdag.ts";
+import { fall_norrsund_7_uppfoljningen } from "./fall_norrsund_7_uppfoljningen.ts";
+import { fall_norrsund_8_hemkomsten } from "./fall_norrsund_8_hemkomsten.ts";
 import { fall_nyanlanda_variant_md } from "./fall_nyanlanda_variant_md.ts";
 import { fall_nyckeln } from "./fall_nyckeln.ts";
 import { fall_ordern } from "./fall_ordern.ts";
@@ -183,6 +191,14 @@ export const filer: FallFil[] = [
   fall_natten,
   fall_nils_kvall,
   fall_nivagrupperna,
+  fall_norrsund_1_sagas_arenden,
+  fall_norrsund_2_gunvors_onskan,
+  fall_norrsund_3_telefontiden,
+  fall_norrsund_4_arendedragningen,
+  fall_norrsund_5_riktlinjen,
+  fall_norrsund_6_sagas_torsdag,
+  fall_norrsund_7_uppfoljningen,
+  fall_norrsund_8_hemkomsten,
   fall_nyanlanda_variant_md,
   fall_nyckeln,
   fall_ordern,
