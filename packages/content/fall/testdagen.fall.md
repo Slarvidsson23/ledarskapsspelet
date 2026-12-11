@@ -295,7 +295,7 @@ kort: jamforelse_vanta_eskalera
 
 [om i2_vag = lordag] Noor testar klockan två. Hon springer sist, och hon vet det.
 
-tanke: Kapitlet Testdagen i vår är slut. Bedömningen gäller vad du visste när du valde, inte hur det gick.
+efterord: Bedömningen gäller vad du visste när du valde, inte hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

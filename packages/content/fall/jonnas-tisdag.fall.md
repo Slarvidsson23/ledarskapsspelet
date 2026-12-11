@@ -70,7 +70,7 @@ perspektiv: jonna
 
 [om pj1_beslut = tacksam] Noor hamnar i grupp 1 och har svårt att hänga med. Jonna ser det varje träning. Hon säger att hon inte vet, men hon vet.
 
-tanke: Det här var Jonnas tisdag. Det som gjorde det möjligt att säga emot var att någon tidigare hade frågat henne hur hon ville göra.
+efterord: Det som gjorde det möjligt för Jonna att säga emot var att någon tidigare hade frågat henne hur hon ville göra.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

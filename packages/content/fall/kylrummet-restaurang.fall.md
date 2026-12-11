@@ -179,7 +179,11 @@ kort: jamforelse_snabbt_forankrat, kalla_rutiner
 
 [om inte g5_val = tillfallig] Det har inte hänt något mer, men den nya rutinen tar tid varje kväll och följs allt mindre. Pärmen vid kylrummet har några tomma rader.
 
-tanke: Provet är slut. Samma förslag kan vara rätt i ett läge och för litet eller för stort i ett annat. Det som avgjorde här var om det hade hänt förut.
+[om g5_val = tillfallig] På personalmötet säger Daniel att det var hans kylrum och hans larm som saknades, inte någons stängning. Hanna tittar upp från sin telefon för första gången under mötet.
+
+[om inte g5_val = tillfallig] Daniel frågar fortfarande ibland, i förbifarten, vem det var som stängde den kvällen.
+
+efterord: Samma förslag kan vara rätt i ett läge och för litet eller för stort i ett annat. Det som avgjorde här var om det hade hänt förut.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

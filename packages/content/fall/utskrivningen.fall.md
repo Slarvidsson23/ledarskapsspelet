@@ -165,7 +165,7 @@ kort: kalla_gruppbeslut
 
 [om inte beslutat] Det blev ingen utskrivning på fredagen, och ingen bokade hemtjänsten. Gertrud ligger kvar till onsdagen. På akuten ligger någon på en brits i korridoren.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

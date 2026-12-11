@@ -352,8 +352,8 @@ export const fall_flytten_upp: FallFil = {
           ? [{ text: "I mars är tio av tjugo kvar. Dennis säger att han fick namnen i januari." }]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

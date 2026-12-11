@@ -301,17 +301,20 @@ export const fall_norrsund_7_uppfoljningen: FallFil = {
         ...(c.is("saga_talat")
           ? [
               {
-                text: "Inga-Lill har tagit med sig sina egna anteckningar från augusti. Hon säger att hon vill förstå var hon tänkte fel.",
+                text: "Inga-Lill har tagit med sig sina egna anteckningar från augusti, ett kollegieblock med gula flikar. Hon säger att hon vill förstå var hon tänkte fel.",
               },
             ]
           : []),
         ...(!c.is("saga_talat")
-          ? [
-              {
-                text: "Inga-Lill har armarna i kors. ”Två av de där besluten är rätt. Jag kände de brukarna.”",
-              },
-            ]
+          ? [{ text: "Inga-Lill har armarna i kors och kollegieblocket från augusti framför sig." }]
           : []),
+        {
+          who: "ingalill",
+          text: "”Två av de där besluten är rätt. Här gör vi hembesök innan vi skriver, det har vi alltid gjort. Det står bara inte i beslutet.”",
+        },
+        {
+          text: "Hon slår upp blocket. Vid det ena namnet står det, i hennes prydliga handstil: ”Sonen städar varannan vecka. Vill inte ha främmande i sovrummet.” Det är en individuell bedömning. Den finns bara inte där granskningen letar.",
+        },
         { text: "Saga börjar svara. Hon tappar tråden. Hon tittar på dig." },
         ...(c.num("saga_beroende") >= 2
           ? [{ text: "Det är inte första gången. Hon har tittat på dig på varje möte." }]
@@ -413,11 +416,11 @@ export const fall_norrsund_7_uppfoljningen: FallFil = {
         ...(c.num("saga_utrymme") < 4 && c.num("saga_beroende") < 2
           ? [
               {
-                text: "Saga och du redovisar granskningen tillsammans. Hon tar siffrorna, du tar slutsatserna.",
+                text: "Saga och du redovisar granskningen tillsammans. Hon tar siffrorna, du tar slutsatserna. När Bo Göransson frågar om metoden tittar hon på dig.",
               },
             ]
           : []),
-        ...(c.num("saga_beroende") >= 2
+        ...(c.num("saga_beroende") >= 2 && c.num("saga_utrymme") < 4
           ? [
               {
                 text: "Du redovisar granskningen för nämnden. Saga sitter längst bak. Efteråt frågar hon om du vill att hon gör något mer.",
@@ -427,13 +430,13 @@ export const fall_norrsund_7_uppfoljningen: FallFil = {
         ...(c.is("n7_bakom")
           ? [
               {
-                text: "På mötet i januari tog det fyrtio sekunder innan Saga svarade. Sedan bad hon Inga-Lill gå igenom brukarna en i taget. Ett av besluten var rätt.",
+                text: "På mötet i januari tog det fyrtio sekunder innan Saga svarade. Sedan bad hon Inga-Lill gå igenom brukarna en i taget. Efter mötet lade hon till en kolumn i granskningen: anteckningar utanför beslutet. Tre beslut till visade sig vara riktiga. De andra tog Inga-Lill själv till omprövning, ett i taget, med blocket bredvid.",
               },
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

@@ -347,8 +347,8 @@ export const fall_fysen_variant_md: FallFil = {
           ? [{ text: "Damlaget kör uppvärmning efter en video. En sjätte spelare har ont i knät." }]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

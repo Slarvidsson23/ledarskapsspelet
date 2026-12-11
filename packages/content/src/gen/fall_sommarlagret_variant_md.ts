@@ -291,8 +291,8 @@ export const fall_sommarlagret_variant_md: FallFil = {
           : []),
         ...(!c.is("v58_uppfoljt") ? [{ text: "Lägret blev av. Noomi säger ingenting om nästa år." }] : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

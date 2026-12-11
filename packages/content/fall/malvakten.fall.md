@@ -147,7 +147,7 @@ kort: kalla_attribution
 
 [om inte uppdaterat] Melvin står i mål i finalen. Han kastar sig en gång, i andra halvlek, och går sedan haltande av planen.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

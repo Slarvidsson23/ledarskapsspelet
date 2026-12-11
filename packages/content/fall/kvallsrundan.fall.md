@@ -109,7 +109,7 @@ Liv tittar ut genom vindrutan en stund innan hon svarar.
 
 liv: ”Det är nyckeln. Den tar tid.”
 
-Hon säger det som om det vore självklart, som om alla visste. Sedan tittar hon på klockan på instrumentbrädan.
+Hon säger det som något självklart, något alla vet. Sedan tittar hon på klockan på instrumentbrädan.
 
 tanke: Nyckeln. Nyckelskåpet vid Arnes port kärvar ibland, det har du hört. Eller så menar hon något annat.
 
@@ -144,7 +144,7 @@ kort: kalla_fraga
 
 [om inte vet du a3_nyckel] Fastighetsägaren har smort nyckelskåpet vid porten. Liv ringer på 19.30. Arne öppnar och säger inget, och det är värre än om han hade sagt något.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

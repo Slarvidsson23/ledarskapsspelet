@@ -171,7 +171,7 @@ kort: jamforelse_ratta_presentera
 
 [om inte x2_holl] I juni presenterar du uppföljningen själv. Ines sitter längst bak och säger ingenting.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

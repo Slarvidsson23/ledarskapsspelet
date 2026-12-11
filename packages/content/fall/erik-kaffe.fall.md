@@ -62,17 +62,15 @@ nästa: SQ2.slut
 ## SQ2.slut: Efteråt
 läge: övning
 
-[om sq2_overens] erik: ”Det är faktiskt skönt att någon frågar. Jag har varit ensam om de där tabellerna sedan i somras. Om någon vill lära sig dem tar jag gärna en eftermiddag.”
-
-[om sq2_overens] tanke: Nu finns det en överenskommelse att gå tillbaka till, och en väg att bli mindre beroende av en enda person.
+[om sq2_overens] erik: ”Det är faktiskt skönt att någon frågar. Jag har varit ensam om de där tabellerna sedan i somras. Om någon vill lära sig dem tar jag gärna en eftermiddag.” Han vrider koppen ett halvt varv. ”Det finns saker i dem jag inte är stolt över. Det får man ta.”
 
 [om sq2_gransen] tanke: Erik vet var gränsen går. Om han tycker att den är rimlig vet du inte.
 
+[om sq2_gransen] De följande veckorna tar Erik inte upp några andras fynd på mötena. Han tar inte upp några av sina egna heller.
+
 [om sq2_prat] Ni pratar om hans dotters handbollsmatch i tjugo minuter. När du går tillbaka till skrivbordet har ni inte sagt ett ord om arbetet.
 
-[om sq2_prat] tanke: Det finns ingen överenskommelse, men det finns en relation att ta den ifrån.
-
-tanke: Sidouppdraget är klart. Det fanns inget rätt svar här, bara olika buffertar inför nästa gång.
+efterord: Det fanns inget rätt svar här, bara olika buffertar inför nästa gång: en överenskommelse, en gräns eller en relation att ta den ifrån.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

@@ -309,8 +309,8 @@ export const fall_nyanlanda_variant_md: FallFil = {
           ? [{ text: "Elva av tjugotvå går kvar i december. Höstkursen i samtalssvenska fick pengar." }]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

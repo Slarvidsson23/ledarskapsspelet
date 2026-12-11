@@ -51,10 +51,15 @@ export const fall_samira_tyst: FallFil = {
           kind: "tanke" as const,
           text: "Förra månaden var det hon som hittade felen i kundregistret. I dag frågade ingen henne, och hon sa inget själv.",
         },
-        { text: "Hon tar sin laptop och går mot dörren. Hon är först ut, vilket hon aldrig brukar vara." },
         ...(c.flag("ps1_beslut") === "tystnaden"
-          ? [{ text: "Innan hon fäller ihop locket stänger hon ett dokument som du inte hinner se." }]
+          ? [
+              {
+                text: "Nu fäller hon ihop datorn. Innan locket går igen stänger hon ett dokument som du inte hinner se.",
+              },
+            ]
           : []),
+        ...(!(c.flag("ps1_beslut") === "tystnaden") ? [{ text: "Nu fäller hon ihop datorn." }] : []),
+        { text: "Hon är först ut genom dörren, vilket hon aldrig brukar vara." },
       ],
       choices: [
         {
@@ -77,10 +82,7 @@ export const fall_samira_tyst: FallFil = {
           minutes: 2,
           resolve: () => ({
             minutes: 2,
-            effects: [
-              { t: "learn", who: ["du"], fact: "sq1_tyst" },
-              { t: "log", text: "Samira svarar efter en timme: ”Japp, allt bra.”" },
-            ],
+            effects: [{ t: "learn", who: ["du"], fact: "sq1_tyst" }],
             next: "SQ1.chatt",
             log: "Du skrev till Samira i chatten.",
           }),
@@ -102,10 +104,8 @@ export const fall_samira_tyst: FallFil = {
       body: () => [
         { text: "Svaret kommer efter en kvart, när du redan har slutat titta efter det." },
         { who: "samira", text: "”Japp, allt bra.”" },
-        { text: "Inget utropstecken. Hon brukar skriva med utropstecken." },
         {
-          kind: "tanke" as const,
-          text: "Svaret säger inget. Frågan gjorde det lätt för henne att inte säga något.",
+          text: "Du lägger ifrån dig telefonen. Efter en stund tar du upp den igen och läser svaret en gång till.",
         },
       ],
       choices: [
@@ -296,8 +296,24 @@ export const fall_samira_tyst: FallFil = {
               },
             ]
           : []),
-        ...(c.is("sq1_lyssnade")
+        ...(c.is("sq1_lyssnade") && !c.is("sq1_nej")
           ? [{ kind: "tanke" as const, text: "Hon säger det till bordet, inte till dig." }]
+          : []),
+        ...(c.is("sq1_nej")
+          ? [
+              {
+                who: "samira",
+                text: "”Nej.” Hon säger det vänligt. ”Det var det som hände i torsdags. Någon annan tog det. Jag vill inte att det går via dig, då blir det ditt igen.”",
+              },
+            ]
+          : []),
+        ...(c.is("sq1_nej")
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Förslaget var menat som skydd. För henne var det samma sak som förra gången.",
+              },
+            ]
           : []),
         ...(!c.is("sq1_lyssnade") ? [{ text: "Samira ser på klockan." }] : []),
         {
@@ -323,11 +339,26 @@ export const fall_samira_tyst: FallFil = {
           }),
         },
         {
+          id: "via_dig_nej",
+          label:
+            "Föreslå att hon skickar avvikelser till dig först, så tar du upp dem och säger att de är hennes",
+          detail: "Tryggt för henne, och du kan sålla innan något kommer upp. Allt går genom dig.",
+          minutes: 3,
+          when: (c) => c.is("sq1_lyssnade") && !c.is("sq1_nej"),
+          resolve: () => ({
+            minutes: 3,
+            effects: [{ t: "set", k: "sq1_nej", v: true }],
+            next: "SQ1.forslag",
+            log: "Du föreslog att Samira skickar avvikelser till dig först. Hon sa nej.",
+          }),
+        },
+        {
           id: "via_dig",
           label:
             "Föreslå att hon skickar avvikelser till dig först, så tar du upp dem och säger att de är hennes",
           detail: "Tryggt för henne, och du kan sålla innan något kommer upp. Allt går genom dig.",
           minutes: 3,
+          hidden: (c) => c.is("sq1_lyssnade"),
           resolve: () => ({
             minutes: 3,
             effects: [
@@ -460,17 +491,55 @@ export const fall_samira_tyst: FallFil = {
       title: "Efteråt",
       mode: "ovning",
       body: (c) => [
+        ...(c.is("sq1_holl") ? [{ kind: "notis" as const, text: "Måndag, 09.12." }] : []),
         ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "sjalv"
           ? [
               {
-                text: "På måndagen tar Samira upp momsfelet själv. Hon pratar i två minuter och svarar på Eriks frågor. Efteråt stannar hon i din dörr. ”Kvarten innan. Den hjälpte.” Sedan är hon borta innan du hinner svara.",
+                text: "I mötesrummet ligger Eriks dator uppslagen framför platsen närmast skärmen. Samira ställer sin kopp bredvid den.",
               },
             ]
+          : []),
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "sjalv"
+          ? [
+              {
+                who: "samira",
+                text: "”Jag vill ta den här själv. Men om Lin frågar efter slutsatsen får du gärna säga vad vi inte hunnit kontrollera.”",
+              },
+            ]
+          : []),
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "sjalv"
+          ? [{ text: "När Lin kommer in vinklar Erik skärmen mot sig. Samira håller kvar handen på locket." }]
+          : []),
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "sjalv"
+          ? [{ who: "samira", text: "”Jag kan visa från min.”" }]
+          : []),
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "sjalv"
+          ? [
+              {
+                text: "Hon pratar i två minuter och svarar på Eriks frågor. Det hon inte hunnit kontrollera säger hon själv. Efteråt stannar hon i din dörr.",
+              },
+            ]
+          : []),
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "sjalv"
+          ? [{ who: "samira", text: "”Kvarten innan. Den hjälpte.”" }]
+          : []),
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "sjalv"
+          ? [{ text: "Sedan är hon borta innan du hinner svara." }]
           : []),
         ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "via_dig"
           ? [
               {
-                text: "På måndagen tar du upp momsfelet och säger att Samira hittade det. Erik frågar henne om detaljerna, och hon svarar kort. Hon står inte längre ensam med sina fynd, men hon tar inte heller upp dem själv.",
+                text: "Samira skickade underlaget till dig i fredags, som ni kommit överens om. När Lin kommer in sätter hon sig, öppnar sin kalender och tittar på dig.",
+              },
+            ]
+          : []),
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "via_dig"
+          ? [{ who: "lin", text: "”Momsen. Vad är det vi har hittat? Jag har ett möte halv tio.”" }]
+          : []),
+        ...(c.is("sq1_holl") && c.flag("sq1_forslag") === "via_dig"
+          ? [
+              {
+                text: "Samira sitter två stolar bort med blocket uppslaget. Idén är hennes. Frågan kom till dig.",
               },
             ]
           : []),
@@ -480,9 +549,98 @@ export const fall_samira_tyst: FallFil = {
         ...(!c.visited("SQ1.veckan")
           ? [{ text: "Veckan går. Samira fortsätter att vara tyst på mötena." }]
           : []),
+        ...(!c.is("sq1_holl")
+          ? [
+              {
+                kind: "efterord" as const,
+                text: "Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.",
+              },
+            ]
+          : []),
+        ...(c.is("sq1_holl") && !(c.flag("sq1_forslag") === "via_dig")
+          ? [
+              {
+                kind: "efterord" as const,
+                text: "Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.",
+              },
+            ]
+          : []),
+      ],
+      choices: [
         {
-          kind: "tanke" as const,
-          text: "Sidouppdraget är klart. Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.",
+          id: "lamna",
+          label: "”Det är Samira som har hittat det. Samira?”",
+          detail:
+            "Fyndet är hennes, och hon kan svara bäst. Hon har inte förberett sig på att prata i dag, och Lin vill ha svaret nu.",
+          when: (c) => c.is("sq1_holl") && c.flag("sq1_forslag") === "via_dig",
+          resolve: () => ({
+            effects: [{ t: "set", k: "sq1_mandag", v: "lamna" }],
+            next: "SQ1.efter",
+            log: "Du lämnade över ordet till Samira.",
+          }),
+        },
+        {
+          id: "paus",
+          label: "”Ge oss fem minuter efter ditt möte, så går vi igenom det ordentligt.”",
+          detail:
+            "Samira hinner förbereda sig. Lin går in i sitt möte utan svar, och det ser ut som att ni inte var redo.",
+          when: (c) => c.is("sq1_holl") && c.flag("sq1_forslag") === "via_dig",
+          resolve: () => ({
+            effects: [{ t: "set", k: "sq1_mandag", v: "paus" }],
+            next: "SQ1.efter",
+            log: "Du bad Lin om tid efter hennes möte.",
+          }),
+        },
+        {
+          id: "svara",
+          label: "Svara själv utifrån underlaget, och säg att det var Samira som hittade det",
+          detail:
+            "Lin får sitt svar på en minut. Du har läst underlaget en gång, och det är Samiras fynd i din mun.",
+          when: (c) => c.is("sq1_holl") && c.flag("sq1_forslag") === "via_dig",
+          resolve: () => ({
+            effects: [{ t: "set", k: "sq1_mandag", v: "svara" }],
+            next: "SQ1.efter",
+            log: "Du svarade själv och sa att Samira hittade det.",
+          }),
+        },
+        {
+          id: "tillbaka",
+          label: "Tillbaka till knutpunkten",
+          hidden: (c) => c.is("sq1_holl") && c.flag("sq1_forslag") === "via_dig",
+          resolve: () => ({ next: "knut" }),
+        },
+      ],
+    },
+    {
+      id: "SQ1.efter",
+      case: "SQ1",
+      title: "Måndag förmiddag",
+      mode: "ovning",
+      body: (c) => [
+        ...(c.flag("sq1_mandag") === "lamna"
+          ? [
+              {
+                text: "Samira tittar på dig en sekund. Sedan vänder hon blocket mot Lin och börjar med det hon är säker på. Det hon inte hunnit kontrollera hoppar hon över, och Lin frågar inte efter det. Det blir två minuter som hon inte valt, men de blir hennes.",
+              },
+            ]
+          : []),
+        ...(c.flag("sq1_mandag") === "paus"
+          ? [
+              {
+                text: "Lin går halv tio utan svar. Efter lunch tar Samira det med Lin själv, med underlaget utskrivet. Lin säger tack, kort, och att hon hade velat veta i morse.",
+              },
+            ]
+          : []),
+        ...(c.flag("sq1_mandag") === "svara"
+          ? [
+              {
+                text: "Lin får sitt svar på en minut och tackar dig. Samira skriver något i blocket och stryker över det.",
+              },
+            ]
+          : []),
+        {
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.",
         },
       ],
       choices: [

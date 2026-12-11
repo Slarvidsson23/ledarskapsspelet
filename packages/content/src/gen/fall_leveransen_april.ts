@@ -50,7 +50,7 @@ export const fall_leveransen_april: FallFil = {
     skill: "",
     crits: [],
     label: "Nytt kapitel: Leveransen i april",
-    why: "Kvarnbacka, ett kvartal senare. Samira är på kurs och Erik har semester. Amina, som är ny, sitter med något hon tror är hennes eget fel, och rapporten till Hallbergs går klockan tolv.",
+    why: "Lagret i Kvarnbacka, ett kvartal senare. Samira är på kurs och Erik har semester. Amina, som är ny, sitter med något hon tror är hennes eget fel, och rapporten till Hallbergs går klockan tolv.",
     efter: "S1",
   },
   scenes: [
@@ -672,6 +672,9 @@ export const fall_leveransen_april: FallFil = {
       cards: ["jamforelse_vanta_eskalera"],
       pausable: true,
       body: (c) => [
+        {
+          text: "Påskliljan har fallit ur pappmuggen på whiteboarden. Den ligger kvar på hyllan under, och ingen har slängt den.",
+        },
         ...(c.is("q1_paus")
           ? [
               {
@@ -689,17 +692,20 @@ export const fall_leveransen_april: FallFil = {
         ...(c.is("q1_skickad") && c.knows("du", "rapport_skickad")
           ? [{ kind: "tanke" as const, text: "Det är andra gången." }]
           : []),
-        ...(c.is("q1_ratta")
+        ...(c.flag("q1_namn") === "adress"
           ? [
               {
-                text: "Rapporten gick 12.00 med rätt siffror för Väst. På eftermiddagen frågade Tobias Lin varför någon hade ändrat i importen. Lin kommer förbi ditt skrivbord. ”Jag hade velat veta. Det var min rapport.”",
+                text: "Amina sitter i köket med en kopp te när du kommer in. Hon säger att Lin frågade henne hur hon hittade det.",
               },
             ]
           : []),
         ...(c.flag("q1_namn") === "adress"
+          ? [{ who: "amina", text: "”Jag sa att jag såg det i februari också. Hon skrev upp det.”" }]
+          : []),
+        ...(c.flag("q1_namn") === "adress"
           ? [
               {
-                text: "Amina sitter i köket med en kopp te när du kommer in. Hon säger att Lin frågade henne hur hon hittade det. ”Jag sa att jag såg det i februari också. Hon skrev upp det.”",
+                text: "Senare, i avvikelselistan, står en ny rad i hennes namn: ”Väst skickar ibland två filer samma dag. Kolla dubbletter den första i månaden. /A”",
               },
             ]
           : []),
@@ -725,9 +731,17 @@ export const fall_leveransen_april: FallFil = {
               },
             ]
           : []),
+        ...(c.is("q1_ratta")
+          ? [
+              {
+                text: "Rapporten gick 12.00 med rätt siffror för Väst. På eftermiddagen frågade Tobias Lin varför någon hade ändrat i importen. Lin kommer förbi ditt skrivbord.",
+              },
+            ]
+          : []),
+        ...(c.is("q1_ratta") ? [{ who: "lin", text: "”Jag hade velat veta. Det var min rapport.”" }] : []),
         {
-          kind: "tanke" as const,
-          text: "Den som såg avvikelsen trodde att den var hennes. Den som visste varför var på en strand. Och valideringen sa grönt, för den letade inte efter det.",
+          kind: "efterord" as const,
+          text: "Den som såg avvikelsen trodde att den var hennes. Den som visste varför var på semester. Och valideringen sa grönt, för den letade inte efter det.",
         },
       ],
       choices: [

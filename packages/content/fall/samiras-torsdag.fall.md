@@ -106,7 +106,7 @@ perspektiv: samira
 
 [om ps1_beslut = tystnaden] Nästa avvikelse hittar Samira tre veckor senare. Hon skriver ner den i ett eget dokument, med datum, och stänger det. Hon vill vara säker först.
 
-tanke: Det här var Samiras torsdag. Hennes beslut i kväll var hennes, men det var din torsdag som gav henne något att bygga det på.
+efterord: Samiras beslut i kväll var hennes, men det var din torsdag som gav henne något att bygga det på.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

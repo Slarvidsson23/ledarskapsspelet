@@ -806,8 +806,13 @@ function Slutvy({ lage }: { lage: KlassrumLage }) {
           <ol className="grupp-sammanfattning">
             {sum.map((x, i) => (
               <li key={i}>
-                <strong>{x.titel}.</strong> Gruppen gick vidare med {label(x, x.valt)}
-                {x.flest && x.flest !== x.valt ? " (ledarens val)" : ""}.
+                <strong>{x.titel}.</strong>{" "}
+                {x.svar === 0
+                  ? "Ledaren valde"
+                  : x.flest && x.flest !== x.valt
+                    ? "Ledaren valde, mot flest röster,"
+                    : "Gruppen gick vidare med"}{" "}
+                {label(x, x.valt)}.
                 {x.fore && x.efter ? (
                   <span className="small">
                     {" "}

@@ -418,7 +418,7 @@ export const fall_rutinen: FallFil = {
       cards: ["jamforelse_snabbt_forankrat"],
       body: () => [
         {
-          kind: "tanke" as const,
+          kind: "efterord" as const,
           text: "Den här gången ändrade du inte vad en person gjorde, utan vägen som alla kan använda. Det var nästa skift som visade om den fungerade, en kväll när du inte var där.",
         },
       ],

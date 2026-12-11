@@ -58,9 +58,7 @@ export const fall_mandagsmotet: FallFil = {
         {
           text: "Planeringsmötet tar slut tio minuter för tidigt, vilket det aldrig gör. Någon har ställt in en låda med återlämnade böcker vid dörren, och det luktar fortfarande nybryggt från termosen som ingen hann tömma.",
         },
-        {
-          text: "Majkens stol står tom igen. Den står alltid lite utdragen, som om hon bara gått och hämtat något.",
-        },
+        { text: "Majkens stol står tom igen. Den står alltid lite utdragen från bordet." },
         {
           text: "Berit fångar dig i korridoren mellan tidskrifterna och magasinet. Hon har läsglasögonen uppskjutna i håret och en mapp under armen.",
         },
@@ -346,8 +344,8 @@ export const fall_mandagsmotet: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

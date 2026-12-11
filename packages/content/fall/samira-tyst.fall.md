@@ -36,9 +36,11 @@ Samira satt längst bort, vid fönstret, med anteckningsblocket uppslaget på en
 
 tanke: Förra månaden var det hon som hittade felen i kundregistret. I dag frågade ingen henne, och hon sa inget själv.
 
-Hon tar sin laptop och går mot dörren. Hon är först ut, vilket hon aldrig brukar vara.
+[om ps1_beslut = tystnaden] Nu fäller hon ihop datorn. Innan locket går igen stänger hon ett dokument som du inte hinner se.
 
-[om ps1_beslut = tystnaden] Innan hon fäller ihop locket stänger hon ett dokument som du inte hinner se.
+[om inte ps1_beslut = tystnaden] Nu fäller hon ihop datorn.
+
+Hon är först ut genom dörren, vilket hon aldrig brukar vara.
 
 ### val prata: Be om tio minuter på tu man hand
 detalj: Tio minuter i en vecka som redan är full. En inbjudan till ett litet rum kan låta som att hon har gjort något fel.
@@ -51,7 +53,6 @@ nästa: SQ1.samtal
 detalj: Två minuter och lågmält. Hon kan svara när hon vill, och ingen ser att du frågar.
 tid: 2
 lär: du: sq1_tyst
-följd: Samira svarar efter en timme: ”Japp, allt bra.”
 logg: Du skrev till Samira i chatten.
 nästa: SQ1.chatt
 
@@ -67,9 +68,7 @@ Svaret kommer efter en kvart, när du redan har slutat titta efter det.
 
 samira: ”Japp, allt bra.”
 
-Inget utropstecken. Hon brukar skriva med utropstecken.
-
-tanke: Svaret säger inget. Frågan gjorde det lätt för henne att inte säga något.
+Du lägger ifrån dig telefonen. Efter en stund tar du upp den igen och läser svaret en gång till.
 
 ### val prata: Gå bort till henne och be om tio minuter ändå
 detalj: Hon har sagt att allt är bra. Om du går dit ändå säger du att du inte tror henne.
@@ -149,7 +148,11 @@ reflektion: Vilket förslag valde du, och vad offrade du med det?
 
 [om sq1_lyssnade] samira: ”Jag har slutat ta upp saker innan jag är helt säker. Det känns inte värt det.”
 
-[om sq1_lyssnade] tanke: Hon säger det till bordet, inte till dig.
+[om sq1_lyssnade och inte sq1_nej] tanke: Hon säger det till bordet, inte till dig.
+
+[om sq1_nej] samira: ”Nej.” Hon säger det vänligt. ”Det var det som hände i torsdags. Någon annan tog det. Jag vill inte att det går via dig, då blir det ditt igen.”
+
+[om sq1_nej] tanke: Förslaget var menat som skydd. För henne var det samma sak som förra gången.
 
 [om inte sq1_lyssnade] Samira ser på klockan.
 
@@ -163,7 +166,16 @@ lär: du, samira: sq1_overens
 logg: Du föreslog att Samira tar upp nästa avvikelse själv, med en genomgång en kvart innan.
 nästa: SQ1.veckan
 
+### val via_dig_nej: Föreslå att hon skickar avvikelser till dig först, så tar du upp dem och säger att de är hennes
+om: sq1_lyssnade och inte sq1_nej
+detalj: Tryggt för henne, och du kan sålla innan något kommer upp. Allt går genom dig.
+tid: 3
+sätt: sq1_nej
+logg: Du föreslog att Samira skickar avvikelser till dig först. Hon sa nej.
+nästa: SQ1.forslag
+
 ### val via_dig: Föreslå att hon skickar avvikelser till dig först, så tar du upp dem och säger att de är hennes
+dölj: sq1_lyssnade
 detalj: Tryggt för henne, och du kan sålla innan något kommer upp. Allt går genom dig.
 tid: 3
 sätt: sq1_forslag = via_dig
@@ -215,15 +227,71 @@ nästa: SQ1.slut
 ## SQ1.slut: Efteråt
 läge: övning
 
-[om sq1_holl och sq1_forslag = sjalv] På måndagen tar Samira upp momsfelet själv. Hon pratar i två minuter och svarar på Eriks frågor. Efteråt stannar hon i din dörr. ”Kvarten innan. Den hjälpte.” Sedan är hon borta innan du hinner svara.
+[om sq1_holl] notis: Måndag, 09.12.
 
-[om sq1_holl och sq1_forslag = via_dig] På måndagen tar du upp momsfelet och säger att Samira hittade det. Erik frågar henne om detaljerna, och hon svarar kort. Hon står inte längre ensam med sina fynd, men hon tar inte heller upp dem själv.
+[om sq1_holl och sq1_forslag = sjalv] I mötesrummet ligger Eriks dator uppslagen framför platsen närmast skärmen. Samira ställer sin kopp bredvid den.
+
+[om sq1_holl och sq1_forslag = sjalv] samira: ”Jag vill ta den här själv. Men om Lin frågar efter slutsatsen får du gärna säga vad vi inte hunnit kontrollera.”
+
+[om sq1_holl och sq1_forslag = sjalv] När Lin kommer in vinklar Erik skärmen mot sig. Samira håller kvar handen på locket.
+
+[om sq1_holl och sq1_forslag = sjalv] samira: ”Jag kan visa från min.”
+
+[om sq1_holl och sq1_forslag = sjalv] Hon pratar i två minuter och svarar på Eriks frågor. Det hon inte hunnit kontrollera säger hon själv. Efteråt stannar hon i din dörr.
+
+[om sq1_holl och sq1_forslag = sjalv] samira: ”Kvarten innan. Den hjälpte.”
+
+[om sq1_holl och sq1_forslag = sjalv] Sedan är hon borta innan du hinner svara.
+
+[om sq1_holl och sq1_forslag = via_dig] Samira skickade underlaget till dig i fredags, som ni kommit överens om. När Lin kommer in sätter hon sig, öppnar sin kalender och tittar på dig.
+
+[om sq1_holl och sq1_forslag = via_dig] lin: ”Momsen. Vad är det vi har hittat? Jag har ett möte halv tio.”
+
+[om sq1_holl och sq1_forslag = via_dig] Samira sitter två stolar bort med blocket uppslaget. Idén är hennes. Frågan kom till dig.
 
 [om besökt SQ1.veckan och inte sq1_holl] Momsfelet blir liggande. Två veckor senare hittar kunden det själv.
 
 [om inte besökt SQ1.veckan] Veckan går. Samira fortsätter att vara tyst på mötena.
 
-tanke: Sidouppdraget är klart. Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.
+[om inte sq1_holl] efterord: Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.
+
+[om sq1_holl och inte sq1_forslag = via_dig] efterord: Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.
+
+### val lamna: ”Det är Samira som har hittat det. Samira?”
+om: sq1_holl och sq1_forslag = via_dig
+detalj: Fyndet är hennes, och hon kan svara bäst. Hon har inte förberett sig på att prata i dag, och Lin vill ha svaret nu.
+sätt: sq1_mandag = lamna
+logg: Du lämnade över ordet till Samira.
+nästa: SQ1.efter
+
+### val paus: ”Ge oss fem minuter efter ditt möte, så går vi igenom det ordentligt.”
+om: sq1_holl och sq1_forslag = via_dig
+detalj: Samira hinner förbereda sig. Lin går in i sitt möte utan svar, och det ser ut som att ni inte var redo.
+sätt: sq1_mandag = paus
+logg: Du bad Lin om tid efter hennes möte.
+nästa: SQ1.efter
+
+### val svara: Svara själv utifrån underlaget, och säg att det var Samira som hittade det
+om: sq1_holl och sq1_forslag = via_dig
+detalj: Lin får sitt svar på en minut. Du har läst underlaget en gång, och det är Samiras fynd i din mun.
+sätt: sq1_mandag = svara
+logg: Du svarade själv och sa att Samira hittade det.
+nästa: SQ1.efter
+
+### val tillbaka: Tillbaka till knutpunkten
+dölj: sq1_holl och sq1_forslag = via_dig
+nästa: knut
+
+## SQ1.efter: Måndag förmiddag
+läge: övning
+
+[om sq1_mandag = lamna] Samira tittar på dig en sekund. Sedan vänder hon blocket mot Lin och börjar med det hon är säker på. Det hon inte hunnit kontrollera hoppar hon över, och Lin frågar inte efter det. Det blir två minuter som hon inte valt, men de blir hennes.
+
+[om sq1_mandag = paus] Lin går halv tio utan svar. Efter lunch tar Samira det med Lin själv, med underlaget utskrivet. Lin säger tack, kort, och att hon hade velat veta i morse.
+
+[om sq1_mandag = svara] Lin får sitt svar på en minut och tackar dig. Samira skriver något i blocket och stryker över det.
+
+efterord: Bedömningen bygger på vad du valde och vad du visste, inte på hur det slutade.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

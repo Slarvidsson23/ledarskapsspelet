@@ -24,7 +24,7 @@ tanke: Skriv först med egna ord vad som avgjorde. Sedan får du se tre sätt at
 ### val visa: Visa alternativen
 nästa: R1.val
 
-// Valen nedan fanns i den här scenen före version 2026-12-11.6. De går att spela om men visas inte.
+// Valen nedan fanns i den här scenen före version 2026-12-12.1. De går att spela om men visas inte.
 
 ### val tid: Det var fem minuter kvar, så det gick inte att vänta på en kontroll. Och Jonas ville visa själv, så det var rätt att nämna honom.
 dölj: inte rep_aldrig

@@ -7,6 +7,7 @@ import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
 import { supabase } from "./lib/supabase.ts";
 import { useGame } from "./lib/useGame.ts";
 import { lokaltKonto, molnKonto, useKonto, type Konto } from "./lib/konto.ts";
+import { Manus } from "./components/Manus.tsx";
 import { GruppPass, GruppStart } from "./components/Klassrum.tsx";
 import { GruppKort } from "./components/Gemenskap.tsx";
 import { Startprov } from "./components/Startprov.tsx";
@@ -58,6 +59,7 @@ type Tab =
   | "verksamheter"
   | "grupp"
   | "startprov"
+  | "manus"
   | "admin";
 
 const TABS: Tab[] = [
@@ -80,6 +82,7 @@ const TABS: Tab[] = [
   "verksamheter",
   "grupp",
   "startprov",
+  "manus",
   "admin",
 ];
 
@@ -107,7 +110,7 @@ const RUM: { id: Rum; namn: string; tabs: Tab[]; ikon: string }[] = [
   {
     id: "register",
     namn: "Register",
-    tabs: ["register", "evidens", "kurser", "om", "begrepp", "verksamheter"],
+    tabs: ["register", "evidens", "kurser", "om", "begrepp", "verksamheter", "manus"],
     ikon: "M5 4 L17 4 L17 18 L5 18 Z M8 8 L14 8 M8 11 L14 11 M8 14 L12 14",
   },
 ];
@@ -155,6 +158,8 @@ function lasRoute(): { tab: Tab; seq?: number; post?: string; tom?: boolean; fil
   if (dp) return { tab: "diplom", post: dp[1] };
   const vh = /^verksamhet-([a-z]+)$/.exec(h);
   if (vh) return { tab: "verksamheter", post: vh[1] };
+  const ms = /^manus-(.+)$/.exec(h);
+  if (ms) return { tab: "manus", post: ms[1] };
   const gr = /^grupp-([A-Za-z0-9]{6})$/.exec(h);
   if (gr) return { tab: "grupp", post: gr[1]!.toUpperCase() };
   const p = /^person-([a-z0-9_]+)$/.exec(h);
@@ -419,6 +424,7 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
             }
           />
         )}
+        {tab === "manus" && <Manus post={route.post} goto={goto} />}
         {tab === "grupp" &&
           (route.post ? (
             <GruppPass key={route.post} konto={konto} kod={route.post} />
@@ -491,6 +497,7 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
           tab !== "verksamheter" &&
           tab !== "grupp" &&
           tab !== "startprov" &&
+          tab !== "manus" &&
           tab !== "diplom" && (
             <>
               {status.kind === "loading" && <p className="center">Laddar …</p>}

@@ -6,7 +6,7 @@ ansvar: samordnare
 erbjudande: kapitel
 efter: S1
 etikett: Nytt kapitel: Leveransen i april
-varför: Kvarnbacka, ett kvartal senare. Samira är på kurs och Erik har semester. Amina, som är ny, sitter med något hon tror är hennes eget fel, och rapporten till Hallbergs går klockan tolv.
+varför: Lagret i Kvarnbacka, ett kvartal senare. Samira är på kurs och Erik har semester. Amina, som är ny, sitter med något hon tror är hennes eget fel, och rapporten till Hallbergs går klockan tolv.
 uppdrag: Du samordnar leveransen. Kvartalsrapporten till Hallbergs går torsdag 12.00. Ingrid Sandberg presenterar den för sin ledning 13.00.
 ---
 
@@ -311,15 +311,19 @@ paus: ja
 klocka: fredag vecka 15 09.15
 kort: jamforelse_vanta_eskalera
 
+Påskliljan har fallit ur pappmuggen på whiteboarden. Den ligger kvar på hyllan under, och ingen har slängt den.
+
 [om q1_paus] Amina och Tobias jämförde Väst rad för rad med februari. Det var bara dubbletter. Rapporten gick 12.40, och Ingrid presenterade rätt siffror för sin ledning. Hon skrev ett mejl efteråt med en enda rad: ”Tack för att ni sa till i tid.”
 
 [om q1_skickad] Ingrid ringer Lin 09.02. Väst är dubbelt så stort som i februari, och någon i Hallbergs ledning frågade varför. Lin står i glasrummet med telefonen mot örat och tittar ut mot er.
 
 [om q1_skickad och vet du rapport_skickad] tanke: Det är andra gången.
 
-[om q1_ratta] Rapporten gick 12.00 med rätt siffror för Väst. På eftermiddagen frågade Tobias Lin varför någon hade ändrat i importen. Lin kommer förbi ditt skrivbord. ”Jag hade velat veta. Det var min rapport.”
+[om q1_namn = adress] Amina sitter i köket med en kopp te när du kommer in. Hon säger att Lin frågade henne hur hon hittade det.
 
-[om q1_namn = adress] Amina sitter i köket med en kopp te när du kommer in. Hon säger att Lin frågade henne hur hon hittade det. ”Jag sa att jag såg det i februari också. Hon skrev upp det.”
+[om q1_namn = adress] amina: ”Jag sa att jag såg det i februari också. Hon skrev upp det.”
+
+[om q1_namn = adress] Senare, i avvikelselistan, står en ny rad i hennes namn: ”Väst skickar ibland två filer samma dag. Kolla dubbletter den första i månaden. /A”
 
 [om q1_namn = hennes] Amina har bokat ett samtal med Lin. Ämnet är ”Importen i mars”. Hon har skrivit ett utkast till en ursäkt, och du ser det på hennes skärm när du går förbi.
 
@@ -327,7 +331,11 @@ kort: jamforelse_vanta_eskalera
 
 [om pe1_beslut = grind] notis: Erik, 08.40: ”Ni måste ta bort dubbletterna i Väst varje månad. Jag trodde att någon visste.”
 
-tanke: Den som såg avvikelsen trodde att den var hennes. Den som visste varför var på en strand. Och valideringen sa grönt, för den letade inte efter det.
+[om q1_ratta] Rapporten gick 12.00 med rätt siffror för Väst. På eftermiddagen frågade Tobias Lin varför någon hade ändrat i importen. Lin kommer förbi ditt skrivbord.
+
+[om q1_ratta] lin: ”Jag hade velat veta. Det var min rapport.”
+
+efterord: Den som såg avvikelsen trodde att den var hennes. Den som visste varför var på semester. Och valideringen sa grönt, för den letade inte efter det.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

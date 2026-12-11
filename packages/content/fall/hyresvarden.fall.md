@@ -152,7 +152,7 @@ kort: kalla_fordela
 
 [om inte uppfoljt och leder = du] Avtalet säger ”under nästa år”. Kurt kommer inte på årsmötet.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

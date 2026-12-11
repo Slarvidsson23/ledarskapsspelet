@@ -176,7 +176,7 @@ nästa: G1.slut
 läge: övning
 kort: jamforelse_snabbt_forankrat
 
-tanke: Den här gången ändrade du inte vad en person gjorde, utan vägen som alla kan använda. Det var nästa skift som visade om den fungerade, en kväll när du inte var där.
+efterord: Den här gången ändrade du inte vad en person gjorde, utan vägen som alla kan använda. Det var nästa skift som visade om den fungerade, en kväll när du inte var där.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

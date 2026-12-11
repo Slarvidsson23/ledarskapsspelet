@@ -157,7 +157,7 @@ kort: kalla_samordna, jamforelse_formell_informell
 
 [om inte kvittens] I mars är tio av tjugo kvar. Dennis säger att han fick namnen i januari.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

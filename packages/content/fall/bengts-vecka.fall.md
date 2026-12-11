@@ -15,7 +15,7 @@ uppdrag: Samma vecka som i Pappas kök, ur pappas ögon. Det är hans liv som be
 
 ## PB1.start: Måndag kväll
 läge: övning
-klocka: måndag 19.15
+klocka: måndag vecka 45 19.15
 nytt fall: ja
 perspektiv: bengt
 
@@ -32,7 +32,7 @@ nästa: PB1.mitt
 
 ## PB1.mitt: Veckan
 läge: övning
-klocka: onsdag 14.00
+klocka: onsdag vecka 45 14.00
 perspektiv: bengt
 
 [om vet du h1_pappa_vill] I måndags frågade det yngsta barnet hur han hade det, innan någon sa något om spisen. Bengt svarade ärligt, och blev förvånad över att han gjorde det.
@@ -52,11 +52,13 @@ nästa: PB1.motet
 
 ## PB1.motet: Mötet
 läge: övning
-klocka: torsdag 10.00
+klocka: torsdag vecka 45 10.00
 perspektiv: bengt
 reflektion: Vad behövde Bengt för att kunna säga vad han ville?
 
 Handläggaren har en mapp och en kopp te. Hon frågar vad Bengt själv tänker.
+
+Innan han hinner svara säger Viktor, ur telefonen mitt på bordet, det om hallgolvet i juli. Bengt bad honom att inte göra det. Han hör sin egen röst säga ”det var ingenting”, och den låter som hans pappas.
 
 [om h1_mote = pappa_forst] Barnen säger ingenting. De väntar. Bengt tar fram kuvertet.
 
@@ -78,9 +80,9 @@ perspektiv: bengt
 
 [om pb1_beslut = vardighet] Det blev en spisvakt och hemtjänst på kvällarna. Det var hans förslag, nästan exakt. På kvällen ringer han Anna och berättar om sin pappa, som han aldrig har gjort förut.
 
-[om pb1_beslut = punkt] Det blev en spisvakt och hemtjänst på kvällarna. Bengt säger att det är bra. Han tar ned lapparna från kylskåpet, för de behövs inte längre, och sätter sig i köket och tittar på dem en stund.
+[om pb1_beslut = punkt] Det blev en spisvakt och hemtjänst på kvällarna. Bengt säger att det är bra. När alla har åkt tar han ned lapparna från kylskåpet. Han sitter vid köksbordet med dem framför sig, mellan händerna.
 
-tanke: Det här var Bengts vecka. Om han fick tala först berodde på om någon frågade honom innan de bestämde.
+efterord: Om Bengt fick tala först berodde på om någon frågade honom innan de bestämde. Vad hade han behövt för att säga det han skrev på kuvertet?
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

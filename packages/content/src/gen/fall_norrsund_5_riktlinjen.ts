@@ -369,8 +369,8 @@ export const fall_norrsund_5_riktlinjen: FallFil = {
           : []),
         { text: "I korridoren går Inga-Lill förbi. Hon har inte hört något. Än." },
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

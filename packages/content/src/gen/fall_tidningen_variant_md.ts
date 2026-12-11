@@ -330,8 +330,8 @@ export const fall_tidningen_variant_md: FallFil = {
           ? [{ text: "Tidningen var full av korta texter. Biblioteket i Norrby nämndes inte." }]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

@@ -189,7 +189,7 @@ klocka: torsdag vecka 37 16.10
 
 [om inte n1_saga_hord] Saga har fortfarande alla demensutredningarna. Listan ser lite bättre ut, eftersom hon jobbat kvällar. Hon säger hej i korridoren, och sedan ingenting.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

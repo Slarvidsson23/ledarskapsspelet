@@ -431,8 +431,8 @@ export const fall_tom_lista_kvarnbacka: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Samma val kan vara rätt i ett läge och fel i ett annat. Det som avgjorde här var hur klagomålen hade utvecklats.",
+          kind: "efterord" as const,
+          text: "Samma val kan vara rätt i ett läge och fel i ett annat. Det som avgjorde här var hur klagomålen hade utvecklats.",
         },
       ],
       choices: [

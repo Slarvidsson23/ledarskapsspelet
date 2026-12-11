@@ -54,7 +54,7 @@ export const fall_tom_lista_avdelningen: FallFil = {
         },
         {
           who: "eva",
-          text: "”Jag tittade i pärmen i helgen.” Hon håller upp den, lätt, som om den vägde ingenting. ”En anteckning sedan augusti. Antingen är natten fantastisk, eller så skriver ingen. Regionen har ett digitalt system som de andra medicinavdelningarna redan använder.”",
+          text: "”Jag tittade i pärmen i helgen.” Hon håller upp den. Den är tunn. ”En anteckning sedan augusti. Antingen är natten fantastisk, eller så skriver ingen. Regionen har ett digitalt system som de andra medicinavdelningarna redan använder.”",
         },
         {
           who: "eva",
@@ -422,8 +422,8 @@ export const fall_tom_lista_avdelningen: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Samma val kan vara rätt i ett läge och fel i ett annat. Det som avgjorde här var hur klagomålen hade utvecklats.",
+          kind: "efterord" as const,
+          text: "Samma val kan vara rätt i ett läge och fel i ett annat. Det som avgjorde här var hur klagomålen hade utvecklats.",
         },
       ],
       choices: [

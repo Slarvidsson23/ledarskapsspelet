@@ -150,7 +150,7 @@ kort: kalla_aterkoppling
 
 [om inte schema] Jonatan står i hallen när du kommer, han har tagit bussen som går tjugo minuter tidigare. Han har mörka ringar under ögonen. På onsdagen kommer han tio över igen. Ingen har pratat med Ingrid.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

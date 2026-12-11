@@ -236,7 +236,7 @@ export const fall_kvallsrundan: FallFil = {
         { text: "Liv tittar ut genom vindrutan en stund innan hon svarar." },
         { who: "liv", text: "”Det är nyckeln. Den tar tid.”" },
         {
-          text: "Hon säger det som om det vore självklart, som om alla visste. Sedan tittar hon på klockan på instrumentbrädan.",
+          text: "Hon säger det som något självklart, något alla vet. Sedan tittar hon på klockan på instrumentbrädan.",
         },
         {
           kind: "tanke" as const,
@@ -330,8 +330,8 @@ export const fall_kvallsrundan: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

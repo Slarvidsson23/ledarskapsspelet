@@ -337,7 +337,7 @@ export const fall_halvaret: FallFil = {
       mode: "ovning",
       body: () => [
         {
-          kind: "tanke" as const,
+          kind: "efterord" as const,
           text: "En förbättring som fungerade första halvåret kan glida utan att någon gör något fel. Det som håller den är någon på plats som äger den och ett datum då ni tittar igen.",
         },
       ],

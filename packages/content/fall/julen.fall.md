@@ -6,7 +6,7 @@ ansvar: privat
 erbjudande: kapitel
 efter: H1
 etikett: Nytt kapitel: Julen
-varför: Pappas kök, ett halvår senare. Det du lovade inför julen blev inte av, och pappa märker mer än han säger. Övning och reflektion, inget intyg.
+varför: Pappas kök, sex veckor senare. Det du lovade inför julen blev inte av, och pappa märker mer än han säger. Övning och reflektion, inget intyg.
 uppdrag: Det är den tjugonde december. Du skulle boka hemtjänst för julafton, och det har du inte gjort.
 ---
 
@@ -31,17 +31,17 @@ Du står i kön på Systembolaget med en flaska glögg och en julklapp till koll
 
 notis: Anna, 17.52: ”Ringde hemtjänsten. Julafton är full. Du skulle boka i november.”
 
-Inget hej, ingen emoji. Hon brukar skriva med emojis, åtminstone en.
+Du läser det två gånger. Kön flyttar sig en meter.
 
 Kalendern på kylskåpet hemma hos pappa har en ring runt den tjugofjärde. Du ser den framför dig: hans handstil, en penna som börjar ta slut, och under ringen ett litet frågetecken som han har suddat ut men som fortfarande syns.
 
-Du minns samtalet i november. Du sa att du skulle ringa kommunen veckan efter. Sedan kom bokslutet.
+Fjortonde november, i soffan efter Rapport. Anna frågade i chatten vem som bokar hemtjänst för julaftons kväll, eftersom hon skulle till sin svärmor. Du skrev ”Jag tar det” innan Viktor hann svara. Du tänkte ringa kommunen veckan efter. Sedan kom bokslutet.
 
-[om pb1_beslut = vardighet] tanke: Pappa har en egen lista sedan i somras, med versaler. Den sitter bredvid kalendern.
+[om pb1_beslut = vardighet] tanke: Pappa har en egen lista sedan mötet, med versaler. Den sitter bredvid kalendern.
 
 [om pb1_beslut = punkt] tanke: Pappa säger ”det är ingen fara” varje gång någon frågar om julen.
 
-[om vet du h1_anna_trott] tanke: Anna sover bättre sedan i höstas. Hon har sagt det två gånger, som om hon inte litade på det.
+[om vet du h1_anna_trott] tanke: Anna sover bättre sedan mötet. Hon har sagt det två gånger, och båda gångerna lagt till ”än så länge”.
 
 ### val namnge: Ring Anna: ”Jag lovade att boka hemtjänsten i november, och det gjorde jag inte. Det var mitt ansvar.”
 detalj: Tio minuter, mitt i kön. Anna är redan arg, och det du säger kan hon påminna dig om nästa gång.
@@ -80,7 +80,7 @@ Du har kommit ut på parkeringen. Det snöar blött, och flaskan i påsen slår 
 
 [om vet du h2_anna_ringt] anna: ”Jag har redan sagt till svärmor att vi kommer.” En paus. ”Jag orkar inte bråka om det här.”
 
-[om vet du h2_anna_ringt] Det låter som om hon står i ett kök. En kastrull skramlar. Någon i bakgrunden frågar om något, och hon säger ”sen” utan att täcka luren.
+[om vet du h2_anna_ringt] Hon står i ett kök. En kastrull skramlar. Någon i bakgrunden frågar om något, och hon säger ”sen” utan att täcka luren.
 
 ### val fraga_pappa: Ring pappa och fråga vad han själv vill med julafton, och vänta på svaret
 detalj: Tjugo minuter, och han säger kanske bara att det inte spelar någon roll. Anna väntar på att få veta vad du tänker göra.
@@ -146,7 +146,7 @@ logg: Du bokade ett privat hemtjänstföretag.
 nästa: H2.julafton
 
 ### val viktor: Föreslå att Viktor kommer upp från Göteborg och tar julafton
-detalj: Han är också pappas barn och har inte gjort mycket i höstas. Det är långt från Göteborg, och han vet ingenting än.
+detalj: Han är också pappas barn, och det var han som hittade pappa på hallgolvet i juli. Det är långt från Göteborg, och han vet ingenting än.
 tid: 5
 sätt: h2_forslag = viktor
 bedöm: F2.R3 ej: Det var ditt löfte. Att lägga det på någon som inte varit med i samtalet gör det till ett nytt löfte som ingen gett.
@@ -165,9 +165,10 @@ klocka: onsdag vecka 52 16.00
 
 [om h2_forslag = viktor] Viktor kommer inte. Tåget är inställt. Pappa äter skinka från paketet framför julprogrammen och säger att det är ingen fara.
 
-[om pb1_beslut = vardighet] tanke: Pappa har aldrig varit så bra på att säga vad han vill som det senaste halvåret.
+[om h2_forslag = viktor och h1_viktor_ringer] Klockan nio ringer Viktor ändå, från perrongen i Göteborg. Pappa pratar med honom i fyrtio minuter.
 
-tanke: Det här var en övning i familjen. Den räknas inte mot något intyg, men det du visade syns i profilen.
+
+efterord: Det här var en övning i familjen. Den räknas inte mot något intyg, men det du visade syns i profilen.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

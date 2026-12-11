@@ -29,7 +29,7 @@ export const fall_julen: FallFil = {
     skill: "",
     crits: [],
     label: "Nytt kapitel: Julen",
-    why: "Pappas kök, ett halvår senare. Det du lovade inför julen blev inte av, och pappa märker mer än han säger. Övning och reflektion, inget intyg.",
+    why: "Pappas kök, sex veckor senare. Det du lovade inför julen blev inte av, och pappa märker mer än han säger. Övning och reflektion, inget intyg.",
     efter: "H1",
   },
   scenes: [
@@ -50,18 +50,18 @@ export const fall_julen: FallFil = {
           kind: "notis" as const,
           text: "Anna, 17.52: ”Ringde hemtjänsten. Julafton är full. Du skulle boka i november.”",
         },
-        { text: "Inget hej, ingen emoji. Hon brukar skriva med emojis, åtminstone en." },
+        { text: "Du läser det två gånger. Kön flyttar sig en meter." },
         {
           text: "Kalendern på kylskåpet hemma hos pappa har en ring runt den tjugofjärde. Du ser den framför dig: hans handstil, en penna som börjar ta slut, och under ringen ett litet frågetecken som han har suddat ut men som fortfarande syns.",
         },
         {
-          text: "Du minns samtalet i november. Du sa att du skulle ringa kommunen veckan efter. Sedan kom bokslutet.",
+          text: "Fjortonde november, i soffan efter Rapport. Anna frågade i chatten vem som bokar hemtjänst för julaftons kväll, eftersom hon skulle till sin svärmor. Du skrev ”Jag tar det” innan Viktor hann svara. Du tänkte ringa kommunen veckan efter. Sedan kom bokslutet.",
         },
         ...(c.flag("pb1_beslut") === "vardighet"
           ? [
               {
                 kind: "tanke" as const,
-                text: "Pappa har en egen lista sedan i somras, med versaler. Den sitter bredvid kalendern.",
+                text: "Pappa har en egen lista sedan mötet, med versaler. Den sitter bredvid kalendern.",
               },
             ]
           : []),
@@ -77,7 +77,7 @@ export const fall_julen: FallFil = {
           ? [
               {
                 kind: "tanke" as const,
-                text: "Anna sover bättre sedan i höstas. Hon har sagt det två gånger, som om hon inte litade på det.",
+                text: "Anna sover bättre sedan mötet. Hon har sagt det två gånger, och båda gångerna lagt till ”än så länge”.",
               },
             ]
           : []),
@@ -184,7 +184,7 @@ export const fall_julen: FallFil = {
         ...(c.knows("du", "h2_anna_ringt")
           ? [
               {
-                text: "Det låter som om hon står i ett kök. En kastrull skramlar. Någon i bakgrunden frågar om något, och hon säger ”sen” utan att täcka luren.",
+                text: "Hon står i ett kök. En kastrull skramlar. Någon i bakgrunden frågar om något, och hon säger ”sen” utan att täcka luren.",
               },
             ]
           : []),
@@ -365,7 +365,7 @@ export const fall_julen: FallFil = {
           id: "viktor",
           label: "Föreslå att Viktor kommer upp från Göteborg och tar julafton",
           detail:
-            "Han är också pappas barn och har inte gjort mycket i höstas. Det är långt från Göteborg, och han vet ingenting än.",
+            "Han är också pappas barn, och det var han som hittade pappa på hallgolvet i juli. Det är långt från Göteborg, och han vet ingenting än.",
           minutes: 5,
           resolve: () => ({
             minutes: 5,
@@ -419,16 +419,15 @@ export const fall_julen: FallFil = {
               },
             ]
           : []),
-        ...(c.flag("pb1_beslut") === "vardighet"
+        ...(c.flag("h2_forslag") === "viktor" && c.is("h1_viktor_ringer")
           ? [
               {
-                kind: "tanke" as const,
-                text: "Pappa har aldrig varit så bra på att säga vad han vill som det senaste halvåret.",
+                text: "Klockan nio ringer Viktor ändå, från perrongen i Göteborg. Pappa pratar med honom i fyrtio minuter.",
               },
             ]
           : []),
         {
-          kind: "tanke" as const,
+          kind: "efterord" as const,
           text: "Det här var en övning i familjen. Den räknas inte mot något intyg, men det du visade syns i profilen.",
         },
       ],

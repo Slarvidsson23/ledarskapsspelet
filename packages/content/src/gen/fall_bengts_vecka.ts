@@ -28,7 +28,7 @@ export const fall_bengts_vecka: FallFil = {
       case: "PB1",
       title: "Måndag kväll",
       mode: "ovning",
-      setClock: 1155,
+      setClock: 444675,
       freshCase: true,
       perspective: "bengt",
       body: () => [
@@ -57,7 +57,7 @@ export const fall_bengts_vecka: FallFil = {
       case: "PB1",
       title: "Veckan",
       mode: "ovning",
-      setClock: 3720,
+      setClock: 447240,
       perspective: "bengt",
       body: (c) => [
         ...(c.knows("du", "h1_pappa_vill")
@@ -116,11 +116,14 @@ export const fall_bengts_vecka: FallFil = {
       case: "PB1",
       title: "Mötet",
       mode: "ovning",
-      setClock: 4920,
+      setClock: 448440,
       reflect: "Vad behövde Bengt för att kunna säga vad han ville?",
       perspective: "bengt",
       body: (c) => [
         { text: "Handläggaren har en mapp och en kopp te. Hon frågar vad Bengt själv tänker." },
+        {
+          text: "Innan han hinner svara säger Viktor, ur telefonen mitt på bordet, det om hallgolvet i juli. Bengt bad honom att inte göra det. Han hör sin egen röst säga ”det var ingenting”, och den låter som hans pappas.",
+        },
         ...(c.flag("h1_mote") === "pappa_forst"
           ? [{ text: "Barnen säger ingenting. De väntar. Bengt tar fram kuvertet." }]
           : []),
@@ -165,13 +168,13 @@ export const fall_bengts_vecka: FallFil = {
         ...(c.flag("pb1_beslut") === "punkt"
           ? [
               {
-                text: "Det blev en spisvakt och hemtjänst på kvällarna. Bengt säger att det är bra. Han tar ned lapparna från kylskåpet, för de behövs inte längre, och sätter sig i köket och tittar på dem en stund.",
+                text: "Det blev en spisvakt och hemtjänst på kvällarna. Bengt säger att det är bra. När alla har åkt tar han ned lapparna från kylskåpet. Han sitter vid köksbordet med dem framför sig, mellan händerna.",
               },
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Det här var Bengts vecka. Om han fick tala först berodde på om någon frågade honom innan de bestämde.",
+          kind: "efterord" as const,
+          text: "Om Bengt fick tala först berodde på om någon frågade honom innan de bestämde. Vad hade han behövt för att säga det han skrev på kuvertet?",
         },
       ],
       choices: [

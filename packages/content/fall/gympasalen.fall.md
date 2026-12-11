@@ -149,7 +149,7 @@ kort: kalla_mandat
 
 [om inte ansokt] Salen är mörk. På dörren sitter Arvids lapp kvar, nu med en ny rad: ”Badmintonklubben från oktober.”
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

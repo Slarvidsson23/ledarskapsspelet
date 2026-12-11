@@ -152,7 +152,7 @@ kort: kalla_attribution
 
 [om inte uppdaterat] Kunden har inte hört av sig igen. Edith skriver långa mejl nu, med tre hälsningsfraser, och läser dem högt för sig själv innan hon skickar.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

@@ -151,7 +151,7 @@ kort: kalla_fordela
 
 [om inte uppfoljt och inte latit] Du ledde de sista workshopparna. De gick bra. Signe har sökt en tjänst i ett annat projekt.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

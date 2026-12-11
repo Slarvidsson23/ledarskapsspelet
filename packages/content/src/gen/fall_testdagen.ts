@@ -716,8 +716,8 @@ export const fall_testdagen: FallFil = {
           ? [{ text: "Noor testar klockan två. Hon springer sist, och hon vet det." }]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Kapitlet Testdagen i vår är slut. Bedömningen gäller vad du visste när du valde, inte hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen gäller vad du visste när du valde, inte hur det gick.",
         },
       ],
       choices: [

@@ -146,7 +146,7 @@ kort: kalla_samordna
 
 [om inte kvittens] Plock slår ett nytt rekord, 421 rader i timmen. Transport har sexton försenade avgångar. På chefsmötet blir det en lång punkt.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

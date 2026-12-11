@@ -163,7 +163,7 @@ kort: kalla_gruppbeslut, jamforelse_tystnad_medhall
 
 [om inte beslutat] Klockan tolv mullrar det. Två planer är lera, och tre lag spelar fortfarande på dem eftersom ingen sa något annat.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

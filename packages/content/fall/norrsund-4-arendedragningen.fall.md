@@ -152,11 +152,11 @@ nästa: N4.slut
 läge: prov
 klocka: torsdag vecka 44 09.20
 
-[om n4_kemal] Det står en tid vid varje ärende på dagordningen. När Saga tar upp Torvald igen säger Kemal: ”Fortsätt.” Han säger det kort, men han säger det.
+[om n4_kemal] Det står en tid vid varje ärende på dagordningen, och dragningen tar tjugo minuter längre än förut. Kemal skriver sin överklagan på kvällen i stället, vid köksbordet bredvid dotterns läxor. När Saga tar upp Torvald igen säger Kemal: ”Fortsätt.” Han säger det kort, men han säger det.
 
 [om inte n4_kemal] Saga har inga ärenden med sig. Kemal håller tiden. Dragningen tar slut fem minuter för tidigt igen.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

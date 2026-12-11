@@ -159,7 +159,7 @@ klocka: onsdag vecka 46 11.40
 
 I korridoren går Inga-Lill förbi. Hon har inte hört något. Än.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

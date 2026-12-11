@@ -167,10 +167,7 @@ export const fall_lins_torsdag: FallFil = {
               },
             ]
           : []),
-        {
-          kind: "tanke" as const,
-          text: "Det här var Lins torsdag. Det hon kan släppa beror på vad hon får veta, och när.",
-        },
+        { kind: "efterord" as const, text: "Det Lin kan släppa beror på vad hon får veta, och när." },
       ],
       choices: [
         {

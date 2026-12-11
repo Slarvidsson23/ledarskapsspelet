@@ -181,7 +181,7 @@ klocka: tisdag vecka 41 18.30
 
 [om n2_lofte] Boendesamordningen har ingen plats på Björkgården före mars. Marianne minns vad du sa i köket, ord för ord.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

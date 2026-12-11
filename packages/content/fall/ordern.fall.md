@@ -146,7 +146,7 @@ kort: kalla_malkonflikt
 
 [om inte avvagt] Ordern går klockan två. Linje två går för fullt med det gula bandet hopvikt i en låda. På måndagen rapporterar nattskiftet två sjukskrivningar.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

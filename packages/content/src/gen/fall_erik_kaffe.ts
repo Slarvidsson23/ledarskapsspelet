@@ -115,15 +115,7 @@ export const fall_erik_kaffe: FallFil = {
           ? [
               {
                 who: "erik",
-                text: "”Det är faktiskt skönt att någon frågar. Jag har varit ensam om de där tabellerna sedan i somras. Om någon vill lära sig dem tar jag gärna en eftermiddag.”",
-              },
-            ]
-          : []),
-        ...(c.is("sq2_overens")
-          ? [
-              {
-                kind: "tanke" as const,
-                text: "Nu finns det en överenskommelse att gå tillbaka till, och en väg att bli mindre beroende av en enda person.",
+                text: "”Det är faktiskt skönt att någon frågar. Jag har varit ensam om de där tabellerna sedan i somras. Om någon vill lära sig dem tar jag gärna en eftermiddag.” Han vrider koppen ett halvt varv. ”Det finns saker i dem jag inte är stolt över. Det får man ta.”",
               },
             ]
           : []),
@@ -135,6 +127,13 @@ export const fall_erik_kaffe: FallFil = {
               },
             ]
           : []),
+        ...(c.is("sq2_gransen")
+          ? [
+              {
+                text: "De följande veckorna tar Erik inte upp några andras fynd på mötena. Han tar inte upp några av sina egna heller.",
+              },
+            ]
+          : []),
         ...(c.is("sq2_prat")
           ? [
               {
@@ -142,17 +141,9 @@ export const fall_erik_kaffe: FallFil = {
               },
             ]
           : []),
-        ...(c.is("sq2_prat")
-          ? [
-              {
-                kind: "tanke" as const,
-                text: "Det finns ingen överenskommelse, men det finns en relation att ta den ifrån.",
-              },
-            ]
-          : []),
         {
-          kind: "tanke" as const,
-          text: "Sidouppdraget är klart. Det fanns inget rätt svar här, bara olika buffertar inför nästa gång.",
+          kind: "efterord" as const,
+          text: "Det fanns inget rätt svar här, bara olika buffertar inför nästa gång: en överenskommelse, en gräns eller en relation att ta den ifrån.",
         },
       ],
       choices: [

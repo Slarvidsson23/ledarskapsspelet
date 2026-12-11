@@ -82,7 +82,7 @@ perspektiv: lin
 
 [om pl1_beslut = kontroll] Under resten av kvartalet går allt via Lin. Hon hinner inte läsa allt. Gruppen slutar föreslå saker och väntar i stället på besked.
 
-tanke: Det här var Lins torsdag. Det hon kan släppa beror på vad hon får veta, och när.
+efterord: Det Lin kan släppa beror på vad hon får veta, och när.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

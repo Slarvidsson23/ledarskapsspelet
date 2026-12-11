@@ -137,7 +137,7 @@ nästa: L1.slut
 ## L1.slut: Efteråt
 läge: övning
 
-tanke: En förbättring som fungerade första halvåret kan glida utan att någon gör något fel. Det som håller den är någon på plats som äger den och ett datum då ni tittar igen.
+efterord: En förbättring som fungerade första halvåret kan glida utan att någon gör något fel. Det som håller den är någon på plats som äger den och ett datum då ni tittar igen.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

@@ -296,8 +296,8 @@ export const fall_studiecirkeln_variant_md: FallFil = {
           : []),
         ...(!c.is("v60_uppfoljt") ? [{ text: "Cirkeln blev av. Elof kom till fyra av åtta träffar." }] : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

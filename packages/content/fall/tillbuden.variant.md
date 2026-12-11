@@ -49,6 +49,6 @@ scen3: Tre månader senare
 utfall_behall: Rapporterna ligger kvar på nio i månaden, och olyckorna är fortfarande en på ett halvår. Monika börjar visa siffrorna för andra byggen, och i november ber en annan platschef att få veta hur ni fick folk att skriva.
 utfall_skarp: Kontrollerna tar tjugo minuter före varje moment, och rapporterna går ned till tre i månaden. I november halkar en kollega på en ställning som två andra hade sett var isig, men ingen hade skrivit.
 utfall_minska: Rapporterna går ned till två i månaden, och veckomötet blir kortare. Ingen vet längre om ställningarna är isiga på morgnarna.
-miljo: Det luktar våta overaller och kaffe. Genom fönstret ser du kranen svänga in den första pallen med gips. Monika står kvar med jackan på och handen på utskriften, som om den kunde blåsa iväg.
+miljo: Det luktar våta overaller och kaffe. Genom fönstret ser du kranen svänga in den första pallen med gips. Monika står kvar med jackan på och handen platt på utskriften.
 b_replik2: ”Beställaren frågade om siffran på förra byggmötet. Jag vill inte behöva svara att vi inte vet varför.”
 dok: Tillbudsrapporter per månad | Januari 4, februari 3, mars 4. ¶ April 6, maj 8, juni 9, augusti 8, september 9. ¶ Vanligast: halkrisk på ställning (12), fallande material (9), elkablar över gångväg (7). ¶ Veckomötet onsdag 15.00. Platschef: Monika Falk.

@@ -141,7 +141,7 @@ kort: kalla_eskalera, jamforelse_undantag_vag
 
 [om formell och inte alternativ] Farid tog ett kort samtal med Gunilla. Ärendet ligger kvar i tur.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

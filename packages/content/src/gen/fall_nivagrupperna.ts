@@ -88,7 +88,7 @@ export const fall_nivagrupperna: FallFil = {
           text: "Jonna, 07.32: ”Har du sett listorna Henrik skickade till oss tränare? Alva, Elias och Noor ligger i grupp 3. De var ju sjuka på testdagen. Ska vi säga något?”",
         },
         {
-          text: "Träningen börjar 10.00. Du är lagledare för flickor och pojkar födda 2014 i Kvarnbacka IF, på ideell basis, sedan tre år. Det började med att någon behövde köra till en bortamatch, och nu är det du som har nyckeln till bollförrådet.",
+          text: "Träningen börjar 10.00. Du är lagledare för flickor och pojkar födda 2014 i Kvarnbacka IF, på ideell basis, sedan tre år. Det började med att någon behövde köra till en bortamatch, och nu är det du som har nyckeln till bollförrådet. Klubbstugan ligger vid infarten till industriområdet, och på lördagarna står lastbilarna från lagret parkerade längs grusplanen.",
         },
       ],
       choices: [
@@ -952,12 +952,7 @@ export const fall_nivagrupperna: FallFil = {
             ]
           : []),
         ...(c.flag("i1_namn") === "tillsammans"
-          ? [
-              {
-                kind: "tanke" as const,
-                text: "Jonna läser meddelandet två gånger. Hon svarar ”Absolut!” och lägger till en tumme.",
-              },
-            ]
+          ? [{ text: "Jonna läser meddelandet två gånger. Hon svarar ”Absolut!” och lägger till en tumme." }]
           : []),
         ...(c.flag("i1_namn") === "inget"
           ? [
@@ -983,23 +978,17 @@ export const fall_nivagrupperna: FallFil = {
             ]
           : []),
         ...(c.flag("i1_namn") === "pekat"
-          ? [
-              {
-                kind: "tanke" as const,
-                text: "Jonna skriver ett svar och raderar det. Sedan ett till. Hon skickar inget.",
-              },
-            ]
+          ? [{ text: "Jonna skriver ett svar och raderar det. Sedan ett till. Hon skickar inget." }]
           : []),
         ...(c.flag("i1_namn") === "vagt"
           ? [{ kind: "notis" as const, text: "Föräldragruppen, 18.00: Listorna har skickats ut." }]
           : []),
         ...(c.flag("i1_namn") === "vagt"
-          ? [{ kind: "tanke" as const, text: "Jonna ser Alvas namn under grupp 3. Hon stänger datorn." }]
+          ? [{ text: "Jonna ser Alvas namn under grupp 3. Hon stänger datorn." }]
           : []),
         ...(c.flag("i1_namn") === "chatt"
           ? [
               {
-                kind: "tanke" as const,
                 text: "Jonnas telefon har plingat hela eftermiddagen. Två tränare har skrivit till henne privat och frågat om det var hon som hittade felet. Henrik har inte skrivit något alls.",
               },
             ]
@@ -1010,7 +999,6 @@ export const fall_nivagrupperna: FallFil = {
         ...(c.flag("i1_namn") === "mote"
           ? [
               {
-                kind: "tanke" as const,
                 text: "Jonna ser Alvas namn under grupp 3. I morgon ska du ta upp det på mötet. Hon vet inte om hon vill vara där.",
               },
             ]
@@ -1075,13 +1063,12 @@ export const fall_nivagrupperna: FallFil = {
       title: "Efteråt",
       mode: "ovning",
       body: () => [
-        { text: "Kapitlet Nivågrupperna är slut." },
         {
-          kind: "tanke" as const,
+          kind: "efterord" as const,
           text: "Bedömningen gäller vad du valde och vad du visste. Hur Henrik, Mira och Jonna reagerade är följder, inte betyg.",
         },
         {
-          kind: "tanke" as const,
+          kind: "efterord" as const,
           text: "Att genomföra ett beslut du inte fattat bedöms inte än. Där fanns tre rimliga vägar, och var och en hade ett pris.",
         },
       ],

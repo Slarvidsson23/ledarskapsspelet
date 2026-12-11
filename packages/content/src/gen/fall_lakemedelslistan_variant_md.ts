@@ -72,7 +72,7 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
           text: "”Har du en minut? Titta här. Alla som har sin medicin delad på morgon och kväll får hela dosen två gånger i den nya listan. Jag jämförde med pappersbladen för rum fyra.”",
         },
         {
-          text: "Sara håller utskriften med båda händerna, som om den kunde blåsa bort. Hon har strukit under tre rader med blyerts, så lätt att det nästan inte syns.",
+          text: "Sara håller utskriften med båda händerna. Hon har strukit under tre rader med blyerts, så lätt att det nästan inte syns.",
         },
         {
           who: "sara",
@@ -357,8 +357,8 @@ export const fall_lakemedelslistan_variant_md: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

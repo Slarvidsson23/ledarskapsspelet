@@ -148,7 +148,7 @@ kort: kalla_initiativ
 
 [om forankrat och inte forslag = slutet] Ni har tränat det ni bestämde. Efter femtio minuter leder ni, och sedan händer det som brukar hända. Jörgen tittar på klockan och säger ingenting.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

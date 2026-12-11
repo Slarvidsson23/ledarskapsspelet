@@ -149,6 +149,13 @@ export const fall_eriks_torsdag: FallFil = {
               },
             ]
           : []),
+        ...(c.flag("pe1_beslut") === "dela"
+          ? [
+              {
+                text: "På tredje raden i importen står en kommentar som Erik skrev för sju år sedan: ”TILLFÄLLIGT. Tas bort när Väst rättat sin export.” Nils läser den högt. Erik säger ingenting. Sedan säger han: ”Skriv det i listan. Att den finns.”",
+              },
+            ]
+          : []),
         ...(c.flag("pe1_beslut") === "grind"
           ? [
               {
@@ -156,9 +163,12 @@ export const fall_eriks_torsdag: FallFil = {
               },
             ]
           : []),
+        ...(c.flag("pe1_beslut") === "grind"
+          ? [{ text: "I april har han semester. Den första april är det ingen som rättar Väst." }]
+          : []),
         {
-          kind: "tanke" as const,
-          text: "Det här var Eriks torsdag. Hur han blev bemött när han hade fel avgjorde om han vågade visa vad mer han bar på.",
+          kind: "efterord" as const,
+          text: "Hur Erik blev bemött när han hade fel avgjorde om han vågade visa vad mer han bar på.",
         },
       ],
       choices: [

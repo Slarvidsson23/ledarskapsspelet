@@ -294,7 +294,7 @@ export const fall_leverantoren: FallFil = {
           id: "kalmar",
           label: "”Så certifikatet gäller fabriken i Kalmar. Är det där våra ramar ska göras?”",
           detail:
-            "Två minuter till, och hon ser ut som om hon önskar att hon inte hade sagt något. Det kan bli en fråga som ändrar fredagen.",
+            "Två minuter till, och hon ser ut att ångra att hon sa något. Det kan bli en fråga som ändrar fredagen.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -336,8 +336,8 @@ export const fall_leverantoren: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

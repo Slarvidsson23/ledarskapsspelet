@@ -61,7 +61,7 @@ tanke: Du lovade att ringa i fredags. Det gjorde du inte.
 
 notis: Jonna, 07.32: ”Har du sett listorna Henrik skickade till oss tränare? Alva, Elias och Noor ligger i grupp 3. De var ju sjuka på testdagen. Ska vi säga något?”
 
-Träningen börjar 10.00. Du är lagledare för flickor och pojkar födda 2014 i Kvarnbacka IF, på ideell basis, sedan tre år. Det började med att någon behövde köra till en bortamatch, och nu är det du som har nyckeln till bollförrådet.
+Träningen börjar 10.00. Du är lagledare för flickor och pojkar födda 2014 i Kvarnbacka IF, på ideell basis, sedan tre år. Det började med att någon behövde köra till en bortamatch, och nu är det du som har nyckeln till bollförrådet. Klubbstugan ligger vid infarten till industriområdet, och på lördagarna står lastbilarna från lagret parkerade längs grusplanen.
 
 ### val bada: Svara båda kort: Mira att ni pratar på träningen, Jonna att ni tar det efteråt
 detalj: Fem minuter innan du ens har druckit kaffe. Båda vet att du har sett det, och då förväntar de sig att du har en plan.
@@ -431,7 +431,7 @@ Jonna sitter vid köksbordet i sin studentlägenhet med datorn. Hon skriver en u
 
 [om i1_namn = tillsammans] notis: Henrik till Jonna, 17.58: ”Bra att ni såg det där med testdagen. Vill du hjälpa mig gå igenom resultaten på tisdag?”
 
-[om i1_namn = tillsammans] tanke: Jonna läser meddelandet två gånger. Hon svarar ”Absolut!” och lägger till en tumme.
+[om i1_namn = tillsammans] Jonna läser meddelandet två gånger. Hon svarar ”Absolut!” och lägger till en tumme.
 
 [om i1_namn = inget] notis: Henrik i tränarnas chatt, 17.55: ”Utskicket av listorna flyttas till tisdag. Vi kollar några resultat först.”
 
@@ -439,17 +439,17 @@ Jonna sitter vid köksbordet i sin studentlägenhet med datorn. Hon skriver en u
 
 [om i1_namn = pekat] notis: Henrik till Jonna, 17.40: ”Hörde att du tyckte att mina listor var fel. Du kunde ha sagt det till mig direkt.”
 
-[om i1_namn = pekat] tanke: Jonna skriver ett svar och raderar det. Sedan ett till. Hon skickar inget.
+[om i1_namn = pekat] Jonna skriver ett svar och raderar det. Sedan ett till. Hon skickar inget.
 
 [om i1_namn = vagt] notis: Föräldragruppen, 18.00: Listorna har skickats ut.
 
-[om i1_namn = vagt] tanke: Jonna ser Alvas namn under grupp 3. Hon stänger datorn.
+[om i1_namn = vagt] Jonna ser Alvas namn under grupp 3. Hon stänger datorn.
 
-[om i1_namn = chatt] tanke: Jonnas telefon har plingat hela eftermiddagen. Två tränare har skrivit till henne privat och frågat om det var hon som hittade felet. Henrik har inte skrivit något alls.
+[om i1_namn = chatt] Jonnas telefon har plingat hela eftermiddagen. Två tränare har skrivit till henne privat och frågat om det var hon som hittade felet. Henrik har inte skrivit något alls.
 
 [om i1_namn = mote] notis: Föräldragruppen, 18.00: Listorna har skickats ut.
 
-[om i1_namn = mote] tanke: Jonna ser Alvas namn under grupp 3. I morgon ska du ta upp det på mötet. Hon vet inte om hon vill vara där.
+[om i1_namn = mote] Jonna ser Alvas namn under grupp 3. I morgon ska du ta upp det på mötet. Hon vet inte om hon vill vara där.
 
 ### val vidare: Tillbaka till dig själv
 nästa: I1.mote
@@ -477,11 +477,9 @@ nästa: I1.slut
 ## I1.slut: Efteråt
 läge: övning
 
-Kapitlet Nivågrupperna är slut.
+efterord: Bedömningen gäller vad du valde och vad du visste. Hur Henrik, Mira och Jonna reagerade är följder, inte betyg.
 
-tanke: Bedömningen gäller vad du valde och vad du visste. Hur Henrik, Mira och Jonna reagerade är följder, inte betyg.
-
-tanke: Att genomföra ett beslut du inte fattat bedöms inte än. Där fanns tre rimliga vägar, och var och en hade ett pris.
+efterord: Att genomföra ett beslut du inte fattat bedöms inte än. Där fanns tre rimliga vägar, och var och en hade ett pris.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

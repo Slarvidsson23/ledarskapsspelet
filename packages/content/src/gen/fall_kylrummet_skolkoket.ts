@@ -418,9 +418,23 @@ export const fall_kylrummet_skolkoket: FallFil = {
         ...(!(c.flag("g6_val") === "rutin")
           ? [{ text: "Kylrummet har varit för varmt en måndag till under månaden." }]
           : []),
+        ...(c.flag("g6_val") === "rutin"
+          ? [
+              {
+                text: "Förvaltningen frågar Malin varför skolköket behöver en ställning för mattor och tio minuter extra på fredagar. Hon tar med sig Yusufs lapp till mötet och lägger den på bordet.",
+              },
+            ]
+          : []),
+        ...(!(c.flag("g6_val") === "rutin")
+          ? [
+              {
+                text: "I mars frågar förvaltningen Malin varför samma fel har kommit tillbaka. Hon har ingenting att lägga på bordet.",
+              },
+            ]
+          : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Samma förslag kan vara rätt i ett läge och för litet eller för stort i ett annat. Det som avgjorde här var om det hade hänt förut.",
+          kind: "efterord" as const,
+          text: "Samma förslag kan vara rätt i ett läge och för litet eller för stort i ett annat. Det som avgjorde här var om det hade hänt förut.",
         },
       ],
       choices: [

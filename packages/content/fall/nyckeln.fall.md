@@ -151,7 +151,7 @@ kort: kalla_attribution, jamforelse_person_lage
 
 [om inte behaller] Butiken är öppen klockan tio, med en ny volontär bakom disken. Hon vet inte var prislapparna ligger. Det ligger inga kanelbullar på disken.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

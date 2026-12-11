@@ -334,8 +334,8 @@ export const fall_retron: FallFil = {
           ? [{ text: "Arbetet har börjat. Byggloggen visar ungefär lika många omkörningar som förut." }]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

@@ -53,6 +53,6 @@ utfall_namn: Ulla skjuter upp listan. På torsdagen kommer Hans tillbaka från k
 utfall_sent: Listan tas i bruk klockan sju. Vid åttarundan stannar en kollega vid säng två i rum fyra och räknar tabletterna två gånger. Det blir en avvikelserapport, och ett samtal med Ulla som ingen vill ha.
 utfall_agare: Hans svarar klockan sex på morgonen, från hotellet. Han rättar listan innan den går i bruk, men ingen har sagt något till Ulla, och hon får höra det av en slump vid kaffet.
 miljo: Expeditionen luktar handsprit och kallnat kaffe. På skärmen bredvid dig ligger den nya läkemedelslistan, den som ska ersätta pappersbladen i morgon bitti. Någon har satt en lapp på skärmkanten: ”Nya listan 07.00!” med tre utropstecken.
-k_gest: Sara håller utskriften med båda händerna, som om den kunde blåsa bort. Hon har strukit under tre rader med blyerts, så lätt att det nästan inte syns.
+k_gest: Sara håller utskriften med båda händerna. Hon har strukit under tre rader med blyerts, så lätt att det nästan inte syns.
 k_replik2: ”Jag kan ha missförstått hur den räknar. Hans har gått igenom den med oss, och han är så noggrann.”
 dok: Ny läkemedelslista, utdrag för rum 4 | Säng 2: Metoprolol 50 mg, kl. 08 och 20. Dygnsdos enligt listan: 200 mg. ¶ På pappersbladet: 50 mg morgon och 50 mg kväll, dygnsdos 100 mg. ¶ Säng 3: Furosemid 40 mg, kl. 08. Dygnsdos enligt listan: 40 mg. ¶ Listan tas i bruk onsdag kl. 07.00. Godkänns av avdelningschef Ulla Strand.

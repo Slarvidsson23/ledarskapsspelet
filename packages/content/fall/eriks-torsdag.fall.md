@@ -80,9 +80,13 @@ perspektiv: erik
 
 [om pe1_beslut = dela] En månad senare sitter Erik med Nils från kvällsskiftet och visar källtabellerna. Det är första gången på tolv år som någon annan kör frågan. Han säger att det är för att han vill gå hem i tid. Det är inte hela sanningen.
 
+[om pe1_beslut = dela] På tredje raden i importen står en kommentar som Erik skrev för sju år sedan: ”TILLFÄLLIGT. Tas bort när Väst rättat sin export.” Nils läser den högt. Erik säger ingenting. Sedan säger han: ”Skriv det i listan. Att den finns.”
+
 [om pe1_beslut = grind] Den första nästa månad rättar Erik importen för hand igen. Han är förkyld och kommer in ändå, för ingen annan kan.
 
-tanke: Det här var Eriks torsdag. Hur han blev bemött när han hade fel avgjorde om han vågade visa vad mer han bar på.
+[om pe1_beslut = grind] I april har han semester. Den första april är det ingen som rättar Väst.
+
+efterord: Hur Erik blev bemött när han hade fel avgjorde om han vågade visa vad mer han bar på.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

@@ -202,10 +202,7 @@ export const fall_norrsund_6_sagas_torsdag: FallFil = {
               },
             ]
           : []),
-        {
-          kind: "tanke" as const,
-          text: "Det här var Sagas torsdag. Vad hon vågade berodde på vad hon fått stå på innan.",
-        },
+        { kind: "efterord" as const, text: "Vad Saga vågade berodde på vad hon fått stå på innan." },
       ],
       choices: [
         {

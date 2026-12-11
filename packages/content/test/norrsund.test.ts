@@ -19,7 +19,8 @@ function spela(g: Game, val: string[]): Game {
 
 const text = (g: Game) =>
   view(course, g)
-    .paragraphs.map((p) => p.text)
+    .paragraphs.filter((p) => p.kind !== "efterord")
+    .map((p) => p.text)
     .join(" ");
 
 /** Spelar spåret från början med en väg per fall. Mellan fallen väljs nästa fall i knutpunkten. */
@@ -129,5 +130,21 @@ describe("spåret i Norrsund", () => {
     const val = view(course, tar).choices.map((c) => c.id);
     expect(val).not.toContain("forklara");
     expect(val).toContain("hanvisa");
+  });
+
+  it("Hemkomsten: en samordnad plan utan bekräftad kedja har ett eget förlopp", () => {
+    const g = spela(spar(LYSSNANDE, "N8"), ["beslut", "trepart", "sip"]);
+    expect(text(g)).toMatch(/dosett de inte får öppna/);
+    expect(text(g)).not.toMatch(/Läkemedlet ges och signeras/);
+  });
+
+  it("Hemkomsten: fredagen kommer före måndagen, och en svagare väg slutar i tystnad", () => {
+    const bra = spela(spar(LYSSNANDE, "N8"), LYSSNANDE.N8!.slice(0, -1));
+    const t = text(bra);
+    expect(t.indexOf("redan bokat ett hembesök")).toBeLessThan(t.indexOf("Måndag"));
+    expect(t.trim().endsWith("Det var ingen annan som gjorde det.”")).toBe(true);
+    const svag = text(spela(spar(TAR_OVER, "N8"), TAR_OVER.N8!.slice(0, -1)));
+    expect(svag).toMatch(/Telefonen ringer inte/);
+    expect(svag).toMatch(/Vad tycker du att jag ska göra/);
   });
 });

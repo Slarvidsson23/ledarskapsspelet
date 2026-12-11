@@ -191,7 +191,7 @@ kort: jamforelse_skarpa_justera
 
 tanke: Två tider var inte för många steg. Det var ett steg som bara Jonna visste om, och sedan flyttade hon.
 
-tanke: Kapitlet Två tider är slut. Bedömningen gäller vad du visste när du valde, inte hur det gick.
+efterord: Bedömningen gäller vad du visste när du valde, inte hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

@@ -114,7 +114,7 @@ Alice står i dörren till ditt rum innan du har tagit av dig jackan.
 
 alice: ”Museets pedagog är sjuk. De vill flytta oss två veckor. Bussarna är bokade.”
 
-Hon håller telefonen som om den var varm.
+Hon håller telefonen med två fingrar.
 
 Du har flyttat en temadag förut. Du vet vilket nummer man ringer till bussbolaget, och att de tar en avgift om man inte säger att det är skolan.
 
@@ -152,7 +152,7 @@ kort: kalla_fordela, jamforelse_leda_lata
 
 [om inte uppfoljt] Temadagen blev av, två veckor senare. Alice säger ingenting om nästa år.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

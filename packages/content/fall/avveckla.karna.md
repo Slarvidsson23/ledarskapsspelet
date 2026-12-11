@@ -188,7 +188,7 @@ kort: kalla_halla, jamforelse_skarpa_justera
 
 [om {{id_lc}}_beslut = sjalv] {{utfall_sjalv}}
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

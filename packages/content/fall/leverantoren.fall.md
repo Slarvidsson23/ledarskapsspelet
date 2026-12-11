@@ -130,7 +130,7 @@ logg: Du bad Zeynep skriva några rader om besöket.
 nästa: A4.slut
 
 ### val kalmar: ”Så certifikatet gäller fabriken i Kalmar. Är det där våra ramar ska göras?”
-detalj: Två minuter till, och hon ser ut som om hon önskar att hon inte hade sagt något. Det kan bli en fråga som ändrar fredagen.
+detalj: Två minuter till, och hon ser ut att ångra att hon sa något. Det kan bli en fråga som ändrar fredagen.
 tid: 2
 lär: du: a4_fabrik
 bedöm: F6.J3 visat: Du återgav det hon sa och frågade om det som var oklart. Då kom det fram att ramarna ska göras i en annan fabrik, som inte är certifierad än.
@@ -146,7 +146,7 @@ kort: kalla_fraga, jamforelse_fraga_vem
 
 [om inte vet du a4_fabrik] Fredagens möte tar tjugo minuter. Ramverket väljs enhälligt. Zeynep antecknar längst ner vid bordet.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

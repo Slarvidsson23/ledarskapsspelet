@@ -159,7 +159,7 @@ kort: kalla_overenskommelse, jamforelse_ja_samma
 
 [om inte samma_bild och inte agare] Fläcken når nu förråd 13. I chatten har två ledamöter skrivit att de trodde att någon annan hade ringt.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

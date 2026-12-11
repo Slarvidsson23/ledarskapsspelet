@@ -59,7 +59,7 @@ export const fall_tillbuden_variant_md: FallFil = {
           text: "Du är arbetsledare på ett bostadsbygge. Klockan är kvart över sju på måndagsmorgonen, och kaffet i bodan har just börjat bli drickbart. Monika har lagt en utskrift på bordet, med en röd ring runt en siffra.",
         },
         {
-          text: "Det luktar våta overaller och kaffe. Genom fönstret ser du kranen svänga in den första pallen med gips. Monika står kvar med jackan på och handen på utskriften, som om den kunde blåsa iväg.",
+          text: "Det luktar våta overaller och kaffe. Genom fönstret ser du kranen svänga in den första pallen med gips. Monika står kvar med jackan på och handen platt på utskriften.",
         },
         {
           who: "monika",
@@ -363,8 +363,8 @@ export const fall_tillbuden_variant_md: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

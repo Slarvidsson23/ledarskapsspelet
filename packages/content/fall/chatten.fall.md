@@ -147,7 +147,7 @@ kort: kalla_attribution
 
 [om inte uppdaterat] Loppisen blev av. Solbritt kom inte. Hon har lämnat in sin avgång från styrelsen, med en kort lapp och en hälsning.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

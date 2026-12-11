@@ -45,7 +45,7 @@ klocka: måndag vecka 12 06.50
 nytt fall: ja
 underlag: dok_regler
 
-Det är tio minuter kvar till första passet, och i fikarummet luktar det blött ytterplagg och kaffe som stått på plattan sedan i går. Någon har satt upp semesterlistan på anslagstavlan med fyra häftstift, ett i varje hörn, som om den kunde blåsa bort.
+Det är tio minuter kvar till första passet, och i fikarummet luktar det blött ytterplagg och kaffe som stått på plattan sedan i går. Någon har satt upp semesterlistan på anslagstavlan med fyra häftstift, ett i varje hörn.
 
 Vide står framför den med händerna i jackfickorna.
 
@@ -65,7 +65,7 @@ logg: Du sa ja och skrev om listan.
 nästa: A6.vem
 
 ### val alltid_chef: ”Sånt där måste alltid gå via chefen. Jag kan inte säga något.”
-detalj: Inga risker för dig. Vide ser ut som om han hade väntat sig det svaret, och går.
+detalj: Inga risker för dig. Vide nickar och går.
 tid: 0
 bedöm: F7.B2 delvis: Det här bytet ska mycket riktigt beslutas av arbetsledaren, men inte för att alla byten går via chefen. Regeln låter er byta själva när behörigheten är densamma. Utan skälet lär sig ingen av er var gränsen går.
 logg: Du sa att byten alltid går via chefen.
@@ -154,7 +154,7 @@ kort: kalla_mandat, jamforelse_eget_annans
 
 [om inte vet du a6_tore] Den här veckan kör ingen truck på förmiddagarna. Två leveranser står på gården till efter lunch, och Solveig ringer runt.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

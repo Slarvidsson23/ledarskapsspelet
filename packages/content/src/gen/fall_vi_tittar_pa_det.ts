@@ -321,8 +321,8 @@ export const fall_vi_tittar_pa_det: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

@@ -79,7 +79,9 @@ Deno.test("slutscenen röstas inte om, och sammanfattningen följer gruppens vä
   assert(
     slut.sammanfattning!.every((s) => !/knutpunkten/i.test(s.alternativ.find((a) => a.id === s.valt)!.label)),
   );
-  assertEquals(slut.sammanfattning!.length, val.length);
+  // Sidvändningar (ett enda val) är inga beslut och räknas inte i sammanfattningen.
+  assert(slut.sammanfattning!.length <= val.length);
+  assert(slut.sammanfattning!.every((s) => s.alternativ.length > 1));
   const fore = byggSvar(course, rad({ val: val.slice(0, -1) })).stegInfo;
   assert(fore.sista);
 });

@@ -34,7 +34,7 @@ klocka: måndag 08.10
 nytt fall: ja
 underlag: g2_dok
 
-Morgonrapporten är över. Nattpersonalen har gått hem, och i expeditionen hänger deras koftor kvar på stolsryggarna som om de bara gått ut en stund. Någon har ställt en burk pepparkakor bredvid datorn med en lapp: ”Tack för i natt”.
+Morgonrapporten är över. Nattpersonalen har gått hem, och i expeditionen hänger deras koftor kvar på stolsryggarna. Någon har ställt en burk pepparkakor bredvid datorn med en lapp: ”Tack för i natt”.
 
 Britt kommer in med avvikelserapporten utskriven, vilket hon bara gör när hon vill att någon ska läsa den på riktigt. Hon lägger den framför dig och knackar två gånger med pekfingret på raden om klockslaget.
 
@@ -115,7 +115,7 @@ kort: kalla_rutiner, jamforelse_snabbt_forankrat
 
 [om inte vet du g2_natt] Avvikelserapporten för månaden ser ut ungefär som förra. Britt läser den utan att säga något och lägger den överst i högen.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

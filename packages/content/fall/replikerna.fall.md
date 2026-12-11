@@ -148,7 +148,7 @@ kort: kalla_aterkoppling, jamforelse_oppet_enskilt
 
 [om inte plan] På genomdraget stannar scen fyra tre gånger. Britta skriver något i manuset och viker ner hörnet.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

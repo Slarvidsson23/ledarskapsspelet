@@ -238,7 +238,7 @@ export const fall_temadagen: FallFil = {
           who: "alice",
           text: "”Museets pedagog är sjuk. De vill flytta oss två veckor. Bussarna är bokade.”",
         },
-        { text: "Hon håller telefonen som om den var varm." },
+        { text: "Hon håller telefonen med två fingrar." },
         {
           text: "Du har flyttat en temadag förut. Du vet vilket nummer man ringer till bussbolaget, och att de tar en avgift om man inte säger att det är skolan.",
         },
@@ -334,8 +334,8 @@ export const fall_temadagen: FallFil = {
           ? [{ text: "Temadagen blev av, två veckor senare. Alice säger ingenting om nästa år." }]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

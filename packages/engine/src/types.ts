@@ -184,8 +184,12 @@ export interface Paragraph {
   /** Karaktärens id för en replik. Saknas: berättartext. */
   who?: string;
   text: string;
-  /** "tanke" visas som spelarens egen iakttagelse, "notis" som ett meddelande eller en skärm. */
-  kind?: "tanke" | "notis";
+  /**
+   * "tanke" visas som spelarens egen iakttagelse, "notis" som ett meddelande eller en skärm. "efterord" står
+   * utanför berättelsen: det som sägs om övningen eller provet när scenen är slut, i en egen övergång efter det
+   * sista skönlitterära stycket.
+   */
+  kind?: "tanke" | "notis" | "efterord";
 }
 
 export type Effect =

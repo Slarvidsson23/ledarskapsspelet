@@ -42,18 +42,20 @@ h1_pappa_vill: Pappa sa till dig i förtroende att han inte vill flytta, men att
 h1_boende: Viktor har bokat en visning på ett äldreboende på onsdag, utan att fråga pappa.
 h1_motet: Biståndshandläggaren träffar pappa och er syskon på torsdag klockan 10. Där bestäms vilken hjälp pappa får hemma.
 h1_anna_trott: Anna har varit hos pappa varje dag i tre veckor och sover dåligt.
+h1_koren: Anna har sjungit i kyrkokören på torsdagskvällarna i tjugo år. Hon har inte varit där sedan september.
+h1_viktor_juli: I juli hittade Viktor pappa på hallgolvet. Han hade legat där en timme och bad Viktor att inte säga något.
 h1_dok: Underlag: Brev från kommunen | Biståndshandläggare Lena Öberg kommer på hembesök torsdag kl 10.00 för att tala med Bengt om hans behov av stöd i hemmet. ¶ Anhöriga är välkomna om Bengt vill det. ¶ Exempel på stöd: hemtjänst, trygghetslarm, spisvakt, matleveranser.
 
 ## H1.start: Måndag kväll hos pappa
 läge: övning
-klocka: måndag 19.30
+klocka: måndag vecka 45 19.30
 nytt fall: ja
 underlag: h1_dok
 ledtråd: Vems liv är det som ska bestämmas om?
 
-Det luktar bränt redan i hallen. Pappas skor står prydligt på hyllan, som alltid, och hans keps hänger på samma krok som den hängt på i fyrtio år. Mammas jacka hänger kvar bredvid den. Ingen har tagit bort den.
+Det luktar bränt redan i hallen. Pappas skor står prydligt på hyllan. Hans keps hänger på den krok den hängt på i fyrtio år. Mammas jacka hänger kvar bredvid den. Ingen har tagit bort den.
 
-I köket står en kastrull i diskhon, svart i botten, med vatten i som om han tänkt att den skulle lösas upp av sig själv. Fönstret står på glänt fast det är november.
+I diskhon står kastrullen i blöt. Botten är svart. Fönstret står på glänt fast det är november.
 
 Pappa sitter vid köksbordet med korsordet. Han har pennan bakom örat och glasögonen uppskjutna i pannan, och han tittar inte upp när du kommer in. Det gör han annars alltid.
 
@@ -87,7 +89,7 @@ nästa: H1.chatten
 
 ## H1.chatten: Tisdag morgon
 läge: övning
-klocka: tisdag 07.10
+klocka: tisdag vecka 45 07.10
 kort: kalla_trygghet
 ledtråd: Vem kan bestämma om pappas boende, och vad händer i morgon om ingen gör något?
 
@@ -174,7 +176,7 @@ nästa: H1.anna
 
 ## H1.anna: Lunch, i telefon med Anna
 läge: övning
-klocka: tisdag 12.10
+klocka: tisdag vecka 45 12.10
 kort: kalla_reparation
 ledtråd: Vad skrev du förra veckan? Börja där.
 
@@ -218,6 +220,7 @@ läge: övning
 detalj: Femton minuter av lunchen, kanske mer. Det kan bli ett samtal om allt som varit fel i flera år, och du har ett möte halv ett.
 tid: 15
 lär: du: h1_anna_trott
+lär: du: h1_koren
 förtroende: anna +1 | Någon frågade hur hon mår, inte bara hur pappa mår.
 bedöm: F2.R2 visat: Du frågade efter följden för henne och väntade. Det var då hon berättade att hon inte sovit ordentligt på tre veckor.
 logg: Du frågade Anna hur hon har det.
@@ -241,7 +244,7 @@ nästa: H1.anna3
 läge: övning
 kort: kalla_konkreta_planer
 
-[om vet du h1_anna_trott] anna: ”Jag kan inte vara där varje kväll längre.”
+[om vet du h1_anna_trott] anna: ”Jag kan inte vara där varje kväll längre. Jag har inte varit på kören sedan september. Torsdagarna var mina.”
 
 [om inte vet du h1_anna_trott] anna: ”Vi får se vad de säger på torsdag.”
 
@@ -285,20 +288,20 @@ nästa: H1.bengt
 ## H1.bengt: Onsdag eftermiddag, hemma hos pappa
 läge: övning
 paus: ja
-klocka: onsdag 14.00
+klocka: onsdag vecka 45 14.00
 perspektiv: bengt
 
 Bengt sitter i köket med tidningen. Han har läst samma sida tre gånger. Klockan på väggen visar två; den har gått fem minuter fel sedan sommartiden, och han har inte brytt sig om att ställa den.
 
 På spisen står ingenting. Han har ätit en smörgås till lunch, stående, för att slippa sätta på plattan.
 
-[om h1_vag = fragat] tanke: Viktor avbokade visningen. Bengt ska själv säga på torsdag vad han vill. Han har skrivit tre punkter på baksidan av ett kuvert.
+[om h1_vag = fragat] Viktor avbokade visningen. Bengt ska själv säga på torsdag vad han vill. Han har skrivit tre punkter på baksidan av ett kuvert.
 
-[om h1_vag = vanta] tanke: Viktor ringde i morse och sa att visningen var flyttad. Han förklarade inte varför. Bengt undrar vad barnen har pratat om.
+[om h1_vag = vanta] Viktor ringde i morse och sa att visningen var flyttad. Han förklarade inte varför. Bengt undrar vad barnen har pratat om.
 
-[om h1_vag = berattat] tanke: Viktor ringde i morse. ”Varför har du inte sagt något till mig?” Bengt visste inte att det han sagt i köket hade gått vidare.
+[om h1_vag = berattat] Viktor ringde i morse. ”Varför har du inte sagt något till mig?” Bengt visste inte att det han sagt i köket hade gått vidare.
 
-[om h1_vag = torsdag] tanke: Viktor hämtade honom halv två. Nu sitter Bengt i bilen utanför Solgården och säger ingenting.
+[om h1_vag = torsdag] Viktor hämtade honom halv två. Nu sitter Bengt i bilen utanför Solgården och säger ingenting.
 
 [om besökt H1.anna3 och h1_lofte] tanke: I kväll kommer yngsta barnet. Det har inte hänt en onsdag på länge.
 
@@ -308,7 +311,7 @@ nästa: H1.motet
 ## H1.motet: Mötet på torsdag
 läge: övning
 paus: ja
-klocka: torsdag 10.00
+klocka: torsdag vecka 45 10.00
 kort: malkonflikt_sjalvbestammande
 reflektion: Ingen av er ägde det här problemet ensam. Vad var ditt att göra, och vad var inte ditt?
 
@@ -318,12 +321,18 @@ Pappa har ett kuvert framför sig. Han har inte vänt på det.
 
 lena: ”Jag vill börja med att höra vad Bengt själv tänker.”
 
+viktor: ”Innan ni börjar. Jag vill säga en sak, och sedan ska jag vara tyst. I juli, när jag var uppe, låg pappa på hallgolvet när jag kom. Han hade legat där en timme. Han bad mig att inte säga något.”
+
+Pappa tittar på kuvertet. Anna tittar på telefonen på bordet, som om Viktor satt i den.
+
 tanke: Ingen äger det här ensam. Inte pappa, inte ni syskon, inte kommunen. Var och en har en del.
 
 ### val pappa_forst: Säg ingenting förrän pappa har pratat klart. Säg sedan vad du oroar dig för, som din oro och inte som ett beslut.
 detalj: Långsamt. Ni har en timme, Viktor är i telefonen och det kan sluta utan beslut. Pappa kan säga saker som gör det svårare.
 tid: 45
 sätt: h1_mote = pappa_forst
+sätt: h1_viktor_ringer
+lär: du, anna, bengt: h1_viktor_juli
 förtroende: bengt +1 | Han fick tala först om sitt eget liv. | 71
 logg: Du lät pappa tala först och sa sedan vad du oroar dig för.
 nästa: H1.fredag
@@ -332,6 +341,7 @@ nästa: H1.fredag
 detalj: Ni har en plan som tar hänsyn till både säkerheten och att han får bo kvar. Lena får något konkret att ta ställning till, och mötet blir kort.
 tid: 45
 sätt: h1_mote = plan
+lär: du, anna, bengt: h1_viktor_juli
 logg: Du lade fram syskonens plan.
 nästa: H1.fredag
 
@@ -339,20 +349,21 @@ nästa: H1.fredag
 detalj: Hon kan det här och har gjort det hundra gånger. Det är svårt att vara både barn och part, och ingen kan säga att ni syskon tog över.
 tid: 45
 sätt: h1_mote = lena
+lär: du, anna, bengt: h1_viktor_juli
 logg: Du lät handläggaren leda mötet.
 nästa: H1.fredag
 
 ## H1.fredag: Fredag kväll
 läge: övning
-klocka: fredag 17.30
+klocka: fredag vecka 45 20.30
 
-[om h1_mote = pappa_forst] Mötet slutade med spisvakt och hemtjänst på kvällarna, i tre månader till att börja med. Det var nästan exakt det pappa hade skrivit på kuvertet.
+[om h1_mote = pappa_forst] Mötet slutade med spisvakt och hemtjänst på kvällarna, i tre månader till att börja med. Det var nästan exakt det pappa hade skrivit på kuvertet. Viktor sa att han ringer pappa varje kväll klockan nio. Efteråt skrev Anna i chatten: ”Klockan nio. Vi får se.”
 
 [om h1_mote = plan] Mötet slutade med spisvakt och hemtjänst på kvällarna. Pappa sa ja till allt. Efteråt sa han till Anna att han kände sig som en punkt på dagordningen.
 
 [om h1_mote = lena] Lena ställde frågorna. Mötet slutade med spisvakt och en ny tid om två veckor. Ni syskon sa nästan ingenting.
 
-Klockan är halv nio. Du har ätit middag stående vid diskbänken tre kvällar i rad, och i kväll är det knäckebröd med ost. Soffan ser ut som det enda i världen som inte vill något av dig.
+Du har ätit middag stående vid diskbänken tre kvällar i rad, och i kväll är det knäckebröd med ost. Soffan ser ut som det enda i världen som inte vill något av dig.
 
 [om h1_lofte] tanke: Du lovade Anna att ta i kväll hos pappa.
 
@@ -402,11 +413,9 @@ läge: övning
 
 [om h1_fredag = anna] Anna svarade efter en timme: ”Det är okej. Eller nej. Kan du ta tisdag?” Du har inte svarat än.
 
-Kapitlet Pappas kök är slut.
+efterord: Det här var ett delat problem. Ingen ägde det ensam, och ingen lösning tog bort konflikten mellan pappas självbestämmande och hans säkerhet.
 
-tanke: Det här var ett delat problem. Ingen ägde det ensam, och ingen lösning tog bort konflikten mellan pappas självbestämmande och hans säkerhet.
-
-tanke: Familjen är en övningsarena. Det du visade här syns i profilen men räknas inte mot något intyg.
+efterord: Familjen är en övningsarena. Det du visade här syns i profilen men räknas inte mot något intyg.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

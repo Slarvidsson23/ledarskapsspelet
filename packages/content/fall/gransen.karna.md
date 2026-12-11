@@ -132,7 +132,7 @@ kort: kalla_eskalera, jamforelse_undantag_vag
 
 [om {{id_lc}}_formell och inte {{id_lc}}_alternativ] {{utfall_delvis}}
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

@@ -177,7 +177,11 @@ kort: jamforelse_snabbt_forankrat, kalla_rutiner
 
 [om inte g6_val = rutin] Kylrummet har varit för varmt en måndag till under månaden.
 
-tanke: Provet är slut. Samma förslag kan vara rätt i ett läge och för litet eller för stort i ett annat. Det som avgjorde här var om det hade hänt förut.
+[om g6_val = rutin] Förvaltningen frågar Malin varför skolköket behöver en ställning för mattor och tio minuter extra på fredagar. Hon tar med sig Yusufs lapp till mötet och lägger den på bordet.
+
+[om inte g6_val = rutin] I mars frågar förvaltningen Malin varför samma fel har kommit tillbaka. Hon har ingenting att lägga på bordet.
+
+efterord: Samma förslag kan vara rätt i ett läge och för litet eller för stort i ett annat. Det som avgjorde här var om det hade hänt förut.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

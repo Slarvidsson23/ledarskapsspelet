@@ -23,7 +23,7 @@ interface Stycke {
   rad: number;
   om?: string;
   who?: string;
-  kind?: "tanke" | "notis";
+  kind?: "tanke" | "notis" | "efterord";
   text: string;
 }
 
@@ -154,7 +154,7 @@ export function parse(text: string, fil: string): Fall {
       text = om[2]!;
     }
     const tal = /^([a-z0-9_]+):\s*(.*)$/.exec(text);
-    if (tal && (tal[1] === "tanke" || tal[1] === "notis")) {
+    if (tal && (tal[1] === "tanke" || tal[1] === "notis" || tal[1] === "efterord")) {
       st.kind = tal[1];
       text = tal[2]!;
     } else if (tal && tal[2]!.startsWith("”")) {

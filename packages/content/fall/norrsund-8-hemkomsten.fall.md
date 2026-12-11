@@ -137,21 +137,31 @@ bedöm: F15.X2 visat: Överlämningen har vad, vem och när, och var och en bekr
 logg: Du kallade till en SIP där var och en bekräftade sin del.
 nästa: N8.slut
 
-## N8.slut: Fredag kväll
+## N8.slut: Fredag
 läge: prov
-klocka: fredag vecka 9 19.40
+klocka: fredag vecka 9 16.30
 
-[om n8_sip och n8_kedjan] Klockan sju ringer hemtjänstens kvällspersonal på hos Gunvor. Hon har delegering sedan i går. Läkemedlet ges, och det signeras. Radion står på P1.
+[om saga_utrymme >= 4] På väg ut stannar Saga vid din dörr. Hon har fått ett nytt ärende, en man som nekat hemtjänst och som hon tror inte förstått sitt beslut. Hon har redan bokat ett hembesök. Hon vill bara att du ska veta.
+
+[om saga_beroende >= 2] I inkorgen ligger ett mejl från Saga. Hon har fått ett ärende om en man som nekat hemtjänst. Sista raden: ”Vad tycker du att jag ska göra?”
+
+[om n8_sip och n8_kedjan] Klockan sju ringer hemtjänstens kvällspersonal på hos Gunvor. Hon har delegering sedan i går. Läkemedlet ges och signeras. Radion står på P1.
+
+[om n8_sip och inte n8_kedjan] På mötet i torsdags kom det fram att hemtjänsten inte får ge läkemedlet utan delegering. Ellinor lovade att försöka hinna. Klockan sju står kvällspersonalen i Gunvors hall med en dosett de inte får öppna. De ringer Ellinor. Hennes pass slutade klockan fem. Jourhavande sjuksköterska kommer halv tio.
 
 [om inte n8_sip] Klockan sju ringer hemtjänsten på. Personalen vet inte om de får ge läkemedlet. De ringer jourhavande sjuksköterska, som kommer klockan tio.
 
-[om n2_gunvor] Gunvor ringer dig på måndagen. Hon säger att hon är hemma, och att det är bra. Sedan säger hon: ”Du frågade mig i köket. Det var ingen annan som gjorde det.”
+[om n2_lofte] notis: Måndag. Marianne skriver att hon fortfarande vill ha Björkgården, och att hon inte litar på vad du säger.
 
-[om n2_lofte] Marianne skriver på måndagen. Hon vill fortfarande ha Björkgården. Hon skriver att hon inte litar på vad du säger.
+[om n2_gunvor] notis: Måndag.
 
-[om saga_utrymme >= 4] På väg ut på fredagen stannar Saga vid din dörr. Hon har fått ett nytt ärende, en man som nekat hemtjänst och som hon tror inte förstått sitt beslut. Hon har redan bokat ett hembesök. Hon vill bara att du ska veta.
+[om n2_gunvor] Gunvor ringer. Hon säger att hon är hemma, och att det är bra.
 
-tanke: Provet är slut, och spåret i Norrsund med det. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+[om n2_gunvor] gunvor: ”Du frågade mig i köket. Det var ingen annan som gjorde det.”
+
+[om inte n2_gunvor] notis: Måndag. I systemet står det att Gunvor är hemma. Telefonen ringer inte.
+
+efterord: Spåret i Norrsund är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

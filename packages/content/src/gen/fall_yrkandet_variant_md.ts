@@ -432,8 +432,8 @@ export const fall_yrkandet_variant_md: FallFil = {
           ? [{ text: "Du för fram uppföljningen själv. Birgitta avgår som ersättare vid årsskiftet." }]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

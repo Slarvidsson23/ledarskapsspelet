@@ -90,7 +90,7 @@ Nämnden sammanträder i rummet på andra våningen. Saga är inte där. Hon sit
 
 [om saga_beroende >= 1] Hon skriver ett mejl till dig och frågar vad hon ska göra nu. Hon raderar det och skriver det igen.
 
-tanke: Det här var Sagas torsdag. Vad hon vågade berodde på vad hon fått stå på innan.
+efterord: Vad Saga vågade berodde på vad hon fått stå på innan.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

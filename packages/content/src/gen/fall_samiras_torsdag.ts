@@ -216,8 +216,8 @@ export const fall_samiras_torsdag: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Det här var Samiras torsdag. Hennes beslut i kväll var hennes, men det var din torsdag som gav henne något att bygga det på.",
+          kind: "efterord" as const,
+          text: "Samiras beslut i kväll var hennes, men det var din torsdag som gav henne något att bygga det på.",
         },
       ],
       choices: [

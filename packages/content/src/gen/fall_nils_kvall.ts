@@ -113,13 +113,27 @@ export const fall_nils_kvall: FallFil = {
         },
         {
           id: "annan",
-          label: "Se en annan möjlig kväll, som inte hände",
-          detail: "Samma kväll, men Nils väljer annorlunda än han gjorde. Det ändrar ingenting i ditt fall.",
+          label: "Se vad som kunde ha hänt om Nils väntat",
+          detail:
+            "Det här hände inte. Samma kväll, om Nils hade låtit bli att skriva. Det ändrar ingenting i ditt fall.",
           when: (c) => c.visited("G1.senare"),
+          hidden: (c) => !(c.flag("g1_rutin") === "enkel"),
           resolve: () => ({
             effects: [{ t: "set", k: "pn1_annan", v: true }],
             next: "PN1.slut",
-            log: "Du såg en annan möjlig kväll för Nils.",
+            log: "Du såg vad som kunde ha hänt om Nils väntat.",
+          }),
+        },
+        {
+          id: "annan_skriv",
+          label: "Se vad som kunde ha hänt om Nils sagt till ändå",
+          detail:
+            "Det här hände inte. Samma kväll, om Nils hade gått runt rutinen och sagt till ändå. Det ändrar ingenting i ditt fall.",
+          when: (c) => c.visited("G1.senare") && !(c.flag("g1_rutin") === "enkel"),
+          resolve: () => ({
+            effects: [{ t: "set", k: "pn1_annan", v: true }],
+            next: "PN1.slut",
+            log: "Du såg vad som kunde ha hänt om Nils sagt till ändå.",
           }),
         },
         {
@@ -173,9 +187,7 @@ export const fall_nils_kvall: FallFil = {
               },
             ]
           : []),
-        ...(c.is("pn1_annan")
-          ? [{ kind: "tanke" as const, text: "Det här hände inte. Det är en kväll som hade kunnat bli." }]
-          : []),
+        ...(c.is("pn1_annan") ? [{ kind: "notis" as const, text: "En kväll som inte hände." }] : []),
         ...(c.is("pn1_annan") && c.flag("g1_rutin") === "enkel"
           ? [
               {
@@ -212,8 +224,8 @@ export const fall_nils_kvall: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Det här var Nils kväll. Om han sa till berodde mindre på honom än på hur lätt det var att säga till klockan kvart över åtta.",
+          kind: "efterord" as const,
+          text: "Om Nils sa till berodde mindre på honom än på hur lätt det var att säga till klockan kvart över åtta.",
         },
       ],
       choices: [

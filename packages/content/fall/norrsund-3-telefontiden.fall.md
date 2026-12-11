@@ -160,7 +160,7 @@ klocka: onsdag vecka 46 13.05
 
 [om n3_agare = du] Du har gjort schemat i fem veckor. Det tar längre tid än du trodde. Kemal har hjälpt dig två gånger, fast han inte behövde.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

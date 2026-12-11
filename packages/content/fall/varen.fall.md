@@ -22,7 +22,7 @@ h3_anna_hort: Hemtjänsten har sagt till Anna att pappa ofta skickar hem dem på
 h3_parm: I hemtjänstens pärm står det ”brukaren avböjer” vid elva av tjugoen kvällar i mars. Spisvaktens lampa är släckt; den har varit urkopplad sedan påsk.
 h3_pappa_sager: Pappa säger att han klarar sig och att hemtjänsten kommer i onödan.
 h3_orsak: Hemtjänsten kommer klockan sex. Pappa äter klockan fem, som han gjort i femtio år. I mars kom sju olika personer. Spisvakten piper och stänger av plattan när han steker strömming, så han drog ur sladden.
-h3_dok: Underlag: Beslut från kommunen, oktober | Spisvakt i köket. ¶ Hemtjänst måndag till fredag klockan 18.00, tillsyn och stöd vid kvällsmåltid. ¶ Uppföljning: när den enskilde eller anhöriga begär det. ¶ Handläggare: Lena Öberg.
+h3_dok: Underlag: Beslut från kommunen, november | Spisvakt i köket. ¶ Hemtjänst måndag till fredag klockan 18.00, tillsyn och stöd vid kvällsmåltid. ¶ Uppföljning: när den enskilde eller anhöriga begär det. ¶ Handläggare: Lena Öberg.
 
 ## H3.start: Lördag förmiddag
 läge: övning
@@ -34,7 +34,9 @@ kort: kalla_rutiner
 
 notis: Anna, 10.02: ”Hemtjänsten säger att pappa skickar hem dem. Igen. Jag orkar inte börja om med det här.”
 
-[om vet du h1_anna_trott] tanke: Anna har sovit bättre sedan i höstas. Hon har sagt det flera gånger.
+[om vet du h1_anna_trott] tanke: Anna har sovit bättre sedan i november.
+
+[om vet du h1_koren] tanke: Anna började i kören igen i januari. Torsdagarna är hennes igen.
 
 [om pb1_beslut = vardighet] tanke: Spisvakten och kvällsbesöken var pappas eget förslag på mötet. Han sa det nästan ordagrant.
 
@@ -95,11 +97,13 @@ nästa: H3.kok
 läge: övning
 klocka: söndag vecka 16 13.20
 ledtråd: Varför slutade det fungera? Fråga innan något skärps.
-reflektion: Vad hade ändrats sedan i oktober, och vem visste det?
+reflektion: Vad hade ändrats sedan i november, och vem visste det?
 
 [om h3_sett] Du kom klockan tolv. Pappa och du har pärmen uppslagen mellan er när Anna ringer på.
 
-Pärmen har en rad per kväll. Elva av raderna i mars säger samma sak: ”Brukaren avböjer.”
+Pärmen har en rad per kväll, med datum, tid och signatur. Elva av raderna i mars är likadana:
+
+notis: 18.05. Brukaren avböjer insats. /HT
 
 Spisvaktens lilla lampa ovanför plattorna är släckt. Sladden ligger hoprullad bakom brödrosten.
 
@@ -109,14 +113,14 @@ Spisvaktens lilla lampa ovanför plattorna är släckt. Sladden ligger hoprullad
 
 [om inte h3_sett] Anna tittar ut genom fönstret.
 
-### val varfor: Fråga honom vad som har hänt sedan i oktober, med hemtjänsten och med spisvakten, och låt honom berätta
+### val varfor: Fråga honom vad som har hänt sedan i november, med hemtjänsten och med spisvakten, och låt honom berätta
 detalj: Det kan ta en stund, och kaffet kallnar. Han kan säga att det inte är något.
 tid: 20
 lär: du, anna: h3_orsak
 sätt: h3_orsak_kand
 förtroende: bengt +1 | Någon frågade varför, i stället för att säga vad han borde.
 bedöm: F4.H2 visat: Du frågade den som använder det, innan något skärptes. Det var så du fick veta att besöken kommer efter att han redan ätit, att det är en ny person nästan varje kväll och att spisvakten stänger av när han steker.
-logg: Du frågade pappa vad som hänt sedan i oktober.
+logg: Du frågade pappa vad som hänt sedan i november.
 nästa: H3.forslag
 
 ### val skarp: Säg att han måste släppa in dem, annars får ni prata om boende igen
@@ -141,7 +145,15 @@ ledtråd: Vem ska äga det här, och vem bor här?
 
 [om h3_orsak_kand] bengt: ”Klockan fem har jag ätit med er mamma i femtio år. Sedan kommer det en ny flicka klockan sex och frågar om jag har ätit.” Han skrattar till. ”Och den där piper när jag steker strömming.”
 
-[om h3_orsak_kand] anna: ”Varför har du inte sagt det?” bengt: ”Ingen frågade.”
+[om h3_orsak_kand] anna: ”Varför har du inte sagt det?”
+
+[om h3_orsak_kand] bengt: ”Ingen frågade.”
+
+[om h3_orsak_kand och h1_viktor_ringer] Pappa nickar mot telefonen på hallbyrån.
+
+[om h3_orsak_kand och h1_viktor_ringer] bengt: ”Viktor visste om strömmingen. Han ringer ju klockan nio.”
+
+[om h3_orsak_kand och h1_viktor_ringer] Anna ställer ner koppen. Den slår i fatet.
 
 [om inte h3_orsak_kand] Pappa sitter med händerna runt koppen. Anna tittar på dig.
 
@@ -174,11 +186,11 @@ logg: Du sa att du ringer hemtjänsten varje måndag.
 nästa: H3.juni
 
 ### val anna: Be Anna hålla koll, eftersom hon bor närmast
-detalj: Anna är tio minuter bort och vet redan mest. Hon har nyss börjat sova igen.
+detalj: Anna är tio minuter bort och vet redan mest. Hon har nyss börjat sova igen, och torsdagarna har hon kören.
 tid: 2
 sätt: h3_plan = anna
 förtroende: anna -1 | Det hon hoppats slippa landade hos henne igen.
-bedöm: F4.H3 ej: Ägarskapet hamnade hos den som redan bar det i höstas, inte hos den som bor där. Ingen justerade det som slutat fungera, och ingen bestämde när ni tittar på det igen.
+bedöm: F4.H3 ej: Ägarskapet hamnade hos den som redan bar det i november, inte hos den som bor där. Ingen justerade det som slutat fungera, och ingen bestämde när ni tittar på det igen.
 logg: Du bad Anna hålla koll.
 nästa: H3.juni
 
@@ -203,7 +215,7 @@ Syrenen utanför köksfönstret har slagit ut. Bengt har ställt fram kopparna m
 
 [om h3_plan = du] Barnet ringer hemtjänsten varje måndag. Bengt vet det, för hemtjänsten nämner det. Han har slutat säga till dem att han har ätit. Han säger att det är ingen fara.
 
-[om h3_plan = anna] Anna har varit här tre kvällar i veckan sedan april. Hon somnar i soffan efter Rapport. Bengt lägger en filt över henne och stänger av teven.
+[om h3_plan = anna] Anna har varit här tre kvällar i veckan sedan april. Hon har inte varit på kören sedan påsk. Hon somnar i soffan efter Rapport. Bengt lägger en filt över henne.
 
 [om h3_plan = sagt_upp] Ingen kommer på kvällarna längre. I maj glömde han plattan på igen. Det luktade bränt när Anna kom, och den här gången sa hon ingenting alls.
 
@@ -214,9 +226,13 @@ nästa: H3.slut
 läge: övning
 kort: jamforelse_skarpa_justera
 
-tanke: Det som infördes i oktober var pappas plan, och den gled av skäl som han kunde berätta om. Den som bor där är den som kan äga det.
+[om inte h3_plan = anna och pb1_beslut = vardighet] tanke: Det som infördes i november var pappas eget förslag. Det var behoven som ändrades sedan: klockan fem, de nya ansiktena, strömmingen. Han kunde berätta om alla tre.
 
-tanke: Det här var en övning i familjen. Den räknas inte mot något intyg, men det du visade syns i profilen.
+[om inte h3_plan = anna och inte pb1_beslut = vardighet och h1_mote = pappa_forst] tanke: Det som infördes i november var nästan exakt det pappa skrev på kuvertet. Det var behoven som ändrades sedan, och han kunde berätta om dem.
+
+[om inte h3_plan = anna och inte pb1_beslut = vardighet och inte h1_mote = pappa_forst] tanke: Pappa sa ja på mötet i november. Ni tog hans ja som ett ja till hur allt skulle göras: tiden, spisvakten, vem som kommer.
+
+efterord: Det här var en övning i familjen. Den räknas inte mot något intyg, men det du visade syns i profilen. Den som bor där är den som kan äga det som införs i hans hem.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

@@ -54,11 +54,19 @@ detalj: Det som hände den kvällen, med rutinen du byggde.
 logg: Nils kväll gick som i Rutinen för avvikelser.
 nästa: PN1.slut
 
-### val annan: Se en annan möjlig kväll, som inte hände
+### val annan: Se vad som kunde ha hänt om Nils väntat
 om: besökt G1.senare
-detalj: Samma kväll, men Nils väljer annorlunda än han gjorde. Det ändrar ingenting i ditt fall.
+dölj: inte g1_rutin = enkel
+detalj: Det här hände inte. Samma kväll, om Nils hade låtit bli att skriva. Det ändrar ingenting i ditt fall.
 sätt: pn1_annan
-logg: Du såg en annan möjlig kväll för Nils.
+logg: Du såg vad som kunde ha hänt om Nils väntat.
+nästa: PN1.slut
+
+### val annan_skriv: Se vad som kunde ha hänt om Nils sagt till ändå
+om: besökt G1.senare och inte g1_rutin = enkel
+detalj: Det här hände inte. Samma kväll, om Nils hade gått runt rutinen och sagt till ändå. Det ändrar ingenting i ditt fall.
+sätt: pn1_annan
+logg: Du såg vad som kunde ha hänt om Nils sagt till ändå.
 nästa: PN1.slut
 
 ### val skriv: Skriv en rad, fast du inte är säker
@@ -81,7 +89,7 @@ perspektiv: nils
 
 [om besökt G1.senare och inte pn1_annan och inte pn1_beslut och g1_rutin = princip] Lappen sitter kvar på skärmen till måndag. Då hittar kunden dubbletten själv. Nils säger ingenting. Han vet att han såg den.
 
-[om pn1_annan] tanke: Det här hände inte. Det är en kväll som hade kunnat bli.
+[om pn1_annan] notis: En kväll som inte hände.
 
 [om pn1_annan och g1_rutin = enkel] Nils låter bli att skriva. Listan finns, men han är inte säker, och det är ju bara en rad. På måndagen hittar kunden dubbletten. Han vet att han såg den. Rutinen gjorde det lätt att säga till, men inte självklart.
 
@@ -93,7 +101,7 @@ perspektiv: nils
 
 [om pn1_beslut = vantade] Lappen hamnar under tangentbordet. På måndagen hittar kunden dubbletten själv. Nils säger ingenting. Han vet att han såg den.
 
-tanke: Det här var Nils kväll. Om han sa till berodde mindre på honom än på hur lätt det var att säga till klockan kvart över åtta.
+efterord: Om Nils sa till berodde mindre på honom än på hur lätt det var att säga till klockan kvart över åtta.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

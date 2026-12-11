@@ -20,7 +20,7 @@ export const fall_varen: FallFil = {
     h3_orsak:
       "Hemtjänsten kommer klockan sex. Pappa äter klockan fem, som han gjort i femtio år. I mars kom sju olika personer. Spisvakten piper och stänger av plattan när han steker strömming, så han drog ur sladden.",
     h3_dok:
-      "Underlag: Beslut från kommunen, oktober | Spisvakt i köket. ¶ Hemtjänst måndag till fredag klockan 18.00, tillsyn och stöd vid kvällsmåltid. ¶ Uppföljning: när den enskilde eller anhöriga begär det. ¶ Handläggare: Lena Öberg.",
+      "Underlag: Beslut från kommunen, november | Spisvakt i köket. ¶ Hemtjänst måndag till fredag klockan 18.00, tillsyn och stöd vid kvällsmåltid. ¶ Uppföljning: när den enskilde eller anhöriga begär det. ¶ Handläggare: Lena Öberg.",
   },
   characters: {},
   start: false,
@@ -51,10 +51,13 @@ export const fall_varen: FallFil = {
           text: "Anna, 10.02: ”Hemtjänsten säger att pappa skickar hem dem. Igen. Jag orkar inte börja om med det här.”",
         },
         ...(c.knows("du", "h1_anna_trott")
+          ? [{ kind: "tanke" as const, text: "Anna har sovit bättre sedan i november." }]
+          : []),
+        ...(c.knows("du", "h1_koren")
           ? [
               {
                 kind: "tanke" as const,
-                text: "Anna har sovit bättre sedan i höstas. Hon har sagt det flera gånger.",
+                text: "Anna började i kören igen i januari. Torsdagarna är hennes igen.",
               },
             ]
           : []),
@@ -218,12 +221,15 @@ export const fall_varen: FallFil = {
       mode: "ovning",
       setClock: 160640,
       hint: "Varför slutade det fungera? Fråga innan något skärps.",
-      reflect: "Vad hade ändrats sedan i oktober, och vem visste det?",
+      reflect: "Vad hade ändrats sedan i november, och vem visste det?",
       body: (c) => [
         ...(c.is("h3_sett")
           ? [{ text: "Du kom klockan tolv. Pappa och du har pärmen uppslagen mellan er när Anna ringer på." }]
           : []),
-        { text: "Pärmen har en rad per kväll. Elva av raderna i mars säger samma sak: ”Brukaren avböjer.”" },
+        {
+          text: "Pärmen har en rad per kväll, med datum, tid och signatur. Elva av raderna i mars är likadana:",
+        },
+        { kind: "notis" as const, text: "18.05. Brukaren avböjer insats. /HT" },
         {
           text: "Spisvaktens lilla lampa ovanför plattorna är släckt. Sladden ligger hoprullad bakom brödrosten.",
         },
@@ -244,7 +250,7 @@ export const fall_varen: FallFil = {
         {
           id: "varfor",
           label:
-            "Fråga honom vad som har hänt sedan i oktober, med hemtjänsten och med spisvakten, och låt honom berätta",
+            "Fråga honom vad som har hänt sedan i november, med hemtjänsten och med spisvakten, och låt honom berätta",
           detail: "Det kan ta en stund, och kaffet kallnar. Han kan säga att det inte är något.",
           minutes: 20,
           resolve: () => ({
@@ -268,7 +274,7 @@ export const fall_varen: FallFil = {
               },
             ],
             next: "H3.forslag",
-            log: "Du frågade pappa vad som hänt sedan i oktober.",
+            log: "Du frågade pappa vad som hänt sedan i november.",
           }),
         },
         {
@@ -335,8 +341,16 @@ export const fall_varen: FallFil = {
               },
             ]
           : []),
-        ...(c.is("h3_orsak_kand")
-          ? [{ who: "anna", text: "”Varför har du inte sagt det?” bengt: ”Ingen frågade.”" }]
+        ...(c.is("h3_orsak_kand") ? [{ who: "anna", text: "”Varför har du inte sagt det?”" }] : []),
+        ...(c.is("h3_orsak_kand") ? [{ who: "bengt", text: "”Ingen frågade.”" }] : []),
+        ...(c.is("h3_orsak_kand") && c.is("h1_viktor_ringer")
+          ? [{ text: "Pappa nickar mot telefonen på hallbyrån." }]
+          : []),
+        ...(c.is("h3_orsak_kand") && c.is("h1_viktor_ringer")
+          ? [{ who: "bengt", text: "”Viktor visste om strömmingen. Han ringer ju klockan nio.”" }]
+          : []),
+        ...(c.is("h3_orsak_kand") && c.is("h1_viktor_ringer")
+          ? [{ text: "Anna ställer ner koppen. Den slår i fatet." }]
           : []),
         ...(!c.is("h3_orsak_kand")
           ? [{ text: "Pappa sitter med händerna runt koppen. Anna tittar på dig." }]
@@ -417,7 +431,8 @@ export const fall_varen: FallFil = {
         {
           id: "anna",
           label: "Be Anna hålla koll, eftersom hon bor närmast",
-          detail: "Anna är tio minuter bort och vet redan mest. Hon har nyss börjat sova igen.",
+          detail:
+            "Anna är tio minuter bort och vet redan mest. Hon har nyss börjat sova igen, och torsdagarna har hon kören.",
           minutes: 2,
           resolve: () => ({
             minutes: 2,
@@ -430,7 +445,7 @@ export const fall_varen: FallFil = {
                 skill: "F4",
                 crit: "H3",
                 level: "ej",
-                why: "Ägarskapet hamnade hos den som redan bar det i höstas, inte hos den som bor där. Ingen justerade det som slutat fungera, och ingen bestämde när ni tittar på det igen.",
+                why: "Ägarskapet hamnade hos den som redan bar det i november, inte hos den som bor där. Ingen justerade det som slutat fungera, och ingen bestämde när ni tittar på det igen.",
               },
             ],
             next: "H3.juni",
@@ -494,7 +509,7 @@ export const fall_varen: FallFil = {
         ...(c.flag("h3_plan") === "anna"
           ? [
               {
-                text: "Anna har varit här tre kvällar i veckan sedan april. Hon somnar i soffan efter Rapport. Bengt lägger en filt över henne och stänger av teven.",
+                text: "Anna har varit här tre kvällar i veckan sedan april. Hon har inte varit på kören sedan påsk. Hon somnar i soffan efter Rapport. Bengt lägger en filt över henne.",
               },
             ]
           : []),
@@ -520,14 +535,38 @@ export const fall_varen: FallFil = {
       title: "Efteråt",
       mode: "ovning",
       cards: ["jamforelse_skarpa_justera"],
-      body: () => [
+      body: (c) => [
+        ...(!(c.flag("h3_plan") === "anna") && c.flag("pb1_beslut") === "vardighet"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Det som infördes i november var pappas eget förslag. Det var behoven som ändrades sedan: klockan fem, de nya ansiktena, strömmingen. Han kunde berätta om alla tre.",
+              },
+            ]
+          : []),
+        ...(!(c.flag("h3_plan") === "anna") &&
+        !(c.flag("pb1_beslut") === "vardighet") &&
+        c.flag("h1_mote") === "pappa_forst"
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Det som infördes i november var nästan exakt det pappa skrev på kuvertet. Det var behoven som ändrades sedan, och han kunde berätta om dem.",
+              },
+            ]
+          : []),
+        ...(!(c.flag("h3_plan") === "anna") &&
+        !(c.flag("pb1_beslut") === "vardighet") &&
+        !(c.flag("h1_mote") === "pappa_forst")
+          ? [
+              {
+                kind: "tanke" as const,
+                text: "Pappa sa ja på mötet i november. Ni tog hans ja som ett ja till hur allt skulle göras: tiden, spisvakten, vem som kommer.",
+              },
+            ]
+          : []),
         {
-          kind: "tanke" as const,
-          text: "Det som infördes i oktober var pappas plan, och den gled av skäl som han kunde berätta om. Den som bor där är den som kan äga det.",
-        },
-        {
-          kind: "tanke" as const,
-          text: "Det här var en övning i familjen. Den räknas inte mot något intyg, men det du visade syns i profilen.",
+          kind: "efterord" as const,
+          text: "Det här var en övning i familjen. Den räknas inte mot något intyg, men det du visade syns i profilen. Den som bor där är den som kan äga det som införs i hans hem.",
         },
       ],
       choices: [

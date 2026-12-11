@@ -336,8 +336,8 @@ export const fall_mejlet: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

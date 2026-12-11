@@ -72,6 +72,20 @@ inte innehålla något som scenens bedömning förutsätter att spelaren tagit r
 - Vanligt stycke: berättartext.
 - `samira: ”Repliken.”` är en replik. Använd citattecknen ” ” och personens id.
 - `tanke: …` är spelarens egen iakttagelse. `notis: …` är ett meddelande eller en skärm.
+- `efterord: …` står utanför berättelsen. Det visas efter det sista skönlitterära stycket, under en gemensam
+  rubrik (Provet är slut, Kapitlet är slut, Perspektivet är slut). Skriv där det som sägs om övningen eller
+  bedömningen, så att prosan får sluta i sin egen rytm. Skriv inte ”Provet är slut” i prosan.
+
+Redaktionella riktlinjer (från förlagets manusgenomgång december 2026):
+
+- Ge varje scen en vilja och en motvilja. Inför första valet ska läsaren kunna säga vad två personer vill.
+- Skriv det observerbara först. Använd `tanke:` för spelarfigurens möjliga feltolkning, ett minne eller något
+  läsaren inte kan se själv, inte för att återge vad en replik nyss betydde.
+- Ge rösterna egna sätt att undvika det svåra, och låt var och en göra tvärtom en gång när det betyder något.
+- Valen är handlingar: ett verb eller en replik, med jämförbar detaljnivå. En sidvändning heter Fortsätt.
+- En gemensam scen minns vägen dit: den första repliken eller rörelsen vet hur personen hamnade i rummet.
+- ”Som om” används när jämförelsen visar hur en person läser en annan, inte som dekor.
+- Berättarrösten säger dator, inte laptop. Rollfigurerna får säga vad de vill.
 - `[om villkor] …` gör att stycket bara syns när villkoret gäller.
 
 ## Vad ett val gör

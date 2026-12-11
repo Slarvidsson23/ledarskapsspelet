@@ -54,7 +54,7 @@ export const fall_natten: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "g2_dok" }],
       body: (c) => [
         {
-          text: "Morgonrapporten är över. Nattpersonalen har gått hem, och i expeditionen hänger deras koftor kvar på stolsryggarna som om de bara gått ut en stund. Någon har ställt en burk pepparkakor bredvid datorn med en lapp: ”Tack för i natt”.",
+          text: "Morgonrapporten är över. Nattpersonalen har gått hem, och i expeditionen hänger deras koftor kvar på stolsryggarna. Någon har ställt en burk pepparkakor bredvid datorn med en lapp: ”Tack för i natt”.",
         },
         {
           text: "Britt kommer in med avvikelserapporten utskriven, vilket hon bara gör när hon vill att någon ska läsa den på riktigt. Hon lägger den framför dig och knackar två gånger med pekfingret på raden om klockslaget.",
@@ -277,8 +277,8 @@ export const fall_natten: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

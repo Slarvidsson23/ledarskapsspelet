@@ -158,7 +158,7 @@ kort: kalla_malkonflikt, jamforelse_alla_avvagning
 
 [om inte avvagt] Torsdagens leverans tar slut på fyrtio minuter. Majvor stannar vid fönstret och tittar efter två ansikten som inte kommer.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

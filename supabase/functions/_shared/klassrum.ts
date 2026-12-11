@@ -98,6 +98,8 @@ export function sammanfatta(course: Course, rad: KlassrumRad): Sammanfattning[] 
   for (let i = 0; i < rad.val.length; i++) {
     const g = gruppSpel(course, rad.fall, rad.val.slice(0, i));
     const s = gruppSteg(course, g, rad.fall);
+    // En sidvändning (ett enda sätt att gå vidare) är inget beslut och hör inte hemma i sammanfattningen.
+    if (s.passage) continue;
     const b = bedomAlternativ(course, g, rad.fall);
     const h = (runda: 0 | 1) => (rad.historik ?? []).find((x) => x.steg === i && x.runda === runda);
     const fore = h(0)?.fordelning ?? null;

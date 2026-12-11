@@ -175,7 +175,7 @@ kort: jamforelse_skarpa_justera, kalla_halla
 
 [om inte g3_beslut = introduktion] Klagomålen ligger kvar på sju i månaden. Listan, eller appen, får nästan inga rader. Johan har slutat fråga om den.
 
-tanke: Provet är slut. Samma val kan vara rätt i ett läge och fel i ett annat. Det som avgjorde här var hur klagomålen hade utvecklats.
+efterord: Samma val kan vara rätt i ett läge och fel i ett annat. Det som avgjorde här var hur klagomålen hade utvecklats.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

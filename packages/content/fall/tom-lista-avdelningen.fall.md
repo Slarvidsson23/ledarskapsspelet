@@ -34,7 +34,7 @@ Britt har gått i pension. Hennes kaktus står kvar i fönstret i expeditionen, 
 
 Pärmen för nattens avvikelser står där den alltid har stått, på hyllan ovanför faxen som ingen använder. Den fick tio anteckningar i månaden förra året. Sedan chefsbytet har den fått en.
 
-eva: ”Jag tittade i pärmen i helgen.” Hon håller upp den, lätt, som om den vägde ingenting. ”En anteckning sedan augusti. Antingen är natten fantastisk, eller så skriver ingen. Regionen har ett digitalt system som de andra medicinavdelningarna redan använder.”
+eva: ”Jag tittade i pärmen i helgen.” Hon håller upp den. Den är tunn. ”En anteckning sedan augusti. Antingen är natten fantastisk, eller så skriver ingen. Regionen har ett digitalt system som de andra medicinavdelningarna redan använder.”
 
 eva: ”Kan vi bestämma det i dag? Jag ska träffa verksamhetschefen på onsdag, och det vore bra att kunna säga att vi är med.”
 
@@ -173,7 +173,7 @@ kort: jamforelse_skarpa_justera, kalla_halla
 
 [om inte g4_beslut = behall] Det nya som infördes tog tid från natten. Klagomålen ligger kvar på ungefär en i månaden.
 
-tanke: Provet är slut. Samma val kan vara rätt i ett läge och fel i ett annat. Det som avgjorde här var hur klagomålen hade utvecklats.
+efterord: Samma val kan vara rätt i ett läge och fel i ett annat. Det som avgjorde här var hur klagomålen hade utvecklats.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

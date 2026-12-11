@@ -330,14 +330,35 @@ export const fall_norrsund_8_hemkomsten: FallFil = {
     {
       id: "N8.slut",
       case: "N8",
-      title: "Fredag kväll",
+      title: "Fredag",
       mode: "prov",
-      setClock: 87580,
+      setClock: 87390,
       body: (c) => [
+        ...(c.num("saga_utrymme") >= 4
+          ? [
+              {
+                text: "På väg ut stannar Saga vid din dörr. Hon har fått ett nytt ärende, en man som nekat hemtjänst och som hon tror inte förstått sitt beslut. Hon har redan bokat ett hembesök. Hon vill bara att du ska veta.",
+              },
+            ]
+          : []),
+        ...(c.num("saga_beroende") >= 2
+          ? [
+              {
+                text: "I inkorgen ligger ett mejl från Saga. Hon har fått ett ärende om en man som nekat hemtjänst. Sista raden: ”Vad tycker du att jag ska göra?”",
+              },
+            ]
+          : []),
         ...(c.is("n8_sip") && c.is("n8_kedjan")
           ? [
               {
-                text: "Klockan sju ringer hemtjänstens kvällspersonal på hos Gunvor. Hon har delegering sedan i går. Läkemedlet ges, och det signeras. Radion står på P1.",
+                text: "Klockan sju ringer hemtjänstens kvällspersonal på hos Gunvor. Hon har delegering sedan i går. Läkemedlet ges och signeras. Radion står på P1.",
+              },
+            ]
+          : []),
+        ...(c.is("n8_sip") && !c.is("n8_kedjan")
+          ? [
+              {
+                text: "På mötet i torsdags kom det fram att hemtjänsten inte får ge läkemedlet utan delegering. Ellinor lovade att försöka hinna. Klockan sju står kvällspersonalen i Gunvors hall med en dosett de inte får öppna. De ringer Ellinor. Hennes pass slutade klockan fem. Jourhavande sjuksköterska kommer halv tio.",
               },
             ]
           : []),
@@ -348,30 +369,32 @@ export const fall_norrsund_8_hemkomsten: FallFil = {
               },
             ]
           : []),
-        ...(c.is("n2_gunvor")
-          ? [
-              {
-                text: "Gunvor ringer dig på måndagen. Hon säger att hon är hemma, och att det är bra. Sedan säger hon: ”Du frågade mig i köket. Det var ingen annan som gjorde det.”",
-              },
-            ]
-          : []),
         ...(c.is("n2_lofte")
           ? [
               {
-                text: "Marianne skriver på måndagen. Hon vill fortfarande ha Björkgården. Hon skriver att hon inte litar på vad du säger.",
+                kind: "notis" as const,
+                text: "Måndag. Marianne skriver att hon fortfarande vill ha Björkgården, och att hon inte litar på vad du säger.",
               },
             ]
           : []),
-        ...(c.num("saga_utrymme") >= 4
+        ...(c.is("n2_gunvor") ? [{ kind: "notis" as const, text: "Måndag." }] : []),
+        ...(c.is("n2_gunvor")
+          ? [{ text: "Gunvor ringer. Hon säger att hon är hemma, och att det är bra." }]
+          : []),
+        ...(c.is("n2_gunvor")
+          ? [{ who: "gunvor", text: "”Du frågade mig i köket. Det var ingen annan som gjorde det.”" }]
+          : []),
+        ...(!c.is("n2_gunvor")
           ? [
               {
-                text: "På väg ut på fredagen stannar Saga vid din dörr. Hon har fått ett nytt ärende, en man som nekat hemtjänst och som hon tror inte förstått sitt beslut. Hon har redan bokat ett hembesök. Hon vill bara att du ska veta.",
+                kind: "notis" as const,
+                text: "Måndag. I systemet står det att Gunvor är hemma. Telefonen ringer inte.",
               },
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut, och spåret i Norrsund med det. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Spåret i Norrsund är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

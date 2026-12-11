@@ -45,7 +45,7 @@ kort: kalla_attribution
 
 Planeringsmötet tar slut tio minuter för tidigt, vilket det aldrig gör. Någon har ställt in en låda med återlämnade böcker vid dörren, och det luktar fortfarande nybryggt från termosen som ingen hann tömma.
 
-Majkens stol står tom igen. Den står alltid lite utdragen, som om hon bara gått och hämtat något.
+Majkens stol står tom igen. Den står alltid lite utdragen från bordet.
 
 Berit fångar dig i korridoren mellan tidskrifterna och magasinet. Hon har läsglasögonen uppskjutna i håret och en mapp under armen.
 
@@ -156,7 +156,7 @@ kort: kalla_attribution
 
 [om inte vet berit a1_fragat] Planeringsmötet är halv nio som vanligt. Majkens stol står tom. Läsprogrammet tas upp ändå, och Adam läser högt ur hennes mejl.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

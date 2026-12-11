@@ -1,4 +1,5 @@
 import { minne, type EventInput, type Game, type GameEvent } from "@ledarskapsspelet/engine";
+import { perspektivRubrik } from "../lib/genitiv.ts";
 import { course, evidence } from "@ledarskapsspelet/content";
 import { KortLista } from "./Kort.tsx";
 import { LEVEL } from "./Panels.tsx";
@@ -154,7 +155,7 @@ export function MinneVy({
       </Fall>
 
       <Fall rubrik={`Det ledde till: ${m.efter.title}`} ikon="pil">
-        {m.efter.perspective && <p className="small">Ur {m.efter.perspective}s perspektiv.</p>}
+        {m.efter.perspective && <p className="small">{perspektivRubrik(m.efter.perspective)}.</p>}
         <div className="story minne-story">{berattelse(m.efter.paragraphs.slice(0, 4))}</div>
       </Fall>
 

@@ -22,7 +22,7 @@ tanke: Skriv först med egna ord vad som avgjorde. Sedan får du se tre sätt at
 ### val visa: Visa alternativen
 nästa: R2.val
 
-// Valen nedan fanns i den här scenen före version 2026-12-11.6. De går att spela om men visas inte.
+// Valen nedan fanns i den här scenen före version 2026-12-12.1. De går att spela om men visas inte.
 
 ### val fragade: Det avgjorde vad Karim själv sa att han ville: att bli rättad i efterhand eller att få presentera nästa gång.
 dölj: inte rep_aldrig

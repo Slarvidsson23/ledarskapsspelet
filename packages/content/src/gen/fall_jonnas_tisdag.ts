@@ -151,8 +151,8 @@ export const fall_jonnas_tisdag: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Det här var Jonnas tisdag. Det som gjorde det möjligt att säga emot var att någon tidigare hade frågat henne hur hon ville göra.",
+          kind: "efterord" as const,
+          text: "Det som gjorde det möjligt för Jonna att säga emot var att någon tidigare hade frågat henne hur hon ville göra.",
         },
       ],
       choices: [

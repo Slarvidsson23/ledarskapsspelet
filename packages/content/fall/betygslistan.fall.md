@@ -146,7 +146,7 @@ klocka: fredag 11.30
 
 [om x1_vag = mandag] Betygen fastställs klockan tolv. På måndag ska fjorton betyg ändras i efterhand.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

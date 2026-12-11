@@ -428,9 +428,23 @@ export const fall_kylrummet_restaurang: FallFil = {
               },
             ]
           : []),
+        ...(c.flag("g5_val") === "tillfallig"
+          ? [
+              {
+                text: "På personalmötet säger Daniel att det var hans kylrum och hans larm som saknades, inte någons stängning. Hanna tittar upp från sin telefon för första gången under mötet.",
+              },
+            ]
+          : []),
+        ...(!(c.flag("g5_val") === "tillfallig")
+          ? [
+              {
+                text: "Daniel frågar fortfarande ibland, i förbifarten, vem det var som stängde den kvällen.",
+              },
+            ]
+          : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Samma förslag kan vara rätt i ett läge och för litet eller för stort i ett annat. Det som avgjorde här var om det hade hänt förut.",
+          kind: "efterord" as const,
+          text: "Samma förslag kan vara rätt i ett läge och för litet eller för stort i ett annat. Det som avgjorde här var om det hade hänt förut.",
         },
       ],
       choices: [

@@ -143,7 +143,7 @@ kort: kalla_eskalera
 
 [om inte formell] Lastbilen går klockan fyra, med eller utan Lerum. Nästa morgon har Cecilia ett mejl i inkorgen med rubriken ”Kreditbeslut?” och tre personer på kopia.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

@@ -126,7 +126,7 @@ kort: kalla_initiativ, jamforelse_roligt_behov
 
 [om {{id_lc}}_forankrat och inte {{id_lc}}_ratt] {{utfall_delvis}}
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

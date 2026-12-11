@@ -24,7 +24,7 @@ Novembersiffrorna ser konstiga ut.
 
 tanke: Alla andra vet säkert hur man gör. Det är bara jag som inte har fått veta.
 
-Hon googlar ”avvikelse rapport rutin” och hittar ingenting som handlar om Kvarnbacka.
+Hon googlar ”avvikelse rapport rutin” och hittar ingenting om hur man gör på lagret i Kvarnbacka.
 
 ### val skriv_sjalv: Skriv en anteckning till dig själv och ta det i morgon
 sätt: pv1_lapp
@@ -61,7 +61,7 @@ reflektion: Vad behövde Vera, som hon inte kunde be om?
 
 [om vet du l1_orsak och inte l1_agarskap_vera] Vera vet nu att listan finns. Hon skriver i den ibland. Ingen frågar henne vad som skulle göra den bättre.
 
-tanke: Det här var Veras första månad. Det som skilde ett ”självklart” från ett ”jag vet faktiskt inte” var att någon frågade.
+efterord: Det som för Vera skilde ett ”självklart” från ett ”jag vet faktiskt inte” var att någon frågade.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

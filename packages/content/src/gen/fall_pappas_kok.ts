@@ -22,6 +22,10 @@ export const fall_pappas_kok: FallFil = {
     h1_motet:
       "Biståndshandläggaren träffar pappa och er syskon på torsdag klockan 10. Där bestäms vilken hjälp pappa får hemma.",
     h1_anna_trott: "Anna har varit hos pappa varje dag i tre veckor och sover dåligt.",
+    h1_koren:
+      "Anna har sjungit i kyrkokören på torsdagskvällarna i tjugo år. Hon har inte varit där sedan september.",
+    h1_viktor_juli:
+      "I juli hittade Viktor pappa på hallgolvet. Han hade legat där en timme och bad Viktor att inte säga något.",
     h1_dok:
       "Underlag: Brev från kommunen | Biståndshandläggare Lena Öberg kommer på hembesök torsdag kl 10.00 för att tala med Bengt om hans behov av stöd i hemmet. ¶ Anhöriga är välkomna om Bengt vill det. ¶ Exempel på stöd: hemtjänst, trygghetslarm, spisvakt, matleveranser.",
   },
@@ -68,16 +72,16 @@ export const fall_pappas_kok: FallFil = {
       case: "H1",
       title: "Måndag kväll hos pappa",
       mode: "ovning",
-      setClock: 1170,
+      setClock: 444690,
       freshCase: true,
       hint: "Vems liv är det som ska bestämmas om?",
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "h1_dok" }],
       body: (c) => [
         {
-          text: "Det luktar bränt redan i hallen. Pappas skor står prydligt på hyllan, som alltid, och hans keps hänger på samma krok som den hängt på i fyrtio år. Mammas jacka hänger kvar bredvid den. Ingen har tagit bort den.",
+          text: "Det luktar bränt redan i hallen. Pappas skor står prydligt på hyllan. Hans keps hänger på den krok den hängt på i fyrtio år. Mammas jacka hänger kvar bredvid den. Ingen har tagit bort den.",
         },
         {
-          text: "I köket står en kastrull i diskhon, svart i botten, med vatten i som om han tänkt att den skulle lösas upp av sig själv. Fönstret står på glänt fast det är november.",
+          text: "I diskhon står kastrullen i blöt. Botten är svart. Fönstret står på glänt fast det är november.",
         },
         {
           text: "Pappa sitter vid köksbordet med korsordet. Han har pennan bakom örat och glasögonen uppskjutna i pannan, och han tittar inte upp när du kommer in. Det gör han annars alltid.",
@@ -156,7 +160,7 @@ export const fall_pappas_kok: FallFil = {
       case: "H1",
       title: "Tisdag morgon",
       mode: "ovning",
-      setClock: 1870,
+      setClock: 445390,
       cards: ["kalla_trygghet"],
       hint: "Vem kan bestämma om pappas boende, och vad händer i morgon om ingen gör något?",
       body: (c) => [
@@ -409,7 +413,7 @@ export const fall_pappas_kok: FallFil = {
       case: "H1",
       title: "Lunch, i telefon med Anna",
       mode: "ovning",
-      setClock: 2170,
+      setClock: 445690,
       cards: ["kalla_reparation"],
       hint: "Vad skrev du förra veckan? Börja där.",
       body: (c) => [
@@ -529,6 +533,7 @@ export const fall_pappas_kok: FallFil = {
             minutes: 15,
             effects: [
               { t: "learn", who: ["du"], fact: "h1_anna_trott" },
+              { t: "learn", who: ["du"], fact: "h1_koren" },
               { t: "trust", who: "anna", d: 1, why: "Någon frågade hur hon mår, inte bara hur pappa mår." },
             ],
             observe: [
@@ -592,7 +597,12 @@ export const fall_pappas_kok: FallFil = {
       cards: ["kalla_konkreta_planer"],
       body: (c) => [
         ...(c.knows("du", "h1_anna_trott")
-          ? [{ who: "anna", text: "”Jag kan inte vara där varje kväll längre.”" }]
+          ? [
+              {
+                who: "anna",
+                text: "”Jag kan inte vara där varje kväll längre. Jag har inte varit på kören sedan september. Torsdagarna var mina.”",
+              },
+            ]
           : []),
         ...(!c.knows("du", "h1_anna_trott")
           ? [{ who: "anna", text: "”Vi får se vad de säger på torsdag.”" }]
@@ -694,7 +704,7 @@ export const fall_pappas_kok: FallFil = {
       case: "H1",
       title: "Onsdag eftermiddag, hemma hos pappa",
       mode: "ovning",
-      setClock: 3720,
+      setClock: 447240,
       pausable: true,
       perspective: "bengt",
       body: (c) => [
@@ -707,7 +717,6 @@ export const fall_pappas_kok: FallFil = {
         ...(c.flag("h1_vag") === "fragat"
           ? [
               {
-                kind: "tanke" as const,
                 text: "Viktor avbokade visningen. Bengt ska själv säga på torsdag vad han vill. Han har skrivit tre punkter på baksidan av ett kuvert.",
               },
             ]
@@ -715,7 +724,6 @@ export const fall_pappas_kok: FallFil = {
         ...(c.flag("h1_vag") === "vanta"
           ? [
               {
-                kind: "tanke" as const,
                 text: "Viktor ringde i morse och sa att visningen var flyttad. Han förklarade inte varför. Bengt undrar vad barnen har pratat om.",
               },
             ]
@@ -723,7 +731,6 @@ export const fall_pappas_kok: FallFil = {
         ...(c.flag("h1_vag") === "berattat"
           ? [
               {
-                kind: "tanke" as const,
                 text: "Viktor ringde i morse. ”Varför har du inte sagt något till mig?” Bengt visste inte att det han sagt i köket hade gått vidare.",
               },
             ]
@@ -731,7 +738,6 @@ export const fall_pappas_kok: FallFil = {
         ...(c.flag("h1_vag") === "torsdag"
           ? [
               {
-                kind: "tanke" as const,
                 text: "Viktor hämtade honom halv två. Nu sitter Bengt i bilen utanför Solgården och säger ingenting.",
               },
             ]
@@ -758,7 +764,7 @@ export const fall_pappas_kok: FallFil = {
       case: "H1",
       title: "Mötet på torsdag",
       mode: "ovning",
-      setClock: 4920,
+      setClock: 448440,
       cards: ["malkonflikt_sjalvbestammande"],
       reflect: "Ingen av er ägde det här problemet ensam. Vad var ditt att göra, och vad var inte ditt?",
       pausable: true,
@@ -768,6 +774,11 @@ export const fall_pappas_kok: FallFil = {
         },
         { text: "Pappa har ett kuvert framför sig. Han har inte vänt på det." },
         { who: "lena", text: "”Jag vill börja med att höra vad Bengt själv tänker.”" },
+        {
+          who: "viktor",
+          text: "”Innan ni börjar. Jag vill säga en sak, och sedan ska jag vara tyst. I juli, när jag var uppe, låg pappa på hallgolvet när jag kom. Han hade legat där en timme. Han bad mig att inte säga något.”",
+        },
+        { text: "Pappa tittar på kuvertet. Anna tittar på telefonen på bordet, som om Viktor satt i den." },
         {
           kind: "tanke" as const,
           text: "Ingen äger det här ensam. Inte pappa, inte ni syskon, inte kommunen. Var och en har en del.",
@@ -785,6 +796,8 @@ export const fall_pappas_kok: FallFil = {
             minutes: 45,
             effects: [
               { t: "set", k: "h1_mote", v: "pappa_forst" },
+              { t: "set", k: "h1_viktor_ringer", v: true },
+              { t: "learn", who: ["du", "anna", "bengt"], fact: "h1_viktor_juli" },
               { t: "trust", who: "bengt", d: 1, why: "Han fick tala först om sitt eget liv.", refs: ["71"] },
             ],
             next: "H1.fredag",
@@ -800,7 +813,10 @@ export const fall_pappas_kok: FallFil = {
           minutes: 45,
           resolve: () => ({
             minutes: 45,
-            effects: [{ t: "set", k: "h1_mote", v: "plan" }],
+            effects: [
+              { t: "set", k: "h1_mote", v: "plan" },
+              { t: "learn", who: ["du", "anna", "bengt"], fact: "h1_viktor_juli" },
+            ],
             next: "H1.fredag",
             log: "Du lade fram syskonens plan.",
           }),
@@ -813,7 +829,10 @@ export const fall_pappas_kok: FallFil = {
           minutes: 45,
           resolve: () => ({
             minutes: 45,
-            effects: [{ t: "set", k: "h1_mote", v: "lena" }],
+            effects: [
+              { t: "set", k: "h1_mote", v: "lena" },
+              { t: "learn", who: ["du", "anna", "bengt"], fact: "h1_viktor_juli" },
+            ],
             next: "H1.fredag",
             log: "Du lät handläggaren leda mötet.",
           }),
@@ -825,12 +844,12 @@ export const fall_pappas_kok: FallFil = {
       case: "H1",
       title: "Fredag kväll",
       mode: "ovning",
-      setClock: 6810,
+      setClock: 450510,
       body: (c) => [
         ...(c.flag("h1_mote") === "pappa_forst"
           ? [
               {
-                text: "Mötet slutade med spisvakt och hemtjänst på kvällarna, i tre månader till att börja med. Det var nästan exakt det pappa hade skrivit på kuvertet.",
+                text: "Mötet slutade med spisvakt och hemtjänst på kvällarna, i tre månader till att börja med. Det var nästan exakt det pappa hade skrivit på kuvertet. Viktor sa att han ringer pappa varje kväll klockan nio. Efteråt skrev Anna i chatten: ”Klockan nio. Vi får se.”",
               },
             ]
           : []),
@@ -849,7 +868,7 @@ export const fall_pappas_kok: FallFil = {
             ]
           : []),
         {
-          text: "Klockan är halv nio. Du har ätit middag stående vid diskbänken tre kvällar i rad, och i kväll är det knäckebröd med ost. Soffan ser ut som det enda i världen som inte vill något av dig.",
+          text: "Du har ätit middag stående vid diskbänken tre kvällar i rad, och i kväll är det knäckebröd med ost. Soffan ser ut som det enda i världen som inte vill något av dig.",
         },
         ...(c.is("h1_lofte")
           ? [{ kind: "tanke" as const, text: "Du lovade Anna att ta i kväll hos pappa." }]
@@ -964,13 +983,12 @@ export const fall_pappas_kok: FallFil = {
               },
             ]
           : []),
-        { text: "Kapitlet Pappas kök är slut." },
         {
-          kind: "tanke" as const,
+          kind: "efterord" as const,
           text: "Det här var ett delat problem. Ingen ägde det ensam, och ingen lösning tog bort konflikten mellan pappas självbestämmande och hans säkerhet.",
         },
         {
-          kind: "tanke" as const,
+          kind: "efterord" as const,
           text: "Familjen är en övningsarena. Det du visade här syns i profilen men räknas inte mot något intyg.",
         },
       ],

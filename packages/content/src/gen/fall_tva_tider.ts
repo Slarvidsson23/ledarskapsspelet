@@ -455,8 +455,8 @@ export const fall_tva_tider: FallFil = {
           text: "Två tider var inte för många steg. Det var ett steg som bara Jonna visste om, och sedan flyttade hon.",
         },
         {
-          kind: "tanke" as const,
-          text: "Kapitlet Två tider är slut. Bedömningen gäller vad du visste när du valde, inte hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen gäller vad du visste när du valde, inte hur det gick.",
         },
       ],
       choices: [

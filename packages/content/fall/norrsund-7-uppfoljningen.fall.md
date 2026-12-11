@@ -131,9 +131,13 @@ ledtråd: Hur står du bakom henne utan att ta över?
 
 Granskningen är halvvägs. Saga har bokat ett möte med dem som fattat besluten.
 
-[om saga_talat] Inga-Lill har tagit med sig sina egna anteckningar från augusti. Hon säger att hon vill förstå var hon tänkte fel.
+[om saga_talat] Inga-Lill har tagit med sig sina egna anteckningar från augusti, ett kollegieblock med gula flikar. Hon säger att hon vill förstå var hon tänkte fel.
 
-[om inte saga_talat] Inga-Lill har armarna i kors. ”Två av de där besluten är rätt. Jag kände de brukarna.”
+[om inte saga_talat] Inga-Lill har armarna i kors och kollegieblocket från augusti framför sig.
+
+ingalill: ”Två av de där besluten är rätt. Här gör vi hembesök innan vi skriver, det har vi alltid gjort. Det står bara inte i beslutet.”
+
+Hon slår upp blocket. Vid det ena namnet står det, i hennes prydliga handstil: ”Sonen städar varannan vecka. Vill inte ha främmande i sovrummet.” Det är en individuell bedömning. Den finns bara inte där granskningen letar.
 
 Saga börjar svara. Hon tappar tråden. Hon tittar på dig.
 
@@ -172,13 +176,13 @@ klocka: torsdag vecka 7 13.30
 
 [om saga_utrymme >= 4] Saga redovisar granskningen för nämnden själv. Hon har en lapp i handen och tittar på den två gånger. Bo Göransson frågar om metoden, och hon svarar utan att se på någon annan.
 
-[om saga_utrymme < 4 och saga_beroende < 2] Saga och du redovisar granskningen tillsammans. Hon tar siffrorna, du tar slutsatserna.
+[om saga_utrymme < 4 och saga_beroende < 2] Saga och du redovisar granskningen tillsammans. Hon tar siffrorna, du tar slutsatserna. När Bo Göransson frågar om metoden tittar hon på dig.
 
-[om saga_beroende >= 2] Du redovisar granskningen för nämnden. Saga sitter längst bak. Efteråt frågar hon om du vill att hon gör något mer.
+[om saga_beroende >= 2 och saga_utrymme < 4] Du redovisar granskningen för nämnden. Saga sitter längst bak. Efteråt frågar hon om du vill att hon gör något mer.
 
-[om n7_bakom] På mötet i januari tog det fyrtio sekunder innan Saga svarade. Sedan bad hon Inga-Lill gå igenom brukarna en i taget. Ett av besluten var rätt.
+[om n7_bakom] På mötet i januari tog det fyrtio sekunder innan Saga svarade. Sedan bad hon Inga-Lill gå igenom brukarna en i taget. Efter mötet lade hon till en kolumn i granskningen: anteckningar utanför beslutet. Tre beslut till visade sig vara riktiga. De andra tog Inga-Lill själv till omprövning, ett i taget, med blocket bredvid.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

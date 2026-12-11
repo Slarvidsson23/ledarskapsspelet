@@ -6603,3 +6603,61 @@ details.retro-case > summary:hover .retro-titel {
   width: 100%;
   height: auto;
 }
+
+/* Efterordet: utanför berättelsen, efter det sista skönlitterära stycket. Prosan får sluta i sin egen rytm. */
+.efterord {
+  margin: 2rem 0 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.efterord p {
+  margin: 0.35rem 0;
+}
+
+/* Manusläsning: prosan i läsordning, med scenens id och valens id synliga för redaktören. */
+.manus-scen {
+  max-width: 40rem;
+  margin: 1rem 0;
+}
+.manus-tanke {
+  font-style: italic;
+}
+.manus-notis {
+  font-family: inherit;
+  border-left: 3px solid var(--line);
+  padding-left: 0.6rem;
+}
+.manus-efterord {
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 0.5rem;
+}
+.manus-val {
+  display: grid;
+  gap: 0.5rem;
+  max-width: 40rem;
+}
+.manus-val .btn {
+  text-align: left;
+  display: grid;
+  gap: 0.2rem;
+}
+.manus-detalj {
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.manus-vag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+.manus-villkor textarea {
+  width: 100%;
+  max-width: 40rem;
+  font-family: ui-monospace, monospace;
+}

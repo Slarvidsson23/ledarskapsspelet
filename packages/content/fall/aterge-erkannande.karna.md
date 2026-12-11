@@ -180,7 +180,7 @@ kort: jamforelse_ratta_presentera
 
 [om inte {{id_lc}}_holl] {{utfall_inget}}
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

@@ -323,8 +323,8 @@ export const fall_samtalet_fran_namnden: FallFil = {
           ? [{ text: "Farid tog ett kort samtal med Gunilla. Ärendet ligger kvar i tur." }]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

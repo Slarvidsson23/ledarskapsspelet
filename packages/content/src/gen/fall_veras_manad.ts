@@ -41,7 +41,9 @@ export const fall_veras_manad: FallFil = {
           kind: "tanke" as const,
           text: "Alla andra vet säkert hur man gör. Det är bara jag som inte har fått veta.",
         },
-        { text: "Hon googlar ”avvikelse rapport rutin” och hittar ingenting som handlar om Kvarnbacka." },
+        {
+          text: "Hon googlar ”avvikelse rapport rutin” och hittar ingenting om hur man gör på lagret i Kvarnbacka.",
+        },
       ],
       choices: [
         {
@@ -123,8 +125,8 @@ export const fall_veras_manad: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Det här var Veras första månad. Det som skilde ett ”självklart” från ett ”jag vet faktiskt inte” var att någon frågade.",
+          kind: "efterord" as const,
+          text: "Det som för Vera skilde ett ”självklart” från ett ”jag vet faktiskt inte” var att någon frågade.",
         },
       ],
       choices: [

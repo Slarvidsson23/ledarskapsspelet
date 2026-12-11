@@ -152,7 +152,7 @@ kort: kalla_samordna
 
 [om inte kvittens] I november får elva av tjugofyra studiestöd. Kasper säger att några av de andra brukar sitta på fritidsgården.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

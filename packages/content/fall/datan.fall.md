@@ -151,7 +151,7 @@ kort: kalla_paverka
 
 [om inte samrad] Prognosen går till ledningen med en fotnot: ”Timdata saknas, uppskattat från dygnsdata.”
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

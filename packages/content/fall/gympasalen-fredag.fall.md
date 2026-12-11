@@ -160,7 +160,7 @@ kort: kalla_paverka, jamforelse_samrad_tryck
 
 [om inte samrad och inte over] Scenerna spelas i matsalen, mellan borden, med disken i bakgrunden. Det går, men inte mer.
 
-tanke: Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

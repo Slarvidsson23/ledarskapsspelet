@@ -309,30 +309,24 @@ const start: Scene = {
   body: (c) =>
     when(
       n(
-        "Kontorslandskapet på tredje våningen luktar kaffe som stått på plattan sedan lunch. Någon har ställt en kartong kanelbullar vid skrivaren, och den är redan halvtom. Rapporten till Hallbergs Logistik ligger klar i den delade mappen. Kvartalets nyhet står i första stycket, i fetstil: transportkostnaderna har minskat med åtta procent.",
+        "Samira rullar fram stolen till ditt skrivbord. Hon sitter på kanten, med pennan tvärs över två fingrar.",
+      ),
+      say("samira", "”Har du en minut?”"),
+      n(
+        "Klockan är 14.35. Genom glasväggen ser du Lin i telefon. Rapporten till Hallbergs Logistik är öppen på hennes skärm, med kvartalets nyhet i fetstil överst: transportkostnaderna har minskat med åtta procent. Klockan tre ska hon godkänna att den skickas.",
       ),
       n(
-        "Det är den sortens siffra som gör en kund glad, och som gör att Hallbergs förnyar avtalet i januari utan att begära in nya anbud. Lin har nämnt avtalet två gånger den här veckan, utan att säga det rakt ut.",
-      ),
-      n(
-        "Klockan 15.00 ska Lin godkänna att rapporten skickas. Hallbergs frågade efter den i måndags och igen i går eftermiddag. Det är tjugofem minuter kvar.",
-      ),
-      n(
-        "Samira rullar fram sin stol till ditt skrivbord. Hon sitter längst ut på kanten, som om hon bara lånat platsen. Hon har två flikar öppna på laptopen och en penna i handen som hon inte använder.",
+        "Samira vrider sin dator mot dig. I oktober är volymerna nästan dubbelt så höga som i september. Antalet leveranser är detsamma, och kostnaden per enhet sjunker.",
       ),
       say(
         "samira",
-        "”Har du en minut?” Hon väntar inte på svaret. ”Oktober ser konstigt ut. Volymerna är nästan dubbelt så höga som i september, men antalet leveranser är detsamma. Och kostnaden per enhet sjunker samtidigt.” Hon vrider skärmen en aning mot dig. ”Det är precis det som ger åtta procent.”",
-      ),
-      say(
-        "samira",
-        "”Jag tror att det påverkar slutsatsen. Men jag vill kontrollera underlaget innan mitt namn kommer upp.” Hon ser ner på pennan. ”Jag har varit här i fyra månader. Jag vill inte vara den som stoppar en kundrapport för ett avrundningsfel.”",
+        "”Det är därifrån de åtta procenten kommer.” Hon ser ner på pennan. ”Jag vill se källdatan innan mitt namn är med någonstans. Jag har varit här i fyra månader. Jag vill inte vara den som stoppar en kundrapport för ett avrundningsfel.”",
       ),
       n(
-        "Genom glasväggen ser du Lin i telefon med rapporten uppe på skärmen. Hon skrattar till åt något, kort, och skriver samtidigt. Erik sitter två bord bort med hörlurarna runt halsen. Det var han som byggde migreringen av transportdatan i somras, och han är den ende som har åtkomst till källtabellerna.",
+        "Två bord bort drar Erik på sig hörlurarna. Han byggde migreringen av transportdatan i somras och är den ende som kommer åt källtabellerna. Klockan 14.45 står Lin vid whiteboarden för avstämningen, med telefonen i handen, och frågar om det är något mer innan hon går.",
       ),
       n(
-        "Klockan 14.45 är det avstämning vid whiteboarden. Där brukar Lin stå med telefonen i handen och fråga om det är något mer innan hon går.",
+        "Lin skrattar till åt något i telefonen och skriver samtidigt. Hon har nämnt avtalet med Hallbergs två gånger den här veckan. Det ska förnyas i januari, och åtta procent i fetstil är den sortens siffra som gör att ingen begär in nya anbud.",
       ),
       tanke(
         "Du samordnar leveransen. Du kan inte godkänna den, men du kan be om tid, kontroller och beslut.",
@@ -403,7 +397,7 @@ const kontrollSamira: Scene = {
   ],
   body: () => [
     n(
-      "Ni sätter er med Samiras två flikar. Hon pekar med pennan men rör aldrig skärmen, som om den inte vore hennes. Bredvid laptopen ligger ett utskrivet blad där hon har färgat raderna, gult för september och orange för oktober, och skrivit små siffror i marginalen.",
+      "Ni sätter er med Samiras två flikar. Hon pekar med pennan men rör aldrig skärmen, som om den inte vore hennes. Bredvid datorn ligger ett utskrivet blad där hon har färgat raderna, gult för september och orange för oktober, och skrivit små siffror i marginalen.",
     ),
     say(
       "samira",
@@ -1100,6 +1094,7 @@ const fredag: Scene = {
           "samira",
           "”En sak. Jag tittade på Nordfrakts underlag i morse. Samma mönster i oktober. Det går till dem klockan tolv.”",
         ),
+      c.flag("signal2") === "tidig" && tanke("Klockan är nio. Tre timmar."),
     ),
   choices: [
     {
@@ -1151,7 +1146,7 @@ const senSignal: Scene = {
     when(
       say(
         "samira",
-        "”Har du en sekund?” Hon står kvar vid skrivbordet med laptopen tryckt mot bröstet, som en pärm. ”Nordfrakts underlag har samma mönster i oktober. Jag såg det i morse.”",
+        "”Har du en sekund?” Hon står kvar vid skrivbordet med datorn tryckt mot bröstet, som en pärm. ”Nordfrakts underlag har samma mönster i oktober. Jag såg det i morse.”",
       ),
       c.is("samira_namngiven") && say("samira", "”Jag ville vara säker den här gången innan jag sa något.”"),
       say("samira", "”Det går klockan tolv.”"),

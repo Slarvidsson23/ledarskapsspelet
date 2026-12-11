@@ -64,7 +64,7 @@ export const fall_semesterbytet: FallFil = {
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "dok_regler" }],
       body: (c) => [
         {
-          text: "Det är tio minuter kvar till första passet, och i fikarummet luktar det blött ytterplagg och kaffe som stått på plattan sedan i går. Någon har satt upp semesterlistan på anslagstavlan med fyra häftstift, ett i varje hörn, som om den kunde blåsa bort.",
+          text: "Det är tio minuter kvar till första passet, och i fikarummet luktar det blött ytterplagg och kaffe som stått på plattan sedan i går. Någon har satt upp semesterlistan på anslagstavlan med fyra häftstift, ett i varje hörn.",
         },
         { text: "Vide står framför den med händerna i jackfickorna." },
         {
@@ -110,7 +110,7 @@ export const fall_semesterbytet: FallFil = {
         {
           id: "alltid_chef",
           label: "”Sånt där måste alltid gå via chefen. Jag kan inte säga något.”",
-          detail: "Inga risker för dig. Vide ser ut som om han hade väntat sig det svaret, och går.",
+          detail: "Inga risker för dig. Vide nickar och går.",
           minutes: 0,
           resolve: () => ({
             minutes: 0,
@@ -343,8 +343,8 @@ export const fall_semesterbytet: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

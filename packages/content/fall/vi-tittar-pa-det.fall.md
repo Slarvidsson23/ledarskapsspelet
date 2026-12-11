@@ -154,7 +154,7 @@ kort: kalla_overenskommelse
 
 [om inte samma_bild] Nadja har svarat på tjugo klagomål, de nyaste först, eftersom de var lättast. De gamla ligger kvar, och nu är de nitton. Hampus säger att han trodde att det var de gamla ni pratade om.
 
-tanke: Övningen är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
+efterord: Bedömningen bygger på vad du visste när du valde, inte på hur det gick.
 
 ### val tillbaka: Tillbaka till knutpunkten
 nästa: knut

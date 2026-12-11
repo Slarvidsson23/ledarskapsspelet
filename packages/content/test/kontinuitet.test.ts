@@ -51,14 +51,18 @@ describe("ett perspektiv följer det som hände i huvudfallet", () => {
     expect(text(g)).not.toMatch(/tangentbordet|kunden hittar/i);
   });
 
-  it("en annan möjlig kväll sägs vara just det innan den visas", () => {
-    const g = valj(nilsKvall("enkel"), "annan");
-    expect(text(g)).toMatch(/Det här hände inte/);
+  it("en annan möjlig kväll sägs vara just det innan den öppnas, med en valtext som säger vad som ändras", () => {
+    const val = view(course, nilsKvall("enkel")).choices.find((c) => c.id === "annan")!;
+    expect(val.label).toBe("Se vad som kunde ha hänt om Nils väntat");
+    expect(val.detail).toMatch(/^Det här hände inte/);
+    expect(text(valj(nilsKvall("enkel"), "annan"))).toMatch(/En kväll som inte hände/);
+    const tung = view(course, nilsKvall("tung")).choices.find((c) => c.id === "annan_skriv")!;
+    expect(tung.label).toBe("Se vad som kunde ha hänt om Nils sagt till ändå");
   });
 
   it("Nils väljer inte fritt när huvudfallet redan berättat kvällen", () => {
     const ids = view(course, nilsKvall("tung")).choices.map((c) => c.id);
-    expect(ids).toEqual(expect.arrayContaining(["sa_gick", "annan"]));
+    expect(ids).toEqual(expect.arrayContaining(["sa_gick", "annan_skriv"]));
     expect(ids).not.toContain("skriv");
     // Det gamla valet finns kvar för omspel av äldre omgångar, men visas inte.
     const g = nilsKvall("tung");

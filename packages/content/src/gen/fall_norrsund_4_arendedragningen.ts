@@ -368,7 +368,7 @@ export const fall_norrsund_4_arendedragningen: FallFil = {
         ...(c.is("n4_kemal")
           ? [
               {
-                text: "Det står en tid vid varje ärende på dagordningen. När Saga tar upp Torvald igen säger Kemal: ”Fortsätt.” Han säger det kort, men han säger det.",
+                text: "Det står en tid vid varje ärende på dagordningen, och dragningen tar tjugo minuter längre än förut. Kemal skriver sin överklagan på kvällen i stället, vid köksbordet bredvid dotterns läxor. När Saga tar upp Torvald igen säger Kemal: ”Fortsätt.” Han säger det kort, men han säger det.",
               },
             ]
           : []),
@@ -380,8 +380,8 @@ export const fall_norrsund_4_arendedragningen: FallFil = {
             ]
           : []),
         {
-          kind: "tanke" as const,
-          text: "Provet är slut. Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
+          kind: "efterord" as const,
+          text: "Bedömningen bygger på vad du visste när du valde, inte på hur det gick.",
         },
       ],
       choices: [

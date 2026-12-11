@@ -1,4 +1,5 @@
 import { VerksamhetVal } from "./Verksamheter.tsx";
+import { perspektivRubrik } from "../lib/genitiv.ts";
 import { Fall } from "./Design.tsx";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
@@ -259,6 +260,10 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
   const antalVagar = huvud.length + v.compose.length;
   const uppslag = !v.knot && !v.finished;
 
+  // Efterordet står utanför berättelsen: en gemensam övergång efter det sista skönlitterära stycket.
+  const efterord = v.paragraphs.filter((p) => p.kind === "efterord");
+  const efterordRubrik =
+    SLUTRUBRIK[course.offers.find((o) => course.scenes[o.scene]?.case === v.caseId)?.kind ?? ""] ?? "Efteråt";
   const senasteVal = [...game.state.log].reverse().find((l) => l.kind === "val" && !l.ersatt);
   const ny = (i: number) => (nyFran !== null && i >= nyFran ? " ny" : "");
   const berattelse = (
@@ -284,7 +289,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
           <p key={i} className={`notis${ny(i)}`} tabIndex={-1}>
             {p.text}
           </p>
-        ) : p.kind === "tanke" ? (
+        ) : p.kind === "efterord" ? null : p.kind === "tanke" ? (
           <p key={i} className={`tanke${ny(i)}`} tabIndex={-1}>
             {p.text}
           </p>
@@ -294,6 +299,14 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
           </p>
         ),
       ])}
+      {efterord.length > 0 && (
+        <aside className="efterord" aria-label={efterordRubrik}>
+          <p className="kicker">{efterordRubrik}</p>
+          {efterord.map((p, i) => (
+            <p key={i}>{p.text}</p>
+          ))}
+        </aside>
+      )}
       {nyFran !== null && !v.knot && !v.finished && (
         <p className="vidare-valen">
           <a
@@ -652,7 +665,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
           )}
           {v.perspective && (
             <p className="perspektiv">
-              Ur {v.perspective}s perspektiv. Den här scenen visar en följd av dina val och bedöms inte.
+              {perspektivRubrik(v.perspective)}. Den här scenen visar en följd av dina val och bedöms inte.
             </p>
           )}
           <h2 id="scene-title" ref={heading} tabIndex={-1}>
@@ -994,6 +1007,15 @@ function Skillnader({ game, caseId }: { game: Game; caseId: string }) {
     </div>
   );
 }
+
+const SLUTRUBRIK: Record<string, string> = {
+  prov: "Provet är slut",
+  ovning: "Övningen är slut",
+  likvardig: "Uppgiften är slut",
+  kapitel: "Kapitlet är slut",
+  perspektiv: "Perspektivet är slut",
+  repetition: "Repetitionen är slut",
+};
 
 /** Läget förra gången spelaren stod vid knutpunkten, eller vid starten. */
 function forraKnuten(game: Game) {
