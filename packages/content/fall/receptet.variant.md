@@ -35,7 +35,8 @@ val_unik: Gå ut till Nadim, som stod vid salladsbordet i går
 scen2: Salladsbordet
 klocka_fragan: onsdag vecka 10 07.50
 fragan_text_ratt: Nadim slutar torka när du kommer. Han håller trasan i båda händerna.
-fragan_text_annan: Senare på förmiddagen hamnar du ändå bredvid Nadim vid salladsbordet. Han håller trasan i båda händerna.
+fragan_text_narmast: Gerd säger att specialkosten har gjorts på samma sätt i femton år och att felet inte kan ligga i köket. Senare på förmiddagen hamnar du ändå bredvid Nadim vid salladsbordet. Han håller trasan i båda händerna.
+fragan_text_alla: Ingen på morgonmötet säger något. Senare på förmiddagen hamnar du ändå bredvid Nadim vid salladsbordet. Han håller trasan i båda händerna.
 val_bekrafta: ”Allt var väl som vanligt vid salladsbordet i går?”
 val_bred: ”Vet du något om eleven med utslagen?”
 val_oppen: ”Du stod vid salladsbordet i går. Vad hände där mellan halv tolv och ett?”

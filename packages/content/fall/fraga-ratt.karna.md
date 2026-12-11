@@ -46,6 +46,7 @@ underlag: {{id_lc}}_dok
 detalj: Fem minuter. Hen vet mest om helheten och är lätt att nå. Hen har samma uppgifter som alla andra.
 tid: 5
 bedöm: F6.J2 ej: Du frågade den som var närmast och säkrast. Det som inte står i underlaget finns troligen hos den som varit på plats.
+sätt: {{id_lc}}_vag = narmast
 logg: Du frågade den som var närmast.
 nästa: {{id}}.fragan
 
@@ -53,6 +54,7 @@ nästa: {{id}}.fragan
 detalj: Fem minuter, och alla får chansen. Svaren brukar bli ”ser bra ut”.
 tid: 5
 bedöm: F6.J2 delvis: Alla får frågan, men ingen får den särskilt. Den som är ny eller tyst svarar sällan på en fråga till alla när de andra verkar överens.
+sätt: {{id_lc}}_vag = alla
 logg: Du frågade alla.
 nästa: {{id}}.fragan
 
@@ -70,7 +72,9 @@ klocka: {{klocka_fragan}}
 
 [om {{id_lc}}_ratt] {{fragan_text_ratt}}
 
-[om inte {{id_lc}}_ratt] {{fragan_text_annan}}
+[om {{id_lc}}_vag = narmast] {{fragan_text_narmast}}
+
+[om {{id_lc}}_vag = alla] {{fragan_text_alla}}
 
 ### val bekrafta: {{val_bekrafta}}
 detalj: Kort och vänligt. Hen behöver bara säga ja.

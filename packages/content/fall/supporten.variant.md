@@ -35,7 +35,8 @@ val_unik: Fråga Jonas efter mötet, han tar ärendena efter klockan fem
 scen2: Efter mötet
 klocka_fragan: måndag vecka 13 09.40
 fragan_text_ratt: Jonas har satt sig vid sitt skrivbord och lagt huvudet i händerna. Han tittar upp när du drar fram en stol.
-fragan_text_annan: Ingen hade något att säga på mötet. På väg ut går du ändå förbi Jonas skrivbord. Han tittar upp när du stannar.
+fragan_text_narmast: Pernilla säger att reglerna är rätt uppsatta och att hon inte har sett något konstigt. På väg ut går du ändå förbi Jonas skrivbord. Han tittar upp när du stannar.
+fragan_text_alla: Ingen hade något att säga på mötet. På väg ut går du ändå förbi Jonas skrivbord. Han tittar upp när du stannar.
 val_bekrafta: ”Kvällarna är väl lugna, så de där ärendena hinner ni svara på?”
 val_bred: ”Har du märkt något konstigt med ärendena?”
 val_oppen: ”Nästan alla klagomål gäller ärenden som kom in efter fem. Vad händer med dem på kvällen?”

@@ -202,7 +202,9 @@ export type Effect =
   | { t: "schedule"; id: string; at: number; set: string }
   | { t: "log"; text: string }
   /** Ett fall börjar om: det fallet ändrat i flaggor, fakta, löften och besök tas bort, och försöket räknas upp. */
-  | { t: "restart"; case: string }
+  /** Börjar om ett fall. Med reserv räknas det nya försöket som prov: ett nytt bedömningstillfälle när alla prov
+   * för färdigheten är spelade. */
+  | { t: "restart"; case: string; reserv?: boolean }
   /**
    * Ett utforskande omspel börjar: tillståndet sparas, fallet börjar om, och när spelaren är tillbaka vid
    * knutpunkten återställs allt. Det som hände sparas bara som en jämförelse.
@@ -238,6 +240,11 @@ export interface Choice {
   /** Tidsåtgång visas för spelaren så att tid kan gå genom valen i stället för genom läshastighet. */
   minutes?: number;
   when?: (c: Ctx) => boolean;
+  /**
+   * Valet visas inte när villkoret gäller, men går fortfarande att spela om. Används när ett val ersatts i en ny
+   * innehållsversion, så att omgångar där det redan valts kan flyttas med.
+   */
+  hidden?: (c: Ctx) => boolean;
   resolve: (c: Ctx) => Outcome;
 }
 
@@ -486,6 +493,11 @@ export interface WorldState {
   }[];
   /** Pågående utforskande omspel, med tillståndet som ska återställas. */
   utforskar?: { case: string; fore: WorldState };
+  /**
+   * Nya bedömningstillfällen: fall → det försök som räknas som prov. Ges bara när alla prov för färdigheten är
+   * spelade och ett kriterium ännu saknar ett prov, så att ett intyg alltid går att nå.
+   */
+  reservprov?: Record<string, number>;
   /** Vardagsexperiment spelaren påbörjat, med det som bockats av. Saknas i omgångar från före fas 4c. */
   experiment?: { id: string; start: number; steg: boolean[]; reflektion?: string; klar?: number }[];
   /** Spelaren har valt utmaningsläget för kommande fall. */

@@ -80,6 +80,7 @@ export const fall_supporten_variant_md: FallFil = {
           minutes: 5,
           resolve: () => ({
             minutes: 5,
+            effects: [{ t: "set", k: "v30_vag", v: "narmast" }],
             observe: [
               {
                 skill: "F6",
@@ -99,6 +100,7 @@ export const fall_supporten_variant_md: FallFil = {
           minutes: 5,
           resolve: () => ({
             minutes: 5,
+            effects: [{ t: "set", k: "v30_vag", v: "alla" }],
             observe: [
               {
                 skill: "F6",
@@ -148,7 +150,14 @@ export const fall_supporten_variant_md: FallFil = {
               },
             ]
           : []),
-        ...(!c.is("v30_ratt")
+        ...(c.flag("v30_vag") === "narmast"
+          ? [
+              {
+                text: "Pernilla säger att reglerna är rätt uppsatta och att hon inte har sett något konstigt. På väg ut går du ändå förbi Jonas skrivbord. Han tittar upp när du stannar.",
+              },
+            ]
+          : []),
+        ...(c.flag("v30_vag") === "alla"
           ? [
               {
                 text: "Ingen hade något att säga på mötet. På väg ut går du ändå förbi Jonas skrivbord. Han tittar upp när du stannar.",

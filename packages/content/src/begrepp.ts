@@ -489,7 +489,7 @@ const rader: Rad[] = [
     term: "Prov",
     kategori: "Lärande och bedömning",
     forklaring:
-      "Ett prov är ett nytt fall utan ledtrådar och omval, som prövar samma kriterier som övningarna men i ett annat sammanhang. Det räknas som prov bara första gången, så att det mäter det du kan föra över och inte det du minns.",
+      "Ett prov är ett nytt fall utan ledtrådar och omval, som prövar samma kriterier som övningarna men i ett annat sammanhang. Det räknas som prov bara första gången, så att det mäter det du kan föra över och inte det du minns. När alla prov för en färdighet är spelade ges ett nytt bedömningstillfälle i ett av dem, så att intyget alltid går att nå.",
     exempel:
       "Efter att ha övat på Leveransen på fredag kan du få ett prov i en annan arena, till exempel en förening eller ett äldreboende.",
     varfor:

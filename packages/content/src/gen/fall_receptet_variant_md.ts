@@ -80,6 +80,7 @@ export const fall_receptet_variant_md: FallFil = {
           minutes: 5,
           resolve: () => ({
             minutes: 5,
+            effects: [{ t: "set", k: "v28_vag", v: "narmast" }],
             observe: [
               {
                 skill: "F6",
@@ -99,6 +100,7 @@ export const fall_receptet_variant_md: FallFil = {
           minutes: 5,
           resolve: () => ({
             minutes: 5,
+            effects: [{ t: "set", k: "v28_vag", v: "alla" }],
             observe: [
               {
                 skill: "F6",
@@ -144,10 +146,17 @@ export const fall_receptet_variant_md: FallFil = {
         ...(c.is("v28_ratt")
           ? [{ text: "Nadim slutar torka när du kommer. Han håller trasan i båda händerna." }]
           : []),
-        ...(!c.is("v28_ratt")
+        ...(c.flag("v28_vag") === "narmast"
           ? [
               {
-                text: "Senare på förmiddagen hamnar du ändå bredvid Nadim vid salladsbordet. Han håller trasan i båda händerna.",
+                text: "Gerd säger att specialkosten har gjorts på samma sätt i femton år och att felet inte kan ligga i köket. Senare på förmiddagen hamnar du ändå bredvid Nadim vid salladsbordet. Han håller trasan i båda händerna.",
+              },
+            ]
+          : []),
+        ...(c.flag("v28_vag") === "alla"
+          ? [
+              {
+                text: "Ingen på morgonmötet säger något. Senare på förmiddagen hamnar du ändå bredvid Nadim vid salladsbordet. Han håller trasan i båda händerna.",
               },
             ]
           : []),

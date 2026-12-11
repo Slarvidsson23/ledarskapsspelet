@@ -908,10 +908,39 @@ export const fall_pappas_kok: FallFil = {
         },
         {
           id: "vila",
-          label: "Stanna hemma",
-          detail: "Du behöver vila.",
+          label: "Stanna hemma och lägg dig tidigt",
+          detail:
+            "Ingen räknar med dig i kväll, och du behöver vila. Ingen frågar heller hur pappa hade det efter mötet.",
           when: (c) => !c.is("h1_lofte"),
-          resolve: () => ({ next: "H1.slut", log: "Du stannade hemma." }),
+          resolve: () => ({
+            effects: [{ t: "set", k: "h1_fredag", v: "vila" }],
+            next: "H1.slut",
+            log: "Du stannade hemma.",
+          }),
+        },
+        {
+          id: "ring",
+          label: "Ring pappa en kvart från soffan och fråga hur han tyckte att mötet gick",
+          detail:
+            "Han svarar sällan efter åtta, och han kan vilja prata länge. Du orkar kanske inte höra om spisvakten en gång till.",
+          when: (c) => !c.is("h1_lofte"),
+          resolve: () => ({
+            effects: [{ t: "set", k: "h1_fredag", v: "ringde" }],
+            next: "H1.slut",
+            log: "Du ringde pappa och frågade om mötet.",
+          }),
+        },
+        {
+          id: "fraga_anna",
+          label: "Skriv till Anna och fråga hur hon har det efter veckan",
+          detail:
+            "Hon har tagit de flesta kvällarna. Om hon svarar att det är tungt vet du inte vad du har att erbjuda.",
+          when: (c) => !c.is("h1_lofte"),
+          resolve: () => ({
+            effects: [{ t: "set", k: "h1_fredag", v: "anna" }],
+            next: "H1.slut",
+            log: "Du skrev till Anna och frågade hur hon har det.",
+          }),
         },
       ],
     },
@@ -920,7 +949,21 @@ export const fall_pappas_kok: FallFil = {
       case: "H1",
       title: "Efteråt",
       mode: "ovning",
-      body: () => [
+      body: (c) => [
+        ...(c.flag("h1_fredag") === "ringde"
+          ? [
+              {
+                text: "Pappa svarade på tredje signalen. Han pratade mest om mötet, och lite om mamma. Ni lade på efter tjugo minuter, och han sa ”det var roligt att du ringde” två gånger.",
+              },
+            ]
+          : []),
+        ...(c.flag("h1_fredag") === "anna"
+          ? [
+              {
+                text: "Anna svarade efter en timme: ”Det är okej. Eller nej. Kan du ta tisdag?” Du har inte svarat än.",
+              },
+            ]
+          : []),
         { text: "Kapitlet Pappas kök är slut." },
         {
           kind: "tanke" as const,

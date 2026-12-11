@@ -38,9 +38,29 @@ export interface Game {
   stack: WorldState[];
 }
 
-function clone<T>(v: T): T {
-  // structuredClone är över dubbelt så snabb som en JSON-rundtur på ett stort läge. Läget innehåller bara data.
-  return structuredClone(v);
+/**
+ * Historiken växer med varje val och ändras aldrig i efterhand: nya poster läggs till, och en post som ersätts
+ * byts mot en ny. Den delas därför mellan lägen i stället för att kopieras, så att ett val kostar lika mycket i
+ * början som efter tvåhundra val. Resten av läget är litet och kopieras helt.
+ */
+const DELAD_HISTORIK = ["log", "observations", "trustLog", "knownLog", "utforskningar"] as const;
+
+function clone(v: WorldState): WorldState {
+  const { utforskar, ...rest } = v;
+  const delat: Partial<WorldState> = {};
+  for (const k of DELAD_HISTORIK) {
+    (delat as Record<string, unknown>)[k] = rest[k];
+    delete (rest as Partial<WorldState>)[k];
+  }
+  // structuredClone är över dubbelt så snabb som en JSON-rundtur. Läget innehåller bara data.
+  const kopia = structuredClone(rest) as WorldState;
+  for (const k of DELAD_HISTORIK) {
+    const lista = delat[k] as unknown[] | undefined;
+    if (lista !== undefined) (kopia as unknown as Record<string, unknown>)[k] = lista.slice();
+  }
+  // Läget före ett utforskande omspel ändras aldrig. Det kopieras när omspelet avslutas.
+  if (utforskar) kopia.utforskar = { case: utforskar.case, fore: utforskar.fore };
+  return kopia;
 }
 
 export function sceneOf(course: Course, id: string): Scene {
@@ -111,12 +131,13 @@ function restart(course: Course, s: WorldState, caseId: string): void {
       .filter((x) => x.case === caseId)
       .map((x) => x.id),
   );
-  for (const x of s.trustLog)
-    if (!x.ersatt && sceneIds.has(x.scene)) {
-      x.ersatt = true;
-      s.trust[x.who] = (s.trust[x.who] ?? 0) - x.d;
-    }
-  for (const l of s.log) if (sceneIds.has(l.scene)) l.ersatt = true;
+  // Posterna byts mot nya i stället för att ändras: historiken delas med tidigare lägen.
+  s.trustLog = s.trustLog.map((x) => {
+    if (x.ersatt || !sceneIds.has(x.scene)) return x;
+    s.trust[x.who] = (s.trust[x.who] ?? 0) - x.d;
+    return { ...x, ersatt: true };
+  });
+  s.log = s.log.map((l) => (sceneIds.has(l.scene) && !l.ersatt ? { ...l, ersatt: true } : l));
   s.knownLog = s.knownLog.filter((x) => !sceneIds.has(x.scene));
   const st = s.caseState[caseId];
   if (st) {
@@ -150,6 +171,7 @@ function applyEffect(course: Course, s: WorldState, e: Effect): void {
   switch (e.t) {
     case "restart":
       restart(course, s, e.case);
+      if (e.reserv) s.reservprov = { ...(s.reservprov ?? {}), [e.case]: s.attempts[e.case]! };
       return;
     case "pausa": {
       const sc = course.scenes[s.scene];
@@ -268,7 +290,7 @@ function settle(course: Course, s: WorldState): void {
 function avslutaUtforskning(course: Course, s: WorldState): void {
   const u = s.utforskar;
   if (!u) return;
-  const f = u.fore;
+  const f = clone(u.fore);
   const sammanfattning: Utforskning = {
     case: u.case,
     seq: s.seq,
@@ -388,7 +410,14 @@ function knotChoices(course: Course, s: WorldState): Choice[] {
           id: r.offer.id,
           label: r.offer.label,
           detail: r.why,
-          resolve: () => ({ next: r.offer.scene, log: `Du valde: ${r.offer.label}.` }),
+          resolve: () =>
+            r.omprov
+              ? {
+                  effects: [{ t: "restart", case: r.omprov, reserv: true }],
+                  next: r.offer.scene,
+                  log: `Du valde: ${r.offer.label}.`,
+                }
+              : { next: r.offer.scene, log: `Du valde: ${r.offer.label}.` },
         }));
   // Varje förslag går att hoppa över. Ett annat förslag tar dess plats om det finns ett.
   const hoppa: Choice[] = recs.map((r) => ({

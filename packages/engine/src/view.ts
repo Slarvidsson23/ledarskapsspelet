@@ -120,7 +120,7 @@ export function view(course: Course, game: Game): SceneView {
     clock: course.clockLabel(s.clock),
     paragraphs: scene.body(c).map((p) => (p.who ? { ...p, name: name(p.who) } : p)),
     choices: ordnaVal(
-      availableChoices(course, s),
+      availableChoices(course, s).filter((ch) => !ch.hidden?.(ctx(course, s))),
       !scene.knot && bedomdValpunkt(scene, c) ? `${scene.id}/${s.attempts[scene.case] ?? 1}` : null,
     ).map(({ id, label, detail, minutes }) => ({
       id,

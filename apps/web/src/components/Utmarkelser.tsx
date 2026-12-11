@@ -1,6 +1,6 @@
 // Medaljerna och diplomen: egna sidor att läsa om dem, med en sida per medalj och per diplom. Medaljer ges för
 // vad spelaren gjort; diplom intygar godkända färdigheter i flera arenor. De två hålls isär.
-import { diplomas, medals, summarize, type Game } from "@ledarskapsspelet/engine";
+import { diplomas, forklara, medals, summarize, type Game } from "@ledarskapsspelet/engine";
 import { course } from "@ledarskapsspelet/content";
 import {
   diplomniva,
@@ -278,6 +278,10 @@ export function DiplomSida({ id, game }: { id: string; game?: Game }) {
   const regel = diplomregler[d.steg];
   const nivaLista = nivaer.filter((n) => kat?.nivaer.includes(n.nr) && n.steg === d.steg);
   const fall = rader().filter((r) => r.skill && d.skills.includes(r.skill));
+  // Vad som återstår per färdighet, med namn, och nästa giltiga sätt att visa det.
+  const vagen = game
+    ? forklara(course, game.state).filter((f) => d.skills.includes(f.skill) && f.status !== "godkand")
+    : [];
   return (
     <section className="rum resan utmarkelser" aria-labelledby="diplomet-titel">
       <UtmarkelseHuvud aktiv="diplom" />
@@ -348,6 +352,22 @@ export function DiplomSida({ id, game }: { id: string; game?: Game }) {
             ))}
           </ul>
         </>
+      )}
+      {vagen.length > 0 && (
+        <Ruta ton="lar" rubrik="Vägen vidare" ikon="karta">
+          <ul>
+            {vagen.map((f) => (
+              <li key={f.skill}>
+                <strong>{f.label}.</strong> {f.saknas.join(" ")} {f.besked}
+              </li>
+            ))}
+          </ul>
+          {vagen.some((f) => f.nasta) && (
+            <a className="btn primary" href="#spela">
+              Till knutpunkten
+            </a>
+          )}
+        </Ruta>
       )}
       {fall.length > 0 && (
         <>

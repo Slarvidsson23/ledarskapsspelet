@@ -105,13 +105,33 @@ export const fall_nils_kvall: FallFil = {
       ],
       choices: [
         {
+          id: "sa_gick",
+          label: "Fortsätt: så gick kvällen",
+          detail: "Det som hände den kvällen, med rutinen du byggde.",
+          when: (c) => c.visited("G1.senare"),
+          resolve: () => ({ next: "PN1.slut", log: "Nils kväll gick som i Rutinen för avvikelser." }),
+        },
+        {
+          id: "annan",
+          label: "Se en annan möjlig kväll, som inte hände",
+          detail: "Samma kväll, men Nils väljer annorlunda än han gjorde. Det ändrar ingenting i ditt fall.",
+          when: (c) => c.visited("G1.senare"),
+          resolve: () => ({
+            effects: [{ t: "set", k: "pn1_annan", v: true }],
+            next: "PN1.slut",
+            log: "Du såg en annan möjlig kväll för Nils.",
+          }),
+        },
+        {
           id: "skriv",
           label: "Skriv en rad, fast du inte är säker",
+          hidden: (c) => c.visited("G1.senare"),
           resolve: () => ({ effects: [{ t: "set", k: "pn1_beslut", v: "skrev" }], next: "PN1.slut" }),
         },
         {
           id: "vanta",
           label: "Skriv en lapp till dig själv och ta det i morgon",
+          hidden: (c) => c.visited("G1.senare"),
           resolve: () => ({ effects: [{ t: "set", k: "pn1_beslut", v: "vantade" }], next: "PN1.slut" }),
         },
       ],
@@ -123,6 +143,53 @@ export const fall_nils_kvall: FallFil = {
       mode: "ovning",
       perspective: "nils",
       body: (c) => [
+        ...(c.visited("G1.senare") &&
+        !c.is("pn1_annan") &&
+        !c.is("pn1_beslut") &&
+        c.flag("g1_rutin") === "enkel"
+          ? [
+              {
+                text: "Han skriver: ”Kanske dubbletter i novemberexporten. Osäker. /Nils.” Det tar en minut. På fredagen tar Lin upp det och säger hans namn, och felet rättas innan rapporten går ut. Nils tittar ner i bordet. Han ler.",
+              },
+            ]
+          : []),
+        ...(c.visited("G1.senare") &&
+        !c.is("pn1_annan") &&
+        !c.is("pn1_beslut") &&
+        c.flag("g1_rutin") === "tung"
+          ? [
+              {
+                text: "Formuläret vill ha en trolig orsak. Han vet inte orsaken, det är därför han undrar. Han stänger det och tänker att han tar det på måndag. På måndag har han glömt det. Han minns det igen när kunden ringer.",
+              },
+            ]
+          : []),
+        ...(c.visited("G1.senare") &&
+        !c.is("pn1_annan") &&
+        !c.is("pn1_beslut") &&
+        c.flag("g1_rutin") === "princip"
+          ? [
+              {
+                text: "Lappen sitter kvar på skärmen till måndag. Då hittar kunden dubbletten själv. Nils säger ingenting. Han vet att han såg den.",
+              },
+            ]
+          : []),
+        ...(c.is("pn1_annan")
+          ? [{ kind: "tanke" as const, text: "Det här hände inte. Det är en kväll som hade kunnat bli." }]
+          : []),
+        ...(c.is("pn1_annan") && c.flag("g1_rutin") === "enkel"
+          ? [
+              {
+                text: "Nils låter bli att skriva. Listan finns, men han är inte säker, och det är ju bara en rad. På måndagen hittar kunden dubbletten. Han vet att han såg den. Rutinen gjorde det lätt att säga till, men inte självklart.",
+              },
+            ]
+          : []),
+        ...(c.is("pn1_annan") && !(c.flag("g1_rutin") === "enkel")
+          ? [
+              {
+                text: "Nils skriver ett mejl till Erik i stället, fast det inte finns någon rutin för det. Erik svarar dagen efter: ”Bra. Det är en dubblett.” Det gick, men det hängde på att Nils vågade gå runt rutinen.",
+              },
+            ]
+          : []),
         ...(c.flag("pn1_beslut") === "skrev" && c.flag("g1_rutin") === "enkel"
           ? [
               {

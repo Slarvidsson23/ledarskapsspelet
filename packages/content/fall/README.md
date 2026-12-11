@@ -80,6 +80,7 @@ inte innehålla något som scenens bedömning förutsätter att spelaren tagit r
 | `tid: 10` | Minuter valet tar. Visas för spelaren. |
 | `detalj: …` | Text under knappen: vad valet ger och vad det kostar. Krävs för bedömda val. Se `docs/skrivguide.md`. |
 | `om: villkor` | Valet finns bara när villkoret gäller. |
+| `dölj: villkor` | Valet visas inte när villkoret gäller, men går att spela om. Använd det i stället för `om:` när ett val som redan funnits ersätts, så att pågående omgångar kan flyttas till den nya versionen. |
 | `sätt: pratat` / `sätt: forslag = sjalv` | Sätter en flagga, med eller utan värde. |
 | `förtroende: samira +1` | Ändrar förtroendet. Under noll räknas relationen som ansträngd. |
 | `förtroende: samira +1 \| Skälet. \| 60, T27` | Samma sak, med skälet till reaktionen och posterna i forskningsregistret som stöder det. Visas i Utveckling. |

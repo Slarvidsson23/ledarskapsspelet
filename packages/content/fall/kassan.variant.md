@@ -35,7 +35,8 @@ val_unik: Ring Wilma, som stängde kiosken på söndagen
 scen2: Samtalet
 klocka_fragan: tisdag vecka 18 16.30
 fragan_text_ratt: Wilma svarar efter tre signaler. Hon låter som om hon väntat på samtalet och hoppats att det inte skulle komma.
-fragan_text_annan: Ingen svarar i chatten. Dagen efter ringer du ändå Wilma. Hon låter som om hon väntat på samtalet och hoppats att det inte skulle komma.
+fragan_text_narmast: Lars ringer tillbaka på tisdagen. De vuxna han frågat vet ingenting, och han tror fortfarande att det är någon av de nya. Du ringer Wilma själv. Hon låter som om hon väntat på samtalet och hoppats att det inte skulle komma.
+fragan_text_alla: Ingen svarar i chatten. Dagen efter ringer du ändå Wilma. Hon låter som om hon väntat på samtalet och hoppats att det inte skulle komma.
 val_bekrafta: ”Det gick väl bra i kiosken i söndags?”
 val_bred: ”Vet du något om kassan?”
 val_oppen: ”Du stängde kiosken i söndags. Hur betalade folk under dagen?”

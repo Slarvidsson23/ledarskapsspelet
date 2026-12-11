@@ -77,6 +77,7 @@ export const fall_kassan_variant_md: FallFil = {
           minutes: 5,
           resolve: () => ({
             minutes: 5,
+            effects: [{ t: "set", k: "v29_vag", v: "narmast" }],
             observe: [
               {
                 skill: "F6",
@@ -96,6 +97,7 @@ export const fall_kassan_variant_md: FallFil = {
           minutes: 5,
           resolve: () => ({
             minutes: 5,
+            effects: [{ t: "set", k: "v29_vag", v: "alla" }],
             observe: [
               {
                 skill: "F6",
@@ -145,7 +147,14 @@ export const fall_kassan_variant_md: FallFil = {
               },
             ]
           : []),
-        ...(!c.is("v29_ratt")
+        ...(c.flag("v29_vag") === "narmast"
+          ? [
+              {
+                text: "Lars ringer tillbaka på tisdagen. De vuxna han frågat vet ingenting, och han tror fortfarande att det är någon av de nya. Du ringer Wilma själv. Hon låter som om hon väntat på samtalet och hoppats att det inte skulle komma.",
+              },
+            ]
+          : []),
+        ...(c.flag("v29_vag") === "alla"
           ? [
               {
                 text: "Ingen svarar i chatten. Dagen efter ringer du ändå Wilma. Hon låter som om hon väntat på samtalet och hoppats att det inte skulle komma.",

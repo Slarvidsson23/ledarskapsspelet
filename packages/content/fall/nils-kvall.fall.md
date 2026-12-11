@@ -48,17 +48,44 @@ reflektion: Vad behövde Nils för att kunna säga till, klockan kvart över åt
 
 [om inte besökt G1.form] Nils hittar ingen rutin. Han hittar en lapp från i somras om att städa kylskåpet.
 
+### val sa_gick: Fortsätt: så gick kvällen
+om: besökt G1.senare
+detalj: Det som hände den kvällen, med rutinen du byggde.
+logg: Nils kväll gick som i Rutinen för avvikelser.
+nästa: PN1.slut
+
+### val annan: Se en annan möjlig kväll, som inte hände
+om: besökt G1.senare
+detalj: Samma kväll, men Nils väljer annorlunda än han gjorde. Det ändrar ingenting i ditt fall.
+sätt: pn1_annan
+logg: Du såg en annan möjlig kväll för Nils.
+nästa: PN1.slut
+
 ### val skriv: Skriv en rad, fast du inte är säker
+dölj: besökt G1.senare
 sätt: pn1_beslut = skrev
 nästa: PN1.slut
 
 ### val vanta: Skriv en lapp till dig själv och ta det i morgon
+dölj: besökt G1.senare
 sätt: pn1_beslut = vantade
 nästa: PN1.slut
 
 ## PN1.slut: Det som kom efter
 läge: övning
 perspektiv: nils
+
+[om besökt G1.senare och inte pn1_annan och inte pn1_beslut och g1_rutin = enkel] Han skriver: ”Kanske dubbletter i novemberexporten. Osäker. /Nils.” Det tar en minut. På fredagen tar Lin upp det och säger hans namn, och felet rättas innan rapporten går ut. Nils tittar ner i bordet. Han ler.
+
+[om besökt G1.senare och inte pn1_annan och inte pn1_beslut och g1_rutin = tung] Formuläret vill ha en trolig orsak. Han vet inte orsaken, det är därför han undrar. Han stänger det och tänker att han tar det på måndag. På måndag har han glömt det. Han minns det igen när kunden ringer.
+
+[om besökt G1.senare och inte pn1_annan och inte pn1_beslut och g1_rutin = princip] Lappen sitter kvar på skärmen till måndag. Då hittar kunden dubbletten själv. Nils säger ingenting. Han vet att han såg den.
+
+[om pn1_annan] tanke: Det här hände inte. Det är en kväll som hade kunnat bli.
+
+[om pn1_annan och g1_rutin = enkel] Nils låter bli att skriva. Listan finns, men han är inte säker, och det är ju bara en rad. På måndagen hittar kunden dubbletten. Han vet att han såg den. Rutinen gjorde det lätt att säga till, men inte självklart.
+
+[om pn1_annan och inte g1_rutin = enkel] Nils skriver ett mejl till Erik i stället, fast det inte finns någon rutin för det. Erik svarar dagen efter: ”Bra. Det är en dubblett.” Det gick, men det hängde på att Nils vågade gå runt rutinen.
 
 [om pn1_beslut = skrev och g1_rutin = enkel] Han skriver: ”Kanske dubbletter i novemberexporten. Osäker. /Nils.” På fredagen tar Lin upp det och säger hans namn. Nils tittar ner i bordet. Han ler.
 

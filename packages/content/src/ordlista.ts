@@ -2,7 +2,7 @@
 export const ordlista: Record<string, string> = {
   övning:
     "Ledtrådar och omval finns. Det du gör registreras, men stöd gör att det inte räknas som självständigt.",
-  prov: "Ett nytt fall utan ledtrådar och omval. Räknas som prov bara första gången du spelar det.",
+  prov: "Ett nytt fall utan ledtrådar och omval. Räknas som prov första gången du spelar det, och i ett nytt bedömningstillfälle när alla prov är spelade.",
   försök: "Varje gång du spelar ett fall. Det senaste försöket är det som räknas för fallet.",
   arena:
     "Var ett fall utspelar sig: näringsliv, offentlig sektor, förening, idrott, familj, nära relationer eller självledarskap.",

@@ -18,6 +18,13 @@ export type GameStatus =
   | { kind: "outdated"; session: Session }
   | { kind: "error"; message: string };
 
+const SEGT =
+  "Det tar längre tid än vanligt att läsa in din omgång. Den finns kvar. Försök igen, eller ladda om sidan.";
+const VANTAR =
+  "Spelet har fått en ny version, och spelservern uppdateras just nu. Din omgång finns kvar och flyttas med när servern är klar. Spelet försöker igen av sig självt om en halv minut.";
+const FLYTTFEL =
+  "Din omgång kunde inte flyttas till den nya versionen just nu. Den finns kvar. Försök igen om en stund.";
+
 export function useGame(backend: Backend) {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
@@ -27,7 +34,12 @@ export function useGame(backend: Backend) {
   const [laddning, setLaddning] = useState(0);
   const [sparfel, setSparfel] = useState(false);
   const [flyttad, setFlyttad] = useState<string | null>(null);
-  const [flyttFel, setFlyttFel] = useState(false);
+  // Flytten till en ny innehållsversion: "vantar" när spelservern ännu inte har den nya versionen (webbappen
+  // publiceras ibland före servern), "fel" vid ett tillfälligt fel och "omojlig" när loggen inte går att flytta.
+  // Bara det sista betyder att omgången måste börja om.
+  const [flytt, setFlytt] = useState<null | "vantar" | "fel" | "omojlig">(null);
+  // Laddningen tar ovanligt lång tid: spelaren får ett besked och en väg vidare i stället för en evig laddning.
+  const [segt, setSegt] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -62,7 +74,7 @@ export function useGame(backend: Backend) {
     }
   }, [session]);
 
-  // Flytta omgången till den nya versionen, en gång, när loggen gick att spela om.
+  // Flytta omgången till den nya versionen, en gång per inläsning, när loggen gick att spela om.
   const flyttar = useRef<string | null>(null);
   useEffect(() => {
     if (!session || session.version === CONTENT_VERSION || !omspelad.game) return;
@@ -72,20 +84,38 @@ export function useGame(backend: Backend) {
     backend
       .migrate(session)
       .then((s) => {
+        // Servern svarade med sin egen version. Är den inte den här appens har servern inte uppdaterats än.
+        if (s.version !== CONTENT_VERSION) {
+          setFlytt("vantar");
+          return;
+        }
         setSession(s);
         setFlyttad(fran);
       })
-      .catch(() => {
-        // Servern kunde inte flytta omgången. Då gäller den gamla vägen: börja om.
-        setFlyttFel(true);
+      .catch((e: unknown) => {
+        setFlytt(e instanceof BackendError && e.code === "CONFLICT" ? "omojlig" : "fel");
       });
   }, [backend, session, omspelad.game]);
 
+  // Ett nytt försök av sig självt när servern väntas bli klar om en stund.
+  useEffect(() => {
+    if (flytt !== "vantar") return;
+    const t = setTimeout(() => {
+      flyttar.current = null;
+      setFlytt(null);
+      setLaddning((n) => n + 1);
+    }, 30_000);
+    return () => clearTimeout(t);
+  }, [flytt]);
+
   const game = session && session.version === CONTENT_VERSION ? omspelad.game : null;
+  const flyttas = !!session && session.version !== CONTENT_VERSION && !!omspelad.game;
   const status: GameStatus = error
     ? { kind: "error", message: error }
     : session === undefined
-      ? { kind: "loading" }
+      ? segt
+        ? { kind: "error", message: SEGT }
+        : { kind: "loading" }
       : session === null
         ? { kind: "none" }
         : session.version === CONTENT_VERSION && omspelad.fel
@@ -94,15 +124,34 @@ export function useGame(backend: Backend) {
               message:
                 "Din omgång gick inte att läsa in. Det beror inte på en ny version av innehållet. Försök igen, eller börja om om felet står kvar.",
             }
-          : session.version !== CONTENT_VERSION && omspelad.game && !flyttFel
-            ? { kind: "loading" }
-            : !game
-              ? { kind: "outdated", session }
-              : { kind: "playing", session, game };
+          : flyttas && flytt === "vantar"
+            ? { kind: "error", message: VANTAR }
+            : flyttas && flytt === "fel"
+              ? { kind: "error", message: FLYTTFEL }
+              : flyttas && flytt === null
+                ? segt
+                  ? { kind: "error", message: SEGT }
+                  : { kind: "loading" }
+                : !game
+                  ? { kind: "outdated", session }
+                  : { kind: "playing", session, game };
+
+  const laddar = status.kind === "loading";
+  useEffect(() => {
+    if (!laddar) {
+      setSegt(false);
+      return;
+    }
+    const t = setTimeout(() => setSegt(true), 20_000);
+    return () => clearTimeout(t);
+  }, [laddar, laddning]);
 
   /** Läser in den befintliga omgången igen, utan att starta en ny. */
   const reload = useCallback(() => {
     setError(null);
+    setFlytt(null);
+    setSegt(false);
+    flyttar.current = null;
     setSession(undefined);
     setLaddning((n) => n + 1);
   }, []);
@@ -154,6 +203,8 @@ export function useGame(backend: Backend) {
         setSession({ ...session, events });
         return null;
       } catch (e) {
+        if (e instanceof BackendError && e.reason === "VERSION")
+          return "Spelet har fått en ny version. Ladda om sidan, så följer din omgång med.";
         if (e instanceof BackendError && (e.code === "CONFLICT" || e.code === "STALE")) {
           const fresh = await backend.resume();
           if (fresh) setSession(fresh);

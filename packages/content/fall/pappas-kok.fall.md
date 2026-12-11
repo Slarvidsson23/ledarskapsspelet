@@ -374,14 +374,33 @@ bedöm: F2.R3 ej: Överenskommelsen gällde den här kvällen. Att avboka samma 
 logg: Du skrev till Anna att du inte hinner.
 nästa: H1.slut
 
-### val vila: Stanna hemma
-detalj: Du behöver vila.
+### val vila: Stanna hemma och lägg dig tidigt
+detalj: Ingen räknar med dig i kväll, och du behöver vila. Ingen frågar heller hur pappa hade det efter mötet.
 om: inte h1_lofte
+sätt: h1_fredag = vila
 logg: Du stannade hemma.
+nästa: H1.slut
+
+### val ring: Ring pappa en kvart från soffan och fråga hur han tyckte att mötet gick
+detalj: Han svarar sällan efter åtta, och han kan vilja prata länge. Du orkar kanske inte höra om spisvakten en gång till.
+om: inte h1_lofte
+sätt: h1_fredag = ringde
+logg: Du ringde pappa och frågade om mötet.
+nästa: H1.slut
+
+### val fraga_anna: Skriv till Anna och fråga hur hon har det efter veckan
+detalj: Hon har tagit de flesta kvällarna. Om hon svarar att det är tungt vet du inte vad du har att erbjuda.
+om: inte h1_lofte
+sätt: h1_fredag = anna
+logg: Du skrev till Anna och frågade hur hon har det.
 nästa: H1.slut
 
 ## H1.slut: Efteråt
 läge: övning
+
+[om h1_fredag = ringde] Pappa svarade på tredje signalen. Han pratade mest om mötet, och lite om mamma. Ni lade på efter tjugo minuter, och han sa ”det var roligt att du ringde” två gånger.
+
+[om h1_fredag = anna] Anna svarade efter en timme: ”Det är okej. Eller nej. Kan du ta tisdag?” Du har inte svarat än.
 
 Kapitlet Pappas kök är slut.
 

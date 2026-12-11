@@ -33,6 +33,7 @@ interface Val {
   label: string;
   tid?: number;
   detalj?: string;
+  dolj?: string;
   om?: string;
   logg?: string;
   nasta?: string;
@@ -320,6 +321,9 @@ export function parse(text: string, fil: string): Fall {
       case "om":
         v.om = villkor(val, fel);
         break;
+      case "dölj":
+        v.dolj = villkor(val, fel);
+        break;
       case "logg":
         v.logg = val;
         break;
@@ -485,6 +489,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
         ${v.detalj ? `detail: ${S(v.detalj)},` : ""}
         ${v.tid !== undefined ? `minutes: ${v.tid},` : ""}
         ${v.om ? `when: (c) => ${v.om},` : ""}
+        ${v.dolj ? `hidden: (c) => ${v.dolj},` : ""}
         resolve: () => ({ ${delar.join(", ")} }),
       }`;
     });

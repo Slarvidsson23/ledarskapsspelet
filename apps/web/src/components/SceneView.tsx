@@ -485,7 +485,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
                 relationer eller minnen: du ser vägen bredvid ditt bedömda försök, och att utforska kan ge en
                 medalj. <strong>Ersätt mitt försök</strong> gör om fallet på riktigt: det nya försöket räknas,
                 också om det går sämre, och relationer och minnen från det förra ersätts. Ett prov räknas som
-                prov bara första gången.
+                prov bara första gången, utom i ett nytt bedömningstillfälle när alla prov är spelade.
               </p>
               <ul className="omspel">
                 {[

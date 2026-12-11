@@ -31,6 +31,8 @@ export class BackendError extends Error {
   constructor(
     readonly code: string,
     message: string,
+    /** Skälet servern angav, t.ex. "VERSION" när omgången och spelservern har olika innehållsversion. */
+    readonly reason?: string,
   ) {
     super(message);
   }
@@ -98,17 +100,19 @@ async function invoke<T>(client: SupabaseClient, path: string, body: Record<stri
   if (error) {
     let code = "INTERNAL";
     let detail = "Något gick fel. Försök igen.";
+    let reason: string | undefined;
     try {
       const ctx = (error as { context?: Response }).context;
       if (ctx) {
-        const j = (await ctx.json()) as { code?: string; detail?: string };
+        const j = (await ctx.json()) as { code?: string; detail?: string; reason?: string };
         code = j.code ?? code;
         detail = j.detail ?? detail;
+        reason = j.reason;
       }
     } catch {
       // Svaret gick inte att läsa. Behåll det allmänna beskedet.
     }
-    throw new BackendError(code, detail);
+    throw new BackendError(code, detail, reason);
   }
   return data as T;
 }

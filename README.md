@@ -57,8 +57,9 @@ steg och kräver dessutom flera arenor med intyg. Familj, nära relationer och s
 **Medaljer** belönar vad spelaren gjorde, aldrig utfallet, och räknas inte mot diplom. **Sidouppdrag** erbjuds
 vid knutpunkten när en relation är ansträngd (reparera) eller stabil (buffra).
 
-Alla fall går att **göra om** hur många gånger som helst (regler pilot-2). Det senaste försöket i ett fall
-räknas, ett prov räknas som prov bara första gången, och den som går bakåt fångas upp med en övning i ett nytt
+Alla fall går att **göra om** hur många gånger som helst (regler pilot-3). Det senaste försöket i ett fall
+räknas, ett prov räknas som prov bara första gången (utom i ett nytt bedömningstillfälle när alla prov för en
+färdighet är spelade, så att ett intyg alltid går att nå), och den som går bakåt fångas upp med en övning i ett nytt
 sammanhang. Profilen visar en utvecklingsmatris per färdighet. Idéer och planerade faser finns i
 `docs/utvecklingsplan.md`.
 

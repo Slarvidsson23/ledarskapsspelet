@@ -3,10 +3,14 @@ name: Webbappen på GitHub Pages
 # Bygger webbklienten och lägger ut den på https://slarvidsson23.github.io/ledarskapsspelet/
 # vid varje ändring på main. Kräver att Pages är påslaget: Settings → Pages → Source: GitHub Actions.
 # Utan repo-variablerna SUPABASE_URL och SUPABASE_PUBLISHABLE_KEY byggs appen i lokalt läge.
+#
+# Webbappen läggs ut först när spelservern har driftsatts med samma innehållsversion. Annars finns en stund då
+# en uppdaterad app talar med en gammal server, och en pågående omgång kan inte flyttas till den nya versionen.
 on:
-  push:
+  workflow_run:
+    workflows: ["Driftsätt till Supabase"]
+    types: [completed]
     branches: [main]
-    paths: ["apps/web/**", "packages/**", "pnpm-lock.yaml", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +25,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     env:
       VITE_BASE: /ledarskapsspelet/
       # Den publika nyckeln är gjord för att finnas i webbläsaren. Den hemliga nyckeln hör aldrig hemma här.
@@ -28,6 +34,8 @@ jobs:
       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:

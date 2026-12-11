@@ -2,7 +2,8 @@
 // Pilotregel (att kalibrera): ett kriterium räknas som självständigt visat i ett fall när alla observationer
 // av det i fallet är "visat" och ingen fick stöd. En färdighet är godkänd när varje kriterium har visats så i
 // minst requiredCases olika fall, varav minst requiredProv (1) prov. Per fall räknas senaste försöket, och
-// ett prov räknas som prov bara första gången (regler pilot-2). Fall i arenor utan intyg (familj, nära
+// ett prov räknas som prov bara första gången, utom i ett nytt bedömningstillfälle när alla prov för färdigheten är
+// spelade (regler pilot-3). Fall i arenor utan intyg (familj, nära
 // relationer, självledarskap) är övning: de syns i profilen men räknas inte mot godkänt.
 import { RULES_VERSION } from "./versions.ts";
 import type {
@@ -81,7 +82,12 @@ export function summarize(course: Course, s: WorldState): SkillSummary[] {
         const latest = perCase.get(latestTry)!;
         const first = perCase.get(1);
         const ok = (u?: Utfall) => Boolean(u && u.level === "visat" && !u.supported);
-        byCase.set(c, { ...latest, prov: ok(latest) && first?.mode === "prov" && ok(first) });
+        // Ett nytt bedömningstillfälle (reservprov) räknas som prov när det försöket håller.
+        const reserv = s.reservprov?.[c] === latestTry && latest.mode === "prov";
+        byCase.set(c, {
+          ...latest,
+          prov: ok(latest) && ((first?.mode === "prov" && ok(first)) || reserv),
+        });
         if (!ok(latest) && [...perCase.entries()].some(([a, u]) => a < latestTry && ok(u))) regressed = true;
       }
       const all = [...byCase.entries()].filter(([, v]) => v.level === "visat" && !v.supported);
@@ -154,6 +160,11 @@ export interface Recommendation {
   offer: Offer;
   /** Begriplig motivering till spelaren. */
   why: string;
+  /**
+   * Ett nytt bedömningstillfälle i ett spelat fall: fallet börjar om, och försöket räknas som prov. Ges bara när
+   * alla prov för färdigheten är spelade.
+   */
+  omprov?: string;
 }
 
 function list(labels: string[]): string {
@@ -173,6 +184,51 @@ export function tillgangligt(course: Course, s: WorldState, o: Offer): boolean {
   if (spar && o.efter && s.visited.some((id) => course.scenes[id]?.case === o.efter)) return true;
   const steg = course.skills[o.skill]?.steg;
   return steg === "A" || steg === "B";
+}
+
+/**
+ * Ett nytt bedömningstillfälle när alla prov för en färdighet är spelade: det provfall som spelades för längst
+ * sedan, där det som saknas inte visades första gången. Varje fall ges som reservprov en gång. Spelaren känner
+ * fallet, men bedömningen gäller samma kriterier utan ledtrådar, och kravet på fall i flera miljöer står kvar.
+ */
+function reservprov(
+  course: Course,
+  s: WorldState,
+  sum: SkillSummary,
+  kvar: CritSummary[],
+): Recommendation | undefined {
+  const finnsOspelat = course.offers.some(
+    (o) =>
+      o.skill === sum.skill.id &&
+      (o.kind === "prov" || o.kind === "likvardig") &&
+      !s.visited.includes(o.scene) &&
+      tillgangligt(course, s, o) &&
+      (!o.efter || s.visited.some((id) => course.scenes[id]?.case === o.efter)),
+  );
+  if (finnsOspelat) return undefined;
+  const saknas = kvar.filter((c) => c.provCases < (sum.skill.requiredProv ?? 1));
+  const provfall = course.offers.filter(
+    (o) => o.skill === sum.skill.id && o.kind === "prov" && s.visited.includes(o.scene),
+  );
+  const ordning = (o: Offer) => s.visited.indexOf(o.scene);
+  const kandidat = provfall
+    .filter((o) => {
+      const c = course.scenes[o.scene]!.case;
+      if (s.reservprov?.[c] !== undefined) return false;
+      if ((s.pausade ?? []).some((p) => p.case === c)) return false;
+      // Fallet ska kunna ge det som saknas.
+      return saknas.some((k) => o.crits.includes(k.crit.id) && !k.cases.includes(c));
+    })
+    .sort((a, b) => ordning(a) - ordning(b))[0];
+  if (!kandidat) return undefined;
+  const c = course.scenes[kandidat.scene]!.case;
+  const titel = course.cases?.[c]?.title ?? c;
+  const fall = Math.min(...sum.crits.map((k) => k.cases.length));
+  return {
+    offer: { ...kandidat, id: `reserv-${c}`, label: `Nytt bedömningstillfälle: ${titel}` },
+    omprov: c,
+    why: `Du har visat ${sum.skill.label.toLowerCase()} i ${fall} fall. För intyget återstår ${list(saknas.map((k) => k.crit.label.toLowerCase()))} i ett prov, och alla prov för färdigheten är spelade. Ett nytt försök i ${titel}, som du spelade för längst sedan, räknas därför som prov.`,
+  };
 }
 
 /** Nästa steg per färdighet, bland uppgifter spelaren inte redan gjort. */
@@ -292,15 +348,28 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
         continue;
       }
     }
+    // Det som återstår, med namn: kriterier som saknar fall eller prov.
+    const kvar = sum.crits.filter(
+      (c) => c.cases.length < sum.skill.requiredCases || c.provCases < (sum.skill.requiredProv ?? 1),
+    );
+    const kvarText = list(kvar.map((c) => c.crit.label.toLowerCase()));
     const o = provFor()[0] ?? of("likvardig", missing)[0];
     if (o)
       out.push({
         offer: o,
         why:
           o.kind === "prov"
-            ? "Ett nytt fall utan ledtrådar prövar om ditt omdöme håller när personer, mandat och tidspress är andra."
+            ? kvar.length > 0
+              ? `Det som återstår för ${sum.skill.label.toLowerCase()}: ${kvarText} i ett nytt fall utan ledtrådar.`
+              : "Ett nytt fall utan ledtrådar prövar om ditt omdöme håller när personer, mandat och tidspress är andra."
             : `${list(missing.map((c) => c.crit.label))} saknar fortfarande underlag.`,
       });
+    // Alla prov för färdigheten är spelade men ett kriterium saknar ännu ett prov. Då ges ett nytt
+    // bedömningstillfälle i det provfall som spelades för längst sedan, så att intyget alltid går att nå.
+    if (out.length === antal && kvar.some((c) => c.provCases < (sum.skill.requiredProv ?? 1))) {
+      const r = reservprov(course, s, sum, kvar);
+      if (r) out.push(r);
+    }
     // Har spelaren hoppat över allt som passar kommer det överhoppade tillbaka, så att ingen blir utan nästa steg.
     if (out.length === antal) {
       const o = (["ovning", "prov", "likvardig"] as const).flatMap((k) => of(k, [], true))[0];

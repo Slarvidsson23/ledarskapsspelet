@@ -56,6 +56,17 @@ registret behåller sökord, filter, ordning och plats, och en fortsätt-rad vis
 Nästa steg, i prioritetsordning:
 
 1. **Ett eget spår för offentlig sektor.** Gjort (3ä nedan): Spåret i Norrsund.
+   Från användartestet 11 december, kvar att göra:
+   - Visa vilken omständighet som ändrade bedömningen mellan två nästan lika varianter (Kylrummet i restaurangen
+     och i skolköket).
+   - Färre provvarianter som är mer olika: variera mandat, vad som hinns och vem som bär risken, så att förra
+     fallets strategi behöver prövas om.
+   - Katalogen skiljer på klart, tränat och tillgängligt (”Redo efter övning X”, ”Öppnas efter kapitel Y”), och
+     en dubblerad rad (Frågan som aldrig kom upp) rättas.
+   - Ett synligt avslut på kompetensresan: styrkta färdigheter, varför intyget gavs och vad som finns kvar att
+     upptäcka.
+   - Repetitionen ber först spelaren formulera vad som avgjorde beslutet, och visar alternativen sedan.
+   - Ett kontinuitetstest för löften, relationer och vem som fick veta vad, där vägar möts.
 2. **Låt nästa scen visa vad valet gjorde möjligt.** I Samirafallet: om du för fram fyndet åt henne eller
    ger henne ordet ska märkas senare (vänder sig gruppen till henne eller till dig, håller upplägget den dag du är
    borta). Förtroende, handlingsutrymme och beroende kan röra sig åt olika håll. Kräver ett nytt mått på
@@ -174,6 +185,9 @@ hjälpmedel. Granskaren föreslår också grupper som spelar samma fall och jäm
 | 3z | Alternativen: tolv felval som var lätta att avfärda (”Okej, okej. Jag släpper den.”, ”Vi tar det som det kommer”, ”Gå vidare: alla har haft chansen”) är omskrivna till rimliga drag med samma följd och bedömning. Sex valpunkter på steg C och D har nu två försvarbara vägar: att följa regeln eller välja ordern och säga vad det kostar, att låta frågan vara Patriks men visa vägen, och överlämningar med fil eller genomgång och kvittens i stället för samtal eller gemensam träning, med egna följder i berättelsen. | Gjort |
 | 3å | Alternativen på steg A och B och i kärnorna: tjugofem felval som avslöjade sig själva är omskrivna, bland annat omdömen om personen som nu är vänligt inslagna, att hålla fast vid första bilden utan ”och det står fast”, tolkningar som låter omtänksamma och möten som slutar utan beslut men låter som en plan. Fyra valpunkter har två försvarbara vägar: ordföranden äger frågan med Rut som kontakt (B6), du tar det och ordnar behörigheten (B5), Solveig får beslutet och tipset om Tore (A6) och Arvid före bokningen (A5), med egna följder. Spärren mot avfärdande formuleringar gäller nu alla steg. | Gjort |
 | 3ä | Spåret i Norrsund: ett eget spår för offentlig sektor på Biståndsenheten i Norrsunds kommun, åtta fall från steg A till D (Sagas ärenden F5, Gunvors önskan F7, Telefontiden F10, Ärendedragningen F9, Riktlinjen F1, perspektivet Sagas torsdag, Uppföljningen F16, Hemkomsten F15). Återkommande personer med egna bågar: Saga (ny och tyst), Inga-Lill (veteranen), Kemal (bär det osynliga), Therese (ny chef) och Gunvor (91 år, vill bo kvar). Parallella scener ur Sagas, Kemals, Gunvors och Thereses ögon. Följder över fallen: ett samtal till hemtjänsten i steg A gör att den svarar i steg D, ett löfte om boende kommer tillbaka, och räknarna saga_utrymme och saga_beroende avgör om Saga leder själv i februari. Att ta över ger förtroende i stunden och beroende sedan. Motorn: `spår:` i fallfilen, spårets fall öppnas i ordning (också C och D före startkapitlet) och nästa fall föreslås först. | Gjort |
+| 3b2 | Från användartestet 11 december: en lång omgång (900 val) tog fem sekunder att spela om, eftersom hela historiken kopierades vid varje val. Spelservern spelar om loggen vid varje val inom en tidsgräns och svarade ”Något gick fel”. Historiken delas nu mellan lägen, och ett val kostar lika mycket efter tvåhundra val som i början (test i `langomgang.test.ts`). Webbappen läggs ut först när spelservern driftsatts, en omgång som inte kan flyttas än ger ett besked och ett nytt försök i stället för en laddning som aldrig tar slut, och bara en omgång som verkligen inte går att flytta ber spelaren börja om. | Gjort |
+| 3b3 | Ett intyg går alltid att nå (regler pilot-3): när alla prov för en färdighet är spelade och ett kriterium saknar ett prov ger knutpunkten ett nytt bedömningstillfälle i det provfall som spelades för längst sedan. Förslagen och diplomsidan säger vilket kriterium som återstår. | Gjort |
+| 3b4 | Kontinuitet där vägar möts: Kassan som inte stämde (och kärnan fraga-ratt) börjar nästa scen med det spelaren gjorde, Nils kväll följer det som hände i Rutinen för avvikelser och visar en annan möjlig kväll bara märkt som det, och fredagen i Pappas kök har tre vägar. Nytt i fallformatet: `dölj:` för val som ersätts, så att pågående omgångar kan flyttas med. | Gjort |
 | 3h | Ledarfrågorna (Ditt ledarskap i profilen, med versioner och koppling till nästa steg vid knutpunkten; bedöms aldrig). Evidensbanken med alla 128 poster: litet kort, mellanstort kort och en egen sida per post med stödskala, grund, påstående och begränsning, exempel ur spelet, kriterier, fall och närliggande poster; sök och filter; liten forskningsnot vid återkopplingen i återblicken; Läs mer från fördjupningskorten | Gjort |
 | 3i | Statistik i Utveckling: kurva över självständigt visade kriterier, andel per kriterium, största utvecklingsområde med läsning, och en tabell över alla bedömda val som går att filtrera och sortera. Kursbanken: alla fall, övningar, prov, kapitel, perspektiv och sidouppdrag per färdighet, med arena, roll, typ och status | Gjort |
 | 3j | Avgörande val: alla bedömda val i de skrivna fallen och kärnorna har minst tre alternativ (test i struktur.test.ts). Nya tredje vägar med legitima avsikter och delvis-bedömning: en färdig tolkning i stället för en fråga (Budgeten, Samira har blivit tyst, aterge-erkannande, brutet-lofte), det praktiska före följden (Nivågrupperna), avlastning innan Anna fått berätta (Pappas kök) och ett svar utan bokad tid (Samira har blivit tyst). Kvar: högt tänkande med deltagare för att se om valen förklaras med *snällast* eller *längst* | Gjort |
@@ -188,11 +202,15 @@ hjälpmedel. Granskaren föreslår också grupper som spelar samma fall och jäm
 ## Lärande och bedömning
 
 **Göra om utan gräns (fas 2).** Varje fall, prov och sidouppdrag går att göra om hur många gånger som helst.
-Varje försök sparas, så att spelet kan visa utvecklingen över tid. Regler (pilot-2):
+Varje försök sparas, så att spelet kan visa utvecklingen över tid. Regler (pilot-2, med tillägget i pilot-3):
 - Per fall räknas det senaste försöket. Den som blivit bättre syns, och den som gått bakåt syns också.
 - Ett prov räknas som prov bara första gången. Gör man om det känner man redan fallet, och då är det en övning.
   Ett prov som visats första gången räknas så länge senaste försöket i samma fall också håller.
 - Oberoende fall räknas som förut: att göra om samma fall ger inte ett nytt fall.
+- Pilot-3: när alla prov för en färdighet är spelade och ett kriterium ännu saknar ett prov ger knutpunkten ett
+  nytt bedömningstillfälle i det provfall som spelades för längst sedan och som kan ge det som saknas. Det
+  försöket räknas som prov. Varje fall ges en gång, så kravet på flera fall står kvar. Utan det kunde en spelare
+  stå utan väg till intyget (användartestet, nivå 13).
 
 **Uppfångning vid tillbakagång (fas 2).** Har spelaren visat ett kriterium tidigare men inte längre, föreslår
 spelet en övning i ett nytt sammanhang, inte samma fall igen. Motiveringen säger att förmågan har visats förut,
