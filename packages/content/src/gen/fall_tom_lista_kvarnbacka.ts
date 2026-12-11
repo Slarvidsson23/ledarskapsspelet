@@ -164,6 +164,8 @@ export const fall_tom_lista_kvarnbacka: FallFil = {
       case: "G3",
       title: "Vad ni gör",
       mode: "prov",
+      avgor:
+        "Klagomålen har ökat, och kvällsskiftet slutade skriva när ingen svarade. Listan är tom för att problemen inte längre syns, så orsaken behöver åtgärdas.",
       body: (c) => [
         ...(c.knows("du", "g3_kv")
           ? [

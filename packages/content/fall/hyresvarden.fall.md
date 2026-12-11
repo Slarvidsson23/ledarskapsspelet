@@ -29,6 +29,7 @@ d6_kurt: Kurt vet vilka lägenheter som är värst, när fukten kom och vad hyre
 dok_d6_mote: Underlag: Inför mötet | Möte med förvaltaren i morgon, onsdag 10.00. ¶ Stadgarna § 7: Föreningen företräds av styrelsen. ¶ Kurt Lindh: fuktmätningar i sex lägenheter, september–september. ¶ Förvaltarens förslag: åtgärd ”under nästa år”.
 
 ## D6.start: Kvällen före
+avgör: Mötet är i morgon och bara styrelsen har mandat att komma överens med hyresvärden. Då avgör mandatet vem som leder, och den som kan mest om fukten bidrar med fakta.
 läge: prov
 klocka: tisdag vecka 46 19.00
 nytt fall: ja

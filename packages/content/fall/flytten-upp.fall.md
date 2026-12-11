@@ -74,6 +74,7 @@ logg: Du jämförde säsongerna och såg glappet.
 nästa: D2.kontakt
 
 ## D2.kontakt: Vem i juniorlaget
+avgör: Dennis, juniorlagets samordnare, tar emot spelarna och vet vilka som brukar sluta och varför. Den som har uppgiften har också kunskapen, så kontakten ska byggas till honom.
 läge: prov
 klocka: torsdag vecka 34 19.00
 

@@ -292,6 +292,11 @@ export interface Scene {
   compose?: Compose[];
   /** Ledtråd i övning. Att använda den registreras som stöd. */
   hint?: string;
+  /**
+   * Det som avgör bedömningen i den här valpunkten, i en mening. Visas när samma val bedömts olika i ett annat
+   * fall, så att spelaren ser vilken omständighet som gjorde skillnaden.
+   */
+  avgor?: string;
   /** Fråga efter valet. Svaret sparas för mänskliga bedömare och poängsätts inte av motorn. */
   reflect?: string;
   /** Scenen visas ur en annan persons ögon (personens id). Perspektivscener bedöms inte. */

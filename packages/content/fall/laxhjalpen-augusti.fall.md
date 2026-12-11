@@ -71,6 +71,7 @@ logg: Du jämförde terminerna och såg glappet.
 nästa: D3.kontakt
 
 ## D3.kontakt: Vem på skolan
+avgör: Studiecoachen Josefin är ny och känner inga elever. Kasper vet vilka som tappades förra året och varför, så kontakten ska byggas till honom först, fast han inte är den formella vägen.
 läge: prov
 klocka: torsdag vecka 33 15.00
 

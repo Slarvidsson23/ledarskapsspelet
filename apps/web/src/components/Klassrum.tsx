@@ -20,6 +20,7 @@ export interface KlassrumLage {
   runda: 0 | 1;
   fas: Fas;
   antal_lag: number;
+  analys_efter?: boolean;
   ledare: boolean;
   deltagare: number;
   svar: number;
@@ -35,9 +36,45 @@ export interface KlassrumLage {
   } | null;
   fordelning: Record<string, number> | null;
   fordelning_forsta: Record<string, number> | null;
-  lag: { lag: number; medlemmar: number; snitt: number | null }[] | null;
+  lag: { lag: number; medlemmar: number; svar?: number; snitt: number | null }[] | null;
   lyft: { alias: string; lyft: number }[] | null;
   bedomning: Record<string, GruppAlternativBedomning> | null;
+  skal?: string[] | null;
+  sammanfattning?: Sammanfattning[] | null;
+}
+
+export interface Sammanfattning {
+  titel: string;
+  alternativ: { id: string; label: string; niva: string | null }[];
+  valt: string;
+  flest: string | null;
+  fore: Record<string, number> | null;
+  efter: Record<string, number> | null;
+  svar: number;
+}
+
+/** Var passet är, i ord som ledaren kan läsa högt. */
+export function ledarSteg(lage: Pick<KlassrumLage, "fas" | "runda" | "stegInfo">): string {
+  if (lage.fas === "samlas") return "Väntar på deltagare";
+  if (lage.fas === "slut") return "Sammanfattning";
+  if (lage.stegInfo.passage) return "Spela vidare";
+  if (lage.fas === "rosta") return lage.runda === 1 ? "Rösta igen" : "Röstning öppen";
+  return lage.runda === 1 ? "Spela vidare" : "Samtal";
+}
+const STEGEN = [
+  "Väntar på deltagare",
+  "Röstning öppen",
+  "Samtal",
+  "Rösta igen",
+  "Spela vidare",
+  "Sammanfattning",
+];
+
+/** Frågor att ta med från passet: vardagsfrågorna för fallets kriterier. */
+function fragorFor(fallId: string): string[] {
+  const o = course.offers.find((x) => course.scenes[x.scene]?.case === fallId && x.skill);
+  if (!o) return [];
+  return o.crits.map((c) => vardagsfraga[`${o.skill}.${c}`]).filter((x): x is string => Boolean(x));
 }
 
 const LAGNAMN = ["Lag Ek", "Lag Björk", "Lag Lönn", "Lag Lind", "Lag Rönn", "Lag Asp"];
@@ -115,12 +152,18 @@ export function GruppStart({ konto, goto }: { konto: Konto; goto: (hash: string)
   );
 }
 
+/** Ungefär hur många valpunkter fallet har: scener med fler än ett val. */
+function valpunkterI(fallId: string): number {
+  return Object.values(course.scenes).filter((x) => x.case === fallId && (x.choices?.length ?? 0) > 1).length;
+}
+
 function SkapaPass({ konto, goto }: { konto: Konto; goto: (hash: string) => void }) {
   const alla = useMemo(() => gruppFall(course), []);
   const [sok, setSok] = useState("");
   const [arena, setArena] = useState<string>("");
   const [fall, setFall] = useState<string>(alla.find((f) => f.id === "C1")?.id ?? alla[0]?.id ?? "");
   const [lag, setLag] = useState(0);
+  const [analysEfter, setAnalysEfter] = useState(true);
   const [fel, setFel] = useState<string | null>(null);
   const [upptagen, setUpptagen] = useState(false);
   const arenor = [...new Set(alla.map((f) => f.arena))].filter(Boolean);
@@ -128,16 +171,28 @@ function SkapaPass({ konto, goto }: { konto: Konto; goto: (hash: string) => void
   const lista = alla.filter(
     (f) => (!arena || f.arena === arena) && (!q || f.titel.toLowerCase().includes(q)),
   );
+  // Bara ett fall som syns i listan kan startas: ett dolt val ska aldrig starta något.
+  const vald = lista.find((f) => f.id === fall) ?? null;
+  const dubbletter = new Set(alla.map((f) => f.titel).filter((t, i, a) => a.indexOf(t) !== i));
+  const rensa = () => {
+    setSok("");
+    setArena("");
+  };
   return (
     <Ruta ton="info" rubrik="Led ett pass" ikon="kapitel">
       <form
         className="grupp-skapa"
         onSubmit={async (e) => {
           e.preventDefault();
+          if (!vald) return;
           setFel(null);
           setUpptagen(true);
           try {
-            const r = await konto.anropa<{ kod: string }>("klassrum/skapa", { fall, antal_lag: lag });
+            const r = await konto.anropa<{ kod: string }>("klassrum/skapa", {
+              fall: vald.id,
+              antal_lag: lag,
+              analys_efter: analysEfter,
+            });
             goto(`grupp-${r.kod}`);
           } catch (x) {
             setFel(x instanceof KontoFel ? x.message : "Det gick inte att skapa passet.");
@@ -170,22 +225,36 @@ function SkapaPass({ konto, goto }: { konto: Konto; goto: (hash: string) => void
         </div>
         <fieldset className="grupp-fallval">
           <legend>Fall ({lista.length})</legend>
-          <div className="grupp-falllista">
-            {lista.map((f) => (
-              <label key={f.id} className={fall === f.id ? "vald" : undefined}>
-                <input
-                  type="radio"
-                  name="fall"
-                  value={f.id}
-                  checked={fall === f.id}
-                  onChange={() => setFall(f.id)}
-                />
-                <Ikon namn={f.mode === "prov" ? "prov" : "ovning"} storlek={15} />
-                <span>{f.titel}</span>
-                <span className="small">{course.arenas?.[f.arena]?.label ?? ""}</span>
-              </label>
-            ))}
-          </div>
+          {lista.length === 0 ? (
+            <div className="grupp-tom" role="status">
+              <p>Inga fall matchar.</p>
+              <button type="button" className="btn small" onClick={rensa}>
+                Rensa filter
+              </button>
+            </div>
+          ) : (
+            <div className="grupp-falllista">
+              {lista.map((f) => (
+                <label key={f.id} className={fall === f.id ? "vald" : undefined}>
+                  <input
+                    type="radio"
+                    name="fall"
+                    value={f.id}
+                    checked={fall === f.id}
+                    onChange={() => setFall(f.id)}
+                  />
+                  <Ikon namn={f.mode === "prov" ? "prov" : "ovning"} storlek={15} />
+                  <span>
+                    {f.titel}
+                    {dubbletter.has(f.titel) && <span className="small"> ({f.id})</span>}
+                  </span>
+                  <span className="small">
+                    {course.arenas?.[f.arena]?.label ?? ""} · {f.mode === "prov" ? "prov" : "övning"}
+                  </span>
+                </label>
+              ))}
+            </div>
+          )}
         </fieldset>
         <label>
           Lag{" "}
@@ -198,12 +267,28 @@ function SkapaPass({ konto, goto }: { konto: Konto; goto: (hash: string) => void
             ))}
           </select>
         </label>
+        <label className="rad">
+          <input type="checkbox" checked={analysEfter} onChange={(e) => setAnalysEfter(e.target.checked)} />{" "}
+          Tyst röst, samtal, tyst röst igen: visa bedömningen av alternativen först efter andra röstningen
+        </label>
         {fel && (
           <p className="fel" role="alert">
             {fel}
           </p>
         )}
-        <button className="btn primary" disabled={!fall || upptagen}>
+        <p className="grupp-startar" aria-live="polite">
+          {vald ? (
+            <>
+              Startar <strong>{vald.titel}</strong>
+              {dubbletter.has(vald.titel) ? ` (${vald.id})` : ""} ·{" "}
+              {course.arenas?.[vald.arena]?.label ?? vald.arena} · {vald.mode === "prov" ? "prov" : "övning"}{" "}
+              · upp till {valpunkterI(vald.id)} valpunkter
+            </>
+          ) : (
+            "Välj ett fall i listan för att kunna skapa passet."
+          )}
+        </p>
+        <button className="btn primary" disabled={!vald || upptagen}>
           Skapa passet
         </button>
       </form>
@@ -346,8 +431,12 @@ function Skarm({
   const flest =
     visa && lage.fordelning ? Object.entries(lage.fordelning).sort((a, b) => b[1] - a[1])[0]?.[0] : null;
   const [vald, setVald] = useState<string | null>(null);
+  const [kopierad, setKopierad] = useState(false);
+  const [forhand, setForhand] = useState(false);
   useEffect(() => setVald(null), [lage.steg]);
   const vidareMed = vald ?? flest ?? s.alternativ[0]?.id ?? null;
+  // Ledaren går vidare med något annat än det flesta röstade på, eller utan röster: det är ledarens val.
+  const ledarensVal = vidareMed !== null && vidareMed !== flest;
   const fullskarm = () => {
     const el = document.documentElement;
     if (document.fullscreenElement) void document.exitFullscreen?.();
@@ -356,6 +445,50 @@ function Skarm({
   const krit = visa
     ? [...new Set(Object.values(lage.bedomning ?? {}).flatMap((b) => b.bedomning.map((x) => x.kriterium)))]
     : [];
+  const analysVantar = visa && lage.runda === 0 && lage.analys_efter;
+  const nu = ledarSteg(lage);
+  const kopiera = async () => {
+    try {
+      await navigator.clipboard.writeText(lankTill(lage.kod));
+      setKopierad(true);
+      setTimeout(() => setKopierad(false), 2500);
+    } catch {
+      setKopierad(false);
+    }
+  };
+  const altText = (id: string) => {
+    const i = s.alternativ.findIndex((a) => a.id === id);
+    return i < 0 ? id : `${BOKSTAV[i]}: ${s.alternativ[i]!.label}`;
+  };
+
+  if (forhand)
+    return (
+      <section className="rum grupp" aria-label="Förhandsvisning av deltagarvyn">
+        <Ruta ton="obs" rubrik="Förhandsvisning" ikon="info">
+          <p>Så här ser deltagarna passet i mobilen just nu. Inget du gör här skickas.</p>
+          <button className="btn" onClick={() => setForhand(false)}>
+            Tillbaka till skärmen
+          </button>
+        </Ruta>
+        <Deltagare
+          lage={{
+            ...lage,
+            ledare: false,
+            jag: {
+              alias: "Förhandsvisning",
+              lag: lage.antal_lag ? 1 : null,
+              synas: false,
+              rost: null,
+              forsta: null,
+              poang: 0,
+            },
+          }}
+          gor={async () => {}}
+          upptagen={false}
+          fel={null}
+        />
+      </section>
+    );
 
   return (
     <section className="rum grupp skarm" aria-labelledby="skarm-titel">
@@ -376,6 +509,14 @@ function Skarm({
         </div>
       </header>
 
+      <ol className="ledarsteg" aria-label="Passets steg">
+        {STEGEN.map((x) => (
+          <li key={x} className={x === nu ? "nu" : undefined} aria-current={x === nu ? "step" : undefined}>
+            {x}
+          </li>
+        ))}
+      </ol>
+
       {lage.fas === "samlas" && (
         <Ruta ton="nyckel" rubrik="Gå med i mobilen" ikon="relationer">
           <p className="skarm-lank">
@@ -383,16 +524,22 @@ function Skarm({
             <strong>{lage.kod}</strong>.
           </p>
           <p>
-            {lage.deltagare === 0
-              ? "Ingen har gått med än."
-              : `${lage.deltagare} ${lage.deltagare === 1 ? "deltagare" : "deltagare"} har gått med.`}
+            {lage.deltagare === 0 ? "Ingen har gått med än." : `${lage.deltagare} deltagare har gått med.`}
           </p>
+          <div className="row">
+            <button className="btn" onClick={() => void kopiera()}>
+              {kopierad ? "Länken är kopierad" : "Kopiera deltagarlänk"}
+            </button>
+            <button className="btn ghost" onClick={() => setForhand(true)}>
+              Förhandsvisa deltagarvyn
+            </button>
+          </div>
         </Ruta>
       )}
 
-      {lage.fas !== "slut" && lage.fas !== "samlas" && (
+      {lage.fas !== "samlas" && (
         <div className="skarm-lage">
-          <Fall rubrik="Läget" ikon="lar" oppen={lage.fas === "rosta"}>
+          <Fall rubrik={lage.fas === "slut" ? "Slutet" : "Läget"} ikon="lar" oppen={lage.fas !== "visa"}>
             <div className="story skarm-story">
               {s.berattelse.map((p, i) =>
                 p.who ? (
@@ -407,49 +554,70 @@ function Skarm({
               )}
             </div>
           </Fall>
-          <h2 className="skarm-fraga">Vad gör du?</h2>
-          <ol className="skarm-alternativ">
-            {s.alternativ.map((a, i) => {
-              const n = lage.fordelning?.[a.id] ?? 0;
-              const n0 = lage.fordelning_forsta?.[a.id];
-              const andel = lage.svar ? n / lage.svar : 0;
-              const b = lage.bedomning?.[a.id];
-              return (
-                <li key={a.id} className={visa && b?.niva ? `alt niva-${b.niva}` : "alt"}>
-                  <span className="alt-bokstav" aria-hidden="true">
-                    {BOKSTAV[i]}
-                  </span>
-                  <div className="alt-kropp">
-                    <p className="alt-text">{a.label}</p>
-                    {visa && lage.fordelning && (
-                      <div className="alt-stapel" aria-label={`${n} röster`}>
-                        <span style={{ width: `${Math.round(andel * 100)}%` }} />
-                        <em>
-                          {n} {n === 1 ? "röst" : "röster"}
-                          {n0 !== undefined && ` (före samtalet ${n0})`}
-                        </em>
+          {!s.slut && !s.passage && (
+            <>
+              <h2 className="skarm-fraga">Vad gör du?</h2>
+              <ol className="skarm-alternativ">
+                {s.alternativ.map((a, i) => {
+                  const n = lage.fordelning?.[a.id] ?? 0;
+                  const n0 = lage.fordelning_forsta?.[a.id];
+                  const andel = lage.svar ? n / lage.svar : 0;
+                  const b = lage.bedomning?.[a.id];
+                  return (
+                    <li key={a.id} className={visa && b?.niva ? `alt niva-${b.niva}` : "alt"}>
+                      <span className="alt-bokstav" aria-hidden="true">
+                        {BOKSTAV[i]}
+                      </span>
+                      <div className="alt-kropp">
+                        <p className="alt-text">{a.label}</p>
+                        {visa && lage.fordelning && (
+                          <div className="alt-stapel" aria-label={`${n} röster`}>
+                            <span style={{ width: `${Math.round(andel * 100)}%` }} />
+                            <em>
+                              {n} {n === 1 ? "röst" : "röster"}
+                              {n0 !== undefined && ` (före samtalet ${n0})`}
+                            </em>
+                          </div>
+                        )}
+                        {visa && b && b.bedomning.length > 0 && (
+                          <ul className="alt-bedomning">
+                            {b.bedomning.map((x) => (
+                              <li key={x.kriterium}>
+                                <span className={`level lv-${x.niva}`}>{LEVEL[x.niva]}</span>{" "}
+                                <strong>{x.label}</strong> {x.varfor}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {visa && b && b.bedomning.length === 0 && <p className="small">Bedöms inte.</p>}
                       </div>
-                    )}
-                    {visa && b && b.bedomning.length > 0 && (
-                      <ul className="alt-bedomning">
-                        {b.bedomning.map((x) => (
-                          <li key={x.kriterium}>
-                            <span className={`level lv-${x.niva}`}>{LEVEL[x.niva]}</span>{" "}
-                            <strong>{x.label}</strong> {x.varfor}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {visa && b && b.bedomning.length === 0 && <p className="small">Bedöms inte.</p>}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          {visa && !lage.fordelning && (
-            <p className="small">Fördelningen visas när minst tre har röstat. Nu har {lage.svar} röstat.</p>
+                    </li>
+                  );
+                })}
+              </ol>
+              {visa && !lage.fordelning && (
+                <p className="small">
+                  Fördelningen visas när minst tre har röstat. Nu har {lage.svar} röstat. Samtala ändå: vad
+                  skulle var och en göra, och varför?
+                </p>
+              )}
+            </>
           )}
         </div>
+      )}
+
+      {analysVantar && (
+        <Ruta ton="lar" rubrik="Samtal före andra röstningen" ikon="lar">
+          <ul className="samtal">
+            <li>Vad visste ni när ni valde? Vad gissade ni?</li>
+            <li>Vem i berättelsen vet något som ingen har frågat om?</li>
+            <li>Vilket alternativ är lättast att försvara, och inför vem?</li>
+          </ul>
+          <p className="small">
+            Bedömningen av alternativen visas efter andra röstningen. Den som byter alternativ kan skriva vad
+            som fick hen att byta.
+          </p>
+        </Ruta>
       )}
 
       {visa && krit.length > 0 && (
@@ -474,19 +642,35 @@ function Skarm({
         </Ruta>
       )}
 
+      {visa && lage.runda === 1 && lage.skal && lage.skal.length > 0 && (
+        <Ruta ton="info" rubrik="Det här fick några att byta" ikon="relationer">
+          <ul className="skal">
+            {lage.skal.map((x, i) => (
+              <li key={i}>”{x}”</li>
+            ))}
+          </ul>
+          <p className="small">Skälen visas utan namn.</p>
+        </Ruta>
+      )}
+
       {(lage.lag?.length || lage.lyft?.length) && lage.fas !== "rosta" ? (
         <div className="skarm-stallning">
           {lage.lag && lage.lag.length > 0 && (
             <div>
               <h3>Lagen</h3>
-              <p className="small">Snittet per röst, så att lagets storlek inte avgör.</p>
+              <p className="small">
+                Snittet per röst, så att lagets storlek inte avgör. Ett lag med färre än tre röster visar
+                inget snitt.
+              </p>
               <ol className="lagtavla">
                 {[...lage.lag]
                   .sort((a, b) => (b.snitt ?? -1) - (a.snitt ?? -1))
                   .map((l) => (
                     <li key={l.lag}>
                       <span>{LAGNAMN[l.lag - 1]}</span>
-                      <span className="small">{l.medlemmar} med</span>
+                      <span className="small">
+                        {l.medlemmar} med{l.svar !== undefined ? ` · ${l.svar} svar` : ""}
+                      </span>
                       <strong>{l.snitt === null ? "–" : l.snitt.toLocaleString("sv-SE")}</strong>
                     </li>
                   ))}
@@ -521,23 +705,34 @@ function Skarm({
             disabled={upptagen}
             onClick={() => void gor("styr", { gor: "rosta" })}
           >
-            Börja: öppna röstningen
+            {s.passage ? "Börja: läs första scenen" : "Börja: öppna röstningen"}
           </button>
         )}
-        {lage.fas === "rosta" && (
+        {s.passage && lage.fas !== "slut" && lage.fas !== "samlas" && (
+          <button
+            className="btn primary"
+            disabled={upptagen}
+            onClick={() => void gor("styr", { gor: "vidare", val: s.alternativ[0]!.id })}
+          >
+            {s.sista ? "Fortsätt och avsluta" : "Fortsätt"}
+          </button>
+        )}
+        {!s.passage && lage.fas === "rosta" && (
           <button
             className="btn primary"
             disabled={upptagen}
             onClick={() => void gor("styr", { gor: "visa" })}
           >
-            Visa svaren ({lage.svar})
+            {lage.analys_efter && lage.runda === 0
+              ? `Stäng röstningen och visa fördelningen (${lage.svar})`
+              : `Stäng röstningen och visa svaren (${lage.svar})`}
           </button>
         )}
-        {visa && (
+        {visa && !s.passage && (
           <>
             {lage.runda === 0 && (
               <button
-                className="btn"
+                className={analysVantar ? "btn primary" : "btn"}
                 disabled={upptagen}
                 onClick={() => void gor("styr", { gor: "omrosta" })}
               >
@@ -549,18 +744,24 @@ function Skarm({
               <select value={vidareMed ?? ""} onChange={(e) => setVald(e.target.value)}>
                 {s.alternativ.map((a, i) => (
                   <option key={a.id} value={a.id}>
-                    {BOKSTAV[i]}
+                    {BOKSTAV[i]}: {a.label.length > 60 ? `${a.label.slice(0, 57)} …` : a.label}
                     {a.id === flest ? " (flest röster)" : ""}
                   </option>
                 ))}
               </select>
             </label>
+            {vidareMed && (
+              <p className="small vidare-not">
+                {altText(vidareMed)}
+                {ledarensVal && <strong> · Ledarens val</strong>}
+              </p>
+            )}
             <button
-              className="btn primary"
+              className={analysVantar ? "btn" : "btn primary"}
               disabled={upptagen || !vidareMed}
               onClick={() => void gor("styr", { gor: "vidare", val: vidareMed })}
             >
-              Berättelsen går vidare
+              {s.sista ? "Gå vidare och avsluta" : "Berättelsen går vidare"}
             </button>
           </>
         )}
@@ -570,7 +771,7 @@ function Skarm({
             disabled={upptagen}
             onClick={() => void gor("styr", { gor: "avsluta" })}
           >
-            Avsluta passet
+            Avsluta passet i förtid
           </button>
         )}
         <button className="btn ghost small" onClick={fullskarm}>
@@ -578,21 +779,73 @@ function Skarm({
         </button>
       </div>
 
-      {lage.fas === "slut" && (
-        <Ruta ton="nyckel" rubrik="Tack för passet" ikon="nyckel">
+      {lage.fas === "slut" && <Slutvy lage={lage} />}
+    </section>
+  );
+}
+
+/** Slutvyn: gruppens väg, var den ändrade sig och en fråga att ta med tillbaka till arbetet. */
+function Slutvy({ lage }: { lage: KlassrumLage }) {
+  const sum = lage.sammanfattning ?? [];
+  const andrade = sum.filter(
+    (x) => x.fore && x.efter && Object.entries(x.efter).some(([k, v]) => (x.fore![k] ?? 0) !== v),
+  );
+  const fragor = fragorFor(lage.fall).slice(0, 2);
+  const label = (x: Sammanfattning, id: string | null) => {
+    const i = x.alternativ.findIndex((a) => a.id === id);
+    return i < 0 ? "" : `${BOKSTAV[i]}: ${x.alternativ[i]!.label}`;
+  };
+  return (
+    <>
+      <Ruta ton="nyckel" rubrik="Sammanfattning" ikon="nyckel">
+        {sum.length === 0 ? (
+          <p>Passet avslutades innan gruppen hade gått vidare från någon valpunkt.</p>
+        ) : (
+          <ol className="grupp-sammanfattning">
+            {sum.map((x, i) => (
+              <li key={i}>
+                <strong>{x.titel}.</strong> Gruppen gick vidare med {label(x, x.valt)}
+                {x.flest && x.flest !== x.valt ? " (ledarens val)" : ""}.
+                {x.fore && x.efter ? (
+                  <span className="small">
+                    {" "}
+                    Före samtalet:{" "}
+                    {x.alternativ.map((a, j) => `${BOKSTAV[j]} ${x.fore![a.id] ?? 0}`).join(", ")}. Efter:{" "}
+                    {x.alternativ.map((a, j) => `${BOKSTAV[j]} ${x.efter![a.id] ?? 0}`).join(", ")}.
+                  </span>
+                ) : x.svar > 0 && !x.fore ? (
+                  <span className="small"> Fördelningen visas inte med färre än tre röster.</span>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        )}
+        {andrade.length > 0 && (
           <p>
-            Gruppen gick igenom {lage.valpunkter} valpunkter i {lage.titel}. Deltagarna kan spela fallet
-            själva och jämföra med hur gruppen valde.
+            Gruppen ändrade sig efter samtalet i{" "}
+            {andrade.length === 1 ? "en valpunkt" : `${andrade.length} valpunkter`}:{" "}
+            {andrade.map((x) => x.titel).join(", ")}. Vad var det som fick er att byta?
           </p>
-          <a className="btn" href={`#kurs-${lage.fall}`}>
-            Om fallet
-          </a>{" "}
-          <a className="btn" href="#grupp">
-            Nytt pass
-          </a>
+        )}
+      </Ruta>
+      {fragor.length > 0 && (
+        <Ruta ton="lar" rubrik="Att ta med till nästa möte" ikon="lar">
+          <ul className="samtal">
+            {fragor.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
         </Ruta>
       )}
-    </section>
+      <p className="row">
+        <a className="btn" href={`#kurs-${lage.fall}`}>
+          Om fallet
+        </a>{" "}
+        <a className="btn" href="#grupp">
+          Nytt pass
+        </a>
+      </p>
+    </>
   );
 }
 
@@ -612,7 +865,11 @@ function Deltagare({
   const s = lage.stegInfo;
   const [valt, setValt] = useState<string | null>(lage.jag?.rost ?? null);
   const [sakerhet, setSakerhet] = useState(50);
+  const [skal, setSkal] = useState("");
   useEffect(() => setValt(lage.jag?.rost ?? null), [lage.steg, lage.runda, lage.jag?.rost]);
+  useEffect(() => setSkal(""), [lage.steg, lage.runda]);
+  // I andra röstningen: den som byter alternativ kan säga vad som fick hen att byta.
+  const byter = lage.runda === 1 && !!lage.jag?.forsta && !!valt && valt !== lage.jag.forsta;
   const min = lage.jag?.rost ? lage.bedomning?.[lage.jag.rost] : undefined;
   const lag = lage.jag?.lag ? LAGNAMN[lage.jag.lag - 1] : null;
 
@@ -633,7 +890,20 @@ function Deltagare({
           <p>Vänta tills ledaren öppnar röstningen. Läget visas på skärmen och här.</p>
         </Ruta>
       )}
-      {(lage.fas === "rosta" || lage.fas === "visa") && (
+      {s.passage && (lage.fas === "rosta" || lage.fas === "visa") && (
+        <>
+          <Fall rubrik="Läget" ikon="lar" oppen>
+            {s.berattelse.map((p, i) => (
+              <p key={i} className={p.who ? "said-rad" : (p.kind ?? "narr")}>
+                {p.who && <strong>{p.name}: </strong>}
+                {p.text}
+              </p>
+            ))}
+          </Fall>
+          <p className="small">Läs tillsammans. Ledaren går vidare när alla är klara.</p>
+        </>
+      )}
+      {!s.passage && (lage.fas === "rosta" || lage.fas === "visa") && (
         <>
           <Fall rubrik="Läget" ikon="lar" oppen={lage.fas === "rosta"}>
             {s.berattelse.map((p, i) => (
@@ -648,7 +918,12 @@ function Deltagare({
               className="delt-rost"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (valt) void gor("rosta", { val: valt, sakerhet });
+                if (valt)
+                  void gor("rosta", {
+                    val: valt,
+                    sakerhet,
+                    ...(byter && skal.trim() ? { skal: skal.trim() } : {}),
+                  });
               }}
             >
               <fieldset>
@@ -684,6 +959,19 @@ function Deltagare({
                   <span>Helt säker</span>
                 </span>
               </label>
+              {byter && (
+                <label className="skal-falt">
+                  Vad fick dig att byta?{" "}
+                  <span className="small">Frivilligt. Visas på skärmen utan namn.</span>
+                  <textarea
+                    maxLength={200}
+                    rows={2}
+                    value={skal}
+                    onChange={(e) => setSkal(e.target.value)}
+                    placeholder="En uppgift eller invändning som ändrade ditt omdöme"
+                  />
+                </label>
+              )}
               <button className="btn primary" disabled={!valt || upptagen}>
                 {lage.jag?.rost ? (lage.jag.rost === valt ? "Röstat" : "Ändra rösten") : "Rösta"}
               </button>
@@ -701,6 +989,9 @@ function Deltagare({
                     </p>
                   ))}
                   {min && min.bedomning.length === 0 && <p className="small">Valet bedöms inte.</p>}
+                  {!lage.bedomning && lage.analys_efter && lage.runda === 0 && (
+                    <p className="small">Bedömningen av alternativen visas efter andra röstningen.</p>
+                  )}
                 </>
               ) : (
                 <p>Du röstade inte på den här valpunkten.</p>
@@ -716,6 +1007,13 @@ function Deltagare({
             Du fick {lage.jag?.poang ?? 0} poäng i passet. Poängen kommer ur hur valen bedömdes och räknas
             inte mot dina intyg.
           </p>
+          {fragorFor(lage.fall)
+            .slice(0, 1)
+            .map((f) => (
+              <p key={f}>
+                <strong>Att ta med:</strong> {f}
+              </p>
+            ))}
           <a className="btn" href={`#kurs-${lage.fall}`}>
             Spela fallet själv
           </a>

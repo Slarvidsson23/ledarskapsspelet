@@ -164,6 +164,8 @@ export const fall_tom_lista_avdelningen: FallFil = {
       case: "G4",
       title: "Vad ni gör",
       mode: "prov",
+      avgor:
+        "Klagomålen har minskat sedan apoteket började med dospåsar. Pärmen är tom för att det fungerar, så det räcker att följa upp den.",
       body: (c) => [
         ...(c.knows("du", "g4_kv")
           ? [

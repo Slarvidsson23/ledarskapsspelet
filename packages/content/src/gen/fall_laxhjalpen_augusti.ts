@@ -145,6 +145,8 @@ export const fall_laxhjalpen_augusti: FallFil = {
       title: "Vem på skolan",
       mode: "prov",
       setClock: 327780,
+      avgor:
+        "Studiecoachen Josefin är ny och känner inga elever. Kasper vet vilka som tappades förra året och varför, så kontakten ska byggas till honom först, fast han inte är den formella vägen.",
       body: (c) => [
         ...(c.is("glapp")
           ? [{ kind: "tanke" as const, text: "Juni till oktober. Tretton av tjugofyra." }]

@@ -49,3 +49,12 @@ miljo: Kontoret har ett stort fönster ut mot lagret, och du ser truckarna röra
 b_replik2: ”Ingen kom till skada. Men jag har en känsla av att vi har tur, och det är inte en rutin.”
 dok: Tillbudsrapport, tisdag | 06.04 Gång C: truck backar ut från hyllgång, gående plockare tvingas kliva åt sidan. Ingen skadad. ¶ Rapporterad av: Dragan Ilić, morgonskiftet. ¶ Skyddsrond om två veckor, torsdag 10.00. Platschef: Kim Larsson.
 forslag_text: Det är torsdag eftermiddag, en vecka senare. Du sitter i personalrummet med en kopp kaffe och ett utkast i telefonen. Genom fönstret ser du eftermiddagsskiftet byta pall i gång C.
+niva_med_u3: delvis
+varfor_med_u3: Rutinen är rätt byggd, men den gäller först efter skyddsronden. Till dess kan det hända igen, och ingen har gjort något åt det.
+niva_tillfallig_u3: visat
+varfor_tillfallig_u3: Risken finns redan innan skyddsronden. En liten tillfällig åtgärd nu, och en rutin med dem som berörs sedan, står i proportion till det som kan hända.
+val_tillfallig: Be Kim att redan i morgon stänga gången för truckar mellan 05.55 och 06.10 tills vidare, och ta fram rutinen med morgonskiftet till ronden
+kostnad_tillfallig: Kostar Kim ett beslut i dag, och truckförarna får vänta en kvart varje morgon.
+vridning: Varje morgon klockan sex backar truckarna i samma gång, och skyddsronden är om två veckor. Det har varit nära tre gånger på en månad.
+avgor: Det kan hända varje morgon klockan sex, och skyddsronden är om två veckor. Då behövs en tillfällig åtgärd redan i morgon, och rutinen tas fram med morgonskiftet efteråt.
+utfall_tillfallig: Gången är stängd mellan 05.55 och 06.10 från fredagen. Inga tillbud på två veckor. På skyddsronden lägger Dragan fram rutinen som morgonskiftet tagit fram, och den tillfälliga skylten byts mot en fast.

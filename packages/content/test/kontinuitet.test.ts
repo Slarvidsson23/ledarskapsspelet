@@ -2,7 +2,7 @@
 // brott: en gemensam scen som beskrev en annan handling än den spelaren valt, och ett perspektiv som slutade
 // annorlunda än huvudfallet sa att samma kväll hade slutat.
 import { describe, expect, it } from "vitest";
-import { type Game, newGame, step, view } from "@ledarskapsspelet/engine";
+import { type Game, newGame, skillnaderMotTidigare, step, view } from "@ledarskapsspelet/engine";
 import { course } from "../src/index.ts";
 
 const valj = (g: Game, id: string) => step(course, g, { kind: "choose", seq: g.state.seq, choice: id });
@@ -70,5 +70,73 @@ describe("verkliga beslut har fler än en väg", () => {
   it("Pappas kök, fredag kväll utan löfte: tre möjligheter", () => {
     const g = newGame(course, "H1.fredag");
     expect(view(course, g).choices.filter((c) => c.id !== "pausa").length).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe("samma val, en annan bedömning", () => {
+  const spela = (start: string, val: string[]) => val.reduce(valj, newGame(course, start));
+
+  it("Kylrummet: samma val i restaurangen och skolköket förklaras med det som avgör i varje fall", () => {
+    const g1 = spela("G5.start", ["kolla", "tillfallig"]);
+    const g2 = spela("G6.start", ["kolla", "tillfallig"]);
+    const s = structuredClone(g2.state);
+    s.observations = [...g1.state.observations, ...g2.state.observations];
+    s.log = [...g1.state.log, ...g2.state.log];
+    const lista = skillnaderMotTidigare(course, s, "G6");
+    const u3 = lista.find((x) => x.crit === "U3")!;
+    expect(u3.dar).toMatchObject({ fall: "G5", niva: "visat" });
+    expect(u3.har).toMatchObject({ fall: "G6", niva: "delvis" });
+    expect(u3.har.avgor).toMatch(/fyra gånger/);
+    expect(u3.dar.avgor).toMatch(/åtta år/);
+  });
+
+  it("varje par av systerprov har en mening om vad som avgör i valpunkten där de skiljer sig", () => {
+    for (const id of ["G5.val", "G6.val", "G3.val", "G4.val"])
+      if (course.scenes[id]) expect(course.scenes[id]!.avgor, id).toBeTruthy();
+  });
+});
+
+describe("repetitionen ber först om spelarens egna ord", () => {
+  it.each(["R1", "R2"])("%s: en skrivfråga, sedan alternativen och sist ett ändrat läge", (r) => {
+    const g = newGame(course, `${r}.start`);
+    const v = view(course, g);
+    expect(v.reflect).toBeTruthy();
+    expect(v.choices.map((c) => c.id).filter((x) => x !== "pausa")).toEqual(["visa"]);
+    const skrev = step(course, g, { kind: "choose", seq: g.state.seq, choice: "visa", reflection: "Tiden." });
+    expect(skrev.state.scene).toBe(`${r}.val`);
+    expect(view(course, skrev).choices.filter((c) => c.id !== "pausa")).toHaveLength(3);
+    const efter = valj(skrev, view(course, skrev).choices[0]!.id);
+    expect(efter.state.scene).toBe(`${r}.ny`);
+    expect(view(course, efter).choices.filter((c) => c.id !== "pausa").length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("de gamla valen i första scenen går att spela om, så att äldre omgångar kan flyttas", () => {
+    const g = newGame(course, "R1.start");
+    expect(valj(g, "tid").state.scene).toBe("R1.slut");
+  });
+});
+
+describe("provvarianter som skiljer sig", () => {
+  const spela = (start: string, val: string[]) => val.reduce(valj, newGame(course, start));
+  const niva = (g: Game) => g.state.observations.filter((o) => o.crit === "U3").map((o) => o.level);
+
+  it("kärnan rutin: samma förankrade rutin räcker när inget kan hända före mötet, men inte när risken finns i morgon", () => {
+    const fall = (start: string) => course.scenes[start]!.case;
+    const lugn = Object.values(course.cases ?? {}).find(
+      (c) => c.karna === "rutin" && c.title === "Felanmälningarna",
+    )!;
+    const akut = Object.values(course.cases ?? {}).find(
+      (c) => c.karna === "rutin" && c.title === "Skyddsronden",
+    )!;
+    for (const [c, med, tillfallig] of [
+      [lugn.id, "visat", "delvis"],
+      [akut.id, "delvis", "visat"],
+    ] as const) {
+      const fore = spela(`${c}.start`, ["monster"]);
+      expect(fall(`${c}.start`)).toBe(c);
+      expect(niva(valj(fore, "med"))).toEqual([med]);
+      expect(niva(valj(fore, "tillfallig"))).toEqual([tillfallig]);
+      expect(course.scenes[`${c}.forslag`]!.avgor).toBeTruthy();
+    }
   });
 });

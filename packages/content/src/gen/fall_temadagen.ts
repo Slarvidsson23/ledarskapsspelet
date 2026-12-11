@@ -45,6 +45,8 @@ export const fall_temadagen: FallFil = {
       mode: "prov",
       setClock: 61410,
       freshCase: true,
+      avgor:
+        "Det finns åtta veckor och lite att förlora, och Alice känner museet och pedagogerna. Då kan någon annan få leda och lära sig.",
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "dok_d5_tema" }],
       body: (c) => [
         {

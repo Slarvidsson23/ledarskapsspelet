@@ -1,8 +1,8 @@
 // Gruppläget: ett pass där en grupp spelar ett fall tillsammans. Ledaren styr, deltagarna röstar.
-//   POST /klassrum/skapa  { fall, antal_lag? }               → { kod }
+//   POST /klassrum/skapa  { fall, antal_lag?, analys_efter? } → { kod }
 //   POST /klassrum/ga-med { kod, alias, synas? }              → { ok }
 //   POST /klassrum/lage   { kod }                             → { klassrum }
-//   POST /klassrum/rosta  { kod, val, sakerhet? }             → { ok }
+//   POST /klassrum/rosta  { kod, val, sakerhet?, skal? }      → { ok }
 //   POST /klassrum/styr   { kod, gor, val? }                  → { ok }
 //     gor: "rosta" (öppna röstningen), "visa" (visa fördelning och bedömning), "omrosta" (rösta igen efter
 //     samtalet), "vidare" (berättelsen går vidare på val), "avsluta".
@@ -53,6 +53,7 @@ Deno.serve(async (req) => {
       p_user: user,
       p_fall: body.fall,
       p_antal_lag: lag,
+      p_analys_efter: body.analys_efter === true,
     });
     if (error) return fel(error);
     return json({ kod: data });
@@ -106,6 +107,8 @@ Deno.serve(async (req) => {
       p_val: body.val,
       p_sakerhet: sakerhet,
       p_poang: poang,
+      // Skälet till att byta, bara i andra röstningen. Databasen sparar det bara vid ett verkligt byte.
+      p_skal: typeof body.skal === "string" ? body.skal.trim().slice(0, 200) || null : null,
     });
     if (error) return fel(error);
     return json({ ok: true });

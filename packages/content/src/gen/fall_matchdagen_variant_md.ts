@@ -146,6 +146,8 @@ export const fall_matchdagen_variant_md: FallFil = {
       title: "Förslaget",
       mode: "prov",
       setClock: 5400,
+      avgor:
+        "Nästa match är på söndag, före tränarmötet, och det är barn som får bollar i ögat. Då behövs en tillfällig lösning till söndag, och rutinen tas fram med matchvärdarna efteråt.",
       body: (c) => [
         ...(c.knows("du", "v9_monster")
           ? [
@@ -157,6 +159,9 @@ export const fall_matchdagen_variant_md: FallFil = {
           : []),
         {
           text: "Det är torsdag kväll, och du sitter kvar i kansliet efter träningarna. Hallen är tom och lamporna släcks en efter en. På skrivbordet ligger dina anteckningar och en lapp från Sanna: ”Till tränarmötet?”",
+        },
+        {
+          text: "Nästa match är på söndag, och tränarmötet är om tio dagar. Det kommer att vara föräldrar som är matchvärdar igen.",
         },
         { text: "Sanna vill ha förslaget till tränarmötet." },
       ],
@@ -183,12 +188,43 @@ export const fall_matchdagen_variant_md: FallFil = {
               {
                 skill: "F3",
                 crit: "U3",
-                level: "visat",
-                why: "Ändringen ligger i något som redan görs, vid den tid då problemet uppstår, och den följs upp vid en bestämd tid.",
+                level: "delvis",
+                why: "Rutinen är rätt byggd, men den gäller först efter tränarmötet. Till dess kan det hända igen, och ingen har gjort något åt det.",
               },
             ],
             next: "V9.slut",
             log: "Du tog fram förslaget med matchvärdarna och visade Sanna.",
+          }),
+        },
+        {
+          id: "tillfallig",
+          label:
+            "Ställ själv sjukvårdsväskan i matchvärdens nyckelskåp på lördag, tills vidare, och ta fram rutinen med matchvärdarna efteråt",
+          detail:
+            "Kostar dig en tur till hallen på lördag, varje vecka tills rutinen finns. Den riktiga rutinen blir klar senare, och någon måste komma ihåg att ta bort det tillfälliga.",
+          minutes: 20,
+          resolve: () => ({
+            minutes: 20,
+            effects: [
+              { t: "set", k: "v9_bra", v: true },
+              { t: "set", k: "v9_tillfallig", v: true },
+            ],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "visat",
+                why: "De som ska använda rutinen formar den, och Sanna, som har mandatet, beslutar om det tillfälliga.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "visat",
+                why: "Risken finns redan innan tränarmötet. En liten tillfällig åtgärd nu, och en rutin med dem som berörs sedan, står i proportion till det som kan hända.",
+              },
+            ],
+            next: "V9.slut",
+            log: "Du ordnade en tillfällig lösning och tog fram rutinen med matchvärdarna efteråt.",
           }),
         },
         {
@@ -250,7 +286,14 @@ export const fall_matchdagen_variant_md: FallFil = {
       mode: "prov",
       cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
       body: (c) => [
-        ...(c.is("v9_bra")
+        ...(c.is("v9_tillfallig")
+          ? [
+              {
+                text: "Sjukvårdsväskan har stått i nyckelskåpet varje söndag. På tränarmötet lägger Peter fram matchvärdarnas förslag, och du slutar åka till hallen på lördagarna.",
+              },
+            ]
+          : []),
+        ...(c.is("v9_bra") && !c.is("v9_tillfallig")
           ? [
               {
                 text: "Sjukvårdsväskan har funnits på plats alla fyra söndagarna. Peter har satt en egen lapp på förrådsdörren med en bild av väskan, och de andra matchvärdarna har börjat skicka en tumme upp i chatten när den är på plats.",

@@ -75,6 +75,7 @@ logg: Du frågade kvällsskiftet.
 nästa: G3.val
 
 ## G3.val: Vad ni gör
+avgör: Klagomålen har ökat, och kvällsskiftet slutade skriva när ingen svarade. Listan är tom för att problemen inte längre syns, så orsaken behöver åtgärdas.
 läge: prov
 
 [om vet du g3_kv] Vera sitter med kvällsskiftets kaffe i en termosmugg med en fotbollsklubbs logga. Hon tänker efter innan hon svarar.

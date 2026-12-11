@@ -49,3 +49,12 @@ miljo: Kansliet ligger bakom läktaren, och genom väggen hör du en grupp tioå
 b_replik2: ”En pojke i P10 fick en boll i ögat, och det fanns inga kylpåsar. Hans mamma var inte glad. Det var hon med rätta inte.”
 dok: Händelserapport, söndag | 09.40 Match P10, hall 2: spelare träffad i ögat av boll. ¶ Sjukvårdsväskan fanns inte i förrådet. Kylpåse hämtades från kiosken efter tio minuter. ¶ Matchvärd: förälder (Peter Nyström). ¶ Tränarmöte torsdag om tio dagar. Kanslichef: Sanna Holmberg.
 forslag_text: Det är torsdag kväll, och du sitter kvar i kansliet efter träningarna. Hallen är tom och lamporna släcks en efter en. På skrivbordet ligger dina anteckningar och en lapp från Sanna: ”Till tränarmötet?”
+niva_med_u3: delvis
+varfor_med_u3: Rutinen är rätt byggd, men den gäller först efter tränarmötet. Till dess kan det hända igen, och ingen har gjort något åt det.
+niva_tillfallig_u3: visat
+varfor_tillfallig_u3: Risken finns redan innan tränarmötet. En liten tillfällig åtgärd nu, och en rutin med dem som berörs sedan, står i proportion till det som kan hända.
+val_tillfallig: Ställ själv sjukvårdsväskan i matchvärdens nyckelskåp på lördag, tills vidare, och ta fram rutinen med matchvärdarna efteråt
+kostnad_tillfallig: Kostar dig en tur till hallen på lördag, varje vecka tills rutinen finns.
+vridning: Nästa match är på söndag, och tränarmötet är om tio dagar. Det kommer att vara föräldrar som är matchvärdar igen.
+avgor: Nästa match är på söndag, före tränarmötet, och det är barn som får bollar i ögat. Då behövs en tillfällig lösning till söndag, och rutinen tas fram med matchvärdarna efteråt.
+utfall_tillfallig: Sjukvårdsväskan har stått i nyckelskåpet varje söndag. På tränarmötet lägger Peter fram matchvärdarnas förslag, och du slutar åka till hallen på lördagarna.

@@ -3,6 +3,7 @@
 // ingen kan läsa sig till det bästa svaret medan röstningen pågår. Testas med deno test.
 import {
   bedomAlternativ,
+  flestRoster,
   gruppFall,
   gruppSpel,
   gruppSteg,
@@ -22,6 +23,8 @@ export interface KlassrumRad {
   runda: 0 | 1;
   fas: Fas;
   antal_lag: number;
+  /** Bedömningen av alternativen visas först efter andra röstningen. */
+  analys_efter?: boolean;
   ledare: boolean;
   deltagare: number;
   svar: number;
@@ -35,8 +38,25 @@ export interface KlassrumRad {
   } | null;
   fordelning: Record<string, number> | null;
   fordelning_forsta: Record<string, number> | null;
-  lag: { lag: number; medlemmar: number; snitt: number | null }[] | null;
+  lag: { lag: number; medlemmar: number; svar?: number; snitt: number | null }[] | null;
   lyft: { alias: string; lyft: number }[] | null;
+  /** Skälen till att byta i andra röstningen, utan alias. Från tre röster. */
+  skal?: string[] | null;
+  /** När passet är slut: röster per valpunkt och runda. */
+  historik?: { steg: number; runda: 0 | 1; svar: number; fordelning: Record<string, number> | null }[] | null;
+}
+
+/** En valpunkt i sammanfattningen när passet är slut. */
+export interface Sammanfattning {
+  titel: string;
+  alternativ: { id: string; label: string; niva: string | null }[];
+  /** Det berättelsen gick vidare med. */
+  valt: string;
+  /** Flest röster i den senaste röstningen, när fördelningen går att visa. */
+  flest: string | null;
+  fore: Record<string, number> | null;
+  efter: Record<string, number> | null;
+  svar: number;
 }
 
 export interface KlassrumSvar extends Omit<KlassrumRad, "val"> {
@@ -44,8 +64,10 @@ export interface KlassrumSvar extends Omit<KlassrumRad, "val"> {
   stegInfo: GruppSteg;
   /** Antal valpunkter gruppen gått igenom. */
   valpunkter: number;
-  /** Bara i visningsfasen. */
+  /** Bara i visningsfasen, och med analys_efter först efter andra röstningen. */
   bedomning: Record<string, GruppAlternativBedomning> | null;
+  /** Bara när passet är slut. */
+  sammanfattning: Sammanfattning[] | null;
 }
 
 const ID = /^[a-z0-9_.\-]{1,64}$/i;
@@ -59,13 +81,39 @@ export function byggSvar(course: Course, rad: KlassrumRad): KlassrumSvar {
   const game = gruppSpel(course, rad.fall, rad.val);
   const stegInfo = gruppSteg(course, game, rad.fall);
   const { val: _val, ...rest } = rad;
+  const analysNu = rad.fas === "visa" && !stegInfo.slut && (!rad.analys_efter || rad.runda === 1);
   return {
     ...rest,
     titel: course.cases?.[rad.fall]?.title ?? rad.fall,
     stegInfo,
     valpunkter: rad.val.length,
-    bedomning: rad.fas === "visa" && !stegInfo.slut ? bedomAlternativ(course, game, rad.fall) : null,
+    bedomning: analysNu ? bedomAlternativ(course, game, rad.fall) : null,
+    sammanfattning: rad.fas === "slut" ? sammanfatta(course, rad) : null,
   };
+}
+
+/** Gruppens väg valpunkt för valpunkt, med röster före och efter samtalet när de går att visa. */
+export function sammanfatta(course: Course, rad: KlassrumRad): Sammanfattning[] {
+  const ut: Sammanfattning[] = [];
+  for (let i = 0; i < rad.val.length; i++) {
+    const g = gruppSpel(course, rad.fall, rad.val.slice(0, i));
+    const s = gruppSteg(course, g, rad.fall);
+    const b = bedomAlternativ(course, g, rad.fall);
+    const h = (runda: 0 | 1) => (rad.historik ?? []).find((x) => x.steg === i && x.runda === runda);
+    const fore = h(0)?.fordelning ?? null;
+    const efter = h(1)?.fordelning ?? null;
+    const sist = efter ?? fore;
+    ut.push({
+      titel: s.titel,
+      alternativ: s.alternativ.map((a) => ({ id: a.id, label: a.label, niva: b[a.id]?.niva ?? null })),
+      valt: rad.val[i]!,
+      flest: sist ? flestRoster(s.alternativ, sist) : null,
+      fore,
+      efter,
+      svar: Math.max(h(0)?.svar ?? 0, h(1)?.svar ?? 0),
+    });
+  }
+  return ut;
 }
 
 /** Poängen för en röst, ur motorns bedömning av alternativet. Null om alternativet inte finns här. */

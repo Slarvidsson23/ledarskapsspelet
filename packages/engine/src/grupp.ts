@@ -31,8 +31,12 @@ export interface GruppSteg {
   klocka: string;
   berattelse: { who?: string; name?: string; text: string; kind?: string }[];
   alternativ: GruppAlternativ[];
-  /** Fallet är slut: ingen fler valpunkt i det här fallet. */
+  /** Fallet är slut: ingen fler valpunkt i det här fallet. Slutscenens text visas ändå i berättelsen. */
   slut: boolean;
+  /** Ett enda sätt att gå vidare: en passage att läsa, inte ett beslut att rösta om. */
+  passage: boolean;
+  /** Valet här är det sista: efter det är fallet slut. */
+  sista: boolean;
 }
 
 export interface GruppBedomning {
@@ -89,7 +93,28 @@ export function gruppSteg(course: Course, game: Game, fall: string): GruppSteg {
   const v = view(course, game);
   const scene = sceneOf(course, game.state.scene);
   const alternativ = v.choices.filter((c) => !SIDOVAL.test(c.id));
-  const slut = v.finished || v.knot || scene.case !== fall || alternativ.length === 0;
+  // Var hamnar gruppen efter ett val? Utanför fallet (knutpunkten) betyder att fallet är slut.
+  const efterVal = (g: Game, id: string) => step(course, g, { kind: "choose", seq: g.state.seq, choice: id });
+  const lamnarFran = (g: Game, id: string) => {
+    const efter = efterVal(g, id);
+    return efter.state.finished || sceneOf(course, efter.state.scene).case !== fall;
+  };
+  const lamnar = (id: string) => lamnarFran(game, id);
+  // Efter valet återstår bara fallets slutscen, vars enda väg leder ut ur fallet.
+  const slutar = (id: string) => {
+    if (lamnar(id)) return true;
+    const efter = efterVal(game, id);
+    const nasta = view(course, efter).choices.filter((c) => !SIDOVAL.test(c.id));
+    return nasta.length === 0 || nasta.every((c) => lamnarFran(efter, c.id));
+  };
+  // Slutscenen: alla vägar härifrån leder ut ur fallet. Den läses, men röstas inte om.
+  const slut =
+    v.finished ||
+    v.knot ||
+    scene.case !== fall ||
+    alternativ.length === 0 ||
+    alternativ.every((a) => lamnar(a.id));
+  const passage = !slut && alternativ.length === 1;
   return {
     scen: v.sceneId,
     fall,
@@ -98,6 +123,8 @@ export function gruppSteg(course: Course, game: Game, fall: string): GruppSteg {
     berattelse: v.paragraphs.map((p) => ({ who: p.who, name: p.name, text: p.text, kind: p.kind })),
     alternativ: slut ? [] : alternativ.map(({ id, label, detail }) => ({ id, label, detail })),
     slut,
+    passage,
+    sista: !slut && alternativ.every((a) => slutar(a.id)),
   };
 }
 

@@ -146,6 +146,8 @@ export const fall_felanmalan_variant_md: FallFil = {
       title: "Förslaget",
       mode: "prov",
       setClock: 24180,
+      avgor:
+        "Det händer bara under semestern i juli, och styrelsemötet är om tre veckor. Ingenting kan hända innan rutinen beslutas, så den förankrade rutinen räcker.",
       body: (c) => [
         ...(c.knows("du", "v8_monster")
           ? [
@@ -157,6 +159,9 @@ export const fall_felanmalan_variant_md: FallFil = {
           : []),
         {
           text: "Det är onsdag kväll. Du har ett kollegieblock med anteckningar framför dig och en kopp te som kallnat. Gun har skrivit i styrelsens chatt att hon vill ha något att titta på före mötet.",
+        },
+        {
+          text: "Fastighetsskötarens semester är i juli. Fram till dess finns det ingen felanmälan som riskerar att bli liggande.",
         },
         { text: "Gun vill ha förslaget till styrelsemötet." },
       ],
@@ -185,11 +190,42 @@ export const fall_felanmalan_variant_md: FallFil = {
                 skill: "F3",
                 crit: "U3",
                 level: "visat",
-                why: "Ändringen ligger i något som redan görs, vid den tid då problemet uppstår, och den följs upp vid en bestämd tid.",
+                why: "Ändringen ligger i något som redan görs, vid den tid då problemet uppstår, och den följs upp vid en bestämd tid. Inget kan hända innan den beslutas.",
               },
             ],
             next: "V8.slut",
             log: "Du tog fram förslaget med de som felanmäler och visade Gun.",
+          }),
+        },
+        {
+          id: "tillfallig",
+          label:
+            "Be Gun att styrelsen redan nu utser någon som har felanmälningarna tills vidare, och ta fram rutinen med dem som felanmäler efteråt",
+          detail:
+            "Kostar Gun ett mejl till styrelsen. Den riktiga rutinen blir klar senare, och någon måste komma ihåg att ta bort det tillfälliga.",
+          minutes: 20,
+          resolve: () => ({
+            minutes: 20,
+            effects: [
+              { t: "set", k: "v8_bra", v: true },
+              { t: "set", k: "v8_tillfallig", v: true },
+            ],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "visat",
+                why: "De som ska använda rutinen formar den, och Gun, som har mandatet, beslutar om det tillfälliga.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "delvis",
+                why: "Inget kan hända igen innan styrelsemötet. Det tillfälliga är arbete som inte behövs, och det skjuter upp rutinen.",
+              },
+            ],
+            next: "V8.slut",
+            log: "Du ordnade en tillfällig lösning och tog fram rutinen med de som felanmäler efteråt.",
           }),
         },
         {
@@ -251,7 +287,14 @@ export const fall_felanmalan_variant_md: FallFil = {
       mode: "prov",
       cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
       body: (c) => [
-        ...(c.is("v8_bra")
+        ...(c.is("v8_tillfallig")
+          ? [
+              {
+                text: "Någon i styrelsen har felanmälningarna sedan januari, fast inga kommer in. I maj undrar Gun varför det tillfälliga fortfarande finns, och rutinen blir klar först i juni.",
+              },
+            ]
+          : []),
+        ...(c.is("v8_bra") && !c.is("v8_tillfallig")
           ? [
               {
                 text: "Nästa sommar åtgärdas alla felanmälningar inom en vecka, också under semesterveckorna. Tove skriver ett tack i föreningens Facebookgrupp, och Gun visar det på styrelsemötet.",

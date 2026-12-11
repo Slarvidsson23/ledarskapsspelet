@@ -49,6 +49,8 @@ export const fall_hyresvarden: FallFil = {
       mode: "prov",
       setClock: 456180,
       freshCase: true,
+      avgor:
+        "Mötet är i morgon och bara styrelsen har mandat att komma överens med hyresvärden. Då avgör mandatet vem som leder, och den som kan mest om fukten bidrar med fakta.",
       onEnter: () => [{ t: "learn" as const, who: ["du"], fact: "dok_d6_mote" }],
       body: (c) => [
         {

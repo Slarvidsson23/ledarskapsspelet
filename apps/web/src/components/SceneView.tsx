@@ -7,6 +7,7 @@ import {
   jamforelse,
   medals,
   preview,
+  skillnaderMotTidigare,
   summarize,
   view,
   veckansFall,
@@ -339,6 +340,21 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
             </fieldset>
           )}
 
+          {(() => {
+            // Det spelaren skrev i förra scenen i samma fall, så att alternativen kan jämföras med det.
+            const vis = game.state.visited;
+            const har = vis.indexOf(game.state.scene);
+            const forra = vis
+              .slice(0, har < 0 ? vis.length : har)
+              .reverse()
+              .find((id) => course.scenes[id]?.case === v.caseId);
+            const skrev = forra ? game.state.flags[`reflektion:${forra}`] : undefined;
+            return typeof skrev === "string" && !v.reflect ? (
+              <blockquote className="du-skrev">
+                <span className="small">Du skrev:</span> {skrev}
+              </blockquote>
+            ) : null;
+          })()}
           {v.reflect && (
             <label className="reflect">
               <span>
@@ -923,6 +939,7 @@ function Resultat({ game }: { game: Game }) {
           );
         })}
       </ul>
+      <Skillnader game={game} caseId={caseId} />
       {nyaIntyg.map((x) => (
         <p key={x.skill.id} className="intyg-besked">
           ✓ {x.skill.label}: godkänd · internt intyg utfärdat nu
@@ -930,6 +947,51 @@ function Resultat({ game }: { game: Game }) {
       ))}
       <NyaMedaljer game={game} />
     </section>
+  );
+}
+
+/**
+ * Samma val som i ett tidigare fall, men en annan bedömning: vilken omständighet som gjorde skillnaden. Två
+ * varianter med nästan samma val prövar om spelaren läser läget, inte om hen känner igen ett svarsmönster.
+ */
+function Skillnader({ game, caseId }: { game: Game; caseId: string }) {
+  const lista = skillnaderMotTidigare(course, game.state, caseId);
+  if (lista.length === 0) return null;
+  const ord = { visat: "visad", delvis: "delvis visad", ej: "inte visad" } as const;
+  return (
+    <div className="skillnader">
+      {lista.map((x) => {
+        const crit = course.skills[x.skill]?.criteria.find((c) => c.id === x.crit)?.label ?? x.crit;
+        return (
+          <div key={`${x.skill}.${x.crit}`} className="skillnad">
+            <p>
+              <strong>Samma val, en annan bedömning.</strong> I {x.dar.titel} blev {crit.toLowerCase()}{" "}
+              {ord[x.dar.niva]} med samma val. Här blev den {ord[x.har.niva]}.
+            </p>
+            {x.har.avgor || x.dar.avgor ? (
+              <dl className="skillnad-lista">
+                {x.har.avgor && (
+                  <>
+                    <dt>Det som avgör här</dt>
+                    <dd>{x.har.avgor}</dd>
+                  </>
+                )}
+                {x.dar.avgor && (
+                  <>
+                    <dt>Det som avgjorde i {x.dar.titel}</dt>
+                    <dd>{x.dar.avgor}</dd>
+                  </>
+                )}
+              </dl>
+            ) : (
+              <p className="small">
+                Här: {x.har.varfor} I {x.dar.titel}: {x.dar.varfor}
+              </p>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

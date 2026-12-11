@@ -157,6 +157,11 @@ Ingen ser vem som röstade på vad, fördelningen visas från tre röster, och l
 Det som lyfts fram för enskilda är lyftet efter samtalet, bara med alias och bara för den som valt det. Passen
 går ut efter åtta timmar.
 
+Standardupplägget är tyst röst, samtal och tyst röst igen: bedömningen av alternativen visas först efter andra
+röstningen. Den som byter alternativ kan skriva varför; skälen visas utan alias och från tre röster. Ett lag med
+färre än tre röster visar inget snitt. Passager med ett enda val läses tillsammans utan röstning, fallets
+slutscen röstas inte om, och passet slutar med en sammanfattning av gruppens väg och en fråga att ta med.
+
 Egna grupper skapas av spelarna i profilen och delas med en kod. De har samma topplista och gruppmål som
 testgrupperna, ett flöde med klara fall, medaljer och diplom för dem som valt att synas, och *Så valde gruppen* i
 återblicken (från fem val per scen).

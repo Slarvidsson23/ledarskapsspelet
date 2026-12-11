@@ -49,3 +49,12 @@ miljo: Hon står kvar i trapphuset med en plastficka under armen. Bakom henne su
 b_replik2: ”Jag fick tre arga mejl om den. Jag vill inte behöva svara samma sak nästa sommar. Du är bra på sådant här.”
 dok: Felanmälan, hus B | 12 juli: Porten går inte i lås, den slår upp i blåsten. (Tove Berglund, B 4) ¶ 3 augusti: Påminnelse. Porten fortfarande trasig. (Tove Berglund) ¶ 19 augusti: Åtgärdad av fastighetsskötaren. ¶ Styrelsemöte om tre veckor. Ordförande: Gun Wallin.
 forslag_text: Det är onsdag kväll. Du har ett kollegieblock med anteckningar framför dig och en kopp te som kallnat. Gun har skrivit i styrelsens chatt att hon vill ha något att titta på före mötet.
+niva_med_u3: visat
+varfor_med_u3: Ändringen ligger i något som redan görs, vid den tid då problemet uppstår, och den följs upp vid en bestämd tid. Inget kan hända innan den beslutas.
+niva_tillfallig_u3: delvis
+varfor_tillfallig_u3: Inget kan hända igen innan styrelsemötet. Det tillfälliga är arbete som inte behövs, och det skjuter upp rutinen.
+val_tillfallig: Be Gun att styrelsen redan nu utser någon som har felanmälningarna tills vidare, och ta fram rutinen med dem som felanmäler efteråt
+kostnad_tillfallig: Kostar Gun ett mejl till styrelsen.
+vridning: Fastighetsskötarens semester är i juli. Fram till dess finns det ingen felanmälan som riskerar att bli liggande.
+avgor: Det händer bara under semestern i juli, och styrelsemötet är om tre veckor. Ingenting kan hända innan rutinen beslutas, så den förankrade rutinen räcker.
+utfall_tillfallig: Någon i styrelsen har felanmälningarna sedan januari, fast inga kommer in. I maj undrar Gun varför det tillfälliga fortfarande finns, och rutinen blir klar först i juni.

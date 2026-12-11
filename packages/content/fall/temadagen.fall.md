@@ -26,6 +26,7 @@ d5_installt: Museets pedagog har blivit sjuk, och museet föreslår att flytta t
 dok_d5_tema: Underlag: Temadagen, åk 8 | Datum: torsdag vecka 15, om åtta veckor. ¶ Stadsmuseet: pedagogisk avdelning, kontakt via skolans avtal. ¶ Budget: 8 000 kr för bussar och material. ¶ Ansvarig de senaste fem åren: du. ¶ Alice Brandt: praktik på stadsmuseet 2024.
 
 ## D5.start: Februari
+avgör: Det finns åtta veckor och lite att förlora, och Alice känner museet och pedagogerna. Då kan någon annan få leda och lära sig.
 läge: prov
 klocka: måndag vecka 7 15.30
 nytt fall: ja

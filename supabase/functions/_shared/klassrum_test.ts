@@ -60,3 +60,26 @@ Deno.test("berättelsen går vidare bara på ett alternativ som finns och tar sl
   assert(arSlut(course, fall, val));
   assertEquals(vidare(course, fall, val, "vad-som-helst"), null);
 });
+
+Deno.test("med analys efter samtalet visas bedömningen först efter andra röstningen", () => {
+  assertEquals(byggSvar(course, rad({ fas: "visa", analys_efter: true })).bedomning, null);
+  assert(byggSvar(course, rad({ fas: "visa", runda: 1, analys_efter: true })).bedomning !== null);
+});
+
+Deno.test("slutscenen röstas inte om, och sammanfattningen följer gruppens väg", () => {
+  let val: string[] = [];
+  for (let i = 0; i < 40 && !arSlut(course, fall, val); i++) {
+    const a = byggSvar(course, rad({ val })).stegInfo.alternativ[0]!;
+    val = vidare(course, fall, val, a.id)!;
+  }
+  const slut = byggSvar(course, rad({ val, fas: "slut", historik: [] }));
+  assert(slut.stegInfo.slut);
+  assert(slut.stegInfo.berattelse.length > 0);
+  // Ingen valpunkt i sammanfattningen är ett ensamt ”tillbaka till knutpunkten”.
+  assert(
+    slut.sammanfattning!.every((s) => !/knutpunkten/i.test(s.alternativ.find((a) => a.id === s.valt)!.label)),
+  );
+  assertEquals(slut.sammanfattning!.length, val.length);
+  const fore = byggSvar(course, rad({ val: val.slice(0, -1) })).stegInfo;
+  assert(fore.sista);
+});

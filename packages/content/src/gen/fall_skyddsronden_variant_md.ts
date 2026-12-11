@@ -146,6 +146,8 @@ export const fall_skyddsronden_variant_md: FallFil = {
       title: "Förslaget",
       mode: "prov",
       setClock: 15240,
+      avgor:
+        "Det kan hända varje morgon klockan sex, och skyddsronden är om två veckor. Då behövs en tillfällig åtgärd redan i morgon, och rutinen tas fram med morgonskiftet efteråt.",
       body: (c) => [
         ...(c.knows("du", "v7_monster")
           ? [
@@ -157,6 +159,9 @@ export const fall_skyddsronden_variant_md: FallFil = {
           : []),
         {
           text: "Det är torsdag eftermiddag, en vecka senare. Du sitter i personalrummet med en kopp kaffe och ett utkast i telefonen. Genom fönstret ser du eftermiddagsskiftet byta pall i gång C.",
+        },
+        {
+          text: "Varje morgon klockan sex backar truckarna i samma gång, och skyddsronden är om två veckor. Det har varit nära tre gånger på en månad.",
         },
         { text: "Kim vill ha förslaget till skyddsronden." },
       ],
@@ -184,12 +189,43 @@ export const fall_skyddsronden_variant_md: FallFil = {
               {
                 skill: "F3",
                 crit: "U3",
-                level: "visat",
-                why: "Ändringen ligger i något som redan görs, vid den tid då problemet uppstår, och den följs upp vid en bestämd tid.",
+                level: "delvis",
+                why: "Rutinen är rätt byggd, men den gäller först efter skyddsronden. Till dess kan det hända igen, och ingen har gjort något åt det.",
               },
             ],
             next: "V7.slut",
             log: "Du tog fram förslaget med morgonskiftet och visade Kim.",
+          }),
+        },
+        {
+          id: "tillfallig",
+          label:
+            "Be Kim att redan i morgon stänga gången för truckar mellan 05.55 och 06.10 tills vidare, och ta fram rutinen med morgonskiftet till ronden",
+          detail:
+            "Kostar Kim ett beslut i dag, och truckförarna får vänta en kvart varje morgon. Den riktiga rutinen blir klar senare, och någon måste komma ihåg att ta bort det tillfälliga.",
+          minutes: 20,
+          resolve: () => ({
+            minutes: 20,
+            effects: [
+              { t: "set", k: "v7_bra", v: true },
+              { t: "set", k: "v7_tillfallig", v: true },
+            ],
+            observe: [
+              {
+                skill: "F3",
+                crit: "U2",
+                level: "visat",
+                why: "De som ska använda rutinen formar den, och Kim, som har mandatet, beslutar om det tillfälliga.",
+              },
+              {
+                skill: "F3",
+                crit: "U3",
+                level: "visat",
+                why: "Risken finns redan innan skyddsronden. En liten tillfällig åtgärd nu, och en rutin med dem som berörs sedan, står i proportion till det som kan hända.",
+              },
+            ],
+            next: "V7.slut",
+            log: "Du ordnade en tillfällig lösning och tog fram rutinen med morgonskiftet efteråt.",
           }),
         },
         {
@@ -251,7 +287,14 @@ export const fall_skyddsronden_variant_md: FallFil = {
       mode: "prov",
       cards: ["kalla_rutiner", "jamforelse_snabbt_forankrat"],
       body: (c) => [
-        ...(c.is("v7_bra")
+        ...(c.is("v7_tillfallig")
+          ? [
+              {
+                text: "Gången är stängd mellan 05.55 och 06.10 från fredagen. Inga tillbud på två veckor. På skyddsronden lägger Dragan fram rutinen som morgonskiftet tagit fram, och den tillfälliga skylten byts mot en fast.",
+              },
+            ]
+          : []),
+        ...(c.is("v7_bra") && !c.is("v7_tillfallig")
           ? [
               {
                 text: "Tillbudsrapporten för månaden visar inga backande truckar vid skiftbytet. Dragan har börjat stanna kvar efter sitt pass varannan tisdag och gå igenom gångarna med eftermiddagsskiftet.",

@@ -10,6 +10,8 @@ import {
   type Mode,
   type Observation,
   type Paragraph,
+  type Level,
+  type WorldState,
 } from "./types.ts";
 
 export interface SceneView {
@@ -355,4 +357,50 @@ export function veckansFall(course: Course, game: Game, vecka: string): VeckansF
     ...(val.has(`utforska-${c}`) ? { utforska: `utforska-${c}` } : {}),
     ...(val.has(`om-${c}`) ? { om: `om-${c}` } : {}),
   };
+}
+
+/** Samma val, olika bedömning i två fall: vad som skilde. */
+export interface BedomningsSkillnad {
+  skill: string;
+  crit: string;
+  /** Valets id, samma i båda fallen. */
+  val: string;
+  har: { fall: string; titel: string; niva: Level; varfor: string; avgor?: string };
+  dar: { fall: string; titel: string; niva: Level; varfor: string; avgor?: string };
+}
+
+/**
+ * Valen i det senaste försöket i ett fall som spelaren gjort likadant i ett tidigare fall, men som bedömdes
+ * olika. Bedömningen gäller läget, inte valet i sig, så skillnaden förklaras med det som avgör i varje valpunkt.
+ */
+export function skillnaderMotTidigare(course: Course, s: WorldState, caseId: string): BedomningsSkillnad[] {
+  const valVid = (seq: number, scene: string) =>
+    s.log.find((l) => l.seq === seq && l.scene === scene && l.kind === "val" && !l.ersatt)?.val;
+  const forsok = Math.max(0, ...s.observations.filter((o) => o.case === caseId).map((o) => o.attempt ?? 1));
+  const har = s.observations.filter((o) => o.case === caseId && (o.attempt ?? 1) === forsok);
+  const ut: BedomningsSkillnad[] = [];
+  for (const o of har) {
+    const val = valVid(o.seq, o.scene);
+    if (!val || ut.some((x) => x.skill === o.skill && x.crit === o.crit)) continue;
+    const dar = [...s.observations]
+      .reverse()
+      .find(
+        (p) =>
+          p.case !== caseId &&
+          p.skill === o.skill &&
+          p.crit === o.crit &&
+          p.level !== o.level &&
+          valVid(p.seq, p.scene) === val,
+      );
+    if (!dar) continue;
+    const info = (x: typeof o) => ({
+      fall: x.case,
+      titel: course.cases?.[x.case]?.title ?? x.case,
+      niva: x.level,
+      varfor: x.why,
+      ...(course.scenes[x.scene]?.avgor ? { avgor: course.scenes[x.scene]!.avgor } : {}),
+    });
+    ut.push({ skill: o.skill, crit: o.crit, val, har: info(o), dar: info(dar) });
+  }
+  return ut;
 }

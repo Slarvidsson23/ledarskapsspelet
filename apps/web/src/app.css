@@ -6493,3 +6493,99 @@ details.retro-case > summary:hover .retro-titel {
   display: grid;
   gap: 0.25rem;
 }
+
+/* Gruppläget: ledarens steg, ett tomt sökresultat och vad som startas. */
+.ledarsteg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 0.9rem;
+  color: var(--muted, #6b6b6b);
+}
+.ledarsteg li {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.ledarsteg li.nu {
+  color: var(--ink, inherit);
+  font-weight: 600;
+  border-color: currentColor;
+}
+.grupp-tom {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+.grupp-tom p {
+  margin: 0;
+}
+.grupp-startar {
+  margin: 0.75rem 0 0.25rem;
+}
+.vidare-not {
+  flex-basis: 100%;
+  margin: 0;
+}
+.skal {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.skal-falt {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+}
+.skal-falt textarea {
+  width: 100%;
+  font: inherit;
+}
+.grupp-sammanfattning {
+  display: grid;
+  gap: 0.6rem;
+  padding-left: 1.3rem;
+}
+
+/* Katalogen: var fallet står, med skälet bredvid. */
+.tillstand.t-tillganglig {
+  color: var(--ok);
+  font-weight: 600;
+}
+.tillstand.t-last,
+.tillstand.t-vantar,
+.tillstand.t-reserv {
+  color: var(--muted);
+}
+.tillstand-varfor {
+  font-weight: 400;
+}
+
+/* Samma val, en annan bedömning: vad som gjorde skillnaden. */
+.skillnad {
+  border-left: 3px solid var(--accent);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  margin: 0.75rem 0;
+}
+.skillnad p {
+  margin: 0 0 0.35rem;
+}
+.skillnad-lista dt {
+  font-weight: 600;
+  margin-top: 0.35rem;
+}
+.skillnad-lista dd {
+  margin: 0;
+}
+
+.du-skrev {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--line);
+  font-style: italic;
+}

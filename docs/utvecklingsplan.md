@@ -56,16 +56,12 @@ registret behåller sökord, filter, ordning och plats, och en fortsätt-rad vis
 Nästa steg, i prioritetsordning:
 
 1. **Ett eget spår för offentlig sektor.** Gjort (3ä nedan): Spåret i Norrsund.
-   Från användartestet 11 december, kvar att göra:
-   - Visa vilken omständighet som ändrade bedömningen mellan två nästan lika varianter (Kylrummet i restaurangen
-     och i skolköket).
-   - Färre provvarianter som är mer olika: variera mandat, vad som hinns och vem som bär risken, så att förra
-     fallets strategi behöver prövas om.
-   - Katalogen skiljer på klart, tränat och tillgängligt (”Redo efter övning X”, ”Öppnas efter kapitel Y”), och
-     en dubblerad rad (Frågan som aldrig kom upp) rättas.
-   - Ett synligt avslut på kompetensresan: styrkta färdigheter, varför intyget gavs och vad som finns kvar att
-     upptäcka.
-   - Repetitionen ber först spelaren formulera vad som avgjorde beslutet, och visar alternativen sedan.
+   Från användartesterna 11 december, kvar att göra:
+   - Vrida fler kärnor på samma sätt som rutin, så att varje kärna har minst en variant där förra fallets
+     strategi inte håller.
+   - En QR-kod på grupplägets startskärm (kräver ett nytt bibliotek i webben).
+   - Testa gruppläget med riktiga deltagare: sen anslutning, tappad anslutning, byte av röst före stängning och
+     ojämna lag.
    - Ett kontinuitetstest för löften, relationer och vem som fick veta vad, där vägar möts.
 2. **Låt nästa scen visa vad valet gjorde möjligt.** I Samirafallet: om du för fram fyndet åt henne eller
    ger henne ordet ska märkas senare (vänder sig gruppen till henne eller till dig, håller upplägget den dag du är
@@ -188,6 +184,12 @@ hjälpmedel. Granskaren föreslår också grupper som spelar samma fall och jäm
 | 3b2 | Från användartestet 11 december: en lång omgång (900 val) tog fem sekunder att spela om, eftersom hela historiken kopierades vid varje val. Spelservern spelar om loggen vid varje val inom en tidsgräns och svarade ”Något gick fel”. Historiken delas nu mellan lägen, och ett val kostar lika mycket efter tvåhundra val som i början (test i `langomgang.test.ts`). Webbappen läggs ut först när spelservern driftsatts, en omgång som inte kan flyttas än ger ett besked och ett nytt försök i stället för en laddning som aldrig tar slut, och bara en omgång som verkligen inte går att flytta ber spelaren börja om. | Gjort |
 | 3b3 | Ett intyg går alltid att nå (regler pilot-3): när alla prov för en färdighet är spelade och ett kriterium saknar ett prov ger knutpunkten ett nytt bedömningstillfälle i det provfall som spelades för längst sedan. Förslagen och diplomsidan säger vilket kriterium som återstår. | Gjort |
 | 3b4 | Kontinuitet där vägar möts: Kassan som inte stämde (och kärnan fraga-ratt) börjar nästa scen med det spelaren gjorde, Nils kväll följer det som hände i Rutinen för avvikelser och visar en annan möjlig kväll bara märkt som det, och fredagen i Pappas kök har tre vägar. Nytt i fallformatet: `dölj:` för val som ersätts, så att pågående omgångar kan flyttas med. | Gjort |
+| 3b5 | Från grupptestet 11 december: fallväljaren startar bara ett fall som syns i listan (”Inga fall matchar” och *Rensa filter* vid noll träffar), visar vad som startas och skiljer fall med samma namn. Ledaren ser passets steg (Väntar på deltagare, Röstning öppen, Samtal, Rösta igen, Spela vidare, Sammanfattning), kan kopiera deltagarlänken och förhandsvisa deltagarvyn, och ser när ett val är ledarens val. Tyst röst, samtal, tyst röst igen är standard, med skäl till byten utan namn. Små lag röjer inte enskilda röster. Slutscenen är inte en valpunkt, och passet slutar med en sammanfattning. Migration `klassrum_samtal`. | Gjort |
+| 3b6 | Katalogen: varje fall en gång (Frågan som aldrig kom upp hade två rader), och varje rad säger Klar, Tränat, Tillgängligt nu, Väntar, Låst eller Reserv, med vad som öppnar fallet. Filtret *Tillgängliga nu*. | Gjort |
+| 3b7 | Avslutet på kompetensresan i Din resa: styrkta färdigheter och varför intyget gavs, klara diplom och kapitel, perspektiv och spår som finns kvar att upptäcka. | Gjort |
+| 3b8 | Samma val, en annan bedömning: när spelaren gjort samma val i ett annat fall och fått en annan nivå säger återkopplingen vad som avgjorde i varje fall (`avgör:` i fallformatet). Skrivet för de fyra paren av systerprov och kärnan rutin. | Gjort |
+| 3b9 | Repetitionerna ber först spelaren skriva vad som avgjorde, visar sedan alternativen bredvid det spelaren skrev och prövar till sist ett läge där omständigheten ändrats. | Gjort |
+| 3c0 | Mer olika provvarianter: i kärnan rutin avgör nu om problemet kan hända igen före mötet. Felanmälningarna belönar den förankrade rutinen, Skyddsronden och Matchdagen en tillfällig åtgärd först. Nästa prov för en färdighet väljs helst från en annan kärna än det senaste. | Gjort |
 | 3h | Ledarfrågorna (Ditt ledarskap i profilen, med versioner och koppling till nästa steg vid knutpunkten; bedöms aldrig). Evidensbanken med alla 128 poster: litet kort, mellanstort kort och en egen sida per post med stödskala, grund, påstående och begränsning, exempel ur spelet, kriterier, fall och närliggande poster; sök och filter; liten forskningsnot vid återkopplingen i återblicken; Läs mer från fördjupningskorten | Gjort |
 | 3i | Statistik i Utveckling: kurva över självständigt visade kriterier, andel per kriterium, största utvecklingsområde med läsning, och en tabell över alla bedömda val som går att filtrera och sortera. Kursbanken: alla fall, övningar, prov, kapitel, perspektiv och sidouppdrag per färdighet, med arena, roll, typ och status | Gjort |
 | 3j | Avgörande val: alla bedömda val i de skrivna fallen och kärnorna har minst tre alternativ (test i struktur.test.ts). Nya tredje vägar med legitima avsikter och delvis-bedömning: en färdig tolkning i stället för en fråga (Budgeten, Samira har blivit tyst, aterge-erkannande, brutet-lofte), det praktiska före följden (Nivågrupperna), avlastning innan Anna fått berätta (Pappas kök) och ett svar utan bokad tid (Samira har blivit tyst). Kvar: högt tänkande med deltagare för att se om valen förklaras med *snällast* eller *längst* | Gjort |

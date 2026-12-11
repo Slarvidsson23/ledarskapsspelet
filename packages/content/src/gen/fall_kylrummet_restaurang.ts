@@ -169,6 +169,8 @@ export const fall_kylrummet_restaurang: FallFil = {
       case: "G5",
       title: "Vad som ska gälla",
       mode: "prov",
+      avgor:
+        "Det har inte hänt på åtta år och orsaken låg utanför köket. Då räcker en tillfällig åtgärd med slutdatum, och en ny rutin för något som hänt en gång följs sällan.",
       body: (c) => [
         ...(c.knows("du", "g5_berord")
           ? [

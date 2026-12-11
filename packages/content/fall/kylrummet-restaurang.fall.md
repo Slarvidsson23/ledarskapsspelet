@@ -82,6 +82,7 @@ logg: Du gick igenom loggen och frågade Hanna.
 nästa: G5.val
 
 ## G5.val: Vad som ska gälla
+avgör: Det har inte hänt på åtta år och orsaken låg utanför köket. Då räcker en tillfällig åtgärd med slutdatum, och en ny rutin för något som hänt en gång följs sällan.
 läge: prov
 
 [om vet du g5_berord] Hanna svarar på andra signalen. Hon låter som om hon har sovit dåligt, eller inte alls.

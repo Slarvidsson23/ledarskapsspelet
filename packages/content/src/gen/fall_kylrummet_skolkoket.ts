@@ -170,6 +170,8 @@ export const fall_kylrummet_skolkoket: FallFil = {
       case: "G6",
       title: "Vad som ska gälla",
       mode: "prov",
+      avgor:
+        "Det har hänt fyra gånger, alltid vid samma moment. Då ändrar en tillfällig åtgärd ingenting i orsaken, och det som behövs är en rutin för momentet, tagen fram med dem som gör det.",
       body: (c) => [
         ...(c.knows("du", "g6_berord")
           ? [{ text: "Yusuf vrider på förklädesbandet medan han pratar." }]

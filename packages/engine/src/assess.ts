@@ -268,6 +268,15 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
         why: "Början på ett eget spår i din verksamhet: samma arbetsplats och samma personer genom alla steg.",
       });
   }
+  // Kärnan för det senast spelade provet per färdighet, räknat en gång.
+  const senasteProvKarna = new Map<string, string | undefined>();
+  {
+    const provVid = new Map(course.offers.filter((o) => o.kind === "prov").map((o) => [o.scene, o]));
+    for (const scen of s.visited) {
+      const o = provVid.get(scen);
+      if (o) senasteProvKarna.set(o.skill, course.cases?.[course.scenes[o.scene]?.case ?? ""]?.karna);
+    }
+  }
   for (const sum of summarize(course, s)) {
     if (sum.status === "godkand") continue;
     const id = sum.skill.id;
@@ -301,11 +310,18 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
       visadeArenor.size > 0 && !visadeArenor.has(caseArena(course, course.scenes[o.scene]?.case ?? "") ?? "")
         ? 1
         : 0;
+    // Nästa prov ska inte vara en variant av samma kärna som det senaste: då prövas om spelaren läser läget,
+    // inte om hen känner igen ordningen och svarsmönstret från förra fallet.
+    const karnaFor = (o: Offer) => course.cases?.[course.scenes[o.scene]?.case ?? ""]?.karna;
+    const senasteKarna = senasteProvKarna.get(id);
+    const sammaKarna = (o: Offer) => (senasteKarna && karnaFor(o) === senasteKarna ? 1 : 0);
     const provFor = () =>
       [...of("prov")].sort(
         (a, b) =>
           b.crits.filter((c) => utanProv.includes(c)).length -
-            a.crits.filter((c) => utanProv.includes(c)).length || nyArena(b) - nyArena(a),
+            a.crits.filter((c) => utanProv.includes(c)).length ||
+          nyArena(b) - nyArena(a) ||
+          sammaKarna(a) - sammaKarna(b),
       );
 
     if (missing.length === sum.crits.length) {

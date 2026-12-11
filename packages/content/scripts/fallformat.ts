@@ -50,6 +50,7 @@ interface Scen {
   nyttFall: boolean;
   kort: string[];
   ledtrad?: string;
+  avgor?: string;
   reflektion?: string;
   slut: boolean;
   perspektiv?: string;
@@ -256,6 +257,7 @@ export function parse(text: string, fil: string): Fall {
           "nytt fall",
           "kort",
           "ledtråd",
+          "avgör",
           "reflektion",
           "slut",
           "perspektiv",
@@ -276,6 +278,7 @@ export function parse(text: string, fil: string): Fall {
               .map((x) => x.trim())
               .filter(Boolean);
           else if (k === "ledtråd") scen.ledtrad = v;
+          else if (k === "avgör") scen.avgor = v;
           else if (k === "reflektion") scen.reflektion = v;
           else if (k === "slut") scen.slut = v === "ja";
           else if (k === "paus") scen.paus = v === "ja";
@@ -502,6 +505,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
       ${s.nyttFall ? "freshCase: true," : ""}
       ${s.kort.length ? `cards: ${JSON.stringify(s.kort)},` : ""}
       ${s.ledtrad ? `hint: ${S(s.ledtrad)},` : ""}
+      ${s.avgor ? `avgor: ${S(s.avgor)},` : ""}
       ${s.reflektion ? `reflect: ${S(s.reflektion)},` : ""}
       ${s.slut ? "end: true," : ""}
       ${s.paus ? "pausable: true," : ""}

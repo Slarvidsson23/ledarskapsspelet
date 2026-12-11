@@ -13,7 +13,9 @@ uppdrag: {{uppdrag}}
 
 // Kärna i variantbanken för F3: Ett problem återkommer vid samma tillfälle. De som ska använda en ny rutin är
 // aldrig med där rutiner brukar bestämmas. En person med mandat vill ha ett förslag. Prövar mönster,
-// förankring och hållbarhet på samma villkor i varje variant.
+// förankring och hållbarhet. Varianterna skiljer sig i en sak som avgör: om problemet kan hända igen innan
+// forumet där rutinen beslutas. Gör det inte det är den förankrade rutinen proportionerlig; finns risken redan i
+// morgon behövs en tillfällig åtgärd först (vridning, avgör och nivåerna för U3 kommer från varianten).
 
 ## person {{b}}
 namn: {{b_namn}}
@@ -72,11 +74,14 @@ nästa: {{id}}.forslag
 
 ## {{id}}.forslag: Förslaget
 läge: prov
+avgör: {{avgor}}
 klocka: {{klocka_forslag}}
 
 [om vet du {{id_lc}}_monster] tanke: {{tanke_monster}}
 
 {{forslag_text}}
+
+{{vridning}}
 
 {{b_fornamn}} vill ha förslaget till {{forum}}.
 
@@ -86,8 +91,18 @@ tid: 30
 lär: du: {{id_lc}}_franvaro
 sätt: {{id_lc}}_bra
 bedöm: F3.U2 visat: De som ska använda rutinen formade den, på en tid när de kunde vara med, och {{b_fornamn}} såg den innan beslutet.
-bedöm: F3.U3 visat: Ändringen ligger i något som redan görs, vid den tid då problemet uppstår, och den följs upp vid en bestämd tid.
+bedöm: F3.U3 {{niva_med_u3}}: {{varfor_med_u3}}
 logg: Du tog fram förslaget med {{grupp}} och visade {{b_fornamn}}.
+nästa: {{id}}.slut
+
+### val tillfallig: {{val_tillfallig}}
+detalj: {{kostnad_tillfallig}} Den riktiga rutinen blir klar senare, och någon måste komma ihåg att ta bort det tillfälliga.
+tid: 20
+sätt: {{id_lc}}_bra
+sätt: {{id_lc}}_tillfallig
+bedöm: F3.U2 visat: De som ska använda rutinen formar den, och {{b_fornamn}}, som har mandatet, beslutar om det tillfälliga.
+bedöm: F3.U3 {{niva_tillfallig_u3}}: {{varfor_tillfallig_u3}}
+logg: Du ordnade en tillfällig lösning och tog fram rutinen med {{grupp}} efteråt.
 nästa: {{id}}.slut
 
 ### val forum: Lägg fram ett förslag på {{forum}} och låt alla tycka till där
@@ -110,7 +125,9 @@ nästa: {{id}}.slut
 läge: prov
 kort: kalla_rutiner, jamforelse_snabbt_forankrat
 
-[om {{id_lc}}_bra] {{utfall_bra}}
+[om {{id_lc}}_tillfallig] {{utfall_tillfallig}}
+
+[om {{id_lc}}_bra och inte {{id_lc}}_tillfallig] {{utfall_bra}}
 
 [om inte {{id_lc}}_bra] {{utfall_annat}}
 

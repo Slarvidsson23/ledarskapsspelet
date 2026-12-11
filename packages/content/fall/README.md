@@ -44,6 +44,7 @@ Rader som börjar med `//` är kommentarer och syns inte i spelet.
 | `läge: övning` eller `läge: prov` | Övning har ledtrådar och omval. Prov har inga. Sidouppdrag är alltid övning. |
 | `klocka: måndag vecka 2 09.30` | Klockan när spelaren kommer in i scenen. ”vecka 1” kan utelämnas. |
 | `nytt fall: ja` | Första scenen i ett fall i en annan vecka. Klockan får gå bakåt. |
+| `avgör: …` | Det som avgör bedömningen i valpunkten, i en mening. Visas när samma val bedömts olika i ett annat fall. Skriv det i varianter som har nästan samma val. |
 | `kort: kalla_trygghet, myt_7_38_55` | Fördjupningskort (se `src/kort.ts`) som visas i återblicken. |
 | `ledtråd: …` | Ledtråden spelaren kan be om i övning. |
 | `reflektion: …` | En fråga efter valet. Svaret sparas för bedömarna men poängsätts inte. |

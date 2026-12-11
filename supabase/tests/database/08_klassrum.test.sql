@@ -19,7 +19,7 @@ select ok(
   'inloggade anropar inte läsfunktionen direkt'
 );
 select ok(
-  not has_function_privilege('anon', 'public.rosta_klassrum(uuid, text, integer, text, integer, integer)', 'execute'),
+  not has_function_privilege('anon', 'public.rosta_klassrum(uuid, text, integer, text, integer, integer, text)', 'execute'),
   'anonyma röstar inte direkt'
 );
 

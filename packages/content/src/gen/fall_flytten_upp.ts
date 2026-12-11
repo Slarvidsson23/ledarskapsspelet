@@ -147,6 +147,8 @@ export const fall_flytten_upp: FallFil = {
       title: "Vem i juniorlaget",
       mode: "prov",
       setClock: 338100,
+      avgor:
+        "Dennis, juniorlagets samordnare, tar emot spelarna och vet vilka som brukar sluta och varför. Den som har uppgiften har också kunskapen, så kontakten ska byggas till honom.",
       body: (c) => [
         ...(c.is("glapp") ? [{ kind: "tanke" as const, text: "Oktober till januari. Elva av tjugo." }] : []),
         {

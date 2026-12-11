@@ -80,6 +80,7 @@ logg: Du lugnade kostchefen och lovade att läsa av temperaturen själv.
 nästa: G6.val
 
 ## G6.val: Vad som ska gälla
+avgör: Det har hänt fyra gånger, alltid vid samma moment. Då ändrar en tillfällig åtgärd ingenting i orsaken, och det som behövs är en rutin för momentet, tagen fram med dem som gör det.
 läge: prov
 
 [om vet du g6_berord] Yusuf vrider på förklädesbandet medan han pratar.

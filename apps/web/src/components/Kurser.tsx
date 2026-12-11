@@ -49,25 +49,41 @@ export interface Rad {
   ansvar?: string;
   karna?: string;
   uppdrag?: string;
+  /** Andra erbjudanden för samma fall, t.ex. en likvärdig uppgift. Fallet visas på en rad. */
+  andraId?: string[];
+  /** Fallet öppnas när det här fallet har spelats. */
+  efter?: string;
 }
 
 export function rader(): Rad[] {
-  const ut: Rad[] = course.offers.map((o) => {
-    const caseId = course.scenes[o.scene]?.case ?? o.id;
-    const c = course.cases?.[caseId];
-    return {
-      id: o.id,
-      caseId,
-      title: c?.title ?? o.label.replace(/^[^:]+: /, ""),
-      typ: o.kind,
-      skill: o.skill || undefined,
-      crits: o.crits ?? [],
-      arena: c?.arena ?? "",
-      ansvar: c?.ansvar,
-      karna: c?.karna,
-      uppdrag: c?.uppdrag,
-    };
-  });
+  // Ett fall visas en gång, också om det erbjuds på två sätt (prov och likvärdig uppgift).
+  const forsta = new Map<string, string>();
+  for (const o of course.offers) {
+    const c = course.scenes[o.scene]?.case ?? o.id;
+    if (!forsta.has(c)) forsta.set(c, o.id);
+  }
+  const ut: Rad[] = course.offers
+    .filter((o) => forsta.get(course.scenes[o.scene]?.case ?? o.id) === o.id)
+    .map((o) => {
+      const caseId = course.scenes[o.scene]?.case ?? o.id;
+      const c = course.cases?.[caseId];
+      return {
+        id: o.id,
+        caseId,
+        title: c?.title ?? o.label.replace(/^[^:]+: /, ""),
+        typ: o.kind,
+        skill: o.skill || undefined,
+        crits: o.crits ?? [],
+        arena: c?.arena ?? "",
+        ansvar: c?.ansvar,
+        karna: c?.karna,
+        uppdrag: c?.uppdrag,
+        efter: o.efter,
+        andraId: course.offers
+          .filter((x) => x.id !== o.id && course.scenes[x.scene]?.case === caseId)
+          .map((x) => x.id),
+      };
+    });
   for (const q of course.quests ?? []) {
     const caseId = course.scenes[q.scene]?.case ?? q.id;
     const c = course.cases?.[caseId];
@@ -103,12 +119,73 @@ const STATUS: Record<FallStatus, string> = {
   ej: "Inte spelad",
 };
 
-/** Hur fallet kan startas just nu: ett val vid knutpunkten, eller varför det inte går. */
-export function startVal(game: Game | undefined, r: { id: string; caseId: string; typ: string }) {
-  if (!game) return { val: null, varfor: "Börja spela först. Kapitel 1 är början på berättelsen." };
-  const v = view(course, game);
+/**
+ * Var fallet står för spelaren, i ett ord och med skälet: klart, tränat, tillgängligt nu, eller vad som
+ * öppnar det. Katalogen ska gå att förstå utan att spela för att ta reda på det.
+ */
+export function tillstand(game: Game | undefined, r: Rad): { text: string; varfor?: string; klass: string } {
+  if (!game) return { text: "Inte spelad", klass: "ej" };
   const st = fallStatus(game, r.caseId);
-  const ids = v.choices.map((c) => c.id);
+  if (st === "pausad") return { text: "Pausad", klass: "pausad" };
+  if (st === "paborjad") return { text: "Påbörjad", klass: "paborjad" };
+  if (st === "klar")
+    return r.typ === "ovning" ? { text: "Tränat", klass: "tranat" } : { text: "✓ Klar", klass: "klar" };
+  if (startVal(game, r).val) return { text: "Tillgängligt nu", klass: "tillganglig" };
+  const s = game.state;
+  const titel = (c: string) => course.cases?.[c]?.title ?? c;
+  const spelat = (c: string) => s.visited.some((id) => course.scenes[id]?.case === c);
+  if (r.efter && !spelat(r.efter))
+    return { text: "Låst", varfor: `Öppnas efter ${titel(r.efter)}.`, klass: "last" };
+  const startfall = course.scenes[course.startScene]?.case ?? "";
+  const steg = r.skill ? course.skills[r.skill]?.steg : undefined;
+  if (!s.visited.includes(course.startScene) && steg && !["A", "B"].includes(steg))
+    return { text: "Låst", varfor: `Öppnas efter ${titel(startfall)}.`, klass: "last" };
+  if (r.typ === "prov" || r.typ === "likvardig") {
+    const ovning = course.offers.find(
+      (o) => o.skill === r.skill && o.kind === "ovning" && !s.visited.includes(o.scene),
+    );
+    if (ovning)
+      return {
+        text: "Väntar",
+        varfor: `Redo efter övningen ${titel(course.scenes[ovning.scene]?.case ?? "")}.`,
+        klass: "vantar",
+      };
+    if (r.karna && rader().some((x) => x.karna === r.karna && x.caseId !== r.caseId && spelat(x.caseId)))
+      return {
+        text: "Reserv",
+        varfor: "Ospelad variant av ett prov du redan gjort. Den erbjuds om du behöver ett nytt prov.",
+        klass: "reserv",
+      };
+    return {
+      text: "Väntar",
+      varfor: "Erbjuds vid knutpunkten när färdigheten behöver ett prov.",
+      klass: "vantar",
+    };
+  }
+  return { text: "Väntar", varfor: "Öppnas senare i berättelsen.", klass: "vantar" };
+}
+
+// Vyn räknas en gång per läge: katalogen frågar för över hundra rader.
+const vyer = new WeakMap<Game, { ids: string[]; knot: boolean }>();
+function vyFor(game: Game) {
+  let v = vyer.get(game);
+  if (!v) {
+    const x = view(course, game);
+    v = { ids: x.choices.map((c) => c.id), knot: x.knot };
+    vyer.set(game, v);
+  }
+  return v;
+}
+
+/** Hur fallet kan startas just nu: ett val vid knutpunkten, eller varför det inte går. */
+export function startVal(
+  game: Game | undefined,
+  r: { id: string; caseId: string; typ: string; andraId?: string[] },
+) {
+  if (!game) return { val: null, varfor: "Börja spela först. Kapitel 1 är början på berättelsen." };
+  const v = vyFor(game);
+  const st = fallStatus(game, r.caseId);
+  const ids = v.ids;
   const kandidater =
     st === "pausad"
       ? [`fortsatt-${r.caseId}`]
@@ -116,7 +193,7 @@ export function startVal(game: Game | undefined, r: { id: string; caseId: string
         ? [`utforska-${r.caseId}`]
         : r.typ === "sidouppdrag"
           ? [r.id.startsWith("sq-") ? r.id : `sq-${r.id}`]
-          : [r.id, `valj-${r.id}`, `ateruppta-${r.id}`];
+          : [r.id, ...(r.andraId ?? [])].flatMap((id) => [id, `valj-${id}`, `ateruppta-${id}`]);
   const val = kandidater.find((k) => ids.includes(k)) ?? null;
   if (val) return { val, varfor: null };
   if (!v.knot)
@@ -150,7 +227,7 @@ export function Kurser({
   const [arena, setArena] = useState(dim === "arena" ? varde : "");
   const [typ, setTyp] = useState(dim === "typ" ? varde : "");
   const [roll, setRoll] = useState(dim === "roll" ? varde : "");
-  const [visa, setVisa] = useState<"alla" | "ospelade" | "spelade">("alla");
+  const [visa, setVisa] = useState<"alla" | "ospelade" | "spelade" | "nu">("alla");
   const spelat = (caseId: string) => fallStatus(game, caseId) !== "ej";
   const sums = game ? summarize(course, game.state) : [];
   const lista = alla.filter(
@@ -159,7 +236,10 @@ export function Kurser({
       (!arena || r.arena === arena) &&
       (!typ || r.typ === typ) &&
       (!roll || r.ansvar === roll) &&
-      (visa === "alla" || (visa === "spelade") === spelat(r.caseId)),
+      (visa === "alla" ||
+        (visa === "nu"
+          ? tillstand(game, r).klass === "tillganglig"
+          : (visa === "spelade") === spelat(r.caseId))),
   );
   const arenor = [...new Set(alla.map((r) => r.arena).filter(Boolean))];
   const roller = [...new Set(alla.map((r) => r.ansvar).filter((x): x is string => Boolean(x)))];
@@ -224,6 +304,7 @@ export function Kurser({
               <option value="alla">Alla</option>
               <option value="ospelade">Inte spelade</option>
               <option value="spelade">Spelade</option>
+              <option value="nu">Tillgängliga nu</option>
             </select>
           </label>
         )}
@@ -231,6 +312,14 @@ export function Kurser({
       <p className="small" role="status">
         {lista.length} av {alla.length}.
       </p>
+      {game && (
+        <p className="small tillstand-forklaring">
+          <strong>Klar</strong>: spelat. <strong>Tränat</strong>: en övning du har gjort.{" "}
+          <strong>Tillgängligt nu</strong>: går att starta härifrån. <strong>Väntar</strong> och{" "}
+          <strong>Låst</strong>: vad som öppnar fallet står bredvid. <strong>Reserv</strong>: en ospelad
+          variant av ett prov du redan gjort.
+        </p>
+      )}
       {grupper.map((g) => {
         const iGrupp = lista.filter((r) => (r.skill ?? "") === g);
         if (iGrupp.length === 0) return null;
@@ -320,7 +409,7 @@ export function Kurser({
                         Variant
                       </span>
                     )}
-                    {game && <span className="small">{STATUS[fallStatus(game, r.caseId)]}</span>}
+                    {game && <Tillstand game={game} rad={r} />}
                     <StartKnapp game={game} rad={r} goto={goto} dispatch={dispatch} kompakt />
                   </div>
                   {r.uppdrag && <p className="small">{r.uppdrag}</p>}
@@ -347,6 +436,16 @@ export function Kurser({
         </button>
       </p>
     </section>
+  );
+}
+
+function Tillstand({ game, rad }: { game: Game; rad: Rad }) {
+  const t = tillstand(game, rad);
+  return (
+    <span className={`small tillstand t-${t.klass}`} title={t.varfor}>
+      {t.text}
+      {t.varfor && <span className="tillstand-varfor"> · {t.varfor}</span>}
+    </span>
   );
 }
 

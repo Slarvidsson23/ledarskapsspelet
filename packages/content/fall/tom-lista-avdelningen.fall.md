@@ -75,6 +75,7 @@ logg: Du sa att färre rader nog betyder färre fel.
 nästa: G4.val
 
 ## G4.val: Vad ni gör
+avgör: Klagomålen har minskat sedan apoteket började med dospåsar. Pärmen är tom för att det fungerar, så det räcker att följa upp den.
 läge: prov
 
 [om vet du g4_kv] Leo har nattpasset och svarar i telefon från läkemedelsrummet. Du hör hur han räknar tabletter medan han pratar.
