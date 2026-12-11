@@ -106,6 +106,7 @@ logg: Du gav Kurt tjugo minuter och frihet över hur han lägger fram fukten.
 nästa: D6.motet
 
 ## D6.motet: Mötet
+format: bedöm varje
 läge: prov
 klocka: onsdag vecka 46 10.15
 

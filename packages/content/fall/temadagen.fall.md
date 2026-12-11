@@ -105,6 +105,7 @@ logg: Du gav Alice mandat, budget och en tid för stöd.
 nästa: D5.problemet
 
 ## D5.problemet: Två veckor före
+format: bedöm varje
 läge: prov
 klocka: måndag vecka 13 08.00
 

@@ -219,6 +219,7 @@ export const fall_matkassarna: FallFil = {
       title: "Klockan fyra",
       mode: "prov",
       setClock: 486235,
+      rateAll: true,
       body: (c) => [
         ...(c.is("hemma")
           ? [

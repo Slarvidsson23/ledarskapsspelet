@@ -107,6 +107,7 @@ logg: Du tog upp det på styrelsemötet.
 nästa: D2.overlamning
 
 ## D2.overlamning: Oktober
+format: bedöm varje
 läge: prov
 klocka: lördag vecka 42 12.00
 

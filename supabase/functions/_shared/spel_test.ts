@@ -150,11 +150,20 @@ Deno.test("en utforskad väg ger inget bedömarunderlag", () => {
 });
 
 Deno.test("ledarfrågorna tas emot med kortad fritext men inte tomma eller med fel typer", () => {
-  const ok1 = sanitize({ kind: "ledarsyfte", seq: 3, vara: "En som lyssnar", annat: "x" });
+  const ok1 = sanitize({
+    kind: "ledarsyfte",
+    seq: 3,
+    vara: "En som lyssnar",
+    annat: "x",
+  });
   assertEquals(ok1, { kind: "ledarsyfte", seq: 3, vara: "En som lyssnar" });
   assertEquals(sanitize({ kind: "ledarsyfte", seq: 3 }), null);
   assertEquals(sanitize({ kind: "ledarsyfte", seq: 3, vara: 5 }), null);
-  const lang = sanitize({ kind: "ledarsyfte", seq: 3, hur: "y".repeat(5000) }) as { hur: string };
+  const lang = sanitize({
+    kind: "ledarsyfte",
+    seq: 3,
+    hur: "y".repeat(5000),
+  }) as { hur: string };
   assertEquals(lang.hur.length, 1000);
 });
 
@@ -171,13 +180,22 @@ Deno.test("säkerhet och experiment tas emot inom gränserna", () => {
     sakerhet: 80,
   });
   assertEquals(sanitize({ kind: "choose", seq: 1, choice: "a", sakerhet: 140 }), null);
-  assertEquals(sanitize({ kind: "experiment", seq: 2, id: "x-r2", steg: [true, false], klar: true }), {
-    kind: "experiment",
-    seq: 2,
-    id: "x-r2",
-    steg: [true, false],
-    klar: true,
-  });
+  assertEquals(
+    sanitize({
+      kind: "experiment",
+      seq: 2,
+      id: "x-r2",
+      steg: [true, false],
+      klar: true,
+    }),
+    {
+      kind: "experiment",
+      seq: 2,
+      id: "x-r2",
+      steg: [true, false],
+      klar: true,
+    },
+  );
   assertEquals(sanitize({ kind: "experiment", seq: 2, id: "x-r2", steg: ["ja"] }), null);
 });
 
@@ -197,7 +215,9 @@ Deno.test("ett val i första försöket räknas in i fördelningen, men inte ett
   const sc = course.scenes[g.state.scene]!;
   const forsta = view(course, g).choices[0]!;
   const v = valForStatistik(course, g, { kind: "choose", seq: 0, choice: forsta.id } as GameEvent);
-  if ((sc.choices?.length ?? 0) >= 2) assertEquals(v, { scene: sc.id, choice: forsta.id });
+  if ((sc.choices?.length ?? 0) >= 2) {
+    assertEquals(v, { scene: sc.id, choice: forsta.id });
+  }
   assertEquals(
     valForStatistik(course, g, { kind: "choose", seq: 0, choice: "finns-inte" } as GameEvent),
     null,
@@ -232,4 +252,66 @@ Deno.test("verksamheten tas emot som ett arenanamn eller null, inget annat", () 
   });
   assertEquals(sanitize({ kind: "verksamhet", seq: 4, arena: "<script>" }), null);
   assertEquals(sanitize({ kind: "verksamhet", seq: 4 }), null);
+});
+
+Deno.test("värden i formatet Bedöm varje alternativ tas emot som heltal 1–5, inget annat", () => {
+  assertEquals(
+    sanitize({
+      kind: "choose",
+      seq: 1,
+      choice: "a",
+      betyg: { a: 5, b: 2, c: 1 },
+    }),
+    {
+      kind: "choose",
+      seq: 1,
+      choice: "a",
+      betyg: { a: 5, b: 2, c: 1 },
+    },
+  );
+  assertEquals(sanitize({ kind: "choose", seq: 1, choice: "a", betyg: { a: 6 } }), null);
+  assertEquals(sanitize({ kind: "choose", seq: 1, choice: "a", betyg: { a: 2.5 } }), null);
+  assertEquals(sanitize({ kind: "choose", seq: 1, choice: "a", betyg: [5] }), null);
+  assertEquals(sanitize({ kind: "choose", seq: 1, choice: "a", betyg: { "a b": 3 } }), null);
+});
+
+Deno.test("startprovets svar tas emot inom gränserna, och servern räknar samma resultat som webben", () => {
+  const svar = {
+    kanner: [0, 1, 2, 3, 4, 0, 1, 2, 3, 4],
+    svar: [{ fraga: "rel-grund", poang: [10, 0, 0], sakerhet: 70 }],
+    arena: "offentlig",
+  };
+  assertEquals(sanitize({ kind: "start", seq: 0, scene: "A1.start", diagnos: svar }), {
+    kind: "start",
+    seq: 0,
+    scene: "A1.start",
+    diagnos: svar,
+  });
+  assertEquals(
+    sanitize({
+      kind: "start",
+      seq: 0,
+      scene: "A1.start",
+      diagnos: { ...svar, kanner: [9] },
+    }),
+    null,
+  );
+  assertEquals(
+    sanitize({
+      kind: "start",
+      seq: 0,
+      scene: "A1.start",
+      diagnos: { ...svar, arena: "Offentlig!" },
+    }),
+    null,
+  );
+  assertEquals(
+    sanitize({
+      kind: "start",
+      seq: 0,
+      scene: "A1.start",
+      diagnos: { ...svar, svar: [{ fraga: "x", poang: [11], sakerhet: 1 }] },
+    }),
+    null,
+  );
 });

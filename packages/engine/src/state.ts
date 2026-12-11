@@ -10,6 +10,8 @@ import {
   type Ctx,
   type Effect,
   type GameEvent,
+  type Level,
+  type ObsSpec,
   type Outcome,
   type Quest,
   type Scene,
@@ -545,6 +547,86 @@ export function availableCompose(course: Course, s: WorldState): Compose[] {
   return (scene.compose ?? []).filter((x) => !x.when || x.when(c));
 }
 
+export const BETYG_MIN = 1;
+export const BETYG_MAX = 5;
+const NIVAVARDE: Record<Level, number> = { visat: 2, delvis: 1, ej: 0 };
+
+/** Alternativen som bedöms i en scen med formatet Bedöm varje alternativ. Att pausa räknas inte. */
+export function betygsatta(course: Course, s: WorldState): Choice[] {
+  return availableChoices(course, s).filter((x) => x.id !== "pausa");
+}
+
+/** Varje alternativ har ett helt värde 1–5, och valet är ett av dem med högst värde. Annars en felbeskrivning. */
+export function ogiltigaBetyg(
+  course: Course,
+  s: WorldState,
+  val: string,
+  betyg: Record<string, number>,
+): string | null {
+  const alt = betygsatta(course, s);
+  for (const a of alt) {
+    const b = betyg[a.id];
+    if (typeof b !== "number" || !Number.isInteger(b) || b < BETYG_MIN || b > BETYG_MAX)
+      return "Sätt ett värde på varje alternativ.";
+  }
+  if (Object.keys(betyg).some((k) => !alt.some((a) => a.id === k)))
+    return "Ett värde gäller ett alternativ som inte finns.";
+  const max = Math.max(...alt.map((a) => betyg[a.id]!));
+  if (betyg[val] !== max) return "Välj ett av de alternativ du värderade högst.";
+  return null;
+}
+
+/**
+ * Bedömningen i formatet Bedöm varje alternativ, per kriterium: hur väl spelarens värden ordnar alternativen
+ * som bedömningen gör (visat före delvis före ej). Varje par med olika nivå räknas; lika värden ger halv poäng.
+ * Visat kräver att ordningen nästan helt stämmer och att det högst värderade alternativet är ett som visar
+ * kriteriet. Återkopplingen säger vad som stämde och pekar på det starkaste alternativet i scenen.
+ */
+export function bedomOrdning(
+  course: Course,
+  s: WorldState,
+  betyg: Record<string, number>,
+  val: string,
+): ObsSpec[] {
+  const c = ctx(course, s);
+  const alt = betygsatta(course, s).map((a) => ({ a, obs: a.resolve(c).observe ?? [] }));
+  const krit = [...new Set(alt.flatMap((x) => x.obs.map((o) => `${o.skill}.${o.crit}`)))];
+  // Det spelaren gör: ett av de högst värderade alternativen.
+  const topp = alt.find((x) => x.a.id === val) ?? alt[0]!;
+  return krit.map((k) => {
+    const [skill, crit] = k.split(".") as [string, string];
+    const nyckel = alt
+      .map((x) => ({ a: x.a, o: x.obs.find((o) => o.skill === skill && o.crit === crit) }))
+      .filter((x): x is { a: Choice; o: ObsSpec } => Boolean(x.o));
+    let par = 0;
+    let poang = 0;
+    for (let i = 0; i < nyckel.length; i++)
+      for (let j = i + 1; j < nyckel.length; j++) {
+        const d = NIVAVARDE[nyckel[i]!.o.level] - NIVAVARDE[nyckel[j]!.o.level];
+        if (d === 0) continue;
+        par += 1;
+        const e = betyg[nyckel[i]!.a.id]! - betyg[nyckel[j]!.a.id]!;
+        if (e === 0) poang += 0.5;
+        else if (Math.sign(e) === Math.sign(d)) poang += 1;
+      }
+    const andel = par === 0 ? 1 : poang / par;
+    const toppNiva = topp.obs.find((o) => o.skill === skill && o.crit === crit)?.level;
+    const level: Level =
+      andel >= 0.85 && toppNiva === "visat" ? "visat" : andel >= 0.5 && toppNiva !== "ej" ? "delvis" : "ej";
+    const bast = nyckel.find((x) => x.o.level === "visat") ?? nyckel.find((x) => x.o.level === "delvis");
+    const omdome =
+      level === "visat"
+        ? "Du ordnade alternativen som bedömningen gör och satte det starkaste högst."
+        : level === "delvis"
+          ? "Ordningen stämmer delvis med bedömningen, men inte hela vägen."
+          : "Ordningen skiljer sig från bedömningen: ett svagare alternativ fick ett högre värde än ett starkare.";
+    const why = bast
+      ? `${omdome} Det starkaste alternativet var ”${bast.a.label}”: ${bast.o.why}`
+      : `${omdome} ${nyckel[0]?.o.why ?? ""}`;
+    return { skill, crit, level, why };
+  });
+}
+
 /** Kontrollerar att varje fack har ett tillåtet val. Returnerar felbeskrivning eller null. */
 export function invalidPicks(
   course: Course,
@@ -638,9 +720,18 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
   }
 
   if (ev.kind === "start") {
-    if (ev.seq !== 0 || !(course.starts ?? []).includes(ev.scene))
-      throw new EngineError("INVALID", "Den startscenen går inte att välja.");
+    if (ev.seq !== 0) throw new EngineError("INVALID", "Den startscenen går inte att välja.");
+    // Med svaren från startprovet räknas resultatet fram här, och provets förslag blir tillåtna startscener.
+    const profil = ev.diagnos && course.diagnos ? course.diagnos(ev.diagnos) : undefined;
+    const tillaten =
+      (course.starts ?? []).includes(ev.scene) ||
+      (profil && (ev.scene === course.startScene || profil.forslag.some((f) => f.scene === ev.scene)));
+    if (!tillaten) throw new EngineError("INVALID", "Den startscenen går inte att välja.");
     const fresh = newGame(course, ev.scene).state;
+    if (profil) {
+      fresh.diagnos = profil;
+      fresh.flags["diagnos"] = profil.kalibrering;
+    }
     fresh.seq = 1;
     return { state: fresh, stack: [] };
   }
@@ -736,6 +827,12 @@ export function step(course: Course, game: Game, ev: GameEvent): Game {
   let out: Outcome;
   if (choice) {
     out = choice.resolve(c);
+    if (scene.rateAll && ev.kind === "choose" && ev.betyg) {
+      const fel = ogiltigaBetyg(course, s, ev.choice, ev.betyg);
+      if (fel) throw new EngineError("INVALID", fel);
+      out = { ...out, observe: bedomOrdning(course, s, ev.betyg, ev.choice) };
+    }
+    // Utan värden bedöms valet som vanligt. Gruppläget och äldre klienter väljer så.
   } else {
     const comp = availableCompose(course, s).find((x) => x.id === ev.choice);
     if (!comp) throw new EngineError("UNAVAILABLE", `Valet ${ev.choice} finns inte här.`);

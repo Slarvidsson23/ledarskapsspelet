@@ -102,6 +102,7 @@ logg: Du tänkte på volontärernas kväll.
 nästa: C4.avvagning
 
 ## C4.avvagning: Klockan fyra
+format: bedöm varje
 läge: prov
 klocka: tisdag vecka 49 15.55
 

@@ -231,6 +231,7 @@ export const fall_hyresvarden: FallFil = {
       title: "Mötet",
       mode: "prov",
       setClock: 457095,
+      rateAll: true,
       body: () => [
         {
           text: "Förvaltaren Staffan har en kollega med sig och en kaffe från automaten. Kurt har öppnat pärmen på den första fliken.",

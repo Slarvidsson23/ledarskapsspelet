@@ -150,6 +150,7 @@ export const fall_samtalet_fran_namnden: FallFil = {
       title: "Efter samtalet",
       mode: "prov",
       setClock: 213750,
+      rateAll: true,
       body: () => [
         { text: "Samtalet är slut. Telefonen ligger på skrivbordet med skärmen nedåt." },
         {

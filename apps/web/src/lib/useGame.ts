@@ -3,6 +3,7 @@ import {
   EngineError,
   replay,
   step,
+  type DiagnosSvar,
   type EventInput,
   type Game,
   type GameEvent,
@@ -111,12 +112,16 @@ export function useGame(backend: Backend) {
    * verksamhet följer valet av den direkt efter, så att förslagen tar fall därifrån först.
    */
   const start = useCallback(
-    async (scene?: string, verksamhet?: string) => {
+    async (scene?: string, verksamhet?: string, diagnos?: DiagnosSvar) => {
       setError(null);
       setBusy(true);
       try {
         let s = await backend.start();
-        if (scene) s = { ...s, events: await backend.send(s, { kind: "start", seq: 0, scene }) };
+        if (scene)
+          s = {
+            ...s,
+            events: await backend.send(s, { kind: "start", seq: 0, scene, ...(diagnos ? { diagnos } : {}) }),
+          };
         if (verksamhet)
           s = {
             ...s,

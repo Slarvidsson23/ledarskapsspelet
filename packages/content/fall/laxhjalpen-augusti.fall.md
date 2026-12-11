@@ -104,6 +104,7 @@ logg: Du tog upp det på styrelsemötet.
 nästa: D3.overlamning
 
 ## D3.overlamning: Augusti
+format: bedöm varje
 läge: prov
 klocka: måndag vecka 34 10.00
 

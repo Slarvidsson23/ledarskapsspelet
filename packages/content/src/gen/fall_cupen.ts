@@ -251,6 +251,7 @@ export const fall_cupen: FallFil = {
       title: "Beslutet",
       mode: "prov",
       setClock: 229395,
+      rateAll: true,
       body: (c) => [
         ...(c.is("aska")
           ? [{ text: "Selma sa åska mellan elva och tre. Det blev tyst. Göran tittade ut på regnet länge." }]

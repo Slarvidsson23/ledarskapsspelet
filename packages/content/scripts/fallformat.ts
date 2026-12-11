@@ -56,6 +56,8 @@ interface Scen {
   underlag: string[];
   /** Spelaren kan lämna fallet här och fortsätta senare, efter ett annat fall. */
   paus: boolean;
+  /** Formatet Bedöm varje alternativ: ett värde per alternativ i stället för ett val. */
+  bedomVarje: boolean;
   stycken: Stycke[];
   val: Val[];
 }
@@ -194,6 +196,7 @@ export function parse(text: string, fil: string): Fall {
           underlag: [],
           slut: false,
           paus: false,
+          bedomVarje: false,
           stycken: [],
           val: [],
         };
@@ -257,6 +260,7 @@ export function parse(text: string, fil: string): Fall {
           "perspektiv",
           "paus",
           "underlag",
+          "format",
         ];
         if (kv && kanda.includes(kv[0])) {
           const [k, v] = kv;
@@ -274,7 +278,10 @@ export function parse(text: string, fil: string): Fall {
           else if (k === "reflektion") scen.reflektion = v;
           else if (k === "slut") scen.slut = v === "ja";
           else if (k === "paus") scen.paus = v === "ja";
-          else if (k === "underlag")
+          else if (k === "format") {
+            if (v !== "bedöm varje") fel("Formatet är ”bedöm varje”.");
+            scen.bedomVarje = true;
+          } else if (k === "underlag")
             scen.underlag = v
               .split(",")
               .map((x) => x.trim())
@@ -394,6 +401,19 @@ export function parse(text: string, fil: string): Fall {
       if (!fall.fakta[u]) fel(`Underlaget ”${u}” i scenen ${s.id} finns inte under ## fakta.`, s.rad);
   }
   for (const k of ["fall", "titel", "arena"]) if (!fall.meta[k]) fel(`Fallet saknar ”${k}:” överst.`, 1);
+  for (const s of fall.scener) {
+    if (s.bedomVarje && (s.val.length < 3 || s.val.some((v) => v.bedom.length === 0)))
+      fel(
+        `Scenen ${s.id} har formatet bedöm varje: den behöver minst tre val, och varje val en bedömning.`,
+        s.rad,
+      );
+    if (s.bedomVarje) {
+      const krit = (v: Val) => new Set(v.bedom.map((b) => `${b.skill}.${b.crit}`));
+      const forsta = krit(s.val[0]!);
+      if (!s.val.every((v) => [...forsta].every((k) => krit(v).has(k))))
+        fel(`Scenen ${s.id} har formatet bedöm varje: alla val ska bedömas på samma kriterier.`, s.rad);
+    }
+  }
   for (const s of fall.scener)
     if (s.perspektiv && s.val.some((v) => v.bedom.length > 0))
       fel(`Scenen ${s.id} visas ur ett annat perspektiv och får därför inte bedömas.`, s.rad);
@@ -478,6 +498,7 @@ export function emit(fall: Fall, namn: string, kalla: string): string {
       ${s.reflektion ? `reflect: ${S(s.reflektion)},` : ""}
       ${s.slut ? "end: true," : ""}
       ${s.paus ? "pausable: true," : ""}
+      ${s.bedomVarje ? "rateAll: true," : ""}
       ${s.perspektiv ? `perspective: ${S(s.perspektiv)},` : ""}
       ${s.underlag.length ? `onEnter: () => [${s.underlag.map((u) => `{ t: "learn" as const, who: ["du"], fact: ${S(u)} }`).join(", ")}],` : ""}
       body: (${behoverC ? "c" : ""}) => [${stycken.join(", ")}],

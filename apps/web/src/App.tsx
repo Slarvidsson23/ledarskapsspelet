@@ -9,6 +9,7 @@ import { useGame } from "./lib/useGame.ts";
 import { lokaltKonto, molnKonto, useKonto, type Konto } from "./lib/konto.ts";
 import { GruppPass, GruppStart } from "./components/Klassrum.tsx";
 import { GruppKort } from "./components/Gemenskap.tsx";
+import { Startprov } from "./components/Startprov.tsx";
 import { klickMal, skapaSparare, skarmklass } from "./lib/spar.ts";
 import { lasTema } from "./lib/tema.ts";
 import { KontoKort, SamtyckeFraga } from "./components/Konto.tsx";
@@ -56,6 +57,7 @@ type Tab =
   | "diplom"
   | "verksamheter"
   | "grupp"
+  | "startprov"
   | "admin";
 
 const TABS: Tab[] = [
@@ -77,6 +79,7 @@ const TABS: Tab[] = [
   "diplom",
   "verksamheter",
   "grupp",
+  "startprov",
   "admin",
 ];
 
@@ -86,7 +89,7 @@ const RUM: { id: Rum; namn: string; tabs: Tab[]; ikon: string }[] = [
   {
     id: "las",
     namn: "Läs",
-    tabs: ["hem", "spela", "person", "grupp"],
+    tabs: ["hem", "spela", "person", "grupp", "startprov"],
     ikon: "M3 5 C6 4 9 4 11 6 C13 4 16 4 19 5 L19 18 C16 17 13 17 11 19 C9 17 6 17 3 18 Z M11 6 L11 19",
   },
   {
@@ -407,6 +410,15 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
           />
         )}
         {tab === "om" && <About mode={backend.kind} />}
+        {tab === "startprov" && (
+          <Startprov
+            busy={busy}
+            harOmgang={status.kind === "playing"}
+            onStart={(scene, verksamhet, diagnos) =>
+              void start(scene, verksamhet, diagnos).then(() => goto("spela"))
+            }
+          />
+        )}
         {tab === "grupp" &&
           (route.post ? (
             <GruppPass key={route.post} konto={konto} kod={route.post} />
@@ -477,6 +489,8 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
           tab !== "begrepp" &&
           tab !== "medaljer" &&
           tab !== "verksamheter" &&
+          tab !== "grupp" &&
+          tab !== "startprov" &&
           tab !== "diplom" && (
             <>
               {status.kind === "loading" && <p className="center">Laddar …</p>}
@@ -700,19 +714,13 @@ function Start({
               Börja
             </button>
           )}
-          {course.starts?.includes("D0.start") && (
-            <button
-              className="btn ghost big"
-              onClick={() => onStart("D0.start", verksamhet ?? undefined)}
-              disabled={busy}
-            >
-              Gör ett kort startprov först
-            </button>
-          )}
+          <a className="btn ghost big" href="#startprov">
+            Gör startprovet först
+          </a>
         </div>
         <p className="small">
-          Startprovet tar ett par minuter och ger inga betyg. Det föreslår om du börjar med grunden eller med
-          kapitlet, och väljer hur tydliga signalerna ska vara i de första fallen.
+          Startprovet tar tre minuter och ger inga betyg. Du säger vilka lägen du känner igen, fördelar poäng
+          mellan alternativ och ser hur de bedöms. Sedan får du din startpunkt och tre fall som passar dig.
         </p>
         <p className="small start-grupp">
           <Ikon namn="relationer" storlek={16} /> Ska ni vara flera? <a href="#grupp">Spela i grupp</a>, med

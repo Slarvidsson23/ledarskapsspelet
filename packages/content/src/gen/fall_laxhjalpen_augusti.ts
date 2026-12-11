@@ -228,6 +228,7 @@ export const fall_laxhjalpen_augusti: FallFil = {
       title: "Augusti",
       mode: "prov",
       setClock: 333240,
+      rateAll: true,
       body: (c) => [
         ...(c.is("kontakt")
           ? [

@@ -229,6 +229,7 @@ export const fall_temadagen: FallFil = {
       title: "Två veckor före",
       mode: "prov",
       setClock: 121440,
+      rateAll: true,
       body: () => [
         { text: "Alice står i dörren till ditt rum innan du har tagit av dig jackan." },
         {

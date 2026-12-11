@@ -5,6 +5,7 @@ import { cards } from "./kort.ts";
 import { arenas, diplomas, handskrivnaFall, medals } from "./struktur.ts";
 import { kapitel1 } from "./kapitel1.ts";
 import { characters, clockLabel, facts, skills, T, TOR } from "./ram.ts";
+import { startprovProfil } from "./startprov.ts";
 
 export { characters, evidence, facts, skills, clockLabel, type EvidenceCard } from "./ram.ts";
 export { cards } from "./kort.ts";
@@ -14,12 +15,22 @@ export { experiment, type Experiment } from "./experiment.ts";
 export { kontrafakta, type Kontrafakta } from "./kontrafakta.ts";
 export { tips, type Tips } from "./tips.ts";
 export { arenas, diplomas, medals } from "./struktur.ts";
+export {
+  IGENKANNING,
+  IGENKANNING_SKALA,
+  STARTPROV_FRAGOR,
+  STARTPROV_KATEGORIER,
+  nastaFraga,
+  startprovProfil,
+  traff,
+  type StartprovFraga,
+} from "./startprov.ts";
 
 /**
  * Innehållets version. Höj den när en scen, ett villkor eller en bedömning ändras: pågående omgångar hör till
  * versionen de startades med, och servern vägrar spela en omgång mot en annan version.
  */
-export const CONTENT_VERSION = "2026-12-10.8";
+export const CONTENT_VERSION = "2026-12-11.1";
 
 const scenes: Record<string, Scene> = {};
 for (const s of [...kapitel1, ...fall, ...filer.flatMap((f) => f.scenes)]) {
@@ -117,3 +128,6 @@ export const course: Course = {
 
 /** Rollistan som spelaren kan läsa. Bara personerna i kapitlet; provfallens personer presenteras i scenen. */
 export const castOrder = ["du", "samira", "lin", "erik"];
+
+// Startprovet räknar sitt resultat ur svaren med kursens egna fall och färdigheter.
+course.diagnos = (svar) => startprovProfil(course, svar);

@@ -118,6 +118,7 @@ logg: Du frågade Selma vad hon såg på telefonen.
 nästa: C2.beslut
 
 ## C2.beslut: Beslutet
+format: bedöm varje
 läge: prov
 klocka: lördag vecka 23 07.15
 

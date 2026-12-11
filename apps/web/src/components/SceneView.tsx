@@ -415,8 +415,16 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
               </ul>
             </details>
           )}
+          {v.bedomVarje && !v.knot && (
+            <BedomVarje
+              key={v.seq}
+              alternativ={huvud}
+              busy={busy}
+              onSend={(choice, betyg) => send({ kind: "choose", choice, betyg })}
+            />
+          )}
           <ul className={v.knot ? "choices knot" : "choices"}>
-            {!v.knot && huvud.map((c) => renderVal(c, false))}
+            {!v.knot && !v.bedomVarje && huvud.map((c) => renderVal(c, false))}
             {v.compose.map((c) => (
               <li key={c.id}>
                 {open === c.id ? (
@@ -1261,6 +1269,101 @@ function VeckansFallRuta({
       <p className="small">
         En annan väg räknas inte i bedömningen och ändrar inga relationer. Ett omtag ersätter ditt försök.
       </p>
+    </div>
+  );
+}
+
+const SKALA: [number, string][] = [
+  [1, "Skulle inte göra det"],
+  [2, "Svagt"],
+  [3, "Går att försvara"],
+  [4, "Bra"],
+  [5, "Bästa draget"],
+];
+
+/**
+ * Formatet Bedöm varje alternativ: spelaren sätter ett värde på varje alternativ. Bedömningen gäller hur väl
+ * ordningen stämmer, och berättelsen går vidare på det högst värderade. Står flera högst väljer spelaren vilket.
+ */
+function BedomVarje({
+  alternativ,
+  busy,
+  onSend,
+}: {
+  alternativ: { id: string; label: string; detail?: string }[];
+  busy: boolean;
+  onSend: (choice: string, betyg: Record<string, number>) => void;
+}) {
+  const [betyg, setBetyg] = useState<Record<string, number>>({});
+  const [forst, setForst] = useState<string | null>(null);
+  const klara = alternativ.every((a) => betyg[a.id]);
+  const max = Math.max(0, ...alternativ.map((a) => betyg[a.id] ?? 0));
+  const toppen = klara ? alternativ.filter((a) => betyg[a.id] === max) : [];
+  const val =
+    toppen.length === 1 ? toppen[0]!.id : forst && toppen.some((a) => a.id === forst) ? forst : null;
+  return (
+    <div className="bedom-varje">
+      <p className="bedom-varje-intro">
+        <strong>Bedöm varje alternativ.</strong> Flera kan vara rimliga. Sätt ett värde på alla, från{" "}
+        <em>skulle inte göra det</em> till <em>bästa draget</em>. Bedömningen gäller hur du ordnar dem, och
+        berättelsen går vidare med det du satte högst.
+      </p>
+      <ol className="bedom-varje-lista">
+        {alternativ.map((a, i) => (
+          <li key={a.id} className={betyg[a.id] ? "satt" : undefined}>
+            <fieldset>
+              <legend>
+                <span className="alt-bokstav" aria-hidden="true">
+                  {"ABCDEFGHIJ"[i]}
+                </span>
+                <span>
+                  <span className="choice-label">{a.label}</span>
+                  {a.detail && <span className="choice-detail">{a.detail}</span>}
+                </span>
+              </legend>
+              <div className="skala" role="radiogroup" aria-label={`Värde för ${a.label}`}>
+                {SKALA.map(([v, text]) => (
+                  <label
+                    key={v}
+                    className={betyg[a.id] === v ? "skala-steg vald" : "skala-steg"}
+                    title={text}
+                  >
+                    <input
+                      type="radio"
+                      name={`betyg-${a.id}`}
+                      value={v}
+                      checked={betyg[a.id] === v}
+                      onChange={() => setBetyg({ ...betyg, [a.id]: v })}
+                    />
+                    <span className="skala-siffra">{v}</span>
+                    <span className="skala-text">{text}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </li>
+        ))}
+      </ol>
+      {klara && toppen.length > 1 && (
+        <fieldset className="bedom-varje-forst">
+          <legend>Flera fick högst värde. Vilket gör du?</legend>
+          {toppen.map((a) => (
+            <label key={a.id}>
+              <input type="radio" name="forst" checked={forst === a.id} onChange={() => setForst(a.id)} />{" "}
+              {a.label}
+            </label>
+          ))}
+        </fieldset>
+      )}
+      <button
+        className="btn primary"
+        disabled={busy || !klara || !val}
+        onClick={() => {
+          if (val) onSend(val, betyg);
+        }}
+      >
+        {klara ? "Lämna bedömningen och gör det" : `Sätt ett värde på alla ${alternativ.length}`}
+      </button>
     </div>
   );
 }

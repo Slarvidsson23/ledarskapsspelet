@@ -289,6 +289,12 @@ export interface Scene {
   /** Knutpunkt där anpassningen väljer nästa steg. Valen byggs av motorn. */
   knot?: boolean;
   /**
+   * Formatet Bedöm varje alternativ: spelaren sätter ett värde på varje alternativ (1–5) i stället för att bara
+   * välja ett. Bedömningen gäller hur väl ordningen stämmer med bedömningen av alternativen, och berättelsen
+   * går vidare på det alternativ spelaren satte högst.
+   */
+  rateAll?: boolean;
+  /**
    * Spelaren kan lämna fallet här och fortsätta senare, efter ett annat fall. Så kan flera fall pågå samtidigt.
    * Inte när ett löfte i fallet är öppet, eftersom klockan i andra fall inte är fallets klocka.
    */
@@ -328,6 +334,8 @@ export interface Course {
   startClock: number;
   /** Andra tillåtna startscener, som spelaren kan välja med händelsen start. */
   starts?: string[];
+  /** Startprovet: räknar fram resultatet ur svaren. Rent, så att servern får samma resultat. */
+  diagnos?: (svar: DiagnosSvar) => DiagnosProfil;
   characters: Record<string, Character>;
   /** Fakta som kan bli kända. Texten används i återblicken: "Det här visste du". */
   facts: Record<string, string>;
@@ -404,7 +412,37 @@ export interface Utforskning {
   trust: { who: string; d: number; why?: string; scene: string }[];
 }
 
+/** Svaren i startprovet: igenkänning 0–4 per vardagsläge, och per fråga tio poäng fördelade och säkerhet. */
+export interface DiagnosSvar {
+  kanner: number[];
+  svar: { fraga: string; poang: number[]; sakerhet: number }[];
+  arena?: string | null;
+}
+
+export interface DiagnosForslag {
+  scene: string;
+  titel: string;
+  kategori: string;
+  why: string;
+}
+
+/** Resultatet av startprovet. Inget betyg: en startpunkt per kategori och förslag med skäl. */
+export interface DiagnosProfil {
+  /** Startsteg per kategori. */
+  steg: Record<string, "A" | "B" | "C">;
+  arena: string | null;
+  /** 0–4: hur många lägen som valdes väl. Kalibrerar svårigheten i de första fallen. */
+  kalibrering: number;
+  /** Säkerheten minus träffen i snitt, −1–1. Nära noll: säkerheten följde hur väl det gick. */
+  sakerhetMotTraff: number;
+  /** Hur ofta spelaren känner igen lägena i varje kategori. */
+  relevans: Record<string, number>;
+  forslag: DiagnosForslag[];
+}
+
 export interface WorldState {
+  /** Resultatet av startprovet, om spelaren gjorde det. */
+  diagnos?: DiagnosProfil;
   /** Personer som talat i en scen spelaren varit i, i den ordning de mötts. */
   mott?: string[];
   course: string;
@@ -512,10 +550,15 @@ export type GameEvent =
        * används bara för att visa om säkerheten stämmer med besluten över tid.
        */
       sakerhet?: number;
+      /** Formatet Bedöm varje alternativ: ett värde 1–5 per alternativ. Valet är ett av de högst värderade. */
+      betyg?: Record<string, number>;
     }
   | { kind: "hint"; seq: number }
-  /** Första händelsen kan välja en annan startscen, t.ex. det diagnostiska startprovet. */
-  | { kind: "start"; seq: number; scene: string }
+  /**
+   * Första händelsen kan välja en annan startscen. Med svaren från startprovet kan den också vara ett av
+   * provets förslag; motorn räknar fram resultatet ur svaren och sparar det.
+   */
+  | { kind: "start"; seq: number; scene: string; diagnos?: DiagnosSvar }
   /**
    * Efterarbete efter ett fall: vad personen bad om, vad spelaren antog, vad som ska följas upp och ett litet
    * beteende att pröva i verkligheten. Frivilligt, poängsätts inte.

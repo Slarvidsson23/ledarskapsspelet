@@ -6168,3 +6168,320 @@ details.retro-case > summary:hover .retro-titel {
 .fortsatt-rad .btn {
   margin-left: auto;
 }
+
+/* Bedöm varje alternativ: en skala per alternativ */
+.bedom-varje {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+.bedom-varje-intro {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--bokm);
+  background: color-mix(in srgb, var(--bokm) 10%, var(--surface));
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+}
+.bedom-varje-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.bedom-varje-lista li {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 0.75rem 0.9rem;
+}
+.bedom-varje-lista li.satt {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.bedom-varje-lista fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.bedom-varje-lista legend {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+.bedom-varje-lista legend > span:last-child {
+  display: grid;
+  gap: 0.2rem;
+}
+.bedom-varje-lista .alt-bokstav {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.95rem;
+}
+.skala {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+.skala-steg {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.4rem 0.2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+  background: var(--bg);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+.skala-steg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.skala-steg:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.skala-steg:hover {
+  border-color: var(--accent);
+}
+.skala-steg.vald {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface);
+}
+.skala-siffra {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.skala-text {
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+.bedom-varje-forst {
+  border: 1px solid var(--bokm);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  display: grid;
+  gap: 0.35rem;
+}
+@media (max-width: 560px) {
+  .skala-text {
+    display: none;
+  }
+  .skala-steg:first-child .skala-text,
+  .skala-steg:last-child .skala-text {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skala-steg {
+    transition: none;
+  }
+}
+
+/* Startprovet */
+.startprov {
+  max-width: 46rem;
+}
+.startprov-matare {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 0.25rem 0 1.25rem;
+}
+.startprov-matare span {
+  display: block;
+  height: 100%;
+  background: var(--bokm);
+  transition: width 0.4s ease;
+}
+.startprov-kanner ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1rem;
+}
+.startprov-kanner fieldset {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 0.6rem 0.8rem;
+  margin: 0;
+}
+.startprov-kanner legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.45rem;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+}
+.startprov-kanner .skala-text {
+  display: block !important;
+  font-size: 0.78rem;
+}
+.startprov-instruktion .kvar {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bokm);
+  color: var(--bokm-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.startprov-instruktion .kvar.klart {
+  background: var(--accent);
+  color: var(--surface);
+}
+.poangfordelning {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.poangfordelning li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "b text styr" "b stapel stapel";
+  gap: 0.35rem 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.poangfordelning .alt-bokstav {
+  grid-area: b;
+  align-self: start;
+  width: 2rem;
+  height: 2rem;
+}
+.pf-text {
+  grid-area: text;
+  font-family: var(--serif);
+  line-height: 1.4;
+}
+.pf-styr {
+  grid-area: styr;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.pf-styr output {
+  min-width: 1.6rem;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.pf-styr .btn {
+  min-width: 2.4rem;
+  min-height: 2.4rem;
+  font-size: 1.1rem;
+}
+.pf-stapel {
+  grid-area: stapel;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+.pf-stapel span {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--line);
+  transition: background 0.15s ease;
+}
+.pf-stapel span.fylld {
+  background: var(--bokm);
+}
+.startprov-facit .facit-lista {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.startprov-resultat .startpunkt {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.startpunkt li {
+  display: grid;
+  grid-template-columns: 17.5rem 5.5rem minmax(0, 1fr) 5rem;
+  gap: 0.6rem;
+  align-items: center;
+}
+.relevans {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.relevans span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.forslag-kort {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+}
+.forslag-kort li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--bokm);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.forslag-kort li:first-child {
+  border-color: var(--accent);
+  border-top-color: var(--bokm);
+}
+.forslag-kort h3 {
+  margin: 0;
+}
+.forslag-kort .btn {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  .startpunkt li {
+    grid-template-columns: 1fr auto;
+  }
+  .startpunkt li > .small,
+  .startpunkt li > .relevans {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startprov-matare span,
+  .pf-stapel span {
+    transition: none;
+  }
+}
+.startprov-kanner .skala {
+  clear: both;
+}

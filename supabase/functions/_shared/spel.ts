@@ -10,6 +10,7 @@ import {
   step,
   summarize,
   type Course,
+  type DiagnosSvar,
   type Game,
   type GameEvent,
 } from "@ledarskapsspelet/engine";
@@ -27,6 +28,28 @@ export function kanFlyttas(course: Course, events: GameEvent[]): boolean {
   }
 }
 
+/** Startprovets svar: bara heltal inom gränserna och kända fält. Motorn prövar sedan att svaren hänger ihop. */
+function sanitizeDiagnos(raw: unknown): DiagnosSvar | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const d = raw as Record<string, unknown>;
+  const heltal = (x: unknown, max: number) =>
+    typeof x === "number" && Number.isInteger(x) && x >= 0 && x <= max;
+  if (!Array.isArray(d.kanner) || d.kanner.length > 20 || !d.kanner.every((x) => heltal(x, 4))) return null;
+  if (!Array.isArray(d.svar) || d.svar.length > 10) return null;
+  const svar: DiagnosSvar["svar"] = [];
+  for (const x of d.svar as unknown[]) {
+    if (!x || typeof x !== "object") return null;
+    const r = x as Record<string, unknown>;
+    if (typeof r.fraga !== "string" || !ID.test(r.fraga)) return null;
+    if (!Array.isArray(r.poang) || r.poang.length > 6 || !r.poang.every((p) => heltal(p, 10))) return null;
+    if (!heltal(r.sakerhet, 100)) return null;
+    svar.push({ fraga: r.fraga, poang: r.poang as number[], sakerhet: r.sakerhet as number });
+  }
+  const arena = d.arena ?? null;
+  if (arena !== null && (typeof arena !== "string" || !/^[a-z]{1,20}$/.test(arena))) return null;
+  return { kanner: d.kanner as number[], svar, arena };
+}
+
 export function sanitize(raw: unknown): GameEvent | null {
   if (!raw || typeof raw !== "object") return null;
   const e = raw as Record<string, unknown>;
@@ -38,10 +61,12 @@ export function sanitize(raw: unknown): GameEvent | null {
     return e.arena === null || (typeof e.arena === "string" && /^[a-z]{1,20}$/.test(e.arena))
       ? { kind: "verksamhet", seq: e.seq, arena: e.arena }
       : null;
-  if (e.kind === "start")
-    return e.seq === 0 && typeof e.scene === "string" && ID.test(e.scene)
-      ? { kind: "start", seq: 0, scene: e.scene }
-      : null;
+  if (e.kind === "start") {
+    if (e.seq !== 0 || typeof e.scene !== "string" || !ID.test(e.scene)) return null;
+    if (e.diagnos === undefined) return { kind: "start", seq: 0, scene: e.scene };
+    const d = sanitizeDiagnos(e.diagnos);
+    return d ? { kind: "start", seq: 0, scene: e.scene, diagnos: d } : null;
+  }
   if (e.kind === "efterarbete") {
     if (typeof e.case !== "string" || !ID.test(e.case)) return null;
     const out: Record<string, unknown> = { kind: "efterarbete", seq: e.seq, case: e.case };
@@ -108,6 +133,17 @@ export function sanitize(raw: unknown): GameEvent | null {
     if (typeof e.sakerhet !== "number" || !Number.isFinite(e.sakerhet) || e.sakerhet < 0 || e.sakerhet > 100)
       return null;
     out.sakerhet = Math.round(e.sakerhet);
+  }
+  if (e.betyg !== undefined) {
+    if (!e.betyg || typeof e.betyg !== "object" || Array.isArray(e.betyg)) return null;
+    const entries = Object.entries(e.betyg as Record<string, unknown>);
+    if (entries.length === 0 || entries.length > 12) return null;
+    const betyg: Record<string, number> = {};
+    for (const [k, v] of entries) {
+      if (!ID.test(k) || typeof v !== "number" || !Number.isInteger(v) || v < 1 || v > 5) return null;
+      betyg[k] = v;
+    }
+    out.betyg = betyg;
   }
   return out;
 }

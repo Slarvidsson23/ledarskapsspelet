@@ -226,6 +226,7 @@ export const fall_flytten_upp: FallFil = {
       title: "Oktober",
       mode: "prov",
       setClock: 421200,
+      rateAll: true,
       body: (c) => [
         ...(c.is("kontakt")
           ? [

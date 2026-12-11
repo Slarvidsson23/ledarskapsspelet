@@ -69,6 +69,7 @@ logg: Du sa att turordningen är enhetschefens beslut.
 nästa: C6.vagen
 
 ## C6.vagen: Efter samtalet
+format: bedöm varje
 läge: prov
 klocka: tisdag vecka 22 10.30
 

@@ -313,9 +313,11 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
   const unika = out.filter((r, i) => out.findIndex((x) => x.offer.id === r.offer.id) === i);
   // Grunden (steg A och B) i den valda verksamheten först, så att spelaren kan fortsätta där hen började. På steg
   // C och D är en ny arena en del av poängen, så där ändras inte ordningen.
+  // Startprovets förslag kommer före allt annat, så länge de inte är spelade.
   const forst = (r: Recommendation) =>
-    hemma(r.offer) && ["A", "B"].includes(course.skills[r.offer.skill]?.steg ?? "") ? 1 : 0;
-  return s.verksamhet ? [...unika].sort((a, b) => forst(b) - forst(a)) : unika;
+    (s.diagnos?.forslag.some((f) => f.scene === r.offer.scene) ? 2 : 0) +
+    (s.verksamhet && hemma(r.offer) && ["A", "B"].includes(course.skills[r.offer.skill]?.steg ?? "") ? 1 : 0);
+  return s.verksamhet || s.diagnos ? [...unika].sort((a, b) => forst(b) - forst(a)) : unika;
 }
 
 export interface Certificate {

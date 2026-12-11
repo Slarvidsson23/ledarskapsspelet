@@ -46,6 +46,8 @@ export interface SceneView {
   reflect?: string;
   canUndo: boolean;
   knot: boolean;
+  /** Formatet Bedöm varje alternativ: ett värde per alternativ i stället för ett val. */
+  bedomVarje: boolean;
   /** Spelaren utforskar en annan väg i det här fallet. Ingenting räknas eller ändras. */
   utforskar?: string;
   promises: { id: string; what: string; due: string; to: string; overdueSoon: boolean }[];
@@ -149,6 +151,7 @@ export function view(course: Course, game: Game): SceneView {
       prev && sceneOf(course, prev.scene).mode === "ovning" && scene.mode === "ovning" && !s.finished,
     ),
     knot: Boolean(scene.knot),
+    bedomVarje: Boolean(scene.rateAll),
     promises: s.promises
       .filter((p) => p.status === "open")
       .map((p) => ({

@@ -49,6 +49,7 @@ Rader som börjar med `//` är kommentarer och syns inte i spelet.
 | `reflektion: …` | En fråga efter valet. Svaret sparas för bedömarna men poängsätts inte. |
 | `slut: ja` | Scenen saknar val. |
 | `perspektiv: jonna` | Scenen visas ur en annan persons ögon. Den får inte bedömas. |
+| `format: bedöm varje` | Formatet Bedöm varje alternativ: spelaren sätter ett värde 1–5 på varje alternativ. Bedömningen gäller hur väl ordningen stämmer med bedömningen (visat före delvis före ej), och berättelsen går vidare med det högst värderade. Kräver minst tre val, alla bedömda på samma kriterier. Används i prov på steg C och D. |
 | `underlag: dok_lista, dok_mejl` | Dokument spelaren har framför sig när scenen börjar (se nedan). |
 
 ## Underlag
