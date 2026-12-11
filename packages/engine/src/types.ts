@@ -405,6 +405,8 @@ export interface Utforskning {
 }
 
 export interface WorldState {
+  /** Personer som talat i en scen spelaren varit i, i den ordning de mötts. */
+  mott?: string[];
   course: string;
   version: string;
   scene: string;

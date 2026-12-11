@@ -2,6 +2,7 @@ import { Fall, Ikon } from "./components/Design.tsx";
 import { arenaNamn, vagIn, Verksamheter, VerksamhetSida, VerksamhetVal } from "./components/Verksamheter.tsx";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { course } from "@ledarskapsspelet/content";
+import type { Game } from "@ledarskapsspelet/engine";
 import { cloudBackend, localBackend, type Backend } from "./lib/backend.ts";
 import { supabase } from "./lib/supabase.ts";
 import { useGame } from "./lib/useGame.ts";
@@ -379,9 +380,20 @@ export function App({ backend: injected, konto: injKonto }: { backend?: Backend;
             ‹ Tillbaka
           </button>
         )}
+        {status.kind === "playing" && !["spela", "hem", "grupp", "admin", "bedom"].includes(tab) && (
+          <FortsattRad game={status.game} goto={goto} />
+        )}
         {tab === "bedom" && supabase && <Rating client={supabase} />}
         <Suspense fallback={<p className="center">Laddar …</p>}>
-          {tab === "register" && <Register key={route.post ?? ""} start={route.post} />}
+          {tab === "register" && (
+            <Register
+              key={route.post ?? ""}
+              start={route.post}
+              game={status.kind === "playing" ? status.game : undefined}
+              goto={goto}
+              dispatch={dispatch}
+            />
+          )}
           {tab === "admin" && <Admin konto={konto} lage={lage} />}
           {tab === "begrepp" && (route.post ? <BegreppSida id={route.post} goto={goto} /> : <BegreppBank />)}
           {tab === "evidens" &&
@@ -758,5 +770,30 @@ function Start({
         </ul>
       </Fall>
     </section>
+  );
+}
+
+/** Var spelaren är i berättelsen, på varje sida utanför boken: ett klick tillbaka till beslutet som väntar. */
+function FortsattRad({ game, goto }: { game: Game; goto: (hash: string) => void }) {
+  const s = game.state;
+  const sc = course.scenes[s.scene];
+  if (!sc || s.finished) return null;
+  const pausad = sc.knot ? (s.pausade ?? [])[(s.pausade ?? []).length - 1] : undefined;
+  const scen = pausad ? course.scenes[pausad.scene] : sc.knot ? undefined : sc;
+  if (!scen) return null;
+  const fall = course.cases?.[scen.case]?.title ?? scen.case;
+  return (
+    <p className="fortsatt-rad" role="note">
+      <Ikon namn="kapitel" storlek={16} />
+      <span>
+        {pausad ? "Pausat: " : "Du läser "}
+        <strong>{fall}</strong>,{" "}
+        {scen.title.toLowerCase().startsWith(fall.toLowerCase()) ? "" : `${scen.title}, `}
+        {course.clockLabel(pausad ? pausad.clock : s.clock)}.
+      </span>
+      <button className="btn small" onClick={() => goto("spela")}>
+        {pausad ? `Fortsätt vid ${scen.title}` : "Fortsätt läsa"}
+      </button>
+    </p>
   );
 }

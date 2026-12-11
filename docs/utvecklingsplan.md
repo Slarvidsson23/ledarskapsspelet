@@ -45,6 +45,46 @@ Svaren bedöms aldrig och påverkar inga intyg.
 
 Alla tre bygger på samma post i forskningsregistret, så att påståendet och dess begränsning alltid är desamma.
 
+## Från genomspelningen och inspirationen (version 2026-12-10.8)
+
+Åtgärdat direkt (fas 3x): sidouppdrag kräver att man mött personen (Kaffe med Erik erbjöds före mötet), grunden i
+den valda verksamheten föreslås först efter ingången, Människorna på startsidan är de man mött, fall går att
+starta från registret, omtagsknappen bär fallets namn, utforskandets medaljregel säger samma sak överallt,
+jämförelsen säger när vägen var densamma och visar första skillnaden, oskickade meddelanden sparas som utkast,
+registret behåller sökord, filter, ordning och plats, och en fortsätt-rad visar var man är från varje sida.
+
+Nästa steg, i prioritetsordning:
+
+1. **Ett eget spår för offentlig sektor.** En arbetsplats (till exempel en kommunal verksamhet med hemtjänst,
+   skola och förvaltning under samma nämnd) med fyra till fem återkommande personer som har egna mål och
+   utvecklas genom steg A–D. Varje nivå får flera varianter och parallella scener: samma vecka ur olika
+   personers ögon. Personerna minns vad spelaren gjort, och följder märks två scener senare.
+2. **Låt nästa scen visa vad valet gjorde möjligt.** I Samirafallet: om du för fram fyndet åt henne eller
+   ger henne ordet ska märkas senare (vänder sig gruppen till henne eller till dig, håller upplägget den dag du är
+   borta). Förtroende, handlingsutrymme och beroende kan röra sig åt olika håll. Kräver ett nytt mått på
+   handlingsutrymme per person i motorn.
+3. **Omspel från en sparad beslutspunkt.** Tre tydliga ingångar: Testa från det här beslutet (samma
+   information, tid, relation och svårighet som då), Ersätt mitt försök, Pröva färdigheten i ett nytt fall.
+   Beslutspunkten sparas i stället för att fallet återställs.
+4. **Mikroåterkoppling, frivillig och sällan.** En fråga i taget vid naturliga pauser (efter ett fall, inte
+   mitt i en scen), högst en per dag, alltid med Hoppa över. Ett tryck räcker, en mening är frivillig. Frågorna
+   roterar mellan upplevelse (hur kändes det), lärande (kan du använda något i veckan) och funktion (hittade du
+   det du sökte). En medalj för den som bidrar, inga poäng, så att återkopplingen inte blir ett sätt att samla.
+   Sidan Vad ni har ändrat visar vad återkopplingen ledde till. Sparas bara med samtycke, utan fritext i spåret.
+5. **En spelbar prolog på startsidan.** Första beslutet direkt: en scen, tre handlingar, en karaktär som
+   svarar och nästa beslut, före val av spår. Återvändande får Fortsätt där du var på samma plats.
+6. **Lägesbild nära valet.** Mandat, löften, vad personerna vet och vad som står på spel, kort och samlat.
+7. **Forskningen vid beslutet.** Den specifika utsagan (med stödklass, källa och begränsning) följer med till
+   återblicken efter valet, och det framgår vad som är forskning och vad som är författarens gestaltning.
+8. **Överföring efter en vecka.** Ett tidigare osett dilemma för samma färdighet efter några dagar, med en egen
+   formulering av vad man skulle säga. Första pilotmåttet.
+9. **Skriv vad du skulle säga** vid ett valt beslut i övningen, med en tolkning spelaren bekräftar. Motorn
+   avgör följderna och vem som vet vad; provet bedöms med en fast matris.
+10. **Kontinuitetstest över många scener.** Ett löfte följs upp flera scener senare, personer agerar bara på det
+   de fått höra, och en utforskad väg lämnar berättelsen orörd.
+11. **Nytt startprov:** reglage för vad man känner igen, fördela poäng mellan alternativ, säkerhet, och
+   format där varje alternativ bedöms.
+
 ## Från omspelstestet (version 2026-12-08.18)
 
 En granskare spelade elva fallpass, varav tre omspel, och loggade 74 tillfällen att välja. Två interna intyg,
@@ -133,6 +173,7 @@ hjälpmedel. Granskaren föreslår också grupper som spelar samma fall och jäm
 | 3u | Egen väg in per verksamhet: varje verksamhet börjar med en övning på nivå 1 (Se vad som händer) i sin egen arena: Måndagsmötet (offentlig sektor), Mejlet till kunden (näringsliv), Nej i styrelsen (förening) och Målvakten som slutade kasta sig (idrott). Kapitel 1 finns kvar vid knutpunkten. På steg A och B stannar förslagen i den valda verksamheten; på C och D går en ny arena före när diplom kräver det. | Gjort |
 | 3v | Formspråk och informationshierarki: ikoner och färger för de fem kategorierna, stegmärken A–D med ökande fyllnad, ikoner för falltyper, rutor (nyckel, läs mer, info, obs), förklaringar vid hover och fokus, fällbara avsnitt och Relaterat. Varje sida har en primär del: valet på startsidan, nästa steg vid knutpunkten, Du är här i Resan, Det här tränar du på fallets sida, Närmast diplom. Om spelet uppdaterat. Knutpunkten säger rätt sak före kapitlet. | Gjort |
 | 3w | Putsning och gemenskap. Medaljerna är runda guldbrickor som i designfilen. Profilen visar en medaljhylla, kompakta diplom och försök i urval. Återblicken har sökning, filter (kategori, bedömning, övning eller prov, kriterium), ordning och fall som fälls ut. Minnet visar valet och bedömningen först och scenen som i spelet. Registret har en rad per post, ikon per slag och bokstavsrad. Valens ordning blandas (det visade alternativet stod sist i 67 % av valpunkterna med tre alternativ). Namnsökningen i scenen räknas en gång i stället för per stycke: ett val tar nu 40–150 ms i stället för upp till 1,2 s. Gruppläget: ett pass med kod, röstning i mobilen, skärmvy med fördelning från tre röster, bedömning per alternativ, samtalsfrågor och forskning, omröstning efter samtalet, lag med snittpoäng och störst lyft. Egna grupper för kompisgäng och team, med flöde över framgångar och Så valde gruppen. | Gjort |
+| 3x | Åtgärder från genomspelningen: mötta personer, verksamheten först, fall från registret, omspelets besked, utkast, registrets läge och fortsätt-raden. | Gjort |
 | 3h | Ledarfrågorna (Ditt ledarskap i profilen, med versioner och koppling till nästa steg vid knutpunkten; bedöms aldrig). Evidensbanken med alla 128 poster: litet kort, mellanstort kort och en egen sida per post med stödskala, grund, påstående och begränsning, exempel ur spelet, kriterier, fall och närliggande poster; sök och filter; liten forskningsnot vid återkopplingen i återblicken; Läs mer från fördjupningskorten | Gjort |
 | 3i | Statistik i Utveckling: kurva över självständigt visade kriterier, andel per kriterium, största utvecklingsområde med läsning, och en tabell över alla bedömda val som går att filtrera och sortera. Kursbanken: alla fall, övningar, prov, kapitel, perspektiv och sidouppdrag per färdighet, med arena, roll, typ och status | Gjort |
 | 3j | Avgörande val: alla bedömda val i de skrivna fallen och kärnorna har minst tre alternativ (test i struktur.test.ts). Nya tredje vägar med legitima avsikter och delvis-bedömning: en färdig tolkning i stället för en fråga (Budgeten, Samira har blivit tyst, aterge-erkannande, brutet-lofte), det praktiska före följden (Nivågrupperna), avlastning innan Anna fått berätta (Pappas kök) och ett svar utan bokad tid (Samira har blivit tyst). Kvar: högt tänkande med deltagare för att se om valen förklaras med *snällast* eller *längst* | Gjort |

@@ -1,7 +1,7 @@
 // Läs: platsen att återvända till. Bokmärket (var berättelsen står), innehållet (fallen du läst och det som går
 // att läsa nu), människorna och lösbladen. Allt här finns också på andra ställen; hemmet ordnar det.
 import { relations, valbara, view, type EventInput, type Game } from "@ledarskapsspelet/engine";
-import { castOrder, course } from "@ledarskapsspelet/content";
+import { course } from "@ledarskapsspelet/content";
 import { fallStatus } from "./Kurser.tsx";
 import { Portratt } from "./Bild.tsx";
 
@@ -46,9 +46,10 @@ export function Hem({
   const pausade = s.pausade ?? [];
   const nyttFranPersoner = v.choices.filter((c) => c.id.startsWith("sq-"));
 
-  // Människorna: de som påverkats, annars huvudpersonerna i första kapitlet.
+  // Människorna: de du har mött, de som påverkats först och sedan de senast mötta. Ingen du inte har träffat.
   const rs = relations(course, s);
-  const personer = [...new Set([...rs.map((r) => r.who), ...castOrder.filter((x) => x !== "du")])].slice(
+  const mott = [...(s.mott ?? [])].reverse();
+  const personer = [...new Set([...rs.map((r) => r.who).filter((w) => mott.includes(w)), ...mott])].slice(
     0,
     6,
   );
@@ -173,6 +174,9 @@ export function Hem({
         <aside className="g-kolumn" aria-label="Människorna och lösbladen">
           <section className="g-kort" aria-labelledby="mann-titel">
             <h2 id="mann-titel">Människorna</h2>
+            {personer.length === 0 && (
+              <p className="small">Här samlas de du möter i fallen, och hur ni har det.</p>
+            )}
             <ul className="personer-lista">
               {personer.map((who) => {
                 const c = course.characters[who];

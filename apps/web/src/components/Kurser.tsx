@@ -365,7 +365,17 @@ export function StartKnapp({
 }) {
   const [fel, setFel] = useState<string | null>(null);
   const { val, varfor } = startVal(game, rad);
-  if (!val || !dispatch) return kompakt ? null : <p className="small">{varfor}</p>;
+  if (!val || !dispatch)
+    return kompakt ? null : (
+      <p className="small">
+        {varfor}{" "}
+        {game && (
+          <button className="btn link small" onClick={() => goto("spela")}>
+            {varfor?.startsWith("Du är mitt i") ? "Till fallet du spelar" : "Till knutpunkten"}
+          </button>
+        )}
+      </p>
+    );
   const text = val.startsWith("fortsatt-")
     ? "Fortsätt"
     : val.startsWith("utforska-")

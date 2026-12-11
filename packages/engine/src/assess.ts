@@ -310,7 +310,12 @@ export function recommend(course: Course, s: WorldState): Recommendation[] {
   for (const o of open.filter((x) => x.kind === "kapitel" && !s.flags[`hoppad:${x.id}`] && spelat(x.efter)))
     out.push({ offer: o, why: o.why ?? "Ett nytt kapitel med andra personer och en annan arena." });
   // Samma uppgift kan rekommenderas för två färdigheter. Visa den en gång.
-  return out.filter((r, i) => out.findIndex((x) => x.offer.id === r.offer.id) === i);
+  const unika = out.filter((r, i) => out.findIndex((x) => x.offer.id === r.offer.id) === i);
+  // Grunden (steg A och B) i den valda verksamheten först, så att spelaren kan fortsätta där hen började. På steg
+  // C och D är en ny arena en del av poängen, så där ändras inte ordningen.
+  const forst = (r: Recommendation) =>
+    hemma(r.offer) && ["A", "B"].includes(course.skills[r.offer.skill]?.steg ?? "") ? 1 : 0;
+  return s.verksamhet ? [...unika].sort((a, b) => forst(b) - forst(a)) : unika;
 }
 
 export interface Certificate {

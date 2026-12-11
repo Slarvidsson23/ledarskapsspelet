@@ -1,10 +1,11 @@
 // Registret längst bak i boken: sök bland personer, fall, forskning och begrepp, filtrera med färgade taggar
 // och sortera. Varje tagg på en post går att klicka på för att visa bara det slaget.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { begrepp, course } from "@ledarskapsspelet/content";
 import { klasser, poster, type Klass } from "@ledarskapsspelet/ramverk";
 import { evidensText } from "@ledarskapsspelet/ramverk/evidenstext";
-import { TYP, rader } from "./Kurser.tsx";
+import { StartKnapp, TYP, rader } from "./Kurser.tsx";
+import type { EventInput, Game } from "@ledarskapsspelet/engine";
 import { Ikon, type IkonNamn } from "./Design.tsx";
 import { AktivaFilter, KLASSFARG, SLAGFARG, Tagg, arenaFarg, kategoriFarg, omradeFarg } from "./Tagg.tsx";
 
@@ -26,6 +27,8 @@ interface Post {
   taggar: Etikett[];
   /** För sortering efter stöd. */
   klass?: Klass;
+  /** Fallets rad i kursbanken, så att fallet går att starta från registret. */
+  rad?: { id: string; caseId: string; typ: string };
 }
 
 const SLAG: Record<Slag, string> = {
@@ -106,7 +109,7 @@ function allaPoster(): Post[] {
     if (r) taggar.push({ dim: "typ", varde: r.typ, text: TYP[r.typ], farg: GRAA });
     if (r?.skill && course.skills[r.skill])
       taggar.push({ dim: "fardighet", varde: r.skill, text: course.skills[r.skill]!.label, farg: "#3d6fb6" });
-    ut.push({ slag: "fall", namn: c.title, under: c.uppdrag ?? "", href: `#kurs-${c.id}`, taggar });
+    ut.push({ slag: "fall", namn: c.title, under: c.uppdrag ?? "", href: `#kurs-${c.id}`, taggar, rad: r });
   }
   for (const p of poster)
     ut.push({
@@ -140,10 +143,41 @@ type Sortering = "az" | "slag" | "styrka";
 const KLASSORDNING: Klass[] = ["A", "B", "C", "D", "V"];
 
 /** start: ett filter från adressen, "dim:värde", till exempel "omrade:Motivation". */
-export function Register({ start }: { start?: string } = {}) {
+/** Registrets läge sparas för fliken, så att sökord, filter, ordning och plats finns kvar när man kommer tillbaka. */
+const LAGE_NYCKEL = "ledarskapslyftet.register";
+type Lage = { q: string; filter: Etikett[]; sort: Sortering; y: number };
+function lasLage(): Lage | null {
+  try {
+    const x = sessionStorage.getItem(LAGE_NYCKEL);
+    return x ? (JSON.parse(x) as Lage) : null;
+  } catch {
+    return null;
+  }
+}
+function sparaLage(l: Lage) {
+  try {
+    sessionStorage.setItem(LAGE_NYCKEL, JSON.stringify(l));
+  } catch {
+    // Utan lagring börjar registret om, som förut.
+  }
+}
+
+export function Register({
+  start,
+  game,
+  goto,
+  dispatch,
+}: {
+  start?: string;
+  game?: Game;
+  goto?: (hash: string) => void;
+  dispatch?: (ev: EventInput) => Promise<string | null>;
+} = {}) {
   const alla = useMemo(allaPoster, []);
-  const [q, setQ] = useState("");
+  const [sparat] = useState(() => (start ? null : lasLage()));
+  const [q, setQ] = useState(sparat?.q ?? "");
   const [filter, setFilter] = useState<Etikett[]>(() => {
+    if (sparat) return sparat.filter;
     if (!start) return [];
     const i = start.indexOf(":");
     const dim = start.slice(0, i) as Dim;
@@ -153,7 +187,20 @@ export function Register({ start }: { start?: string } = {}) {
     const t = alla.flatMap((p) => p.taggar).find((x) => x.dim === dim && x.varde === varde);
     return t ? [t] : [];
   });
-  const [sort, setSort] = useState<Sortering>("az");
+  const [sort, setSort] = useState<Sortering>(sparat?.sort ?? "az");
+  // Platsen i listan återställs en gång, när registret öppnas igen.
+  useEffect(() => {
+    if (sparat?.y) requestAnimationFrame(() => window.scrollTo(0, sparat.y));
+  }, [sparat]);
+  useEffect(() => {
+    const spara = () => sparaLage({ q, filter, sort, y: window.scrollY });
+    spara();
+    window.addEventListener("scroll", spara, { passive: true });
+    return () => {
+      spara();
+      window.removeEventListener("scroll", spara);
+    };
+  }, [q, filter, sort]);
   const fraga = q.trim().toLocaleLowerCase("sv");
   const slagFilter = filter.find((f) => f.dim === "slag")?.varde;
 
@@ -325,6 +372,9 @@ export function Register({ start }: { start?: string } = {}) {
                       <span className="register-namn">{p.namn}</span>
                       <span className="register-under">{p.under}</span>
                     </a>
+                    {p.rad && goto && (
+                      <StartKnapp game={game} rad={p.rad} goto={goto} dispatch={dispatch} kompakt />
+                    )}
                     {p.taggar.length > 0 && (
                       <span className="taggrad liten">
                         {p.taggar.map((t) => (

@@ -14,7 +14,7 @@ import {
   type Game,
 } from "@ledarskapsspelet/engine";
 import { course, tips, vardagsfraga } from "@ledarskapsspelet/content";
-import { Composer } from "./Composer.tsx";
+import { Composer, lasUtkast } from "./Composer.tsx";
 import { Besked } from "./Panels.tsx";
 import { Portratt } from "./Bild.tsx";
 import { KortLista } from "./Kort.tsx";
@@ -421,6 +421,7 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
               <li key={c.id}>
                 {open === c.id ? (
                   <Composer
+                    utkast={`${v.sceneId}/${c.id}/${v.seq}`}
                     compose={c}
                     busy={busy}
                     preview={(picks) => preview(course, game, c.id, picks)}
@@ -431,6 +432,11 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
                   <button className="choice compose" disabled={busy} onClick={() => setOpen(c.id)}>
                     <span className="choice-label">{c.label} …</span>
                     {c.detail && <span className="choice-detail">{c.detail}</span>}
+                    {lasUtkast(`${v.sceneId}/${c.id}/${v.seq}`) && (
+                      <span className="choice-detail">
+                        <strong>Utkast sparat.</strong> Dina delval finns kvar.
+                      </span>
+                    )}
                     {minutes(c.minutes) && <span className="choice-time">{minutes(c.minutes)}</span>}
                   </button>
                 )}
@@ -467,10 +473,11 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
             <details className="omtag">
               <summary>Spela ett fall igen</summary>
               <p className="small">
-                Två sätt. <strong>Prova en annan väg</strong> räknas inte och ändrar ingenting: du ser bara
-                vägen bredvid ditt bedömda försök. <strong>Ersätt mitt försök</strong> gör om fallet på
-                riktigt: det nya försöket räknas, också om det går sämre, och relationer och minnen från det
-                förra ersätts. Ett prov räknas som prov bara första gången.
+                Två sätt. <strong>Prova en annan väg</strong> räknas inte i bedömningen och ändrar inga
+                relationer eller minnen: du ser vägen bredvid ditt bedömda försök, och att utforska kan ge en
+                medalj. <strong>Ersätt mitt försök</strong> gör om fallet på riktigt: det nya försöket räknas,
+                också om det går sämre, och relationer och minnen från det förra ersätts. Ett prov räknas som
+                prov bara första gången.
               </p>
               <ul className="omspel">
                 {[
@@ -614,8 +621,9 @@ export function SceneView({ game, busy, dispatch, onRetro, onProfile, onResan, m
           )}
           {v.utforskar && (
             <p className="utforskar" role="status">
-              Du provar en annan väg i {v.utforskar}. Det här räknas inte och ändrar inga relationer, minnen
-              eller medaljer. När du är tillbaka vid knutpunkten ser du vägen bredvid ditt bedömda försök.
+              Du provar en annan väg i {v.utforskar}. Det räknas inte i bedömningen och ändrar inga relationer
+              eller minnen. När du är tillbaka vid knutpunkten ser du vägen bredvid ditt bedömda försök. Att
+              utforska kan ge en medalj för utforskande.
             </p>
           )}
           {v.perspective && (
@@ -971,12 +979,31 @@ function Jamforelse({ game }: { game: Game }) {
   const j = jamforelse(course, game);
   if (!j) return null;
   const ord = { visat: "visad", delvis: "delvis visad", ej: "inte visad" } as const;
+  // Den första punkten där vägarna skiljer sig. Samma väg två gånger säger spelet rakt ut.
+  const n = Math.max(j.bedomt.length, j.utforskat.length);
+  let forsta = -1;
+  for (let i = 0; i < n; i++)
+    if (j.bedomt[i]?.text !== j.utforskat[i]?.text) {
+      forsta = i;
+      break;
+    }
+  const samma = forsta === -1;
+  // Samma person kan få flera förändringar: visa summan en gång per person.
+  const trust = [
+    ...j.trust
+      .reduce(
+        (m, t) => m.set(t.who, { name: t.name, d: (m.get(t.who)?.d ?? 0) + t.d }),
+        new Map<string, { name: string; d: number }>(),
+      )
+      .values(),
+  ].filter((t) => t.d !== 0);
   const kol = (rubrik: string, rader: typeof j.bedomt) => (
     <div className="jamf-kol">
       <h4>{rubrik}</h4>
       <ol>
         {rader.map((r, i) => (
-          <li key={i}>
+          <li key={i} className={i === forsta ? "skiljer" : i < forsta || samma ? "lika" : undefined}>
+            {i === forsta && <span className="skiljer-etikett">Här skiljer vägarna sig</span>}
             {r.text}
             {r.feedback.map((o, k) => {
               const crit = course.skills[o.skill]?.criteria.find((c) => c.id === o.crit);
@@ -995,17 +1022,25 @@ function Jamforelse({ game }: { game: Game }) {
   return (
     <section className="senaste jamforelse" aria-label="Jämförelse mellan två vägar">
       <h3>{j.title} · två vägar</h3>
-      <p className="small">
-        Den andra vägen räknades inte. Ditt bedömda försök, dina relationer och dina medaljer är som förut.
-      </p>
+      {samma ? (
+        <p className="utforskar" role="status">
+          Du valde samma väg igen, så det finns ingen skillnad att jämföra. Prova ett annat val vid något av
+          besluten nästa gång, till exempel det första.
+        </p>
+      ) : (
+        <p className="small">
+          Den andra vägen räknades inte i bedömningen och ändrade inga relationer. Den första skillnaden är
+          val {forsta + 1}.
+        </p>
+      )}
       <div className="jamf">
         {kol("Ditt bedömda försök", j.bedomt)}
         {kol("Vägen du provade", j.utforskat)}
       </div>
-      {j.trust.length > 0 && (
+      {!samma && trust.length > 0 && (
         <p className="small">
           På den andra vägen hade{" "}
-          {j.trust
+          {trust
             .map((t) => `${t.name.split(" ")[0]} ${t.d > 0 ? "fått mer" : "fått mindre"} förtroende`)
             .join(", ")}
           . Det räknades inte.
@@ -1210,7 +1245,7 @@ function VeckansFallRuta({
             disabled={busy}
             onClick={() => void send({ kind: "choose", choice: f.utforska! })}
           >
-            Prova en annan väg
+            Prova en annan väg i {f.title}
           </button>
         )}
         {f.om && (
@@ -1219,11 +1254,13 @@ function VeckansFallRuta({
             disabled={busy}
             onClick={() => void send({ kind: "choose", choice: f.om! })}
           >
-            Ta om fallet
+            Ta om {f.title}
           </button>
         )}
       </div>
-      <p className="small">En annan väg räknas inte. Ett omtag ersätter ditt försök.</p>
+      <p className="small">
+        En annan väg räknas inte i bedömningen och ändrar inga relationer. Ett omtag ersätter ditt försök.
+      </p>
     </div>
   );
 }

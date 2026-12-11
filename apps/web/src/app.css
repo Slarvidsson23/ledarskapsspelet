@@ -6123,3 +6123,48 @@ details.retro-case > summary:hover .retro-titel {
     grid-column: 1 / -1;
   }
 }
+.register-lista li:has(> .btn) {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+@media (max-width: 720px) {
+  .register-lista li:has(> .btn) {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* Jämförelsen mellan två vägar: den första skillnaden lyfts fram */
+.jamf-kol li.lika {
+  color: var(--muted);
+}
+.jamf-kol li.skiljer {
+  background: color-mix(in srgb, var(--bokm) 16%, var(--surface));
+  border-radius: 6px;
+  padding: 0.25rem 0.4rem;
+}
+.skiljer-etikett {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+/* Fortsätt-raden: var spelaren är i berättelsen, på sidor utanför boken */
+.fortsatt-rad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--bokm);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+.fortsatt-rad svg {
+  color: var(--accent);
+}
+.fortsatt-rad .btn {
+  margin-left: auto;
+}

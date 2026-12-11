@@ -260,7 +260,8 @@ function settle(course: Course, s: WorldState): void {
 
 /**
  * Ett utforskande omspel är klart: det som hände sparas som en jämförelse, och resten av tillståndet blir som
- * före omspelet. Förtroende, minnen, bedömning och medaljer är oförändrade.
+ * före omspelet. Förtroende, minnen och bedömning är oförändrade. Utforskandet räknas för medaljerna för
+ * utforskande, som uppmärksammar handlingen.
  */
 function avslutaUtforskning(course: Course, s: WorldState): void {
   const u = s.utforskar;
@@ -284,7 +285,7 @@ function avslutaUtforskning(course: Course, s: WorldState): void {
     clock: s.clock,
     scene: "knut",
     kind: "folj",
-    text: `Du provade en annan väg i ${course.cases?.[u.case]?.title ?? u.case}. Det ändrade ingenting i spelet.`,
+    text: `Du provade en annan väg i ${course.cases?.[u.case]?.title ?? u.case}. Det räknades inte i bedömningen och ändrade inga relationer.`,
   });
 }
 
@@ -301,6 +302,12 @@ function enter(course: Course, s: WorldState, id: string): void {
   if (!s.visited.includes(id)) s.visited.push(id);
   settle(course, s);
   for (const e of scene.onEnter?.(ctx(course, s)) ?? []) applyEffect(course, s, e);
+  // Personer som talar i scenen har spelaren mött. Perspektivscener räknas inte: där är det någon annan som ser.
+  if (!scene.perspective && !scene.knot) {
+    const mott = new Set(s.mott ?? []);
+    for (const p of scene.body(ctx(course, s))) if (p.who && p.who !== PLAYER) mott.add(p.who);
+    s.mott = [...mott];
+  }
   if (scene.end) s.finished = true;
 }
 
@@ -335,10 +342,16 @@ export function newGame(course: Course, start: string = course.startScene): Game
   return { state: s, stack: [] };
 }
 
+/** Spelaren har mött personen: hen har talat i en scen spelaren varit i, eller förtroendet har ändrats. */
+export function harMott(s: WorldState, who: string): boolean {
+  return (s.mott ?? []).includes(who) || who in s.trust || s.trustLog.some((t) => t.who === who);
+}
+
 /** Sidouppdrag som går att ta nu: villkoret uppfyllt och uppdraget inte påbörjat. */
 export function openQuests(course: Course, s: WorldState): Quest[] {
   const c = ctx(course, s);
-  return (course.quests ?? []).filter((q) => !s.visited.includes(q.scene) && q.when(c));
+  // Ett sidouppdrag med en person erbjuds bara när spelaren har mött personen.
+  return (course.quests ?? []).filter((q) => !s.visited.includes(q.scene) && harMott(s, q.who) && q.when(c));
 }
 
 /** Valen vid en knutpunkt byggs av anpassningen. Sidouppdrag kommer efter förslagen och är frivilliga. */
@@ -491,7 +504,7 @@ function exploreChoices(course: Course, s: WorldState): Choice[] {
     id: `utforska-${r.case}`,
     label: `Prova en annan väg: ${r.title}`,
     detail:
-      "Räknas inte och ändrar inga relationer, minnen eller medaljer. Efteråt ser du vägen bredvid ditt bedömda försök.",
+      "Räknas inte i bedömningen och ändrar inga relationer eller minnen. Efteråt ser du vägen bredvid ditt bedömda försök. Att utforska kan ge en medalj.",
     resolve: () => ({
       effects: [{ t: "utforska", case: r.case }],
       next: r.scene,
